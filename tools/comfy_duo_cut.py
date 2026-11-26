@@ -25,6 +25,8 @@ GUESTS = ROOT / "art-source" / "export" / "guests"
 # [조정값] 붙일 자리: 바닥선 높이(1344×768), 딸·손님의 가운데 x, 키 배율(공통 캔버스 1200×2400 → 이 높이 px), 다시 그리는 정도
 FLOOR_Y = 740
 GIRL_X, GUEST_X = 470, 880
+# 장면별로 더 가까이(여로: 자세 뼈대 방식에선 여우 무리가 나와 붙이는 방식으로, 2026-11-26)
+CLOSE_X = {"help_yeoro": (560, 760), "help_kkamang": (600, 760)}
 CANVAS_TO_PX = 0.30
 DUO_DENOISE = float(__import__("os").environ.get("DUO_DN", "0.42"))   # 할머니와 함께면 0.42에서 딸 머리가 하얗게 바뀌어 0.32
 SCENES = {   # id: (배경 문구, 손님 id, 어울리게 할 때 문구)
@@ -34,6 +36,10 @@ SCENES = {   # id: (배경 문구, 손님 id, 어울리게 할 때 문구)
                       "a little girl and an old grandmother walking together on a small town street"),
     "help_friend": ("school yard with trees and a fence, sunny afternoon", "friend",
                     "a little girl and her friend, a white rabbit girl, in a school yard, cheerful"),
+    "help_yeoro": ("cozy shop corner at evening, small tea table with two cups, warm lamp light", "yeoro",
+                   "a little girl chatting with a calm fox woman with nine white tails, friendly conversation, smiling at each other"),
+    "help_kkamang": ("quiet evening alley with a street lamp and potted plants, warm dusk light", "kkamang",
+                     "a little girl smiling at a black cat with two tails and a bell collar sitting beside her, evening errand"),
     "help_dokkaebi": ("night market street with paper lanterns and stalls, dusk", "dokkaebi",
                       "a little girl and a young dokkaebi man with small horns at a lantern-lit night market, blue will-o'-the-wisps"),
 }
@@ -52,8 +58,9 @@ def make(sid, seed):
     bg_prompt, gid, harmony = SCENES[sid]
     m.gen("cut", f"cut_{sid}_bg", seed, f"no humans, scenery, {bg_prompt}")
     bg = Image.open(c.CAND / f"cut_{sid}_bg_{seed}.png").convert("RGBA")
-    paste(bg, Image.open(DAUGHTER).convert("RGBA"), GIRL_X)
-    paste(bg, Image.open(GUESTS / f"{gid}_base.png").convert("RGBA"), GUEST_X)
+    gxp, hxp = CLOSE_X.get(sid, (GIRL_X, GUEST_X))
+    paste(bg, Image.open(GUESTS / f"{gid}_base.png").convert("RGBA"), hxp)   # 손님(꼬리 등)을 먼저, 딸을 앞에
+    paste(bg, Image.open(DAUGHTER).convert("RGBA"), gxp)
     tmp = c.CAND / f"_duo_{sid}.png"
     bg.convert("RGB").save(tmp)
     wf = c.base_wf(f"duo_{sid}", seed, f"(warm colors:1.2), (little girl with light brown bob hair:1.2), {harmony}, {bg_prompt}, soft cel shading, brown outlines, visual novel event cg",
