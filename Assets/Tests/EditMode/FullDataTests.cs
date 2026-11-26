@@ -99,6 +99,24 @@ namespace MysteryShop.Tests
         }
 
         [Test]
+        public void 정식_묶음에_딸의_한마디_109줄이_있다()
+        {
+            // 규칙 12(2026-11-27 확정, 04 164~170): 메인 84·스케줄 11·상태 14, 기억 콜백 27줄은 기억이 남는 이벤트를 가리킴
+            var defs = TestData.LoadFull();
+            Assert.AreEqual(109, defs.Bubbles.Count);
+            Assert.AreEqual(84, defs.Bubbles.Count(b => b.Screen == "main"));
+            Assert.AreEqual(11, defs.Bubbles.Count(b => b.Screen == "schedule"));
+            Assert.AreEqual(14, defs.Bubbles.Count(b => b.Screen == "status"));
+            Assert.AreEqual(27, defs.Bubbles.Count(b => b.Id.StartsWith("bb_mem_") || b.Id == "bb_cat"), "기억 콜백 27줄");
+            var memories = defs.Bubbles.Where(b => b.Condition.StartsWith("mem:")).ToList();
+            foreach (var b in memories)
+            {
+                string id = b.Condition.Substring(4).Split(' ')[0];
+                Assert.IsTrue(defs.Events.Any(e => e.Id == id && e.Memory), b.Id);
+            }
+        }
+
+        [Test]
         public void 정식_묶음으로_36턴을_끝까지_진행한다()
         {
             var defs = TestData.LoadFull();

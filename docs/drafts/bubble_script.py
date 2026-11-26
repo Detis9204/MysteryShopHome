@@ -3,6 +3,7 @@
 #   python docs/drafts/bubble_script.py data  → data/full/bubbles.json 을 이 목록으로 바꿈(확정 뒤에만)
 # 고르는 법(지금 코드 그대로): 그 화면 한마디 중 조건이 맞고 최근 4턴 안에 안 쓴 것 가운데 priority 숫자가 가장 작은 것.
 # priority·chance는 모두 [조정값]. 부모는 {parent}로만 부른다.
+# bb_cat: 정식 공원 고양이 이벤트는 기억 태그를 남기지 않아(일상 확정판) 본 표시(flag)로 꺼낸다(2026-11-27)
 import json, os, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -33,7 +34,7 @@ BUBBLES = [
     ("상한", "bb_cap_dexterity", "main", CAP.format(s="dexterity"), 20, "worry", "손이 더 빨라지진 않네. 지금이 최선인가 봐."),
     ("상한", "bb_cap_inspiration", "main", CAP.format(s="inspiration"), 20, "worry", "번뜩이는 생각이 요즘 잘 안 와."),
     # ── 메인: 기억 콜백(chance 40으로 다른 한마디와 섞음) ──
-    ("기억", "bb_cat", "main", "mem:ev_park_cat & chance:40", 30, "smile", "그때 공원에서 본 꼬리 두 개 고양이, 또 볼 수 있을까?"),
+    ("기억", "bb_cat", "main", "flag:ev_park_cat_seen & chance:40", 30, "smile", "그때 공원에서 본 꼬리 두 개 고양이, 또 볼 수 있을까?"),
     ("기억", "bb_mem_tired", "main", "mem:ev_tired & chance:40", 30, "shy", "그때 계산대에서 잠들었을 때, {parent}가 담요 덮어 줬지?"),
     ("기억", "bb_mem_birthday", "main", f"mem:ev_birthday & {LATER} & chance:40", 30, "smile", "아홉 살 생일에 손님들이 준 선물, 아직 다 갖고 있어."),
     ("기억", "bb_mem_festival", "main", f"mem:ev_festival & {LATER} & chance:40", 30, "smile", "어릴 때 축제 좌판에서 거스름돈 틀렸던 거 기억나?"),
@@ -141,7 +142,7 @@ def doc():
     from collections import Counter
     n = Counter(b[2] for b in BUBBLES)
     groups = list(dict.fromkeys(b[0] for b in BUBBLES))
-    out = ["## 딸의 한마디 %d줄 (기본안, 확인 필요, 2026-11-26 — `04` 164~170, 데이터에는 확인 뒤 넣음)" % len(BUBBLES), "",
+    out = ["## 딸의 한마디 %d줄 (2026-11-27 사용자 확정, `04` 164~170)" % len(BUBBLES), "",
            f"규칙 12. 메인 {n['main']} · 스케줄 {n['schedule']} · 상태 화면 {n['status']}. 기억 콜백 {sum(1 for b in BUBBLES if b[0] == '기억')}줄. "
            "고르는 법은 지금 코드 그대로(조건이 맞고 최근 4턴 안에 안 쓴 것 중 우선순위 숫자가 가장 작은 것, 사춘기는 턴의 50%만). "
            "우선순위: 지침·기분 나쁨 9~15 → 능력치 상한 20 → 기억 30 → 손님 40 → 기분·유대 좋음 45~48 → 계절 50 → 성향 55 → 나이대 평소 83~90.", ""]

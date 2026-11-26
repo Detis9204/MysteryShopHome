@@ -1,11 +1,11 @@
 [
   {
-    "id": "bb_hello",
+    "id": "bb_tired2",
     "screen": "main",
-    "condition": "",
-    "priority": 90,
-    "face": "smile",
-    "text": "{parent}, 오늘은 가게 정리 도와줄까?"
+    "condition": "gauge:fatigue>=80",
+    "priority": 9,
+    "face": "tired",
+    "text": "눈이 저절로 감겨… 오늘은 일찍 잘래."
   },
   {
     "id": "bb_tired",
@@ -16,20 +16,740 @@
     "text": "조금만 쉬고 싶어…"
   },
   {
+    "id": "bb_low",
+    "screen": "main",
+    "condition": "mood:low",
+    "priority": 12,
+    "face": "sad",
+    "text": "…아무것도 아니야. 그냥 좀."
+  },
+  {
+    "id": "bb_bond_low",
+    "screen": "main",
+    "condition": "gauge:bond<=20",
+    "priority": 14,
+    "face": "worry",
+    "text": "{parent} 요즘 바빠? …아니, 그냥."
+  },
+  {
+    "id": "bb_good",
+    "screen": "main",
+    "condition": "mood:good & chance:50",
+    "priority": 45,
+    "face": "joy",
+    "text": "오늘 기분 좋아! 이유는 비밀."
+  },
+  {
+    "id": "bb_bond_high",
+    "screen": "main",
+    "condition": "gauge:bond>=70 & chance:50",
+    "priority": 46,
+    "face": "smile",
+    "text": "{parent}랑 있으면 가게가 제일 편해."
+  },
+  {
+    "id": "bb_energy",
+    "screen": "main",
+    "condition": "gauge:fatigue<=10 & chance:50",
+    "priority": 47,
+    "face": "joy",
+    "text": "힘이 남아돌아! 뭐든 시켜 줘."
+  },
+  {
+    "id": "bb_money",
+    "screen": "main",
+    "condition": "money>=500 & chance:30",
+    "priority": 48,
+    "face": "surprise",
+    "text": "금고가 무거워졌어. 우리 부자야?"
+  },
+  {
+    "id": "bb_pain_sulky",
+    "screen": "main",
+    "condition": "pain:sulky",
+    "priority": 15,
+    "face": "angry",
+    "text": "말 시키지 마. …조금만 있다가."
+  },
+  {
+    "id": "bb_pain_gloomy",
+    "screen": "main",
+    "condition": "pain:gloomy",
+    "priority": 15,
+    "face": "sad",
+    "text": "그냥… 오늘은 조용히 있을래."
+  },
+  {
+    "id": "bb_pain_restless",
+    "screen": "main",
+    "condition": "pain:restless",
+    "priority": 15,
+    "face": "worry",
+    "text": "어디든 멀리 가 보고 싶다. 그냥 그런 생각."
+  },
+  {
+    "id": "bb_cap_stamina",
+    "screen": "main",
+    "condition": "((age:child & stat:stamina>=200) | (age:teen & stat:stamina>=350) | stat:stamina>=500)",
+    "priority": 20,
+    "face": "worry",
+    "text": "요즘 달려도 더 빨라지진 않네. 좀 더 크면 달라질까?"
+  },
+  {
+    "id": "bb_cap_intellect",
+    "screen": "main",
+    "condition": "((age:child & stat:intellect>=200) | (age:teen & stat:intellect>=350) | stat:intellect>=500)",
+    "priority": 20,
+    "face": "worry",
+    "text": "공부해도 머리에 더 안 들어가는 것 같아."
+  },
+  {
+    "id": "bb_cap_social",
+    "screen": "main",
+    "condition": "((age:child & stat:social>=200) | (age:teen & stat:social>=350) | stat:social>=500)",
+    "priority": 20,
+    "face": "worry",
+    "text": "사람들이랑 얘기하는 건… 지금은 여기까지인가 봐."
+  },
+  {
+    "id": "bb_cap_appraisal",
+    "screen": "main",
+    "condition": "((age:child & stat:appraisal>=200) | (age:teen & stat:appraisal>=350) | stat:appraisal>=500)",
+    "priority": 20,
+    "face": "worry",
+    "text": "물건 보는 눈이 요즘 제자리야."
+  },
+  {
+    "id": "bb_cap_sensitivity",
+    "screen": "main",
+    "condition": "((age:child & stat:sensitivity>=200) | (age:teen & stat:sensitivity>=350) | stat:sensitivity>=500)",
+    "priority": 20,
+    "face": "worry",
+    "text": "마음이 더 넓어지지 않는 느낌이야."
+  },
+  {
+    "id": "bb_cap_dexterity",
+    "screen": "main",
+    "condition": "((age:child & stat:dexterity>=200) | (age:teen & stat:dexterity>=350) | stat:dexterity>=500)",
+    "priority": 20,
+    "face": "worry",
+    "text": "손이 더 빨라지진 않네. 지금이 최선인가 봐."
+  },
+  {
+    "id": "bb_cap_inspiration",
+    "screen": "main",
+    "condition": "((age:child & stat:inspiration>=200) | (age:teen & stat:inspiration>=350) | stat:inspiration>=500)",
+    "priority": 20,
+    "face": "worry",
+    "text": "번뜩이는 생각이 요즘 잘 안 와."
+  },
+  {
     "id": "bb_cat",
     "screen": "main",
-    "condition": "mem:ev_park_cat",
-    "priority": 20,
+    "condition": "flag:ev_park_cat_seen & chance:40",
+    "priority": 30,
     "face": "smile",
     "text": "그때 공원에서 본 꼬리 두 개 고양이, 또 볼 수 있을까?"
   },
   {
-    "id": "bb_shop",
+    "id": "bb_mem_tired",
     "screen": "main",
-    "condition": "count:shop>=2",
+    "condition": "mem:ev_tired & chance:40",
+    "priority": 30,
+    "face": "shy",
+    "text": "그때 계산대에서 잠들었을 때, {parent}가 담요 덮어 줬지?"
+  },
+  {
+    "id": "bb_mem_birthday",
+    "screen": "main",
+    "condition": "mem:ev_birthday & (age:teen | age:young) & chance:40",
+    "priority": 30,
+    "face": "smile",
+    "text": "아홉 살 생일에 손님들이 준 선물, 아직 다 갖고 있어."
+  },
+  {
+    "id": "bb_mem_festival",
+    "screen": "main",
+    "condition": "mem:ev_festival & (age:teen | age:young) & chance:40",
+    "priority": 30,
+    "face": "smile",
+    "text": "어릴 때 축제 좌판에서 거스름돈 틀렸던 거 기억나?"
+  },
+  {
+    "id": "bb_mem_counter",
+    "screen": "main",
+    "condition": "mem:ev_role_counter & (age:teen | age:young) & chance:40",
+    "priority": 30,
+    "face": "shy",
+    "text": "처음 계산대 맡던 날, 손 엄청 떨렸었다."
+  },
+  {
+    "id": "bb_mem_parent_bday",
+    "screen": "main",
+    "condition": "mem:ev_parent_birthday & (age:teen | age:young) & chance:40",
+    "priority": 30,
+    "face": "smile",
+    "text": "어릴 때 {parent} 생일에 그린 그림, 지금 보면 웃기지?"
+  },
+  {
+    "id": "bb_mem_seollal",
+    "screen": "main",
+    "condition": "mem:ev_seollal & (age:teen | age:young) & chance:40",
+    "priority": 30,
+    "face": "smile",
+    "text": "색동 설빔 입고 세배 다니던 거, 사진 아직 있어?"
+  },
+  {
+    "id": "bb_mem_chuseok",
+    "screen": "main",
+    "condition": "mem:ev_chuseok & (age:teen | age:young) & season:autumn & chance:40",
+    "priority": 30,
+    "face": "joy",
+    "text": "송편 이상하게 빚었던 거, 올해는 잘할 수 있어."
+  },
+  {
+    "id": "bb_mem_blossom",
+    "screen": "main",
+    "condition": "mem:ev_cherry_blossom & (age:teen | age:young) & season:spring & chance:40",
+    "priority": 30,
+    "face": "smile",
+    "text": "‘잠시 꽃구경’ 팻말, 올봄에도 걸까?"
+  },
+  {
+    "id": "bb_mem_rain",
+    "screen": "main",
+    "condition": "mem:ev_rainy_season & (age:teen | age:young) & season:summer & chance:40",
+    "priority": 30,
+    "face": "smile",
+    "text": "창문에 김 불어서 그림 그렸던 거, 비 오니까 생각나."
+  },
+  {
+    "id": "bb_mem_snow",
+    "screen": "main",
+    "condition": "mem:ev_first_snow & (age:teen | age:young) & season:winter & chance:40",
+    "priority": 30,
+    "face": "joy",
+    "text": "첫눈 오던 날 골목에 눈사람 만들었던 거 기억나."
+  },
+  {
+    "id": "bb_mem_sports",
+    "screen": "main",
+    "condition": "mem:ev_sports_day & (age:teen | age:young) & chance:40",
+    "priority": 30,
+    "face": "smile",
+    "text": "운동회 청팀 머리띠, 아직 서랍에 있어."
+  },
+  {
+    "id": "bb_mem_race",
+    "screen": "main",
+    "condition": "mem:ev_lost_race & (age:teen | age:young) & chance:40",
+    "priority": 30,
+    "face": "shy",
+    "text": "꼴찌 해서 운동화 던졌던 날… 다시 뛰어서 다행이야."
+  },
+  {
+    "id": "bb_mem_unbelieved",
+    "screen": "main",
+    "condition": "mem:ev_unbelieved & (age:teen | age:young) & chance:40",
+    "priority": 30,
+    "face": "smile",
+    "text": "거짓말쟁이라고 놀림받던 날, {parent}는 믿어 줬잖아."
+  },
+  {
+    "id": "bb_mem_kimjang",
+    "screen": "main",
+    "condition": "mem:ev_kimjang & (age:teen | age:young) & season:winter & chance:40",
+    "priority": 30,
+    "face": "joy",
+    "text": "할머니네 김장 김치, 올해도 얻어먹을 수 있을까?"
+  },
+  {
+    "id": "bb_mem_bear",
+    "screen": "main",
+    "condition": "mem:ev_age_teen & age:young & chance:40",
+    "priority": 30,
+    "face": "shy",
+    "text": "그 곰 인형 아직 있지? …그냥 물어본 거야."
+  },
+  {
+    "id": "bb_mem_sulky",
+    "screen": "main",
+    "condition": "mem:ev_sulky & age:young & chance:40",
+    "priority": 30,
+    "face": "shy",
+    "text": "방문 쾅 닫던 시절도 있었지. 미안했어."
+  },
+  {
+    "id": "bb_mem_sea",
+    "screen": "main",
+    "condition": "mem:ev_summer_sea & age:young & chance:40",
+    "priority": 30,
+    "face": "joy",
+    "text": "바다에서 {parent}가 모래에 발 빠졌던 거, 아직도 웃겨."
+  },
+  {
+    "id": "bb_mem_middle",
+    "screen": "main",
+    "condition": "mem:ev_middle_school & age:young & chance:40",
+    "priority": 30,
+    "face": "smile",
+    "text": "중학교 교복 처음 입던 날, 넥타이 다섯 번 다시 맸어."
+  },
+  {
+    "id": "bb_mem_trip",
+    "screen": "main",
+    "condition": "mem:ev_school_trip & age:young & chance:40",
+    "priority": 30,
+    "face": "smile",
+    "text": "수학여행 기념품 열쇠고리, {parent} 아직 쓰지?"
+  },
+  {
+    "id": "bb_mem_shopday",
+    "screen": "main",
+    "condition": "mem:ev_role_shopday & chance:40",
+    "priority": 30,
+    "face": "smile",
+    "text": "그날 장부에 쓴 ‘세 분’, 또 오셨어."
+  },
+  {
+    "id": "bb_mem_halmeoni",
+    "screen": "main",
+    "condition": "mem:ev_halmeoni_5 & chance:40",
+    "priority": 30,
+    "face": "worry",
+    "text": "복순 할머니한테 편지 쓸 거야. 바닷가는 춥지 않대?"
+  },
+  {
+    "id": "bb_mem_friend",
+    "screen": "main",
+    "condition": "mem:ev_friend_5 & chance:40",
+    "priority": 30,
+    "face": "smile",
+    "text": "윤서 진짜 많이 컸더라. 나도 컸지만."
+  },
+  {
+    "id": "bb_mem_woodworker",
+    "screen": "main",
+    "condition": "mem:ev_woodworker_5 & chance:40",
+    "priority": 30,
+    "face": "joy",
+    "text": "전시회에 온 사람들이 내 의자에 앉아 봤어. 신기해."
+  },
+  {
+    "id": "bb_mem_question",
+    "screen": "main",
+    "condition": "mem:ev_question_5 & chance:40",
+    "priority": 30,
+    "face": "smile",
+    "text": "하람이 접은 종이학, 진열장에 아직 있어."
+  },
+  {
+    "id": "bb_mem_yeoro",
+    "screen": "main",
+    "condition": "mem:ev_yeoro_5 & chance:40",
+    "priority": 30,
+    "face": "smile",
+    "text": "여로네 찻집 가 보자. 꼬리 숨기는 거 이제 잘한대."
+  },
+  {
+    "id": "bb_mem_kkamang",
+    "screen": "main",
+    "condition": "mem:ev_kkamang_5 & chance:40",
+    "priority": 30,
+    "face": "smile",
+    "text": "까망이가 문턱에 앉아 있으면 손님이 더 오는 것 같아."
+  },
+  {
+    "id": "bb_g_halmeoni",
+    "screen": "main",
+    "condition": "guest:halmeoni>=2 & !mem:ev_halmeoni_5",
     "priority": 40,
+    "face": "smile",
+    "text": "복순 할머니 오시면 내가 차 내릴게."
+  },
+  {
+    "id": "bb_g_friend",
+    "screen": "main",
+    "condition": "guest:friend>=2 & age:child",
+    "priority": 40,
+    "face": "joy",
+    "text": "윤서가 다음에 또 같이 달리자고 했어."
+  },
+  {
+    "id": "bb_g_collector",
+    "screen": "main",
+    "condition": "guest:collector>=2",
+    "priority": 41,
     "face": "normal",
-    "text": "저녁에 가게 보는 거 좋아."
+    "text": "강 선생님 돋보기, 한 번만 빌려 보고 싶다."
+  },
+  {
+    "id": "bb_g_woodworker",
+    "screen": "main",
+    "condition": "guest:woodworker>=2",
+    "priority": 41,
+    "face": "smile",
+    "text": "도윤 아저씨 공방 냄새 좋아. 나무 냄새."
+  },
+  {
+    "id": "bb_g_dokkaebi",
+    "screen": "main",
+    "condition": "guest:dokkaebi>=2",
+    "priority": 40,
+    "face": "joy",
+    "text": "두두리가 놋그릇 두드리는 법 알려 줬어. 땡!"
+  },
+  {
+    "id": "bb_g_sori",
+    "screen": "main",
+    "condition": "guest:sori>=2",
+    "priority": 41,
+    "face": "smile",
+    "text": "솔이가 숲에 새싹 났대. 보러 가자."
+  },
+  {
+    "id": "bb_g_question",
+    "screen": "main",
+    "condition": "guest:question>=2 & !flag:ev_question_3_seen",
+    "priority": 42,
+    "face": "worry",
+    "text": "물음표는 오늘도 이름이 생각 안 난대."
+  },
+  {
+    "id": "bb_g_yeoro",
+    "screen": "main",
+    "condition": "guest:yeoro>=2",
+    "priority": 41,
+    "face": "shy",
+    "text": "여로 꼬리 또 보였어. 쉿, 비밀이야."
+  },
+  {
+    "id": "bb_g_kkamang",
+    "screen": "main",
+    "condition": "guest:kkamang>=2",
+    "priority": 41,
+    "face": "smile",
+    "text": "까망이가 고양이 회의 비밀 하나 알려 줬어."
+  },
+  {
+    "id": "bb_s_spring1",
+    "screen": "main",
+    "condition": "season:spring",
+    "priority": 50,
+    "face": "smile",
+    "text": "골목 끝 목련 폈어. 가게 문 열어 두자."
+  },
+  {
+    "id": "bb_s_spring2",
+    "screen": "main",
+    "condition": "season:spring & age:child",
+    "priority": 52,
+    "face": "joy",
+    "text": "새 학년이야! 짝꿍이 고양이 수인이야."
+  },
+  {
+    "id": "bb_s_summer1",
+    "screen": "main",
+    "condition": "season:summer",
+    "priority": 50,
+    "face": "tired",
+    "text": "더워… 아이스크림 냉장고 앞에 서 있어도 돼?"
+  },
+  {
+    "id": "bb_s_summer2",
+    "screen": "main",
+    "condition": "season:summer",
+    "priority": 52,
+    "face": "smile",
+    "text": "저녁 손님들은 더위를 안 타나 봐. 부러워."
+  },
+  {
+    "id": "bb_s_autumn1",
+    "screen": "main",
+    "condition": "season:autumn",
+    "priority": 50,
+    "face": "normal",
+    "text": "낙엽은 쓸어도 쓸어도 또 떨어져."
+  },
+  {
+    "id": "bb_s_autumn2",
+    "screen": "main",
+    "condition": "season:autumn",
+    "priority": 52,
+    "face": "smile",
+    "text": "축제 준비 벌써 시작했대. 우리 가게도 나가지?"
+  },
+  {
+    "id": "bb_s_winter1",
+    "screen": "main",
+    "condition": "season:winter",
+    "priority": 50,
+    "face": "smile",
+    "text": "난로 앞이 제일 좋은 자리야. 양보 안 해."
+  },
+  {
+    "id": "bb_s_winter2",
+    "screen": "main",
+    "condition": "season:winter",
+    "priority": 52,
+    "face": "surprise",
+    "text": "창문에 손바닥 자국 있어. 내 거 아닌데… 누구지?"
+  },
+  {
+    "id": "bb_tend_out",
+    "screen": "main",
+    "condition": "tend:extrovert>=5",
+    "priority": 55,
+    "face": "joy",
+    "text": "오늘 시장에서 처음 본 사람이랑 한참 얘기했어!"
+  },
+  {
+    "id": "bb_tend_in",
+    "screen": "main",
+    "condition": "tend:extrovert<=-5",
+    "priority": 55,
+    "face": "normal",
+    "text": "사람 많은 데보다 다락방이 좋아."
+  },
+  {
+    "id": "bb_tend_dream",
+    "screen": "main",
+    "condition": "tend:dreamer>=5",
+    "priority": 55,
+    "face": "shy",
+    "text": "구름이 꼭 여우 꼬리 같았어. 진짜야."
+  },
+  {
+    "id": "bb_tend_real",
+    "screen": "main",
+    "condition": "tend:dreamer<=-5",
+    "priority": 55,
+    "face": "normal",
+    "text": "꿈 얘기보다 오늘 할 일부터 하자."
+  },
+  {
+    "id": "bb_c_bell",
+    "screen": "main",
+    "condition": "age:child",
+    "priority": 84,
+    "face": "surprise",
+    "text": "진열장에서 또 방울 소리 났어. {parent}는 못 들었어?"
+  },
+  {
+    "id": "bb_c_height",
+    "screen": "main",
+    "condition": "age:child",
+    "priority": 85,
+    "face": "joy",
+    "text": "기둥에 그은 줄, 나 벌써 넘은 것 같아!"
+  },
+  {
+    "id": "bb_c_night",
+    "screen": "main",
+    "condition": "age:child",
+    "priority": 86,
+    "face": "shy",
+    "text": "저녁 손님들은 왜 나한테만 보여? …비밀이지?"
+  },
+  {
+    "id": "bb_c_dust",
+    "screen": "main",
+    "condition": "age:child",
+    "priority": 87,
+    "face": "normal",
+    "text": "먼지떨이는 내가 할래. 높은 데는 {parent}가."
+  },
+  {
+    "id": "bb_c_candy",
+    "screen": "main",
+    "condition": "age:child",
+    "priority": 88,
+    "face": "smile",
+    "text": "계산대 사탕 하나만… 진짜 하나만."
+  },
+  {
+    "id": "bb_hello",
+    "screen": "main",
+    "condition": "age:child",
+    "priority": 90,
+    "face": "smile",
+    "text": "{parent}, 오늘은 가게 정리 도와줄까?"
+  },
+  {
+    "id": "bb_t_knock",
+    "screen": "main",
+    "condition": "age:teen",
+    "priority": 84,
+    "face": "angry",
+    "text": "방 들어올 때 노크 좀."
+  },
+  {
+    "id": "bb_t_guests",
+    "screen": "main",
+    "condition": "age:teen",
+    "priority": 85,
+    "face": "smile",
+    "text": "저녁 손님들은 내가 말 안 해도 다 알아서 좋아."
+  },
+  {
+    "id": "bb_t_fine",
+    "screen": "main",
+    "condition": "age:teen",
+    "priority": 86,
+    "face": "normal",
+    "text": "…응. 괜찮아."
+  },
+  {
+    "id": "bb_t_tall",
+    "screen": "main",
+    "condition": "age:teen",
+    "priority": 87,
+    "face": "smile",
+    "text": "이제 진열장 윗칸에 내 손이 더 잘 닿아."
+  },
+  {
+    "id": "bb_t_shop",
+    "screen": "main",
+    "condition": "age:teen",
+    "priority": 88,
+    "face": "normal",
+    "text": "가게 일은 할게. 대신 저녁엔 내 시간."
+  },
+  {
+    "id": "bb_t_mirror",
+    "screen": "main",
+    "condition": "age:teen",
+    "priority": 89,
+    "face": "shy",
+    "text": "머리 이상해? 아니, 그냥 물어본 거야."
+  },
+  {
+    "id": "bb_y_thanks",
+    "screen": "main",
+    "condition": "age:young",
+    "priority": 83,
+    "face": "shy",
+    "text": "…고마워. 그냥, 요즘 그런 생각이 들어서."
+  },
+  {
+    "id": "bb_y_future",
+    "screen": "main",
+    "condition": "age:young",
+    "priority": 84,
+    "face": "worry",
+    "text": "이 가게를 떠나도, 저녁 손님들은 날 기억할까?"
+  },
+  {
+    "id": "bb_y_ledger",
+    "screen": "main",
+    "condition": "age:young",
+    "priority": 85,
+    "face": "normal",
+    "text": "장부 정리 끝났어. 이번 달은 조금 남았네."
+  },
+  {
+    "id": "bb_y_teach",
+    "screen": "main",
+    "condition": "age:young",
+    "priority": 86,
+    "face": "smile",
+    "text": "옛날엔 {parent}가 다 해 줬는데, 이젠 내가 알려 줄게."
+  },
+  {
+    "id": "bb_y_coffee",
+    "screen": "main",
+    "condition": "age:young",
+    "priority": 87,
+    "face": "smile",
+    "text": "{parent} 마실 차 우려 놨어. 식기 전에."
+  },
+  {
+    "id": "bb_y_height",
+    "screen": "main",
+    "condition": "age:young",
+    "priority": 88,
+    "face": "smile",
+    "text": "기둥 줄이 이제 거의 안 올라가. 다 컸나 봐."
+  },
+  {
+    "id": "bb_plan_tired",
+    "screen": "schedule",
+    "condition": "gauge:fatigue>=60",
+    "priority": 10,
+    "face": "tired",
+    "text": "이번엔 쉬는 시간 좀 넣어 줘…"
+  },
+  {
+    "id": "bb_plan_low",
+    "screen": "schedule",
+    "condition": "mood:low",
+    "priority": 15,
+    "face": "sad",
+    "text": "이번 계절은 좀 조용히 지내고 싶어."
+  },
+  {
+    "id": "bb_plan_learn",
+    "screen": "schedule",
+    "condition": "count:learn>=10 & chance:50",
+    "priority": 60,
+    "face": "tired",
+    "text": "배우는 것도 좋은데, 가끔 놀아도 되지?"
+  },
+  {
+    "id": "bb_plan_shop",
+    "screen": "schedule",
+    "condition": "count:shop>=10 & chance:50",
+    "priority": 60,
+    "face": "smile",
+    "text": "가게 일 이제 손에 익었어. 더 맡겨도 돼."
+  },
+  {
+    "id": "bb_plan_outing",
+    "screen": "schedule",
+    "condition": "count:outing>=8 & chance:50",
+    "priority": 60,
+    "face": "joy",
+    "text": "이번에도 밖에 나가자! 새 데 가 보고 싶어."
+  },
+  {
+    "id": "bb_plan_dream",
+    "screen": "schedule",
+    "condition": "tend:dreamer>=5",
+    "priority": 55,
+    "face": "shy",
+    "text": "다락방 시간 꼭 넣어 줘. 생각할 게 많아."
+  },
+  {
+    "id": "bb_plan_summer",
+    "screen": "schedule",
+    "condition": "season:summer",
+    "priority": 50,
+    "face": "smile",
+    "text": "여름엔 저녁 산책이 최고야."
+  },
+  {
+    "id": "bb_plan_child",
+    "screen": "schedule",
+    "condition": "age:child",
+    "priority": 85,
+    "face": "joy",
+    "text": "공원도 가고 싶고 그림 교실도 가고 싶어!"
+  },
+  {
+    "id": "bb_plan_teen",
+    "screen": "schedule",
+    "condition": "age:teen",
+    "priority": 85,
+    "face": "normal",
+    "text": "알아서 할게. …그래도 짜 주면 고맙고."
+  },
+  {
+    "id": "bb_plan_young",
+    "screen": "schedule",
+    "condition": "age:young",
+    "priority": 85,
+    "face": "smile",
+    "text": "이번 계절 일정, 같이 짜 보자."
   },
   {
     "id": "bb_plan",
@@ -38,6 +758,110 @@
     "priority": 90,
     "face": "normal",
     "text": "이번 계절엔 뭐 할까?"
+  },
+  {
+    "id": "bb_st_bond",
+    "screen": "status",
+    "condition": "gauge:bond>=80",
+    "priority": 46,
+    "face": "smile",
+    "text": "숫자 안 봐도 알아. 우리 사이 좋은 거."
+  },
+  {
+    "id": "bb_st_darling",
+    "screen": "status",
+    "condition": "trait:regular_darling",
+    "priority": 60,
+    "face": "smile",
+    "text": "단골손님들이 나 귀염둥이래. 이제 그런 나이 아닌데."
+  },
+  {
+    "id": "bb_st_dreamer",
+    "screen": "status",
+    "condition": "trait:daydreamer",
+    "priority": 60,
+    "face": "shy",
+    "text": "몽상가래. 칭찬이지?"
+  },
+  {
+    "id": "bb_st_rep",
+    "screen": "status",
+    "condition": "rep>=3",
+    "priority": 65,
+    "face": "joy",
+    "text": "우리 가게 소문났대!"
+  },
+  {
+    "id": "bb_st_stamina",
+    "screen": "status",
+    "condition": "top:stamina",
+    "priority": 70,
+    "face": "joy",
+    "text": "달리기는 자신 있어!"
+  },
+  {
+    "id": "bb_st_intellect",
+    "screen": "status",
+    "condition": "top:intellect",
+    "priority": 70,
+    "face": "smile",
+    "text": "책 읽는 게 제일 재밌어."
+  },
+  {
+    "id": "bb_st_social",
+    "screen": "status",
+    "condition": "top:social",
+    "priority": 70,
+    "face": "smile",
+    "text": "손님들이랑 얘기하는 게 좋아."
+  },
+  {
+    "id": "bb_st_appraisal",
+    "screen": "status",
+    "condition": "top:appraisal",
+    "priority": 70,
+    "face": "normal",
+    "text": "물건을 보면 이야기가 들리는 것 같아."
+  },
+  {
+    "id": "bb_st_sensitivity",
+    "screen": "status",
+    "condition": "top:sensitivity",
+    "priority": 70,
+    "face": "shy",
+    "text": "저녁 손님들 마음이 조금 보여."
+  },
+  {
+    "id": "bb_st_dexterity",
+    "screen": "status",
+    "condition": "top:dexterity",
+    "priority": 70,
+    "face": "joy",
+    "text": "손으로 만드는 건 뭐든 할 수 있어."
+  },
+  {
+    "id": "bb_st_inspiration",
+    "screen": "status",
+    "condition": "top:inspiration",
+    "priority": 70,
+    "face": "surprise",
+    "text": "머릿속에 그림이 막 떠올라."
+  },
+  {
+    "id": "bb_st_teen",
+    "screen": "status",
+    "condition": "age:teen",
+    "priority": 85,
+    "face": "shy",
+    "text": "숫자로 보지 마. 부끄러워."
+  },
+  {
+    "id": "bb_st_young",
+    "screen": "status",
+    "condition": "age:young",
+    "priority": 85,
+    "face": "smile",
+    "text": "여기까지 왔네. {parent} 덕분이야."
   },
   {
     "id": "bb_status",
