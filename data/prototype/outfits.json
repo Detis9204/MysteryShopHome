@@ -1,0 +1,60 @@
+[
+  {
+    "id": "child_casual_spring",
+    "stage": "child",
+    "kind": "casual",
+    "season": "spring",
+    "source": "default",
+    "modifier": null,
+    "image": "daughter_child_outfit_casual_spring"
+  },
+  {
+    "id": "child_casual_summer",
+    "stage": "child",
+    "kind": "casual",
+    "season": "summer",
+    "source": "default",
+    "modifier": null,
+    "image": "daughter_child_outfit_casual_summer"
+  },
+  {
+    "id": "child_casual_autumn",
+    "stage": "child",
+    "kind": "casual",
+    "season": "autumn",
+    "source": "default",
+    "modifier": null,
+    "image": "daughter_child_outfit_casual_autumn"
+  },
+  {
+    "id": "child_casual_winter",
+    "stage": "child",
+    "kind": "casual",
+    "season": "winter",
+    "source": "default",
+    "modifier": null,
+    "image": "daughter_child_outfit_casual_winter"
+  },
+  {
+    "id": "child_work",
+    "stage": "child",
+    "kind": "work",
+    "season": null,
+    "source": "default",
+    "modifier": null,
+    "image": "daughter_child_outfit_work"
+  },
+  {
+    "id": "child_outing_onepiece",
+    "stage": "child",
+    "kind": "outing",
+    "season": null,
+    "source": "item_onepiece",
+    "modifier": {
+      "type": "activity_bonus",
+      "target": "outing",
+      "value": 0.05
+    },
+    "image": "daughter_child_outfit_outing_onepiece"
+  }
+]

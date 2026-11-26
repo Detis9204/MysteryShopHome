@@ -1,0 +1,545 @@
+/* 정식 화면의 공통 모양. 시안: https://claude.ai/artifact/FUnsouH3eghpjYogkg8JNq
+   색을 바꾸려면 아래 색 이름표(--)만 고치면 모든 화면에 반영된다. 기준 크기는 1920 × 1080. */
+:root {
+    --paper: #F6EEDF;        /* 바탕 */
+    --panel: #FFFAF1;        /* 카드 */
+    --line: #E6D8C3;         /* 테두리 */
+    --soft: #FBF2E2;         /* 버튼 바탕 */
+    --track: #EFE3CF;        /* 막대 바탕 */
+    --ink: #3B302A;          /* 글자 — [조정값] 크기는 2026-11-14 사용자 요청으로 모두 1.25배(docs/08-ui.md 5-2 "글자 크기") */
+    --ink-soft: #6B5D53;     /* 흐린 글자 */
+    --accent: #C9684C;       /* 강조(진행 버튼, 고른 칸) */
+    --accent-soft: #FBE6DC;
+    --good: #34502A;         /* 좋음 글자 */
+    --good-soft: #D6E6C9;
+    --wall: #EAD9BF;         /* 가게 배경(그림 전 임시) */
+    --floor: #D9C2A0;
+    --off-bg: #F4EEE4;       /* 고를 수 없는 버튼 */
+    --off-ink: #66594F;      /* 고를 수 없는 글자(바탕과 대비 4.5:1 이상, 2026-11-14) */
+
+    color: var(--ink);
+    font-size: 26px;
+    -unity-font-definition: url("/Assets/Fonts/UiFont_Body.asset");
+    -unity-text-generator: standard;   /* 글자 설정(GameTextSettings)의 한글 띄어쓰기 줄바꿈을 따르는 기본 글자 엔진 */   /* 본문: Nunito + 나눔스퀘어라운드 R (docs/08-ui.md 5-2) */
+}
+
+.screen { flex-grow: 1; align-items: center; justify-content: center; background-color: var(--paper); }
+.frame { width: 1920px; height: 1080px; background-color: var(--paper); flex-direction: column; overflow: hidden; }
+
+/* 글자 — [조정값] 크기는 2026-11-14 사용자 요청으로 모두 1.25배(docs/08-ui.md 5-2 "글자 크기") */
+.text { color: var(--ink); white-space: normal; margin: 0; padding: 0; -unity-text-align: middle-left; }
+.text-soft { color: var(--ink-soft); }
+.text-accent { color: #A84F36; }
+.text-big { font-size: 42px; -unity-font-definition: url("/Assets/Fonts/UiFont_Title.asset"); }
+.text-head { font-size: 32px; -unity-font-definition: url("/Assets/Fonts/UiFont_Bold.asset"); }
+.text-sub { font-size: 24px; }
+.text-small { font-size: 22px; -unity-font-definition: url("/Assets/Fonts/UiFont_Read.asset"); }
+
+/* 글꼴 쓰임(docs/08-ui.md 5-2): 영어 둥근 글꼴 + 한글 나눔스퀘어라운드 */
+.font-bold { -unity-font-definition: url("/Assets/Fonts/UiFont_Bold.asset"); }
+.font-title { -unity-font-definition: url("/Assets/Fonts/UiFont_Title.asset"); }
+.font-read { -unity-font-definition: url("/Assets/Fonts/UiFont_Read.asset"); }
+.text-right { -unity-text-align: middle-right; }
+.text-center { -unity-text-align: middle-center; }
+
+/* 줄과 칸 */
+.row { flex-direction: row; align-items: center; }
+.col { flex-direction: column; }
+.grow { flex-grow: 1; flex-shrink: 1; }
+.spacer { flex-grow: 1; }
+.body { flex-grow: 1; flex-direction: row; }
+
+/* 카드 */
+.card {
+    background-color: var(--panel);
+    border-width: 2px; border-color: var(--line);
+    border-radius: 22px;
+    padding: 20px 26px;
+}
+
+/* 위쪽 막대 */
+.topbar {
+    height: 88px; flex-shrink: 0;
+    flex-direction: row; align-items: center;
+    padding: 0 28px;
+    background-color: var(--panel);
+    border-bottom-width: 2px; border-color: var(--line);
+}
+.chip {
+    padding: 6px 18px; margin-left: 12px;
+    border-radius: 999px;
+    background-color: #F3E3C7;
+}
+.chip-good { background-color: var(--good-soft); color: var(--good); }
+.menu-button {
+    width: 92px; height: 60px; margin-left: 6px;
+    border-radius: 14px; border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    color: var(--ink); font-size: 24px;
+}
+.menu-button:hover { background-color: var(--soft); }
+.menu-button:disabled { color: var(--off-ink); opacity: 1; }
+
+/* 버튼 */
+.button {
+    margin: 0; padding: 0 16px; min-height: 52px;
+    border-radius: 14px;
+    border-width: 2px; border-color: var(--line);
+    background-color: var(--soft);
+    color: var(--ink); font-size: 25px;
+    white-space: normal;
+}
+.button:hover { border-color: #D9C3A2; }
+.button:disabled { background-color: var(--off-bg); border-color: #EDE3D3; color: var(--off-ink); opacity: 1; }
+.button-main {
+    min-height: 62px; border-width: 0;
+    background-color: var(--accent); color: var(--panel); font-size: 31px;
+}
+.button-main:hover { background-color: #B85A40; }
+
+/* 막대(능력치) */
+.bar { height: 14px; border-radius: 7px; background-color: var(--track); overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 7px; background-color: #9AB0C9; }
+
+/* 가게 장면 */
+.shop { width: 960px; flex-shrink: 0; background-color: var(--wall); overflow: hidden; }
+.shop-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 300px; background-color: var(--floor); }
+.art-spot {
+    position: absolute;
+    border-width: 3px; border-color: #B9A27F;
+    background-color: rgba(255, 250, 241, 0.55);
+    align-items: center; justify-content: center;
+}
+.daughter-spot {
+    left: 330px; top: 60px; width: 300px; height: 600px;
+    border-top-left-radius: 150px; border-top-right-radius: 150px;
+    border-bottom-left-radius: 24px; border-bottom-right-radius: 24px;
+}
+.status-card {
+    position: absolute; left: 32px; right: 32px; bottom: 32px;
+    flex-direction: row;
+}
+.stat-line { flex-direction: row; align-items: center; height: 34px; }
+.stat-name { width: 84px; }
+.stat-value { width: 96px; -unity-text-align: middle-right; }
+
+/* 일정 */
+.plan-side { flex-grow: 1; padding: 26px 34px 30px 34px; }
+.band-row { flex-direction: row; align-items: center; margin-top: 12px; }
+.band-name { width: 110px; font-size: 30px; }
+.band-ap { width: 100px; -unity-text-align: middle-right; }
+.slots { flex-grow: 1; flex-direction: row; }
+.slot {
+    flex-basis: 0; flex-grow: 1; height: 72px; margin: 0 6px;
+    border-radius: 14px; border-width: 2px;
+    align-items: center; justify-content: center;
+    padding: 0; white-space: normal; font-size: 26px;
+}
+.slot-filled { border-color: #E2C9A6; background-color: #F3E3C7; color: var(--ink); }
+.slot-learn { border-color: #C7D9B8; background-color: #E3EED9; }
+.slot-locked { border-color: #E0D4C4; background-color: #EFE8DE; color: var(--off-ink); }
+.slot-empty { border-color: #D8C7AD; background-color: rgba(0, 0, 0, 0); color: var(--ink-soft); }
+.slot-picked { border-width: 3px; border-color: var(--accent); background-color: var(--accent-soft); color: var(--ink); }
+.slot-cut { border-color: #E6DCCD; background-color: #EAE3D8; color: var(--off-ink); }
+
+.tab {
+    height: 44px; margin: 0 8px 0 0; padding: 0 18px;
+    border-radius: 999px; border-width: 2px; border-color: var(--line);
+    background-color: rgba(0, 0, 0, 0); color: var(--ink); font-size: 24px;
+}
+.tab-on { background-color: var(--ink); border-color: var(--ink); color: var(--panel); }
+
+.acts { flex-direction: row; flex-wrap: wrap; margin-top: 14px; }
+.act {
+    width: 32.5%; min-height: 76px; margin: 0 0.8% 10px 0;
+    padding: 8px 16px;
+    border-radius: 14px; border-width: 2px; border-color: var(--line);
+    background-color: var(--soft);
+    flex-direction: column; align-items: flex-start; justify-content: center;
+}
+.act:disabled { background-color: var(--off-bg); border-color: #EDE3D3; opacity: 1; }
+.act:disabled .text { color: var(--off-ink); }
+
+/* 겹쳐 뜨는 창 */
+.overlay {
+    position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+    background-color: rgba(59, 48, 42, 0.35);
+    align-items: center; justify-content: center;
+}
+.dialog { width: 760px; }
+
+/* 딸 스탠딩 그림(공통 캔버스 1200 × 2400을 자리 크기에 맞춤, 바닥선 기준) */
+.daughter-art {
+    position: absolute;
+    -unity-background-scale-mode: scale-to-fit;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+/* ── 그림 중심 화면(M8, docs/08-ui.md 4장, 시안 docs/ui-mockups/) ── */
+.fill { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.abs { position: absolute; }
+.scene-wall { background-color: var(--wall); }
+.scene-floor { background-color: var(--floor); }
+.scene-floor-low { background-color: #C9AE86; }
+.wood { background-color: #9C7651; }
+.wood-dark { background-color: #6E5236; }
+.window-frame { border-width: 16px; border-color: #8A6A3E; background-color: #CFE2EE; align-items: center; justify-content: center; }
+.counter { border-width: 3px; border-color: #6E5236; background-color: #A27B52; }
+.sign { background-color: #5A4637; border-radius: 10px; flex-direction: row; align-items: center; justify-content: center; }
+.sign .text { color: #F6EEDF; font-size: 34px; white-space: nowrap; }   /* 간판 상자 안 한 줄. 글자 크게에서도 그대로(make_large_text_uss.py EXCLUDE) */
+.prop { border-width: 2px; border-color: #B9A27F; border-radius: 10px; background-color: rgba(255, 250, 241, 0.8);
+        align-items: center; justify-content: center; }
+.prop .text { font-size: 20px; -unity-text-align: middle-center; }
+.mark-label { font-size: 21px; color: var(--ink-soft); }
+
+/* 위쪽 상태 알약, 아래 아이콘 줄, 큰 버튼, 말풍선 */
+.hud { flex-direction: row; align-items: center; }
+.pill { height: 54px; padding: 0 24px; margin-right: 12px; border-radius: 27px;
+        background-color: #3D4446; flex-direction: row; align-items: center; }
+.pill .text { color: #FFFAF1; font-size: 28px; }
+.pill-light { background-color: #FFFAF1; border-width: 2px; border-color: var(--line); }
+.pill-light .text { color: var(--ink); }
+.pill-on { background-color: var(--accent); }
+.icon-button { width: 108px; height: 90px; margin: 0 12px 0 0; padding: 0; border-radius: 14px; border-width: 0;
+               background-color: #3D4446; color: #FFFAF1; font-size: 25px; }
+.icon-button:hover { background-color: #2C3234; }
+.icon-button:disabled { background-color: #8C8F8E; color: #E4E0DA; opacity: 1; }
+.icon-dot { position: absolute; right: 8px; top: 8px; width: 16px; height: 16px; border-radius: 8px; background-color: #E0A04A; }
+.speech { padding: 16px 24px; border-radius: 20px; background-color: #FFFAF1; border-width: 2px; border-color: var(--line); }
+.speech .text { font-size: 29px; }
+.tint { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.toast { padding: 14px 24px; border-radius: 16px; background-color: rgba(59, 48, 42, 0.88); }
+.toast .text { color: #FFFAF1; font-size: 30px; }   /* 몇 초 뒤 사라지는 글은 조금 더 크게(IGDA 권장, docs/08-ui.md 9장) */
+
+/* 스케줄 편성 */
+.band-label { border-radius: 16px; background-color: #3D4446; align-items: center; justify-content: center; }
+.band-label .text { color: #FFFAF1; font-size: 32px; }
+.band-label-dusk { background-color: #4A5582; }
+.band-label-on { background-color: var(--accent); }
+.sched-slot { margin: 0; padding: 0; border-radius: 16px; border-width: 3px; border-color: #B9A27F;
+              background-color: #EDE0CA; justify-content: flex-end; }
+.sched-slot-cut { background-color: #D8D0C3; justify-content: center; }
+.card-name { background-color: #3D4446; padding: 8px 14px; border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; }
+.card-name .text { color: #FFFAF1; font-size: 26px; }
+.card-art { flex-grow: 1; align-items: flex-end; padding: 6px 10px; }
+.card-art .text { font-size: 20px; color: var(--ink-soft); }
+.ap-badge { position: absolute; left: 8px; top: 8px; padding: 0 10px; border-radius: 10px; background-color: #E0A04A; }
+.ap-badge .text { font-size: 20px; }
+.dark-panel { border-radius: 20px; background-color: #3D4446; padding: 14px 18px; }
+.dark-panel .text { color: #FFFAF1; }
+
+/* 대화창(부모와의 대화) */
+.dim { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgba(59, 56, 80, 0.92); }
+.dim-deep { background-color: rgba(44, 42, 62, 0.97); }
+.dialog-box { border-radius: 22px; background-color: rgba(30, 34, 36, 0.98); padding: 22px 30px; }
+.dialog-box .text { color: #FFFAF1; font-size: 34px; }
+.name-chip { align-self: flex-start; padding: 4px 14px; border-radius: 10px; background-color: #E0A04A; margin-bottom: 10px; }
+.dialog-narration { padding-top: 34px; }   /* 이름표 없는 서술: 이름표 자리만큼 글을 내려 같은 높이에 */
+.name-chip .text { color: #3B302A; font-size: 26px; -unity-font-definition: url("/Assets/Fonts/UiFont_Bold.asset"); }
+
+/* 계절 정산 */
+.wrap-card { flex-direction: row; align-items: center; padding: 18px 24px; margin-bottom: 18px; border-radius: 20px;
+             background-color: #FBF6EC; }
+.wrap-icon { width: 78px; height: 78px; border-radius: 16px; background-color: #F3E3C7; margin-right: 22px;
+             align-items: center; justify-content: center; }
+
+/* ── 그림 버튼(docs/08-ui.md 5-1): 바탕 그림(상태별) + 아이콘 그림 + 글자, 세 겹. 글자는 그림에 넣지 않는다 ──
+   바탕 그림은 Assets/Art/UI/ui_btn_<종류>_<상태>.png, 9분할 여백 28px(tools/make_ui_buttons.py의 BG_RADIUS와 맞춤) */
+.art-button { margin: 0; padding: 0; border-width: 0; border-radius: 0; background-color: rgba(0, 0, 0, 0); }
+.art-button:hover, .art-button:active, .art-button:disabled { background-color: rgba(0, 0, 0, 0); opacity: 1; }
+.art-bg {
+    position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+    -unity-slice-left: 56; -unity-slice-right: 56; -unity-slice-top: 56; -unity-slice-bottom: 56;
+    -unity-slice-scale: 0.5;   /* 버튼 그림은 2배 크기(docs/06-art.md "UI 스타일표"): 9분할 여백도 2배로 적고 절반으로 보인다 */
+}
+.art-icon { position: absolute; -unity-background-scale-mode: scale-to-fit; }
+.art-label { position: absolute; left: 0; right: 0; -unity-text-align: middle-center; color: #FFFAF1; }
+
+/* 1번 아이콘 버튼: 메인 아래 아이콘 줄 */
+.art-button-icon { width: 108px; height: 90px; margin: 0 12px 0 0; }
+.art-button-icon > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_icon_normal.png"); }
+.art-button-icon:hover > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_icon_hover.png"); }
+.art-button-icon:active > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_icon_pressed.png"); }
+.art-button-icon:disabled > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_icon_disabled.png"); }
+.art-button-icon > .art-icon { left: 32px; top: 10px; width: 44px; height: 44px; }
+.art-button-icon:disabled > .art-icon { opacity: 0.6; }
+.art-button-icon > .art-label { bottom: 5px; height: 32px; font-size: 24px; }
+.art-button-icon:disabled > .art-label { color: #E4E0DA; }
+
+/* 2번 큰 진행 버튼(go): 아이콘 없이 주황 바탕 + 굵은 진한 글자. 크기는 놓는 자리가 정하고, 줄에 넣으면 글자 크기를 따른다. */
+.art-button-go { min-height: 64px; }
+.art-button-go > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_go_normal.png"); }
+.art-button-go:hover > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_go_hover.png"); }
+.art-button-go:active > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_go_pressed.png"); }
+.art-button-go:disabled > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_go_disabled.png"); }
+.art-button-go > .art-label { position: relative; flex-grow: 1; padding: 10px 16px; font-size: 34px;
+                              -unity-font-definition: url("/Assets/Fonts/UiFont_Bold.asset"); color: #3B302A; }
+.art-button-go:active > .art-label { translate: 0 2px; }
+.art-button-go:disabled > .art-label { color: #7A6D63; }
+
+/* 3번 알약 버튼(pill): 위쪽 띠의 작은 버튼. 켜 둔 것·고른 탭은 pill-on을 붙여 강조색 바탕(켜짐 위에서는 올려도 그대로). */
+.art-button-pill { height: 54px; min-width: 56px; margin: 0 0 0 12px; }
+.art-button-pill > .art-bg { -unity-slice-left: 54; -unity-slice-right: 54; -unity-slice-top: 54; -unity-slice-bottom: 54;
+                             background-image: url("/Assets/Art/UI/ui_btn_pill_normal.png"); }
+.art-button-pill:hover > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_pill_hover.png"); }
+.art-button-pill:active > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_pill_pressed.png"); }
+.art-button-pill:disabled > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_pill_disabled.png"); }
+.art-button-pill.pill-on, .art-button-pill.pill-on:hover { background-color: rgba(0, 0, 0, 0); }
+.art-button-pill.pill-on > .art-bg, .art-button-pill.pill-on:hover > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_pill_on.png"); }
+.art-button-pill > .art-label { position: relative; flex-grow: 1; padding: 0 24px; font-size: 26px; color: #FFFAF1; }
+.art-button-pill:disabled > .art-label { color: #FFFFFF; }
+
+/* 4번 대답·선택지(choice): 종이색 칸, 올리면 왼쪽에 강조색 띠. 오른쪽 능력치 표는 코드로 얹는다. */
+.art-button-choice { min-height: 78px; margin: 0 0 14px 0; }
+.art-button-choice > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_choice_normal.png"); }
+.art-button-choice:hover > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_choice_hover.png"); }
+.art-button-choice:active > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_choice_pressed.png"); }
+.art-button-choice:disabled > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_choice_disabled.png"); }
+.art-button-choice > .art-label { position: relative; flex-grow: 1; padding: 0 26px 0 34px; font-size: 30px;
+                                  color: var(--ink); -unity-text-align: middle-left; white-space: normal; }
+.art-button-choice:disabled > .art-label { color: #5A4D44; }   /* 고를 수 없어도 읽혀야 한다(대비 4.5:1 이상) */
+
+/* 5번 탭(tab): 어두운 판 위의 작은 알약. 고른 탭은 tab-on을 붙여 주황 바탕 + 진한 글자. */
+.art-button-tab { height: 40px; min-width: 40px; margin: 0 0 0 8px; }
+.art-button-tab > .art-bg { -unity-slice-left: 38; -unity-slice-right: 38; -unity-slice-top: 38; -unity-slice-bottom: 38;
+                            background-image: url("/Assets/Art/UI/ui_btn_tab_normal.png"); }
+.art-button-tab:hover > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_tab_hover.png"); }
+.art-button-tab:active > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_tab_pressed.png"); }
+.art-button-tab:disabled > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_tab_disabled.png"); }
+.art-button-tab.tab-on, .art-button-tab.tab-on:hover { background-color: rgba(0, 0, 0, 0); border-width: 0; }
+.art-button-tab.tab-on > .art-bg, .art-button-tab.tab-on:hover > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_tab_on.png"); }
+.art-button-tab > .art-label { position: relative; flex-grow: 1; padding: 0 14px; font-size: 22px; color: #FFFAF1; }
+.art-button-tab.tab-on > .art-label { color: #3B302A; }
+.art-button-tab:disabled > .art-label { color: #EEF0EF; }
+
+/* 6번 카드(card): 카드 틀 그림만 공통, 안의 내용(그림 자리·이름 띠·AP 표)은 화면 코드가 얹는다.
+   고른 카드는 card-on. 저녁 일정 칸은 card-dusk, 빈 일정 칸은 card-slot. 안쪽 여백 = 테두리 굵기. */
+.art-button-card { margin: 0; padding: 4px; justify-content: flex-end; }
+.art-button-card > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_card_normal.png"); }
+.art-button-card:hover > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_card_hover.png"); }
+.art-button-card:active > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_card_pressed.png"); }
+.art-button-card:disabled > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_card_disabled.png"); }
+.art-button-card.card-on > .art-bg, .art-button-card.card-on:hover > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_card_on.png"); }
+.art-button-card.card-dusk > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_card_dusk_normal.png"); }
+.art-button-card.card-dusk:hover > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_card_dusk_hover.png"); }
+.art-button-card.card-dusk:active > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_card_dusk_pressed.png"); }
+.art-button-card.card-dusk:disabled > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_card_dusk_disabled.png"); }
+.art-button-card.card-slot > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_slot_normal.png"); }
+.art-button-card.card-slot:hover > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_slot_hover.png"); }
+.art-button-card.card-slot:active > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_slot_pressed.png"); }
+.art-button-card.card-slot:disabled > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_slot_disabled.png"); }
+.art-button-card.card-slot.card-on > .art-bg, .art-button-card.card-slot.card-on:hover > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_slot_on.png"); }
+.art-button-card .card-name { border-bottom-left-radius: 10px; border-bottom-right-radius: 10px; }
+.art-button-card.card-slot { justify-content: center; }
+.art-button-card.card-slot .text { color: #F6EEDF; -unity-text-align: middle-center; }
+.card-act { width: 150px; height: 190px; margin: 0 14px 0 0; }
+/* 7번 일반 버튼(btn): 크림색 칸 + 글자. 고른 것은 btn-on(진한 갈색 + 밝은 글자), 작은 창의 닫기·취소는 btn-small. */
+.art-button-btn { min-height: 52px; margin: 0; }
+.art-button-btn > .art-bg { -unity-slice-left: 40; -unity-slice-right: 40; -unity-slice-top: 40; -unity-slice-bottom: 40;
+                            background-image: url("/Assets/Art/UI/ui_btn_btn_normal.png"); }
+.art-button-btn:hover > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_btn_hover.png"); }
+.art-button-btn:active > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_btn_pressed.png"); }
+.art-button-btn:disabled > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_btn_disabled.png"); }
+.art-button-btn.btn-on > .art-bg, .art-button-btn.btn-on:hover > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_btn_on.png"); }
+.art-button-btn > .art-label { position: relative; flex-grow: 1; padding: 6px 16px; font-size: 25px; color: var(--ink);
+                               white-space: normal; }
+.art-button-btn.btn-on > .art-label { color: var(--panel); }
+.art-button-btn:disabled > .art-label { color: var(--off-ink); }
+.art-button-btn.btn-small { min-height: 44px; height: 44px; margin: 0 0 0 8px; }
+.art-button-btn.btn-small > .art-label { padding: 0 18px; font-size: 24px; }
+.art-button-card.card-wide { flex-direction: row; align-items: center; justify-content: flex-start; padding: 18px 24px; margin: 0 0 18px 0; }
+
+/* ── 2026-11-14 UI 다듬기(docs/08-ui.md 9장) ── */
+/* 그림 자리 설명(개발 중에만 글이 있음) */
+.dev-note { color: #FFFAF1; background-color: rgba(30, 26, 32, 0.45); border-radius: 8px; padding: 0 10px; align-self: flex-start; }
+/* 어두운 바탕 위의 작은 안내 글 */
+.text-on-dark { color: #E9E1D6; }
+/* 그림 위 글자가 읽히게 까는 반투명 띠 */
+.scrim { position: absolute; background-color: rgba(30, 26, 32, 0.5); }
+/* 고를 수 없는 카드(회색) 안의 글자는 밝게 */
+.art-button-card:disabled .text { color: #F1ECE4; }
+/* 글 입력 칸: 종이색 칸 + 베이지 테두리, 고르면 강조색 테두리 */
+.unity-base-text-field { margin: 0; }
+.unity-base-text-field__input { background-color: #FFFAF1; border-color: #E6D8C3; border-width: 2px; border-radius: 12px;
+                                padding: 6px 14px; color: var(--ink); font-size: 28px; }
+.unity-base-text-field:hover > .unity-base-text-field__input { border-color: #D9C3A2; }
+.unity-base-text-field:focus > .unity-base-text-field__input { border-color: #C9684C; }
+/* 스크롤 막대: 얇은 베이지 막대, 위아래 화살표 없음 */
+.unity-scroller--vertical { width: 14px; }
+.unity-scroller .unity-repeat-button { display: none; }
+.unity-scroller .unity-base-slider__tracker { background-color: rgba(59, 48, 42, 0.06); border-width: 0; border-radius: 7px; }
+.unity-scroller .unity-base-slider__dragger { background-color: #C9B79C; border-width: 0; border-radius: 7px; }
+.unity-scroller .unity-base-slider__dragger:hover { background-color: #B39E7F; }
+.unity-scroller--vertical > .unity-scroller__slider { margin-top: 0; margin-bottom: 0; }
+
+/* ── UI 테마 2차: 해거름 상회의 장부와 진열장(docs/06-art.md) — 그림은 2배 크기, 9분할 여백도 2배 + 절반으로 보임 ── */
+.card, .wrap-card { background-color: rgba(0, 0, 0, 0); border-width: 0;
+                    background-image: url("/Assets/Art/UI/ui_panel_paper.png");
+                    -unity-slice-left: 56; -unity-slice-right: 56; -unity-slice-top: 56; -unity-slice-bottom: 56; -unity-slice-scale: 0.5; }
+.dialog-box { background-color: rgba(0, 0, 0, 0); background-image: url("/Assets/Art/UI/ui_panel_dialog.png");
+              -unity-slice-left: 56; -unity-slice-right: 56; -unity-slice-top: 56; -unity-slice-bottom: 56; -unity-slice-scale: 0.5;
+              padding: 26px 36px; }
+.dark-panel { background-color: rgba(0, 0, 0, 0); background-image: url("/Assets/Art/UI/ui_panel_dark.png");
+              -unity-slice-left: 56; -unity-slice-right: 56; -unity-slice-top: 56; -unity-slice-bottom: 56; -unity-slice-scale: 0.5; }
+.name-chip { background-color: rgba(0, 0, 0, 0); background-image: url("/Assets/Art/UI/ui_tag_name.png"); border-radius: 0;
+             -unity-slice-left: 56; -unity-slice-right: 28; -unity-slice-top: 28; -unity-slice-bottom: 28; -unity-slice-scale: 0.5;
+             padding: 4px 16px 4px 30px; }
+.speech { background-color: rgba(0, 0, 0, 0); border-width: 0; background-image: url("/Assets/Art/UI/ui_speech.png");
+          -unity-slice-left: 56; -unity-slice-right: 56; -unity-slice-top: 56; -unity-slice-bottom: 56; -unity-slice-scale: 0.5; }
+.toast { background-color: rgba(0, 0, 0, 0); background-image: url("/Assets/Art/UI/ui_toast.png");
+         -unity-slice-left: 56; -unity-slice-right: 56; -unity-slice-top: 56; -unity-slice-bottom: 56; -unity-slice-scale: 0.5; }
+/* 상태 알약(누르는 것이 아닌 것)도 알약 버튼과 같은 재료 */
+.pill { background-color: rgba(0, 0, 0, 0); background-image: url("/Assets/Art/UI/ui_btn_pill_normal.png");
+        -unity-slice-left: 54; -unity-slice-right: 54; -unity-slice-top: 54; -unity-slice-bottom: 54; -unity-slice-scale: 0.5; }
+.pill.pill-on { background-color: rgba(0, 0, 0, 0); background-image: url("/Assets/Art/UI/ui_btn_pill_on.png"); }
+.pill.pill-light { background-color: rgba(0, 0, 0, 0); border-width: 0; background-image: url("/Assets/Art/UI/ui_btn_choice_normal.png"); }
+/* 밝은 화면 바탕: 아주 옅은 벽지 무늬(이어 붙임) */
+.scene-paper, .scene-wall { background-color: #ECE1CE; background-image: url("/Assets/Art/UI/ui_bg_paper_tile.png");
+                            background-repeat: repeat repeat; background-size: 256px 256px; }
+/* 저녁 화면 바탕(이벤트 대화·타이틀): 아주 옅은 별 무늬 */
+.scene-dusk { background-color: #3A456E; background-image: url("/Assets/Art/UI/ui_bg_dusk_tile.png");
+              background-repeat: repeat repeat; background-size: 256px 256px; }
+/* 판 제목 아래 장식 구분선 */
+.heading { flex-direction: column; flex-shrink: 0; }
+.divider { flex-direction: row; align-items: center; height: 24px; margin: 6px 0 10px 0; }
+.divider-line { flex-grow: 1; height: 2px; background-color: #D9C7A6; }
+.divider-ornament { width: 96px; height: 24px; margin: 0 6px; background-image: url("/Assets/Art/UI/ui_ornament.png"); -unity-background-scale-mode: scale-to-fit; }
+
+/* ── 시안 C(docs/08-ui.md 4-1, 06-art.md ‘UI 레퍼런스: 화산의 딸’): 나무 틀 판 · 메달 · 리본 · 깃발 · 쪽지 · 게이지 ── */
+.board { background-color: rgba(0, 0, 0, 0); background-image: url("/Assets/Art/UI/ui_board.png");
+         -unity-slice-left: 88; -unity-slice-right: 88; -unity-slice-top: 88; -unity-slice-bottom: 88; -unity-slice-scale: 0.5; }
+.date-plaque { align-items: center; padding: 18px 22px 18px 20px; }
+.date-picture { width: 72px; height: 84px; margin-right: 14px; -unity-background-scale-mode: scale-to-fit; }
+.date-year { font-size: 32px; color: #5A3E33; -unity-font-definition: url("/Assets/Fonts/UiFont_Title.asset"); -unity-text-align: middle-center; }
+.date-sub { font-size: 20px; color: #8A6A4A; -unity-text-align: middle-center; }
+.gauge-board { align-items: center; justify-content: space-around; padding: 0 18px; }
+.gauge { width: 200px; height: 56px; }
+.gauge-track { position: absolute; left: 22px; right: 0; top: 11px; height: 34px; flex-direction: row; align-items: center;
+               background-image: url("/Assets/Art/UI/ui_gauge_track.png");
+               -unity-slice-left: 34; -unity-slice-right: 34; -unity-slice-top: 34; -unity-slice-bottom: 34; -unity-slice-scale: 0.5; }
+.gauge-fill-area { position: absolute; left: 30px; right: 10px; top: 7px; bottom: 7px; }
+.gauge-fill { height: 100%; border-radius: 10px; }
+.gauge-text { position: absolute; right: 14px; top: 0; bottom: 0; font-size: 22px; color: #5A3E33; -unity-text-align: middle-right;
+              -unity-font-definition: url("/Assets/Fonts/UiFont_Bold.asset"); }
+.gauge-medal { position: absolute; left: 0; top: 0; width: 56px; height: 56px; background-image: url("/Assets/Art/UI/ui_medal_normal.png");
+               -unity-background-scale-mode: scale-to-fit; align-items: center; justify-content: center; }
+.gauge-obj { width: 40px; height: 40px; -unity-background-scale-mode: scale-to-fit; }
+.menu-board { align-items: flex-start; justify-content: space-around; padding: 26px 18px 0 18px; }
+.art-button-medal { width: 96px; height: 114px; margin: 0; }
+.art-button-medal > .art-bg { left: 6px; right: 6px; top: 0; bottom: 30px; -unity-background-scale-mode: scale-to-fit;
+                              -unity-slice-left: 0; -unity-slice-right: 0; -unity-slice-top: 0; -unity-slice-bottom: 0;
+                              background-image: url("/Assets/Art/UI/ui_medal_normal.png"); }
+.art-button-medal:hover > .art-bg { background-image: url("/Assets/Art/UI/ui_medal_hover.png"); }
+.art-button-medal:active > .art-bg { background-image: url("/Assets/Art/UI/ui_medal_pressed.png"); }
+.art-button-medal:disabled > .art-bg { background-image: url("/Assets/Art/UI/ui_medal_disabled.png"); }
+.art-button-medal > .art-icon { left: 20px; top: 14px; width: 56px; height: 56px; }
+.art-button-medal:disabled > .art-icon { opacity: 0.5; }
+.art-button-medal > .art-label { bottom: 0; height: 28px; font-size: 22px; color: #5A3E33; -unity-font-definition: url("/Assets/Fonts/UiFont_Bold.asset"); }
+.art-button-medal:disabled > .art-label { color: #8C8279; }
+.art-button-medal > .icon-dot { right: 6px; top: 0; background-color: #C9684C; border-width: 3px; border-color: #FFF8EE; width: 22px; height: 22px; border-radius: 11px; }
+.ribbon { align-items: center; justify-content: center; padding: 0 48px 6px 48px; background-image: url("/Assets/Art/UI/ui_ribbon.png");
+          -unity-slice-left: 70; -unity-slice-right: 70; -unity-slice-top: 0; -unity-slice-bottom: 0; -unity-slice-scale: 0.5; }
+.ribbon-text { color: #FFF8EE; font-size: 22px; -unity-text-align: middle-center; -unity-font-definition: url("/Assets/Fonts/UiFont_Bold.asset"); }
+/* 깃발 진행 버튼: 오른쪽 화살표 끝을 늘리지 않음(좌 40·우 110, 위아래는 늘림) */
+.art-button-go > .art-bg { -unity-slice-left: 40; -unity-slice-right: 110; -unity-slice-top: 0; -unity-slice-bottom: 0; }
+.art-button-go > .art-label { padding: 6px 44px 6px 20px; }
+.art-button-go.go-main > .art-label { padding: 0 44px 22px 40px; }
+.go-sub { position: absolute; left: 40px; right: 44px; bottom: 16px; font-size: 20px; color: #6E4E32; -unity-text-align: middle-center; }
+/* 한마디 = 핀으로 꽂은 종이 쪽지 */
+.speech { background-image: url("/Assets/Art/UI/ui_note.png");
+          -unity-slice-left: 40; -unity-slice-right: 40; -unity-slice-top: 40; -unity-slice-bottom: 40; -unity-slice-scale: 0.5;
+          rotate: 1.5deg; padding-top: 22px; }
+.note-pin { position: absolute; top: -10px; left: 50%; margin-left: -11px; width: 22px; height: 22px;
+            background-image: url("/Assets/Art/UI/ui_pin.png"); -unity-background-scale-mode: scale-to-fit; }
+
+/* ── 시안 C 전 화면 적용(docs/08-ui.md 5-1-1) ── */
+.card { background-image: url("/Assets/Art/UI/ui_board.png");
+        -unity-slice-left: 88; -unity-slice-right: 88; -unity-slice-top: 88; -unity-slice-bottom: 88; -unity-slice-scale: 0.5;
+        padding: 30px 34px; }
+.dark-panel, .band-label, .sign { background-color: rgba(0, 0, 0, 0); border-radius: 0; background-image: url("/Assets/Art/UI/ui_board_dark.png");
+        -unity-slice-left: 88; -unity-slice-right: 88; -unity-slice-top: 88; -unity-slice-bottom: 88; -unity-slice-scale: 0.5; }
+.dark-panel { padding: 24px 26px; }
+.band-label-dusk { background-color: rgba(0, 0, 0, 0); -unity-background-image-tint-color: #B8C2EE; }
+.band-label-on { background-color: rgba(0, 0, 0, 0); -unity-background-image-tint-color: #F2C8A8; }
+.sign .text { color: #F6E6C8; }
+.ribbon-title, .hud > .ribbon { height: 56px; margin-right: 24px; }
+.hud > .ribbon > .ribbon-text { font-size: 28px; }
+/* 대화창 = 크림 종이 두루마리, 글자는 진하게 */
+.dialog-box { background-image: url("/Assets/Art/UI/ui_scroll.png");
+              -unity-slice-left: 40; -unity-slice-right: 96; -unity-slice-top: 40; -unity-slice-bottom: 40; -unity-slice-scale: 0.5;
+              padding: 30px 70px 24px 40px; overflow: visible; }
+.dialog-box .text { color: #3B302A; }
+.name-chip { background-image: url("/Assets/Art/UI/ui_name_tab.png");
+             -unity-slice-left: 28; -unity-slice-right: 28; -unity-slice-top: 24; -unity-slice-bottom: 24; -unity-slice-scale: 0.5;
+             padding: 4px 22px 6px 22px; margin-top: -46px; margin-bottom: 14px; }
+.name-chip .text { color: #FFF8EE; }
+/* 알약(버튼·상태): 크림 종이 + 나무색 테두리, 고른 것은 리본 빨강 */
+.art-button-pill > .art-label { color: #5A3E33; }
+.art-button-pill.pill-on > .art-label { color: #FFF8EE; }
+.art-button-pill:disabled > .art-label { color: #8C8279; }
+.pill .text { color: #5A3E33; }
+.pill.pill-on .text { color: #FFF8EE; }
+.pill.pill-light { background-image: url("/Assets/Art/UI/ui_btn_pill_normal.png"); }
+
+/* ── 화면 바탕: 장면 위에 창(docs/08-ui.md 5-1-2) ── */
+.backdrop-picture { -unity-background-scale-mode: scale-and-crop; }
+.backdrop-warm { background-color: rgba(250, 240, 222, 0.22); }
+.backdrop-dusk { background-color: rgba(38, 46, 88, 0.62); }
+.vignette { background-image: url("/Assets/Art/UI/ui_vignette.png"); -unity-background-scale-mode: stretch-to-fill; }
+.scene-title { background-color: #3A2018; background-image: url("/Assets/Art/UI/ui_bg_title.png"); -unity-background-scale-mode: stretch-to-fill; }
+.sparkle { background-color: #F4D58C; }
+.key-art { align-items: center; justify-content: center; }
+
+/* ── 글자 크기 단계(docs/08-ui.md 5-1-3): 좁은 판(폭 300 아래)은 판 제목을 줄이고 여백도 줄인다 ── */
+.card.card-narrow { padding: 24px 26px; }
+.card-narrow .text-head { font-size: 28px; }
+
+/* 흐린 바탕 위의 작은 머리말·타이틀 메모(배경 위에서도 읽히게) */
+.section-tag { align-self: flex-start; padding: 4px 18px; margin-bottom: 6px; background-image: url("/Assets/Art/UI/ui_btn_pill_normal.png");
+               -unity-slice-left: 54; -unity-slice-right: 54; -unity-slice-top: 54; -unity-slice-bottom: 54; -unity-slice-scale: 0.5; }
+.section-tag .text { color: #A84F36; }
+.title-note { color: #8A6A4A; }
+.art-button-pill.pill-on:disabled > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_pill_disabled.png"); }
+.art-button-pill.pill-on:disabled > .art-label { color: #8C8279; }
+
+/* ── 글자 크게(자동 생성: tools/make_large_text_uss.py, 손으로 고치지 않음) ── */
+.text-large { font-size: 30px; }
+.text-large .text-big { font-size: 48px; }
+.text-large .text-head { font-size: 37px; }
+.text-large .text-sub { font-size: 28px; }
+.text-large .text-small { font-size: 25px; }
+.text-large .menu-button { font-size: 28px; }
+.text-large .button { font-size: 29px; }
+.text-large .button-main { font-size: 36px; }
+.text-large .band-name { font-size: 34px; }
+.text-large .slot { font-size: 30px; }
+.text-large .tab { font-size: 28px; }
+.text-large .prop .text { font-size: 23px; }
+.text-large .mark-label { font-size: 24px; }
+.text-large .pill .text { font-size: 32px; }
+.text-large .icon-button { font-size: 29px; }
+.text-large .speech .text { font-size: 33px; }
+.text-large .toast .text { font-size: 34px; }
+.text-large .band-label .text { font-size: 37px; }
+.text-large .card-name .text { font-size: 30px; }
+.text-large .card-art .text { font-size: 23px; }
+.text-large .ap-badge .text { font-size: 23px; }
+.text-large .dialog-box .text { font-size: 39px; }
+.text-large .name-chip .text { font-size: 30px; }
+.text-large .art-button-icon > .art-label { font-size: 28px; }
+.text-large .art-button-go > .art-label { font-size: 39px; }
+.text-large .art-button-pill > .art-label { font-size: 30px; }
+.text-large .art-button-choice > .art-label { font-size: 34px; }
+.text-large .art-button-tab > .art-label { font-size: 25px; }
+.text-large .art-button-btn > .art-label { font-size: 29px; }
+.text-large .art-button-btn.btn-small > .art-label { font-size: 28px; }
+.text-large .unity-base-text-field__input { font-size: 32px; }
+.text-large .date-year { font-size: 37px; }
+.text-large .date-sub { font-size: 23px; }
+.text-large .gauge-text { font-size: 25px; }
+.text-large .art-button-medal > .art-label { font-size: 25px; }
+.text-large .ribbon-text { font-size: 25px; }
+.text-large .go-sub { font-size: 23px; }
+.text-large .hud > .ribbon > .ribbon-text { font-size: 32px; }
+.text-large .card-narrow .text-head { font-size: 32px; }
+/* ── 글자 크게 끝 ── */

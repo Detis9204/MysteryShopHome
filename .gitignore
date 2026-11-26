@@ -1,0 +1,35 @@
+# Unity가 자동으로 다시 만드는 폴더
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]serSettings/
+*.csproj
+*.sln
+*.slnx
+
+# 개발 도구가 만드는 파일
+/.vscode/
+/data-check.txt
+/test-results.xml
+text-run.txt
+
+# 그림 원본의 큰 중간 파일(04 기본안 102): 최종 그림은 Assets/Art/에 있고, 중간 시안·후보·확인 그림은 저장소에 넣지 않는다
+/art-source/base/
+/art-source/screens/
+/art-source/preview/
+/art-source/export/
+/art-source/references/
+_backup*/
+_tmp/
+*_raw.png
+*_raw_*.png
+
+# 개인 설정
+/.claude/settings.local.json
+
+# 파이썬 캐시
+__pycache__/
+*.pyc

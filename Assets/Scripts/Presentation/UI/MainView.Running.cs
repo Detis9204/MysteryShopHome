@@ -1,0 +1,241 @@
+using System.Linq;
+using System.Text.RegularExpressions;
+using MysteryShop.Common;
+using MysteryShop.Definitions;
+using MysteryShop.Rules;
+using UnityEngine.UIElements;
+
+// 하루 진행: 실행 연출(4-4, 시안 06), 손님 응대·의뢰(4-5, 시안 07), 이벤트 대화(4-6, 시안 09).
+// 작업 스레드가 턴을 돌리고, 선택지(PendingPrompt)나 선택지 없는 이벤트(StoryEvent)가 나오면 그 자리에서 기다린다.
+namespace MysteryShop.Presentation.UI
+{
+    public partial class MainView
+    {
+        VisualElement RunningScreen()
+        {
+            var prompt = S.PendingPrompt;
+            if (prompt != null)
+            {
+                var request = S.Defs.Requests.FirstOrDefault(r => r.Id == prompt.SourceId);
+                return request != null ? GuestScene(prompt, request) : EventScene(S.Defs.FindEvent(prompt.SourceId), prompt);
+            }
+            if (S.StoryEvent != null) return EventScene(S.Defs.FindEvent(S.StoryEvent), null);
+            return CutScene();
+        }
+
+        // ── 실행 연출: 활동 컷이 화면 전체, 결과는 2초 알림 ──
+
+        VisualElement CutScene()
+        {
+            var scene = Ui.Box("fill", "scene-wall");
+            var cut = S.Cut;
+            var activity = cut != null ? S.Defs.FindActivity(cut.ActivityId) : null;
+            var art = Place(Ui.Box("art-spot"), 60, 60, 1800, 960);
+            var cutPicture = Art(activity?.Cut);   // 활동 컷 그림(활동표 cut)이 있으면 화면 전체에 그림
+            if (cutPicture != null)
+            {
+                art = Place(Ui.Box(), 0, 0, 1920, 1080);
+                art.style.backgroundImage = new StyleBackground(cutPicture);
+            }
+            else if (activity != null && Art("bg_shop_day") != null)
+            {
+                // 컷 그림이 없으면 그 시간대의 가게(저녁이면 저녁 가게) 위에 활동 이름 카드
+                scene.Add(ShopBackdrop(cut.Band == "dusk" ? "dusk" : "day"));
+                art = Place(Ui.Box("card", "col"), 560, 400, 800, 200);
+                art.Add(Ui.Text(activity.Name, "text-head", "text-center"));
+                art.Add(Ui.Text(S.BandName(cut.Band), "text-sub", "text-center"));
+            }
+            else if (activity != null)
+            {
+                art.Add(Ui.Text("활동 컷 — 화면 전체", "text-head", "text-center"));
+                art.Add(Ui.Text($"{S.BandName(cut.Band)} · {activity.Name}{Tail(activity.Card, " · ")}", "text-sub", "text-center"));
+            }
+            else art.Add(Ui.Text("하루가 지나가는 중…", "text-head", "text-center"));
+            scene.Add(art);
+
+            var hud = Place(Ui.Box("hud"), 30, 27, 1860, 60);
+            hud.Add(Pill(activity != null ? $"{S.BandName(cut.Band)}  {activity.Name}" : "하루 진행"));
+            int steps = System.Math.Max(1, S.Steps);
+            hud.Add(Pill(new string('■', System.Math.Min(S.Step, steps)) + new string('□', System.Math.Max(0, steps - S.Step))));
+            hud.Add(Ui.Box("spacer"));
+            var fast = Ui.PillButton("2배속", () => { S.Speed = S.Speed > 1 ? 1 : 2; Refresh(); });
+            if (S.Speed > 1) fast.AddToClassList("pill-on");
+            hud.Add(fast);
+            var skip = Ui.PillButton("결과만 보기", () => { S.ResultsOnly = true; S.ContinueStory(); Refresh(); });
+            if (S.ResultsOnly) skip.AddToClassList("pill-on");
+            hud.Add(skip);
+            scene.Add(hud);
+
+            float y = 1000;
+            foreach (var toast in S.Toasts().AsEnumerable().Reverse().Take(4))
+            {
+                y -= 76;
+                scene.Add(Place(Ui.Box("toast").With(Ui.Text(toast)), 60, y, 900, 64));
+            }
+            scene.Add(Place(Ui.Text("숫자는 2초 뒤 사라져요 · 계절 정산에서 모아서 다시 보여 줘요", "text-soft", "text-small"), 1150, 1035, 720, 30));
+            return scene;
+        }
+
+        // ── 손님 응대·의뢰(시안 07): 손님을 크게, 계산대 뒤의 딸, 찾는 물건, 선택지는 능력치 이름 + 충족·부족 ──
+
+        VisualElement GuestScene(ChoicePrompt prompt, RequestDef request)
+        {
+            var ctx = S.Ctx;
+            var scene = Ui.Box("fill", "scene-wall");
+            scene.Add(DevNote("[배경: 해거름 상회 계산대]", 36, 30, 600));
+            scene.Add(GuestArt(request.Guest, 135, 75, 630, 1005));
+            scene.Add(DaughterInBox(1350, 285, 420, 795, null));
+            scene.Add(Place(Ui.Box("speech", "col").With(
+                Ui.Text("의뢰", "text-small", "text-accent"),
+                Ui.Text($"보상 {request.Reward} · {S.GuestName(request.Guest)}의 부탁")), 840, 225, 450, 110));
+            scene.Add(Place(Choices(prompt), 840, 375, 560, 420));
+            scene.Add(Dialogue(request.Guest, prompt.Lines, Hearts(request.Guest)));
+            return scene;
+        }
+
+        // ── 이벤트 대화(시안 09): 인물 둘 + 대화창 + 선택지. 선택지가 없으면 ‘다음’ ──
+
+        VisualElement EventScene(EventDef ev, ChoicePrompt prompt)
+        {
+            var scene = Ui.Box("fill");
+            scene.AddToClassList("scene-dusk");   // 저녁 벽지 바탕(UI 테마 2차)
+            scene.Add(Backdrop("dusk"));   // 흐린 가게 + 저녁 덮개(이벤트 배경 그림이 생기면 그것으로)
+            if (ev == null) return scene;
+            var hud = Place(Ui.Box("hud"), 30, 27, 1860, 60);
+            hud.Add(Pill(KindName(ev.Kind), "pill-on"));
+            var title = Ui.Text(EventTitle(ev), "text-head");
+            title.style.color = new StyleColor(new UnityEngine.Color32(0xFF, 0xFA, 0xF1, 0xFF));
+            hud.Add(title);
+            hud.Add(Ui.Box("spacer"));
+            if (prompt == null) hud.Add(Ui.PillButton("결과만 보기", () => { S.ResultsOnly = true; S.ContinueStory(); Refresh(); }));
+            scene.Add(hud);
+
+            // 딸은 왼쪽에 크게(대화창이 다리를 가림), 손님은 오른쪽. 선택지는 딸 얼굴을 가리지 않게 오른쪽에서 대화창 위로 쌓는다.
+            scene.Add(DaughterStage(560));
+            if (ev.Speaker != null) scene.Add(GuestArt(ev.Speaker, 1140, 135, 420, 660, ev.SpeakerFace));   // 장면의 손님 표정(비우면 normal)
+            if (!string.IsNullOrEmpty(ev.Cg)) scene.Add(DevNote($"[CG: {ev.Cg}]", 36, 100, 600));
+
+            if (prompt != null) scene.Add(ChoicesAbove(prompt, 820, 1000, 820));
+            var lines = prompt?.Lines ?? ev.Lines;
+            var box = Dialogue(ev.Speaker, lines, ev.Speaker != null ? Hearts(ev.Speaker) : null);
+            if (prompt == null)
+                box.Add(Place(Ui.GoButton("다음", () => { S.ContinueStory(); Refresh(); }), 1560, 110, 200, 70));
+            scene.Add(box);
+            return scene;
+        }
+
+        // 선택지 묶음을 대화창 바로 위(bottom)에 붙여 쌓는다. 선택지 수가 달라도 대화창과의 간격이 같다.
+        VisualElement ChoicesAbove(ChoicePrompt prompt, float left, float width, float bottom)
+        {
+            var list = Choices(prompt);
+            list.style.position = Position.Absolute;
+            list.style.left = left;
+            list.style.width = width;
+            list.style.bottom = 1080 - bottom;
+            return list;
+        }
+
+        static string KindName(string kind) =>
+            kind == "guest" ? "손님 이야기" : kind == "seasonal" ? "계절 행사" : kind == "growth" ? "성장통"
+            : kind == "daily" ? "일상" : kind == "age" ? "자라는 날" : kind == "role" ? "새 역할" : kind;
+
+        // 손님 에피소드면 ‘손님 · n화’
+        string EventTitle(EventDef ev)
+        {
+            foreach (var guest in S.Defs.Guests)
+                foreach (var pair in guest.Episodes)
+                    if (pair.Value == ev.Id) return $"{guest.Name} · {pair.Key}화";
+            return "";
+        }
+
+        string Hearts(string guestId)
+        {
+            int max = S.Defs.Balance.Guest.IntimacyThresholds.Count - 1;
+            int level = Progress.IntimacyLevel(S.Ctx, guestId);
+            return new string('♥', level) + new string('♡', System.Math.Max(0, max - level));
+        }
+
+        VisualElement Dialogue(string speaker, System.Collections.Generic.List<string> lines, string hearts)
+        {
+            var box = Place(Ui.Box("dialog-box", "col"), 60, 840, 1800, 200);
+            // 말하는 손님이 없으면(이벤트 speaker 없음) 서술 문장이라 이름표를 달지 않는다(2026-11-14 확정, docs/08-ui.md 9-4).
+            // 서술 안의 딸 말은 따옴표로 쓴다.
+            if (speaker != null)
+            {
+                var head = Ui.Box("row");
+                head.Add(Ui.Box("name-chip").With(Ui.Text(S.GuestName(speaker))));
+                if (hearts != null)
+                {
+                    var h = Ui.Text("  " + hearts, "text-sub");
+                    h.style.color = new StyleColor(new UnityEngine.Color32(0xE0, 0xA0, 0x4A, 0xFF));
+                    head.Add(h);
+                }
+                box.Add(head);
+            }
+            else box.AddToClassList("dialog-narration");
+            box.Add(Ui.Text(string.Join("\n", lines.Select(S.Text))));
+            return box;
+        }
+
+        // 선택지: 고를 수 없는 것은 회색. 오른쪽에 능력치 이름 + 충족·부족, ‘숫자 자세히’면 필요한 값도
+        VisualElement Choices(ChoicePrompt prompt)
+        {
+            var list = Ui.Box("col");
+            for (int i = 0; i < prompt.Options.Count; i++)
+            {
+                var option = prompt.Options[i];
+                int index = i;
+                var button = Ui.ChoiceButton(S.Text(option.Text), () => { S.Answer(index); Refresh(); });
+                string chip = ChoiceChip(option);
+                if (chip != null)
+                {
+                    var tag = Ui.Box("pill", option.Available ? "pill-light" : "pill").With(Ui.Text(chip));
+                    tag.style.position = Position.Absolute;
+                    tag.style.right = 14;
+                    tag.style.top = 12;
+                    tag.style.height = 52;
+                    button.Add(tag);
+                }
+                if (!option.Available) button.SetEnabled(false);
+                list.Add(button);
+            }
+            return list;
+        }
+
+        string ChoiceChip(ChoiceOption option)
+        {
+            if (option.Tag == null || option.Tag == "glad") return null;   // 반가운 대답은 표정으로만
+            string name = S.StatName(option.Tag);
+            string state = option.Available ? "충족" : "부족";
+            if (!S.ShowNumbers) return $"{name} {state}";
+            var need = Regex.Match(option.Condition ?? "", $@"stat:{option.Tag}>=(\d+)");
+            return need.Success ? $"{name} {need.Groups[1].Value} {state}" : $"{name} {state}";
+        }
+
+        // 손님 전신 위에 표정 조각을 같은 크기로 겹친다(장면 표정은 이벤트표 speakerFace, 그 밖은 normal)
+        void AddGuestFace(VisualElement box, string guestId, string face = "normal")
+        {
+            var picture = screen.Art != null ? screen.Art.GuestFace(guestId, face) : null;
+            if (picture == null) return;
+            var layer = Ui.Box("daughter-art", "fill");
+            layer.style.position = Position.Absolute;
+            layer.style.left = 0;
+            layer.style.top = 0;
+            layer.style.right = 0;
+            layer.style.bottom = 0;
+            layer.style.backgroundImage = new StyleBackground(picture);
+            layer.pickingMode = PickingMode.Ignore;
+            box.Add(layer);
+        }
+
+        VisualElement GuestArt(string guestId, float left, float top, float width, float height, string face = null)
+        {
+            var picture = screen.Art != null ? screen.Art.Guest(guestId) : null;
+            var box = Place(Ui.Box(picture != null ? "daughter-art" : "art-spot"), left, top, width, height);
+            if (picture != null) box.style.backgroundImage = new StyleBackground(picture);
+            else box.Add(Ui.Text($"{S.GuestName(guestId)} — 크게", "text-head", "text-center"));
+            AddGuestFace(box, guestId, string.IsNullOrEmpty(face) ? "normal" : face);
+            return box;
+        }
+    }
+}

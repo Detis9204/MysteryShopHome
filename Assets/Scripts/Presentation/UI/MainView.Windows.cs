@@ -1,0 +1,143 @@
+using System.Linq;
+using MysteryShop.Common;
+using MysteryShop.Rules;
+using UnityEngine.UIElements;
+
+// 메인 위에 뜨는 창(부모와의 대화 4-2, 설정)과 계절 정산 화면(4-7).
+namespace MysteryShop.Presentation.UI
+{
+    public partial class MainView
+    {
+        // ── 부모와의 대화(시안 04): 딸이 할 말이 있는 턴에만 열린다(규칙 3) ──
+
+        static readonly (string kind, string label)[] Answers =
+        {
+            ("praise", "칭찬하기 — “잘하고 있어.”"),
+            ("scold", "타이르기 — “그건 다시 생각해 보자.”"),
+            ("listen", "이야기 듣기 — “그래서 어떻게 됐어?”"),
+        };
+
+        VisualElement TalkWindow()
+        {
+            var ctx = S.Ctx;
+            var dim = Ui.Box("dim");
+            dim.AddToClassList("dim-deep");   // 뒤의 메인 글자가 비쳐 어지럽지 않게 더 어둡게
+            dim.Add(DevNote(TalkStaging(ctx.State.Calendar.AgeStage), 36, 36, 900));
+            dim.Add(DaughterStage(700));
+            dim.Add(Place(Ui.PillButton("이번엔 넘어가기", () => Open(Window.None)), 1640, 27, 250, 60));
+
+            bool talked = !ConversationSystem.CanTalk(ctx);
+            var box = Place(Ui.Box("dialog-box", "col"), 60, 840, 1800, 195);
+            box.Add(Ui.Box("name-chip").With(Ui.Text(ctx.State.Profile.ChildName)));
+            box.Add(Ui.Text(talked && S.TalkResult != "" ? S.TalkResult : S.TalkLine));
+            dim.Add(box);
+
+            if (!talked)
+            {
+                var answers = Place(Ui.Box("col"), 1230, 375, 630, 300);
+                foreach (var (kind, label) in Answers)
+                    answers.Add(Ui.ChoiceButton(label, () => { S.Talk(kind); Refresh(); }));
+                answers.Add(Ui.Text("반가운 대답은 딸의 표정으로만 드러나요", "text-small", "text-on-dark"));
+                dim.Add(answers);
+            }
+            else dim.Add(Place(Ui.GoButton("닫기", () => Open(Window.None)), 1605, 690, 285, 96));
+            return dim;
+        }
+
+        // 첫 연출은 나이마다 다르다(규칙 3). 그림이 생기기 전까지는 글로 적는다.
+        static string TalkStaging(string stage) =>
+            stage == "child" ? "[무릎에 앉아서 · 살림채 거실 · 저녁]"
+            : stage == "teen" ? "[방문 너머로 · 저녁]"
+            : "[차 한잔 · 가게 계산대 · 밤]";
+
+        // ── 설정: ‘숫자 자세히’와 본 이벤트 자동 넘김은 회차가 바뀌어도 남는다(규칙 11) ──
+
+        VisualElement SettingsWindow()
+        {
+            var dialog = Ui.Box("card", "col", "dialog");
+            dialog.Add(Ui.Box("row").With(
+                Ui.Text("설정", "text-head", "grow"),
+                Ui.PlainButton("닫기", () => Open(Window.None), "btn-small")));
+            dialog.Add(Spaced(Toggle("숫자 자세히 (모든 화면에서 숫자 보기)", S.ShowNumbers, on => S.SetShowNumbers(on))));
+            dialog.Add(Spaced(Toggle("본 이벤트 자동 넘김 (다회차)", S.AutoSkipSeen, on => S.SetAutoSkipSeen(on))));
+            dialog.Add(Spaced(Toggle("글자 크게 (모든 글자 1.15배)", S.LargeText, on => S.SetLargeText(on))));
+            var row = Spaced(Ui.Box("row"));
+            row.Add(Ui.PlainButton("불러오기", () => S.OpenSlots(false), "grow"));
+            var title = Ui.PlainButton("타이틀로", () => S.ToTitle(), "grow");
+            title.style.marginLeft = 12;
+            row.Add(title);
+            dialog.Add(row);
+            return Ui.Box("overlay").With(dialog);
+        }
+
+        VisualElement Toggle(string label, bool on, System.Action<bool> set)
+        {
+            var button = Ui.PlainButton($"{label}   {(on ? "켜짐" : "꺼짐")}", () => { set(!on); Refresh(); });
+            if (on) button.AddToClassList("btn-on");
+            return button;
+        }
+
+        // ── 계절 정산(시안 08): 마무리 그림 + 3줄(부모의 일기), 숫자는 ‘자세히 보기’ ──
+
+        VisualElement SeasonScreen()
+        {
+            var ctx = S.Ctx;
+            var report = S.LastReport;
+            var scene = Ui.Box("fill");
+            scene.AddToClassList("scene-paper");   // 벽지 무늬 바탕(UI 테마 2차)
+            scene.Add(Backdrop());   // 흐린 가게 위에 창(docs/08-ui.md 5-1-2)
+            scene.Add(Place(Ui.Box("art-spot").With(
+                Ui.Text("계절 마무리 그림", "text-head", "text-center"),
+                Ui.Text(IdOr(S.SeasonWrapImage, ""), "text-soft", "text-sub", "text-center")), 60, 60, 1050, 960));
+
+            int seasons = S.Defs.Balance.Prototype.Seasons.Count;
+            int turn = report?.Turn ?? ctx.State.Calendar.Turn - 1;
+            string season = GameScreen.SeasonName(report?.Season ?? ctx.State.Calendar.Season);
+            var side = Place(Ui.Box("col"), 1170, 90, 690, 880);
+            side.Add(Ui.Text($"{(turn - 1) / seasons + 1}년차 {season} · {turn}/{S.Defs.Balance.Prototype.Turns}", "text-sub"));
+            var title = Ui.Text($"{Hangul.Subject(season)} 지나갔어요", "text-big");
+            title.style.fontSize = 52;
+            title.style.marginTop = 8;
+            title.style.marginBottom = 28;
+            side.Add(title);
+            int i = 0;
+            foreach (var line in S.SeasonLines)
+            {
+                side.Add(Ui.Box("wrap-card").With(
+                    Ui.Box("wrap-icon").With(Ui.Text($"{++i}", "text-head")),
+                    Ui.Text(line, "grow")));
+            }
+            if (S.SeasonLines.Count == 0) side.Add(Ui.Text("조용히 한 계절이 지나갔다.", "text-soft"));
+            scene.Add(side);
+
+            bool ending = S.Game.Phase == TurnPhase.Ending;
+            string next = ending ? "진로 상담으로" : Hangul.Toward(GameScreen.SeasonName(ctx.State.Calendar.Season));
+            scene.Add(Place(Ui.PillButton("자세히 보기", () => Open(Window.SeasonDetail)), 1330, 966, 250, 84));
+            scene.Add(Place(Ui.GoButton(next, () => { S.AfterReport(); Refresh(); }), 1600, 966, 290, 84));
+            return scene;
+        }
+
+        // 자세히 보기: 수입·지출과 능력치 변화(턴 기록 전체)
+        VisualElement SeasonDetail()
+        {
+            var dialog = Ui.Box("card", "col", "dialog");
+            dialog.style.width = 1200;
+            dialog.style.height = 860;
+            dialog.Add(Ui.Box("row").With(
+                Ui.Text("이번 계절 자세히", "text-head", "grow"),
+                Ui.PlainButton("닫기", () => Open(Window.None), "btn-small")));
+            var report = S.LastReport;
+            if (report != null)
+            {
+                var changes = report.StatDelta.Select(p => $"{S.StatName(p.Key)} {(p.Value >= 0 ? "+" : "−")}{System.Math.Abs(p.Value)}");
+                dialog.Add(Spaced(Ui.Text($"돈 {report.MoneyBefore} → {report.MoneyAfter}   ·   {string.Join(", ", changes)}", "text-sub")));
+            }
+            var list = new ScrollView(ScrollViewMode.Vertical);
+            list.AddToClassList("grow");
+            list.style.marginTop = 12;
+            foreach (var line in S.LogSnapshot()) list.Add(Ui.Text(S.Text(line), "text-sub"));
+            dialog.Add(list);
+            return Ui.Box("overlay").With(dialog);
+        }
+    }
+}

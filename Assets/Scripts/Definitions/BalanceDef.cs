@@ -1,0 +1,343 @@
+using System.Collections.Generic;
+using Newtonsoft.Json;
+
+// balance.json: 표 밖의 밸런스 수치. 코드에 숫자를 직접 쓰지 않고 여기서 읽는다.
+namespace MysteryShop.Definitions
+{
+    [JsonObject(ItemRequired = Required.AllowNull)]
+    public class BalanceDef
+    {
+        public PrototypeBalance Prototype { get; set; }
+        public EconomyBalance Economy { get; set; }
+        public GrowthBalance Growth { get; set; }
+        public FatigueBalance Fatigue { get; set; }
+        public MoodBalance Mood { get; set; }
+        public TendencyBalance Tendency { get; set; }
+        public List<GrowingPainDef> GrowingPains { get; set; } = new List<GrowingPainDef>();   // 성장통 종류(규칙 3-1)
+        public PerksBalance Perks { get; set; }         // 시작 혜택의 추억 포인트(규칙 11)
+        public ArchiveBalance Archive { get; set; }     // 지난 회차 기록(규칙 12). 없으면 능력치 상위 3
+        public FestivalBalance Festival { get; set; }   // 축제 판정(규칙 7). 없으면 축제 판정을 하지 않음
+        public GuestBalance Guest { get; set; }
+        public EventBalance Events { get; set; }
+        public ConversationBalance Conversation { get; set; }
+        public RequestBalance Request { get; set; }
+        public ScheduleBalance Schedule { get; set; }
+        public SaveBalance Save { get; set; }
+        public EndingBalance Ending { get; set; }
+        public List<StageBalance> Stages { get; set; }
+        public WardrobeBalance Wardrobe { get; set; }
+        public StandingBalance Standing { get; set; }
+        public PresentationBalance Presentation { get; set; }
+        public BubbleBalance Bubble { get; set; }
+        public CrisisBalance Crisis { get; set; }
+        public HighlightBalance Highlight { get; set; }
+        public HintBalance Hint { get; set; }
+        public SkipYearBalance SkipYear { get; set; }
+    }
+
+    // 규칙 3: 부모와의 대화. 대화 3종의 효과와 대화 풀 고르기
+    [JsonObject(ItemRequired = Required.AllowNull)]
+    public class ConversationBalance
+    {
+        public Dictionary<string, string> Effects { get; set; }  // praise / scold / listen → 효과 문자열
+        public int MaxGap { get; set; }      // [조정값] 대화 없이 이 턴 수를 넘기면 조건 없는 일상 대화를 연다
+        public int TargetMin { get; set; }   // [조정값] 36턴 중 대화 목표(데이터 작성 기준, 코드는 쓰지 않음)
+        public int TargetMax { get; set; }
+    }
+
+    // 규칙 12: 화면 연출 횟수
+    [JsonObject(ItemRequired = Required.AllowNull)]
+    public class PresentationBalance
+    {
+        public int CutTimes { get; set; }      // [조정값] 활동 컷을 보여 주는 처음 횟수
+        public int ToastSeconds { get; set; }  // [조정값] 결과 알림이 떠 있는 초
+        public double CutSeconds { get; set; } // [조정값] 활동 컷 하나를 보여 주는 초(2배속이면 절반)
+        public double BiasShare { get; set; }  // [조정값] 한 분류가 AP의 이 비율 이상이면 스케줄 표정이 ‘편중’
+        public Dictionary<string, string> Faces { get; set; }  // 스케줄 표정: tired·bias·good·normal·low → 표정 id
+        public List<string> GuestFaces { get; set; }           // 손님 표정 이름(이벤트표 speakerFace가 쓰는 것, 2026-11-20)
+    }
+
+    // 규칙 12: 딸의 한마디
+    [JsonObject(ItemRequired = Required.AllowNull)]
+    public class BubbleBalance
+    {
+        public int Cooldown { get; set; }                         // [조정값] 같은 한마디를 다시 쓰기까지 턴
+        public Dictionary<string, int> QuietStages { get; set; }  // [조정값] 연령 단계 → 한마디가 나오는 확률(%). 없는 단계는 100
+    }
+
+    // 규칙 7: 손님 위기 에피소드 배분
+    [JsonObject(ItemRequired = Required.AllowNull)]
+    public class CrisisBalance
+    {
+        public int PerTurn { get; set; }        // [조정값] 턴당 위기 에피소드 수
+        public int Gap { get; set; }            // [조정값] 같은 손님의 위기 화와 화 사이 최소 턴
+        public int YoungOnlyFrom { get; set; }  // [조정값] 이 친밀도 단계 이상의 에피소드는 마지막 연령 단계에만
+    }
+
+    // 규칙 12: 계절 정산 3줄(부모의 일기 문장)
+    [JsonObject(ItemRequired = Required.AllowNull)]
+    public class HighlightBalance
+    {
+        public int Lines { get; set; }                          // [조정값] 요약 줄 수
+        public int KeepReports { get; set; }                    // [조정값] 보관할 최근 턴 보고 수
+        public Dictionary<string, string> Templates { get; set; } // 종류 → 일기 문장 틀
+    }
+
+    // 규칙 10: 가까워진 엔딩
+    [JsonObject(ItemRequired = Required.AllowNull)]
+    public class HintBalance
+    {
+        public string NearEndingFrom { get; set; }  // [조정값] 보이기 시작하는 연령 단계
+        public int NearEndingCount { get; set; }    // [조정값] 못 연 엔딩 중 보여 줄 개수
+    }
+
+    // 규칙 11: 이사 후 1년 건너뛰기(2회차부터)
+    [JsonObject(ItemRequired = Required.AllowNull)]
+    public class SkipYearBalance
+    {
+        public int Turns { get; set; }              // [조정값] 자동으로 진행할 턴 수
+        public List<string> Schedule { get; set; }  // [조정값] 매 턴 넣을 일정("시간대:활동")
+    }
+
+    // 딸 스탠딩을 가게 장면에 크게 놓는 자리(docs/08-ui.md 4-1). 공통 캔버스를 배율만큼 키우고, 캔버스 바닥선을 화면의 floorY에 맞춘다.
+    // floorY가 가게 장면 아래로 내려가면 다리 쪽이 잘려서 상반신이 크게 보인다.
+    [JsonObject(ItemRequired = Required.AllowNull)]
+    public class StandingBalance
+    {
+        public float CanvasFloor { get; set; }                         // 공통 캔버스의 바닥선 높이(위에서부터 px, 06-art.md 규격)
+        public Dictionary<string, StandingPlace> Daughter { get; set; } // 나이대 → 자리
+    }
+
+    [JsonObject(ItemRequired = Required.AllowNull)]
+    public class StandingPlace
+    {
+        public float Scale { get; set; }   // [조정값] 화면 px ÷ 캔버스 px
+        public float CenterX { get; set; } // [조정값] 가게 장면 안에서 몸 가운데의 가로 위치(px)
+        public float FloorY { get; set; }  // [조정값] 가게 장면 위에서부터 바닥선까지(px). 장면 높이(992)보다 크면 다리가 잘림
+    }
+
+    // 규칙 5: 딸의 옷. 화면이 스탠딩 그림을 고를 때 쓴다(docs/06-art.md "게임에 넣는 스탠딩")
+    [JsonObject(ItemRequired = Required.AllowNull)]
+    public class WardrobeBalance
+    {
+        public string DefaultOutfit { get; set; }                     // [조정값] 옷장이 생기기 전 기본 의상
+        public Dictionary<string, string> SeasonVariant { get; set; } // [조정값] 그 계절 평상복 그림이 없을 때 대신 찾을 계절(동복·하복 두 장 시절의 그림)
+        public Dictionary<string, int> RefuseStages { get; set; }      // [조정값] 연령 단계 → 골라 준 외출복을 거절할 확률(%)
+        public string DelegateFrom { get; set; }                      // [조정값] ‘딸에게 맡기기’가 열리는 연령 단계
+    }
+
+    // 규칙 8-1: 연령 단계. 순서대로 적고, 앞에서부터 턴 수를 더해 지금 단계를 정한다.
+    [JsonObject(ItemRequired = Required.AllowNull)]
+    public class StageBalance
+    {
+        public string Id { get; set; }               // child / teen / young
+        public int Turns { get; set; }               // 이 단계의 턴 수
+    }
+
+    // 규칙 11: 저장 칸
+    [JsonObject(ItemRequired = Required.AllowNull)]
+    public class SaveBalance
+    {
+        public int ManualSlots { get; set; }         // [조정값] 수동 저장 칸 수
+    }
+
+    // 규칙 9: 엔딩 회고
+    [JsonObject(ItemRequired = Required.AllowNull)]
+    public class EndingBalance
+    {
+        public int MemoryCount { get; set; }         // [조정값] 회고에서 연령 단계마다 다시 보여 줄 기억 수
+        public List<BondLine> BondLines { get; set; } // [조정값] 유대에 따른 부모의 마지막 대사
+        public int AfterwordLevel { get; set; }      // [조정값] 회고의 손님 후일담에 나오는 친밀도 단계
+    }
+
+    [JsonObject(ItemRequired = Required.AllowNull)]
+    public class BondLine
+    {
+        public int MinBond { get; set; }
+        public string Text { get; set; }
+    }
+
+    // 규칙 4-2: 의뢰함과 의뢰 해결 보상. 모두 [조정값]
+    [JsonObject(ItemRequired = Required.AllowNull)]
+    public class RequestBalance
+    {
+        public int MaxOpen { get; set; }             // [조정값] 의뢰함 최대 건수
+        public int ParentIntimacy { get; set; }      // [조정값] 부모가 해결했을 때 친밀도
+        public int DaughterIntimacy { get; set; }    // [조정값] 딸이 해결했을 때 친밀도(선택지 효과와 별도)
+        public int DaughterReputation { get; set; }  // [조정값] 딸이 해결했을 때 평판
+    }
+
+    // 규칙 0: 시간대와 AP
+    [JsonObject(ItemRequired = Required.AllowNull)]
+    public class ScheduleBalance
+    {
+        // 연령 단계 → 시간대 → AP 한도
+        public Dictionary<string, Dictionary<string, int>> ApByStage { get; set; }
+        public int UnusedApFatigue { get; set; }
+        public int HighFatigueApPenalty { get; set; }
+        // 실행 순서대로 적힌 시간대(아침 → 낮 → 저녁)
+        public Dictionary<string, BandBalance> Bands { get; set; }
+    }
+
+    [JsonObject(ItemRequired = Required.AllowNull)]
+    public class BandBalance
+    {
+        public string Name { get; set; }
+        public Dictionary<string, int> GuestKindWeight { get; set; }
+    }
+
+    [JsonObject(ItemRequired = Required.AllowNull)]
+    public class PrototypeBalance
+    {
+        public int Turns { get; set; }
+        public int StartAge { get; set; }
+        public List<string> Seasons { get; set; }
+        public int IntimacyMaxLevel { get; set; }
+    }
+
+    [JsonObject(ItemRequired = Required.AllowNull)]
+    public class EconomyBalance
+    {
+        public int StartMoney { get; set; }
+        public int ShopBaseIncome { get; set; }
+        public int IncomePerReputationLevel { get; set; }
+        public int IncomePerReputationMax { get; set; }
+        public int LivingCost { get; set; }
+    }
+
+    [JsonObject(ItemRequired = Required.AllowNull)]
+    public class GrowthBalance
+    {
+        public List<double> MasteryMultipliers { get; set; }
+        public Dictionary<string, double> Mood { get; set; }
+        public int FatigueThreshold { get; set; }
+        public double FatiguePenalty { get; set; }
+        public double RandomRange { get; set; }
+        public List<TalentBalance> Talent { get; set; }
+    }
+
+    [JsonObject(ItemRequired = Required.AllowNull)]
+    public class TalentBalance
+    {
+        [JsonProperty("if")] public string Condition { get; set; }
+        public string Category { get; set; }      // 활동 분류. null이면 모든 활동(숙련 승급 재능용)
+        public double Multiplier { get; set; }    // [조정값] 그 분류 주 능력치 배율(1이면 없음)
+        [JsonProperty(Required = Required.Default)]
+        public int MasteryStep { get; set; }      // [조정값] 숙련 승급 기준을 몇 회 앞당길지(감성 200 재능, 2026-11-24). 없으면 0
+    }
+
+    [JsonObject(ItemRequired = Required.AllowNull)]
+    public class FatigueBalance
+    {
+        public int TurnDecay { get; set; }
+        public int CollapseAt { get; set; }
+        public string CollapseLock { get; set; }
+        public string CollapseEffects { get; set; }
+    }
+
+    [JsonObject(ItemRequired = Required.AllowNull)]
+    public class MoodBalance
+    {
+        public int Min { get; set; }
+        public int Max { get; set; }
+        public int Good { get; set; }
+        public int Low { get; set; }
+        public int DecayPerTurn { get; set; }
+    }
+
+    [JsonObject(ItemRequired = Required.AllowNull)]
+    // 지난 회차 기록(규칙 12 육아 일기, 2026-11-24)
+    public class ArchiveBalance
+    {
+        public int TopStats { get; set; }   // [조정값] 회차 요약에 남길 능력치 상위 개수
+    }
+
+    // 시작 혜택(규칙 11, 2026-11-20): 엔딩을 고를 때 받는 추억 포인트
+    public class PerksBalance
+    {
+        public int PointsPerEnding { get; set; }   // [조정값]
+        public int NewEndingBonus { get; set; }    // [조정값] 처음 보는 엔딩이면 더 받음
+    }
+
+    public class TendencyBalance
+    {
+        public int Min { get; set; }
+        public int Max { get; set; }
+        public List<TendencyAxis> Axes { get; set; } = new List<TendencyAxis>();   // 축과 양 끝 이름(규칙 6)
+        public int PerTurn { get; set; } = 1;       // [조정값] 활동으로 한 턴에 움직이는 최대 칸
+        public int StartShift { get; set; } = 3;    // [조정값] 새 게임 시작 성향 칸 수
+    }
+
+    // 축제 판정(규칙 7)
+    [JsonObject(ItemRequired = Required.AllowNull)]
+    public class FestivalBalance
+    {
+        public string Season { get; set; }                 // 축제가 열리는 계절
+        public int Luck { get; set; }                      // [조정값] 점수에 더하는 운(0~luck)
+        public int AudienceLevel { get; set; }             // [조정값] 관객으로 오는 손님의 친밀도 단계
+        public List<FestivalEntry> Entries { get; set; }   // 출품 부문
+        public List<FestivalGrade> Grades { get; set; }    // 높은 상부터. 마지막은 기준 없는 참가상
+        public string PrepFlag { get; set; }               // 출품 준비를 사면 켜지는 플래그(판정 뒤 꺼짐, 규칙 5). 비우면 준비 없음
+        public int PrepBonus { get; set; }                 // [조정값] 출품 준비가 있으면 점수에 더함
+    }
+
+    [JsonObject(ItemRequired = Required.AllowNull)]
+    public class FestivalEntry
+    {
+        public string Id { get; set; }
+        public string Name { get; set; }
+        public string Stat { get; set; }        // 이 부문의 점수가 되는 능력치
+        public string FromStage { get; set; }   // 이 연령 단계부터 열림
+    }
+
+    [JsonObject(ItemRequired = Required.AllowNull)]
+    public class FestivalGrade
+    {
+        public string Id { get; set; }
+        public string Name { get; set; }
+        public Dictionary<string, int> Min { get; set; } = new Dictionary<string, int>();   // [조정값] 연령 단계 → 기준 점수
+        public string Effects { get; set; }                                                 // [조정값] 상 효과
+    }
+
+    // 성장통 종류(규칙 3-1): 있는 동안 턴마다 perTurn, maxTurns 뒤 저절로 풀림, 타이르면 resolveEffects
+    [JsonObject(ItemRequired = Required.AllowNull)]
+    public class GrowingPainDef
+    {
+        public string Id { get; set; }
+        public string Name { get; set; }             // 화면에 보일 말(‘조금 토라져 있어요’)
+        public string PerTurn { get; set; }          // [조정값] 턴마다 효과
+        public int MaxTurns { get; set; }            // [조정값] 저절로 풀리기까지 턴
+        public string ResolveEffects { get; set; }   // [조정값] 타이르기로 풀렸을 때 효과
+    }
+
+    [JsonObject(ItemRequired = Required.AllowNull)]
+    public class TendencyAxis
+    {
+        public string Id { get; set; }
+        public string Low { get; set; }    // − 쪽 이름(내향, 현실)
+        public string High { get; set; }   // + 쪽 이름(외향, 몽상)
+    }
+
+    [JsonObject(ItemRequired = Required.AllowNull)]
+    public class GuestBalance
+    {
+        public List<int> IntimacyThresholds { get; set; }
+        public List<int> ReputationThresholds { get; set; }
+        public int IdleVisitChance { get; set; }
+        public int GiftLiked { get; set; }
+        public int GiftNormal { get; set; }
+        public int ScenesPerTurn { get; set; }   // [조정값] 응대 장면(새 의뢰) 턴당 최대
+        public int GiftLevel { get; set; }       // [조정값] 손님이 선물을 주는 친밀도 단계
+        public int GiftShelf { get; set; }       // [조정값] 가게 선반의 선물 칸 수
+    }
+
+    [JsonObject(ItemRequired = Required.AllowNull)]
+    public class EventBalance
+    {
+        public int MaxAfterSettle { get; set; }
+        public int MaxDuring { get; set; }
+        public List<string> PriorityOrder { get; set; }
+        public int GuestCarryOver { get; set; }
+        public int DailyCooldown { get; set; }
+    }
+}

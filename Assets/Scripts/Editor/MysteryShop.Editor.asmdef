@@ -1,0 +1,25 @@
+{
+    "name": "MysteryShop.Editor",
+    "rootNamespace": "MysteryShop.EditorTools",
+    "references": [
+        "MysteryShop.Definitions",
+        "MysteryShop.State",
+        "MysteryShop.Common",
+        "MysteryShop.Rules",
+        "MysteryShop.Presentation",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.RenderPipelines.Universal.2D.Runtime"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

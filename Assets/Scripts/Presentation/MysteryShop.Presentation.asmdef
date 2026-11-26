@@ -1,0 +1,14 @@
+{
+    "name": "MysteryShop.Presentation",
+    "rootNamespace": "MysteryShop.Presentation",
+    "references": ["MysteryShop.Definitions", "MysteryShop.State", "MysteryShop.Common", "MysteryShop.Rules"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

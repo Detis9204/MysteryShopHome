@@ -1,0 +1,5 @@
+나눔스퀘어라운드 (NanumSquareRound)
+Copyright (c) NAVER Corporation
+배포처: 네이버 한글한글 아름답게 (https://hangeul.naver.com/font)
+라이선스: SIL Open Font License, Version 1.1 (전문은 같은 폴더의 OFL-*.txt와 같은 글이며 https://openfontlicense.org 에서도 볼 수 있다)
+- 게임 등 상업용 제품에 포함해 배포할 수 있다. 글꼴 파일만 따로 판매할 수는 없다.

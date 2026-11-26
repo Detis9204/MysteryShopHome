@@ -1,0 +1,14 @@
+{
+    "name": "MysteryShop.Rules",
+    "rootNamespace": "MysteryShop.Rules",
+    "references": ["MysteryShop.Definitions", "MysteryShop.State", "MysteryShop.Common"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": ["Newtonsoft.Json.dll"],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

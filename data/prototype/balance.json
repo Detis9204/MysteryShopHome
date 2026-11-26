@@ -1,0 +1,311 @@
+{
+  "prototype": {
+    "turns": 4,
+    "startAge": 9,
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "intimacyMaxLevel": 2
+  },
+  "economy": {
+    "startMoney": 100,
+    "shopBaseIncome": 40,
+    "incomePerReputationLevel": 10,
+    "incomePerReputationMax": 70,
+    "livingCost": 30
+  },
+  "growth": {
+    "masteryMultipliers": [
+      1.0,
+      1.2,
+      1.4
+    ],
+    "mood": {
+      "good": 1.2,
+      "normal": 1.0,
+      "low": 0.8
+    },
+    "fatigueThreshold": 80,
+    "fatiguePenalty": 0.7,
+    "randomRange": 0.1,
+    "talent": [
+      {
+        "if": "stat:intellect>=200",
+        "category": "learn",
+        "multiplier": 1.1
+      }
+    ]
+  },
+  "fatigue": {
+    "turnDecay": -10,
+    "collapseAt": 100,
+    "collapseLock": "rest",
+    "collapseEffects": "gauge:bond+3"
+  },
+  "mood": {
+    "min": -2,
+    "max": 2,
+    "good": 1,
+    "low": -1,
+    "decayPerTurn": 1
+  },
+  "tendency": {
+    "min": -10,
+    "max": 10,
+    "axes": [
+      { "id": "extrovert", "low": "내향", "high": "외향" },
+      { "id": "dreamer", "low": "현실", "high": "몽상" }
+    ],
+    "perTurn": 1,
+    "startShift": 3
+  },
+  "archive": {
+    "topStats": 3
+  },
+  "perks": {
+    "pointsPerEnding": 3,
+    "newEndingBonus": 2
+  },
+  "festival": {
+    "season": "autumn",
+    "luck": 10,
+    "audienceLevel": 3,
+    "prepFlag": "ev_festival_prep",
+    "prepBonus": 15,
+    "entries": [
+      { "id": "race", "name": "달리기", "stat": "stamina", "fromStage": "child" },
+      { "id": "guessing", "name": "물건 알아맞히기", "stat": "appraisal", "fromStage": "child" },
+      { "id": "singing", "name": "노래 자랑", "stat": "social", "fromStage": "teen" },
+      { "id": "quiz", "name": "퀴즈 대회", "stat": "intellect", "fromStage": "young" }
+    ],
+    "grades": [
+      { "id": "gold", "name": "금상", "min": { "child": 60, "teen": 200, "young": 330 }, "effects": "rep+2; money+30; flag:ev_festival_trophy_gold" },
+      { "id": "silver", "name": "은상", "min": { "child": 35, "teen": 140, "young": 250 }, "effects": "rep+1; money+15; flag:ev_festival_trophy_silver" },
+      { "id": "bronze", "name": "동상", "min": { "child": 15, "teen": 90, "young": 170 }, "effects": "gauge:mood+1" },
+      { "id": "entry", "name": "참가상", "min": {}, "effects": "gauge:mood+1" }
+    ]
+  },
+  "growingPains": [
+    { "id": "sulky", "name": "조금 토라져 있어요", "perTurn": "gauge:mood-1", "maxTurns": 3, "resolveEffects": "gauge:bond+2; gauge:mood+1" }
+  ],
+  "guest": {
+    "intimacyThresholds": [
+      0,
+      3,
+      7,
+      12,
+      18,
+      25
+    ],
+    "reputationThresholds": [
+      0,
+      5,
+      12,
+      20,
+      30,
+      45
+    ],
+    "idleVisitChance": 30,
+    "giftLiked": 3,
+    "giftNormal": 1,
+    "scenesPerTurn": 2,
+    "giftLevel": 3,
+    "giftShelf": 5
+  },
+  "events": {
+    "maxAfterSettle": 2,
+    "maxDuring": 1,
+    "priorityOrder": [
+      "age",
+      "role",
+      "seasonal",
+      "guest",
+      "growth",
+      "daily"
+    ],
+    "guestCarryOver": 2,
+    "dailyCooldown": 4
+  },
+  "conversation": {
+    "effects": {
+      "praise": "gauge:mood+1; gauge:bond+2",
+      "scold": "gauge:mood-1; tend:center-1; pain:clear",
+      "listen": "gauge:bond+3"
+    },
+    "maxGap": 2,
+    "targetMin": 18,
+    "targetMax": 24
+  },
+  "stages": [
+    {
+      "id": "child",
+      "turns": 16
+    },
+    {
+      "id": "teen",
+      "turns": 12
+    },
+    {
+      "id": "young",
+      "turns": 8
+    }
+  ],
+  "save": {
+    "manualSlots": 10
+  },
+  "ending": {
+    "memoryCount": 2,
+    "bondLines": [
+      {
+        "minBond": 0,
+        "text": "\"{child}, 어디에 있든 이 가게 불은 켜 둘게.\""
+      },
+      {
+        "minBond": 10,
+        "text": "\"{child}, 같이 보낸 계절들이 다 고마웠어.\""
+      },
+      {
+        "minBond": 20,
+        "text": "\"{child}, 네가 내 딸이라서 정말 좋았어. 언제든 돌아와.\""
+      }
+    ],
+    "afterwordLevel": 3
+  },
+  "request": {
+    "maxOpen": 3,
+    "parentIntimacy": 1,
+    "daughterIntimacy": 3,
+    "daughterReputation": 1
+  },
+  "schedule": {
+    "apByStage": {
+      "child": {
+        "morning": 2,
+        "afternoon": 2,
+        "dusk": 2
+      },
+      "teen": {
+        "morning": 3,
+        "afternoon": 3,
+        "dusk": 2
+      },
+      "young": {
+        "morning": 3,
+        "afternoon": 3,
+        "dusk": 3
+      }
+    },
+    "unusedApFatigue": -5,
+    "highFatigueApPenalty": 2,
+    "bands": {
+      "morning": {
+        "name": "아침",
+        "guestKindWeight": {}
+      },
+      "afternoon": {
+        "name": "낮",
+        "guestKindWeight": {
+          "human": 3,
+          "beastfolk": 3,
+          "yokai": 1,
+          "special": 0
+        }
+      },
+      "dusk": {
+        "name": "저녁",
+        "guestKindWeight": {
+          "human": 1,
+          "beastfolk": 1,
+          "yokai": 3,
+          "special": 1
+        }
+      }
+    }
+  },
+  "wardrobe": {
+    "defaultOutfit": "casual",
+    "seasonVariant": {
+      "spring": "winter",
+      "summer": "summer",
+      "autumn": "winter",
+      "winter": "winter"
+    },
+    "refuseStages": {
+      "teen": 25
+    },
+    "delegateFrom": "young"
+  },
+  "standing": {
+    "canvasFloor": 2300,
+    "daughter": {
+      "child": {
+        "scale": 0.72,
+        "centerX": 930,
+        "floorY": 1321
+      },
+      "teen": {
+        "scale": 0.68,
+        "centerX": 930,
+        "floorY": 1413
+      },
+      "young": {
+        "scale": 0.64,
+        "centerX": 930,
+        "floorY": 1387
+      }
+    }
+  },
+  "presentation": {
+    "cutTimes": 3,
+    "toastSeconds": 2,
+    "cutSeconds": 2.5,
+    "biasShare": 0.66,
+    "faces": {
+      "tired": "tired",
+      "bias": "worry",
+      "good": "smile",
+      "normal": "normal",
+      "low": "sad"
+    },
+    "guestFaces": ["normal", "smile", "joy", "surprise", "sad", "angry"]
+  },
+  "bubble": {
+    "cooldown": 4,
+    "quietStages": {
+      "teen": 50
+    }
+  },
+  "crisis": {
+    "perTurn": 1,
+    "gap": 3,
+    "youngOnlyFrom": 5
+  },
+  "highlight": {
+    "lines": 3,
+    "keepReports": 4,
+    "templates": {
+      "ending": "{child}에게 ‘{name}’의 길이 보이기 시작했다.",
+      "reputation": "가게 평판이 {level}단계로 올랐다. 단골이 부쩍 늘었다.",
+      "newGuest": "{with} 처음으로 마음을 나누었다.",
+      "stat": "{child}의 {subject} 쑥 자랐다.",
+      "moneyUp": "살림이 조금 넉넉해졌다. ({before} → {after})",
+      "moneyDown": "이번 계절은 지출이 많았다. ({before} → {after})"
+    }
+  },
+  "hint": {
+    "nearEndingFrom": "young",
+    "nearEndingCount": 2
+  },
+  "skipYear": {
+    "turns": 4,
+    "schedule": [
+      "morning:study",
+      "afternoon:display",
+      "dusk:serve",
+      "dusk:rest"
+    ]
+  }
+}

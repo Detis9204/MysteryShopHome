@@ -1,0 +1,24 @@
+[
+  {
+    "id": "regular_darling",
+    "name": "단골의 귀염둥이",
+    "gain": "guest:halmeoni>=2",
+    "modifier": {
+      "type": "activity_bonus",
+      "target": "serve",
+      "value": 0.05
+    },
+    "description": "단골 할머니의 사랑을 듬뿍 받는다. 접객 효율이 조금 오른다."
+  },
+  {
+    "id": "daydreamer",
+    "name": "몽상가",
+    "gain": "tend:dreamer>=5",
+    "modifier": {
+      "type": "activity_bonus",
+      "target": "outing",
+      "value": 0.05
+    },
+    "description": "멍하니 창밖을 보다가 이야기를 지어낸다. 외출에서 조금 더 많이 얻는다."
+  }
+]

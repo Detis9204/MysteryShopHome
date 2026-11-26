@@ -1,0 +1,10 @@
+# 파일을 저장된 그대로 둔다(줄 끝을 바꾸지 않음). Unity·C#·JSON·문서 모두 지금 상태 그대로
+* -text
+# 그림·글꼴·소리는 바이너리
+*.png binary
+*.jpg binary
+*.psd binary
+*.ttf binary
+*.otf binary
+*.wav binary
+*.ogg binary

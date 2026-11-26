@@ -1,0 +1,32 @@
+[
+  {
+    "prefix": "ev_",
+    "meaning": "이벤트 경험",
+    "usedBy": "events"
+  },
+  {
+    "prefix": "ch_",
+    "meaning": "손님 관련 상태",
+    "usedBy": "guests, requests"
+  },
+  {
+    "prefix": "trait_",
+    "meaning": "특성 관련 판정",
+    "usedBy": "traits"
+  },
+  {
+    "prefix": "end_",
+    "meaning": "엔딩 관련 판정",
+    "usedBy": "endings"
+  },
+  {
+    "prefix": "count_",
+    "meaning": "누적 횟수(자동 기록은 count:<활동id>, count:<분류>)",
+    "usedBy": "activities"
+  },
+  {
+    "prefix": "meta_",
+    "meaning": "다회차 기록",
+    "usedBy": "EndingSystem"
+  }
+]

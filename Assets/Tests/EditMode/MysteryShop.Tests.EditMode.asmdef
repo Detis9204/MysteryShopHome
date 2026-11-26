@@ -1,0 +1,22 @@
+{
+    "name": "MysteryShop.Tests.EditMode",
+    "rootNamespace": "MysteryShop.Tests",
+    "references": [
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner",
+        "MysteryShop.Definitions",
+        "MysteryShop.State",
+        "MysteryShop.Common",
+        "MysteryShop.Rules",
+        "MysteryShop.Presentation"
+    ],
+    "includePlatforms": ["Editor"],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": ["nunit.framework.dll", "Newtonsoft.Json.dll"],
+    "autoReferenced": false,
+    "defineConstraints": ["UNITY_INCLUDE_TESTS"],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

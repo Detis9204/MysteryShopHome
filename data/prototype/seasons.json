@@ -1,0 +1,78 @@
+[
+  {
+    "id": "spring",
+    "name": "봄",
+    "tint": {
+      "color": "#F4B6C6",
+      "opacity": 0.06
+    },
+    "particle": "petal",
+    "window": {
+      "day": "win_spring_day",
+      "dusk": "win_spring_dusk"
+    },
+    "wrapUp": {
+      "child": "wrap_spring_child",
+      "teen": "wrap_spring_teen",
+      "young": "wrap_spring_young"
+    },
+    "bgm": "bgm_main"
+  },
+  {
+    "id": "summer",
+    "name": "여름",
+    "tint": {
+      "color": "#FFE9A8",
+      "opacity": 0.06
+    },
+    "particle": "light",
+    "window": {
+      "day": "win_summer_day",
+      "dusk": "win_summer_dusk"
+    },
+    "wrapUp": {
+      "child": "wrap_summer_child",
+      "teen": "wrap_summer_teen",
+      "young": "wrap_summer_young"
+    },
+    "bgm": "bgm_main"
+  },
+  {
+    "id": "autumn",
+    "name": "가을",
+    "tint": {
+      "color": "#E0A04A",
+      "opacity": 0.08
+    },
+    "particle": "leaf",
+    "window": {
+      "day": "win_autumn_day",
+      "dusk": "win_autumn_dusk"
+    },
+    "wrapUp": {
+      "child": "wrap_autumn_child",
+      "teen": "wrap_autumn_teen",
+      "young": "wrap_autumn_young"
+    },
+    "bgm": "bgm_main"
+  },
+  {
+    "id": "winter",
+    "name": "겨울",
+    "tint": {
+      "color": "#8FA4C9",
+      "opacity": 0.07
+    },
+    "particle": "snow",
+    "window": {
+      "day": "win_winter_day",
+      "dusk": "win_winter_dusk"
+    },
+    "wrapUp": {
+      "child": "wrap_winter_child",
+      "teen": "wrap_winter_teen",
+      "young": "wrap_winter_young"
+    },
+    "bgm": "bgm_main"
+  }
+]

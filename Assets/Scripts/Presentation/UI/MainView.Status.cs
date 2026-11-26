@@ -1,0 +1,354 @@
+using System.Collections.Generic;
+using System.Linq;
+using MysteryShop.Common;
+using MysteryShop.Definitions;
+using MysteryShop.Rules;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+// 딸의 상태(4-8, 시안 10)와 손님 도감(4-9, 시안 11), 가족 앨범 창.
+namespace MysteryShop.Presentation.UI
+{
+    // 능력치 다각형 그래프(능력치 표 display = graph인 것). 값은 이번 연령 단계 상한에 대한 비율.
+    public class RadarChart : VisualElement
+    {
+        readonly float[] values;
+        static readonly Color Line = new Color32(0xD6, 0xC6, 0xA6, 0xFF);
+        static readonly Color Fill = new Color32(0xE8, 0xC2, 0x8E, 0xE6);
+        static readonly Color Edge = new Color32(0xA8, 0x5C, 0x1E, 0xFF);
+
+        public RadarChart(float[] values)
+        {
+            this.values = values;
+            generateVisualContent += Draw;
+        }
+
+        public static Vector2 Corner(int i, int n, Vector2 center, float radius)
+        {
+            float angle = -Mathf.PI / 2 + i * 2 * Mathf.PI / n;
+            return center + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radius;
+        }
+
+        void Draw(MeshGenerationContext mgc)
+        {
+            int n = values.Length;
+            if (n < 3) return;
+            var rect = contentRect;
+            var center = rect.center;
+            float radius = Mathf.Min(rect.width, rect.height) / 2 - 4;
+            var p = mgc.painter2D;
+            p.lineWidth = 2;
+            foreach (float ring in new[] { 1f, 0.5f })
+            {
+                p.strokeColor = Line;
+                p.BeginPath();
+                for (int i = 0; i < n; i++)
+                {
+                    var c = Corner(i, n, center, radius * ring);
+                    if (i == 0) p.MoveTo(c); else p.LineTo(c);
+                }
+                p.ClosePath();
+                p.Stroke();
+            }
+            p.fillColor = Fill;
+            p.strokeColor = Edge;
+            p.lineWidth = 3;
+            p.BeginPath();
+            for (int i = 0; i < n; i++)
+            {
+                var c = Corner(i, n, center, radius * Mathf.Clamp01(values[i]));
+                if (i == 0) p.MoveTo(c); else p.LineTo(c);
+            }
+            p.ClosePath();
+            p.Fill();
+            p.Stroke();
+        }
+    }
+
+    public partial class MainView
+    {
+        bool statusNumbers;   // 상태 화면의 ‘숫자로 보기’(설정의 ‘숫자 자세히’가 켜져 있으면 처음부터 켬)
+
+        // ── 딸의 상태 ──
+
+        VisualElement StatusScreen()
+        {
+            var ctx = S.Ctx;
+            var child = ctx.State.Child;
+            var cal = ctx.State.Calendar;
+            bool numbers = statusNumbers || S.ShowNumbers;
+            var scene = Ui.Box("fill", "scene-wall");
+            // 배경: 딸의 방(단계마다 1장)을 흐리게, 소품 칸은 가장 높은 능력치(시안 20). 그림이 없으면 안내 글.
+            var room = Art(AppearanceResolver.Room(ctx));
+            var prop = Art(AppearanceResolver.RoomProp(ctx));
+            if (room == null) scene.Add(Backdrop());   // 딸의 방 그림 전에는 흐린 가게(docs/08-ui.md 5-1-2)
+            if (room != null)
+            {
+                var back = Picture(Ui.Box("fill"), room);
+                back.style.opacity = 0.45f;
+                scene.Add(back);
+            }
+            if (prop != null) scene.Add(Picture(Place(Ui.Box(), 470, 640, 260, 260), prop));
+            if (room == null || prop == null)
+                scene.Add(DevNote($"[배경: 딸의 방 · {AgeStageIs.NameOf(cal.AgeStage)} · 흐리게 — 소품 칸: {TopStatName()}]", 36, 100, 900));
+            scene.Add(DaughterStage(375));
+
+            var hud = Place(Ui.Box("hud"), 30, 27, 1860, 60);
+            hud.Add(Pill($"{ctx.State.Profile.ChildName}  {cal.Age}세 · {AgeStageIs.NameOf(cal.AgeStage)}"));
+            hud.Add(Ui.Box("spacer"));
+            var toggle = Ui.PillButton("숫자로 보기", () => { statusNumbers = !statusNumbers; Refresh(); });
+            if (numbers) toggle.AddToClassList("pill-on");
+            hud.Add(toggle);
+            hud.Add(Ui.PillButton("앨범", () => Open(Window.Album)));
+            hud.Add(Ui.PillButton("닫기", () => Open(Window.None)));
+            scene.Add(hud);
+
+            // 가운데: 능력치 모양
+            var graphStats = S.Defs.Stats.Where(s => s.Display == "graph").OrderBy(s => s.Order).ToList();
+            var shape = Place(Ui.Box("card", "col"), 735, 114, 675, 840);
+            shape.Add(Ui.Heading($"{ctx.State.Profile.ChildName}의 모양"));
+            shape.Add(Ui.Text($"{TopStatName()} 쪽으로 자라는 중이에요", "text-soft", "text-sub"));
+            var values = graphStats.Select(s =>
+            {
+                child.Stats.TryGetValue(s.Id, out int v);
+                return v / (float)Cap(s, cal.AgeStage);
+            }).ToArray();
+            var chartArea = Ui.Box();
+            chartArea.style.position = Position.Relative;
+            chartArea.style.width = 600;
+            chartArea.style.height = 560;
+            chartArea.style.marginTop = 16;
+            var chart = Place(new RadarChart(values), 120, 40, 360, 460);
+            chartArea.Add(chart);
+            var center = new Vector2(300, 270);
+            for (int i = 0; i < graphStats.Count; i++)
+            {
+                var stat = graphStats[i];
+                var at = RadarChart.Corner(i, graphStats.Count, center, 245);
+                child.Stats.TryGetValue(stat.Id, out int v);
+                string label = numbers ? $"{stat.Name} {v}/{Cap(stat, cal.AgeStage)}" : stat.Name;
+                chartArea.Add(Place(Ui.Text(label, "text-sub", "text-center"), at.x - 90, at.y - 16, 180, 32));
+            }
+            shape.Add(chartArea);
+            if (numbers) shape.Add(Ui.Text(NumberDetails(), "text-soft", "text-small"));
+            else shape.Add(Ui.Text("‘숫자로 보기’를 켜면 값과 성향·특성·숙련이 나와요", "text-soft", "text-small"));
+            scene.Add(shape);
+
+            // 오른쪽: 컨디션, 가까워진 엔딩, 요즘 하루는
+            var right = Place(Ui.Box("col"), 1440, 114, 435, 900);
+            var condition = Ui.Box("card", "col", "card-narrow");
+            condition.Add(Ui.Heading("컨디션"));
+            condition.Add(Spaced(GaugeLine("피로", child.Fatigue, S.Defs.Balance.Fatigue.CollapseAt, new Color32(0xC9, 0x74, 0x3E, 0xFF))));
+            condition.Add(GaugeLine("유대", child.Bond, System.Math.Max(100, child.Bond), new Color32(0x5B, 0x6F, 0xA8, 0xFF)));
+            if (numbers) condition.Add(Ui.Text($"기분 {GameScreen.MoodName(Progress.MoodStage(ctx))} ({child.Mood})", "text-soft", "text-sub"));
+            right.Add(condition);
+
+            var near = Spaced(Ui.Box("card", "col", "card-narrow"));
+            near.Add(Ui.Heading("가까워진 엔딩"));
+            var nearList = S.Game.NearEndings();
+            if (nearList == null)
+                near.Add(Spaced(Ui.Text($"{AgeStageIs.NameOf(S.Defs.Balance.Hint.NearEndingFrom)}부터 보여요. 지금은 {ctx.State.Profile.ChildName}가 무엇을 좋아하는지 지켜봐 주세요.", "text-sub")));
+            else
+                foreach (var o in nearList) near.Add(Spaced(Ui.Text($"{(o.Open ? "● " : "○ ")}{o.Name}{(o.Open ? "" : $" — {o.Hint}")}", "text-sub")));
+            right.Add(near);
+
+            var days = Spaced(Ui.Box("card", "col", "card-narrow"));
+            days.Add(Ui.Heading($"요즘 {ctx.State.Profile.ChildName}는"));
+            days.Add(Spaced(Ui.Text(RecentDays(), "text-sub")));
+            var pain = S.Defs.Balance.GrowingPains.Find(p => p.Id == ctx.State.Child.GrowingPain);   // 성장통(규칙 3-1): 이름만, 숫자 없이
+            if (pain != null) days.Add(Spaced(Ui.Text(pain.Name, "text-sub", "text-accent")));
+            right.Add(days);
+            scene.Add(right);
+            return scene;
+        }
+
+        static int Cap(StatDef stat, string stage) =>
+            stat.Cap != null && stat.Cap.TryGetValue(stage, out int c) ? c : stat.Max;
+
+        string TopStatName()
+        {
+            var child = S.Ctx.State.Child;
+            var top = S.Defs.Stats.Where(s => s.Group != GameDefinitions.GaugeGroup)
+                .OrderByDescending(s => child.Stats.TryGetValue(s.Id, out int v) ? v : 0).FirstOrDefault();
+            return top?.Name ?? "";
+        }
+
+        VisualElement GaugeLine(string name, int value, int max, Color color) =>
+            Ui.Box("stat-line").With(Ui.Text(name, "stat-name"), Ui.Bar(value, max, color), Ui.Text($"{value}", "stat-value"));
+
+        // 최근 몇 턴 가장 많이 한 활동 두 가지를 말로
+        string RecentDays()
+        {
+            var counts = S.Ctx.State.Reports.SelectMany(r => r.Activities)
+                .GroupBy(id => id).OrderByDescending(g => g.Count()).Take(2)
+                .Select(g => S.Defs.FindActivity(g.Key)?.Name).Where(n => n != null).ToList();
+            return counts.Count == 0 ? "이제 막 이 동네에 왔어요" : $"{string.Join("과(와) ", counts)}를 자주 해요";
+        }
+
+        // 숫자로 보기: 성향·특성·숙련
+        string NumberDetails()
+        {
+            var child = S.Ctx.State.Child;
+            var parts = new List<string>();
+            if (child.Tendencies.Count > 0) parts.Add("성향 " + string.Join(", ", child.Tendencies.Select(p => MysteryShop.Rules.TendencySystem.Describe(S.Defs, p.Key, p.Value))));
+            parts.Add(child.Traits.Count > 0 ? "특성 " + string.Join(", ", child.Traits.Select(t => S.Defs.FindTrait(t)?.Name ?? t)) : "특성 없음");
+            if (child.Mastery.Count > 0)
+                parts.Add("숙련 " + string.Join(", ", child.Mastery.Select(p => $"{S.Defs.FindActivity(p.Key)?.Name ?? p.Key} {p.Value}단계")));
+            return string.Join("\n", parts);
+        }
+
+        // ── 가족 앨범: 생일 사진 ──
+
+        VisualElement AlbumWindow()
+        {
+            var dialog = Ui.Box("card", "col", "dialog");
+            dialog.style.width = 1200;
+            dialog.Add(Ui.Box("row").With(
+                Ui.Text("가족 앨범", "text-head", "grow"),
+                Ui.PlainButton("닫기", () => Open(Window.Status), "btn-small")));
+            var album = S.Ctx.State.Album;
+            if (album.Count == 0) dialog.Add(Spaced(Ui.Text("생일이 오면 첫 사진을 찍어요.", "text-soft")));
+            var row = Spaced(Ui.Box("row"));
+            row.style.flexWrap = Wrap.Wrap;
+            foreach (var photo in album)
+            {
+                var card = Ui.Box("art-spot").With(
+                    Ui.Text($"{photo.Age}세 생일", "text-head", "text-center"),
+                    Ui.Text($"{GameScreen.SeasonName(photo.Season)} · {photo.Outfit}", "text-soft", "text-small", "text-center"));
+                card.style.position = Position.Relative;
+                card.style.width = 200;
+                card.style.height = 240;
+                card.style.marginRight = 16;
+                card.style.marginBottom = 16;
+                row.Add(card);
+            }
+            dialog.Add(row);
+            return Ui.Box("overlay").With(dialog);
+        }
+
+        // ── 손님 도감(시안 11) ──
+
+        string dexTab = "all";
+        string dexGuest;
+
+        static readonly (string id, string name)[] DexTabs = { ("all", "전체"), ("town", "마을 손님"), ("spirit", "요괴·정령"), ("special", "특별") };
+
+        static string DexGroup(GuestDef g) =>
+            g.Kind == "yokai" ? "spirit" : g.Kind == "special" ? "special" : "town";
+
+        bool Met(GuestDef g) => S.Ctx.State.GuestRelations.TryGetValue(g.Id, out int p) && p > 0 || S.Meta.GuestDex.Contains(g.Id);
+
+        VisualElement GuestDex()
+        {
+            var guests = S.Defs.Guests;
+            var scene = Ui.Box("fill");
+            scene.AddToClassList("scene-paper");   // 벽지 무늬 바탕(UI 테마 2차)
+            scene.Add(Backdrop());   // 흐린 가게 위에 창(docs/08-ui.md 5-1-2)
+            var hud = Place(Ui.Box("hud"), 48, 33, 1824, 66);
+            var title = Ui.Ribbon("손님 도감");   // 화면 제목 = 리본(시안 C 전 화면)
+            title.style.marginRight = 24;
+            hud.Add(title);
+            foreach (var (id, name) in DexTabs)
+            {
+                string label = id == "all" ? $"{name} {guests.Count(Met)}/{guests.Count}" : name;
+                var tabButton = Ui.PillButton(label, () => { dexTab = id; Refresh(); });
+                if (dexTab == id) tabButton.AddToClassList("pill-on");
+                hud.Add(tabButton);
+            }
+            hud.Add(Ui.Box("spacer"));
+            hud.Add(Ui.PillButton("닫기", () => Open(Window.None)));
+            scene.Add(hud);
+
+            var left = Place(new ScrollView(ScrollViewMode.Vertical), 48, 120, 900, 920);
+            left.AddToClassList("card");
+            foreach (var (group, groupName) in new[] { ("town", "마을 손님 · 낮에 와요"), ("spirit", "요괴·정령 · 저녁에 와요"), ("special", "특별") })
+            {
+                if (dexTab != "all" && dexTab != group) continue;
+                var members = guests.Where(g => DexGroup(g) == group).ToList();
+                if (members.Count == 0) continue;
+                left.Add(Spaced(Ui.Text(groupName, "text-sub", "text-accent")));
+                var row = Ui.Box("row");
+                row.style.flexWrap = Wrap.Wrap;
+                foreach (var g in members) row.Add(DexCard(g));
+                left.Add(row);
+            }
+            scene.Add(left);
+            scene.Add(Place(DexDetail(), 975, 120, 897, 920));
+            return scene;
+        }
+
+        Button DexCard(GuestDef g)
+        {
+            bool met = Met(g);
+            var card = Ui.CardButton(() => { dexGuest = g.Id; Refresh(); }, dexGuest == g.Id, null, "card-act");
+            card.style.width = 160;
+            card.style.marginBottom = 14;
+            string condition = met ? $"친밀 {Progress.IntimacyLevel(S.Ctx, g.Id)}"
+                : ConditionParser.Parse(g.Visit, NameTable.From(S.Defs)).Root.Describe(S.Ctx);
+            card.Add(Ui.Box("card-art").With(Ui.Text(met ? condition : (condition == "" ? "가게 일을 해 봐요" : condition))));
+            card.Add(Ui.Box("card-name").With(Ui.Text(met ? g.Name : "???")));
+            return card;
+        }
+
+        VisualElement DexDetail()
+        {
+            var card = Ui.Box("card", "col");
+            var g = S.Defs.Guests.FirstOrDefault(x => x.Id == dexGuest);
+            if (g == null || !Met(g))
+            {
+                card.Add(Ui.Text(g == null ? "왼쪽에서 손님을 골라요" : "아직 만나지 못한 손님이에요", "text-head"));
+                return card;
+            }
+            var head = Ui.Box("row");
+            head.Add(GuestArtInline(g.Id));
+            var info = Ui.Box("col", "grow");
+            info.Add(Ui.Text(g.Name, "text-big"));
+            info.Add(Ui.Text(GuestKindName(g.Kind), "text-soft", "text-sub"));
+            info.Add(Spaced(Ui.Text($"친밀도 {Hearts(g.Id)}", "text-sub")));
+            var liked = S.Defs.Items.FirstOrDefault(i => i.Id == g.Likes);
+            info.Add(Ui.Text($"좋아하는 것 · {(liked?.Name ?? "?")}", "text-sub"));
+            info.Add(Ui.Text($"잘 오는 때 · {(g.Kind == "yokai" ? "저녁" : "낮")}", "text-sub"));
+            head.Add(info);
+            card.Add(head);
+
+            // 다음 친밀도 단계 힌트(규칙 10). 숫자는 ‘숫자 자세히’를 켰을 때만
+            var next = Spaced(Ui.Box("wrap-card"));
+            foreach (var hint in HintSystem.NextIntimacy(S.Ctx, g.Id, S.ShowNumbers)) next.Add(Ui.Text(hint, "text-sub"));
+            card.Add(next);
+
+            card.Add(Spaced(Ui.Heading("이야기")));
+            var world = S.Ctx.State.World;
+            foreach (var pair in g.Episodes.OrderBy(p => int.Parse(p.Key)))
+            {
+                var ev = S.Defs.FindEvent(pair.Value);
+                bool seen = world.EventLastTurn.ContainsKey(pair.Value) || S.Meta.SeenEvents.Contains(pair.Value);
+                string first = ev?.Lines.FirstOrDefault() ?? "";
+                string line = seen ? $"{pair.Key}화  「{Short(S.Text(first))}」" : $"{pair.Key}화 · ???   친밀도 {pair.Key}에서 열림";
+                card.Add(Spaced(Ui.Box("wrap-card").With(Ui.Text(line, seen ? "text-sub" : "text-soft"))));
+            }
+            int total = S.Defs.Requests.Count(r => r.Guest == g.Id);
+            int open = world.OpenRequests.Count(o => o.GuestId == g.Id);
+            card.Add(Spaced(Ui.Text($"받은 의뢰 · 진행 중 {open} / 이 손님의 의뢰 {total}", "text-sub")));
+            return card;
+        }
+
+        static string Short(string text) => text.Length > 22 ? text.Substring(0, 22) + "…" : text;
+
+        static string GuestKindName(string kind) =>
+            kind == "human" ? "마을 손님(인간)" : kind == "beastfolk" ? "마을 손님(수인)" : kind == "yokai" ? "요괴·정령 손님" : "특별한 손님";
+
+        VisualElement GuestArtInline(string guestId)
+        {
+            var picture = screen.Art != null ? screen.Art.Guest(guestId) : null;
+            var box = Ui.Box(picture != null ? "daughter-art" : "art-spot");
+            box.style.position = Position.Relative;
+            box.style.width = 220;
+            box.style.height = 300;
+            box.style.marginRight = 24;
+            if (picture != null) box.style.backgroundImage = new StyleBackground(picture);
+            else box.Add(Ui.Text(S.GuestName(guestId), "text-center"));
+            AddGuestFace(box, guestId);
+            return box;
+        }
+    }
+}

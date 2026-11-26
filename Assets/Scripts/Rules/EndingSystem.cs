@@ -1,0 +1,173 @@
+using System.Collections.Generic;
+using System.Linq;
+using MysteryShop.Common;
+using MysteryShop.Definitions;
+using MysteryShop.State;
+
+// 규칙 9: 엔딩 판정(선택형). 열린 엔딩 목록을 만들고, 고른 엔딩만 갤러리에 등록한 뒤 회고를 돌려준다.
+namespace MysteryShop.Rules
+{
+    public class EndingOption
+    {
+        public string Id;
+        public string Name;
+        public string Group;
+        public bool Open;
+        public bool ChildWish;   // "아이의 바람" 표시
+        public string Hint;      // 못 연 엔딩의 한 줄 힌트
+        public bool InGallery;   // 이전 회차에 이미 본 엔딩(아니면 화면에 ‘처음’ 표시)
+    }
+
+    public class GuestAfterword
+    {
+        public string GuestId;
+        public string Text;
+    }
+
+    // 회고 6단계(규칙 9): ① Cg → ② Album → ③ Afterwords(+Epilogue) → ④ Farewell·HeightMarks → ⑤ Memories(딸의 편지) → ⑥ ParentLine
+    public class EndingResult
+    {
+        public string EndingId;
+        public string Name;
+        public string Cg;
+        public List<AlbumPhoto> Album = new List<AlbumPhoto>();
+        public List<GuestAfterword> Afterwords = new List<GuestAfterword>();
+        public List<string> Epilogue = new List<string>();
+        public List<string> Farewell = new List<string>();    // ‘떠나는 날’(키 재기 마지막 줄)
+        public List<int> HeightMarks = new List<int>();
+        public List<string> Memories = new List<string>();    // 딸의 편지에 담길 기억(이벤트 첫 줄)
+        public string ParentLine;
+    }
+
+    public static class EndingSystem
+    {
+        // 선택 화면 표시 순서(규칙 9): 특수 → 손님 관계 → 능력치 계열 → 기본
+        static readonly string[] GroupOrder = { "special", "guest", "stat", "default" };
+
+        public static List<EndingOption> Evaluate(GameContext ctx)
+        {
+            var names = NameTable.From(ctx.Defs);
+            var list = new List<EndingOption>();
+            foreach (var ending in Ordered(ctx.Defs))
+            {
+                var requires = ConditionParser.Parse(ending.Requires, names).Root;
+                bool open = requires.IsMet(ctx);
+                if (ending.Hidden && !open) continue;
+                bool wish = open && !string.IsNullOrWhiteSpace(ending.ChildWish)
+                            && ConditionParser.Parse(ending.ChildWish, names).Root.IsMet(ctx);
+                list.Add(new EndingOption
+                {
+                    Id = ending.Id,
+                    Name = ending.Name,
+                    Group = ending.Group,
+                    Open = open,
+                    ChildWish = wish,
+                    Hint = open ? "" : (string.IsNullOrWhiteSpace(ending.Hint) ? requires.Describe(ctx) : ending.Hint),
+                    InGallery = ctx.Meta.EndingGallery.Contains(ending.Id),
+                });
+            }
+            return list;
+        }
+
+        // 이 회차를 한 권으로: 앨범·일기장 복사 + 요약(능력치 상위, 친해진 손님, 가장 많이 한 활동)
+        public static RunRecord RecordRun(GameContext ctx, string endingId)
+        {
+            var state = ctx.State;
+            int top = ctx.Defs.Balance.Archive?.TopStats ?? 3;   // [조정값] archive.topStats
+            var record = new RunRecord
+            {
+                Run = ctx.Meta.Runs,
+                EndingId = endingId,
+                ChildName = state.Profile.ChildName,
+                Parent = state.Profile.Parent,
+                ParentName = state.Profile.ParentName,
+                Album = state.Album.Select(p => new AlbumPhoto
+                {
+                    Turn = p.Turn, Age = p.Age, Season = p.Season, AgeStage = p.AgeStage, Outfit = p.Outfit, Decor = p.Decor.ToList(),
+                }).ToList(),
+                Diary = state.Diary.Select(d => new DiaryEntry { Turn = d.Turn, Season = d.Season, Age = d.Age, Lines = d.Lines.ToList() }).ToList(),
+            };
+            foreach (var stat in ctx.Defs.Stats.Where(s => s.Group != GameDefinitions.GaugeGroup)
+                         .OrderByDescending(s => state.Child.Stats.TryGetValue(s.Id, out int v) ? v : 0).ThenBy(s => s.Order).Take(top))
+                record.TopStats[stat.Id] = state.Child.Stats.TryGetValue(stat.Id, out int value) ? value : 0;
+            record.CloseGuests = ctx.Defs.Guests
+                .Where(g => Progress.IntimacyLevel(ctx, g.Id) >= ctx.Defs.Balance.Ending.AfterwordLevel)   // [조정값] ending.afterwordLevel
+                .Select(g => g.Id).ToList();
+            record.TopActivity = ctx.Defs.Activities
+                .Select(a => (id: a.Id, count: state.Counters.TryGetValue(a.Id, out int c) ? c : 0))
+                .Where(p => p.count > 0)
+                .OrderByDescending(p => p.count)
+                .Select(p => p.id)
+                .FirstOrDefault();
+            return record;
+        }
+
+        // 열린 엔딩을 고른다. 고른 것만 갤러리에 등록한다. 고를 수 없으면 null.
+        public static EndingResult Choose(GameContext ctx, string endingId)
+        {
+            var option = Evaluate(ctx).FirstOrDefault(o => o.Id == endingId);
+            if (option == null || !option.Open) return null;
+            var ending = ctx.Defs.Endings.First(e => e.Id == endingId);
+
+            bool isNew = ctx.Meta.EndingGallery.Add(endingId);
+            foreach (var guest in ctx.State.GuestRelations.Keys) ctx.Meta.GuestDex.Add(guest);
+            foreach (var trait in ctx.State.Child.Traits) ctx.Meta.InheritableTraits.Add(trait);   // 특성 기록(규칙 11, 시작 혜택을 엶)
+            // 추억 포인트와 끝낸 회차 수(규칙 11 시작 혜택)
+            var perks = ctx.Defs.Balance.Perks;
+            if (perks != null) ctx.Meta.MemoryPoints += perks.PointsPerEnding + (isNew ? perks.NewEndingBonus : 0);   // [조정값] perks.pointsPerEnding·newEndingBonus
+            ctx.Meta.Runs++;
+            ctx.Meta.RunRecords.Add(RecordRun(ctx, endingId));   // 지난 회차 모으기(규칙 12)
+            ctx.Bus.Publish(new EndingChosen { EndingId = endingId, NewInGallery = isNew });
+
+            var result = new EndingResult
+            {
+                EndingId = ending.Id,
+                Name = ending.Name,
+                Cg = ending.Cg,
+                Epilogue = ending.Epilogue.Select(line => TextVars.Apply(ctx, line)).ToList(),
+                Album = ctx.State.Album.ToList(),
+            };
+
+            // 손님 후일담: 정해진 친밀도 단계 이상인 손님
+            foreach (var guest in ctx.Defs.Guests)
+                if (!string.IsNullOrEmpty(guest.Afterword)
+                    && Progress.IntimacyLevel(ctx, guest.Id) >= ctx.Defs.Balance.Ending.AfterwordLevel)   // [조정값] afterwordLevel
+                    result.Afterwords.Add(new GuestAfterword { GuestId = guest.Id, Text = TextVars.Apply(ctx, guest.Afterword) });
+
+            // 떠나는 날: 키 재기 기둥의 마지막 줄(timing ending인 연령 전환 이벤트의 대사)
+            foreach (var ev in ctx.Defs.Events.Where(e => e.Kind == "age" && e.Timing == "ending"))
+                result.Farewell.AddRange(ev.Lines.Select(l => TextVars.Apply(ctx, l)));
+            result.HeightMarks = ctx.State.ShopDecor.HeightMarks.ToList();
+            if (!result.HeightMarks.Contains(ctx.State.Calendar.Age)) result.HeightMarks.Add(ctx.State.Calendar.Age);
+
+            // 기억 태그: 연령 단계 순서대로, 단계마다 최근 몇 개를 이벤트 첫 줄로 다시 보여 준다.
+            var balance = ctx.Defs.Balance.Ending;
+            foreach (var stage in ctx.Defs.Balance.Stages)
+            {
+                var tags = ctx.State.MemoryLog.Where(tag => StageOf(ctx, tag) == stage.Id).ToList();
+                foreach (var tag in tags.Skip(System.Math.Max(0, tags.Count - balance.MemoryCount)))   // [조정값] 단계마다 기억 수
+                {
+                    var ev = ctx.Defs.Events.FirstOrDefault(e => e.Id == tag);
+                    if (ev != null && ev.Lines.Count > 0) result.Memories.Add(TextVars.Apply(ctx, ev.Lines[0]));
+                }
+            }
+
+            // 유대에 따른 부모의 마지막 대사: 기준을 넘은 것 중 가장 높은 줄
+            var line = balance.BondLines
+                .Where(l => ctx.State.Child.Bond >= l.MinBond)
+                .OrderByDescending(l => l.MinBond)
+                .FirstOrDefault();
+            result.ParentLine = TextVars.Apply(ctx, line?.Text ?? "");
+            return result;
+        }
+
+        // 단계가 기록되지 않은 기억(단계 기록이 생기기 전의 세이브)은 첫 단계로 본다.
+        static string StageOf(GameContext ctx, string tag) =>
+            ctx.State.MemoryStage.TryGetValue(tag, out var stage) ? stage : ctx.Defs.Balance.Stages[0].Id;
+
+        static IEnumerable<EndingDef> Ordered(GameDefinitions defs) =>
+            defs.Endings
+                .OrderBy(e => { int i = System.Array.IndexOf(GroupOrder, e.Group); return i < 0 ? GroupOrder.Length : i; })
+                .ThenBy(e => e.Order);
+    }
+}

@@ -1,0 +1,201 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "waiIllustriousSDXL_v170.safetensors"
+    }
+  },
+  "2": {
+    "class_type": "LoraLoader",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "clip": [
+        "1",
+        1
+      ],
+      "lora_name": "Yoneyama Mai_illustriousXL.safetensors",
+      "strength_model": 1.0,
+      "strength_clip": 1.0
+    }
+  },
+  "3": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        1
+      ],
+      "text": "yoneyama_mai, masterpiece, best quality, (pastel colors:1.3), (washed out:1.2), (colored lineart:1.2), pastel palette, soft colors, light colors, thin lineart, watercolor (medium), soft shading, 1girl, solo, full body, standing, front view, arms at sides, white background, light brown hair, pale butter yellow cardigan, white blouse with round collar, (pale sky blue pleated skirt:1.2), knee-length skirt, opaque fabric, white socks, white sneakers"
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        1
+      ],
+      "text": "nsfw, nude, underwear, revealing clothes, bare torso, lowres, bad anatomy, bad hands, extra fingers, text, watermark, black outline, thick lineart, vivid colors, saturated, mannequin, doll joints, miniskirt, short skirt, thighs, see-through, sheer, transparent clothes, multicolored hair, gradient hair, blue hair, pink hair"
+    }
+  },
+  "5": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "daughter_teen_same_outfit11_in.png"
+    },
+    "is_changed": [
+      "9b217ceec799aaac9c7f9f2c1581c2968e4d11ac149cc845a58776a19080d9e3"
+    ]
+  },
+  "6": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "daughter_teen_same_outfit11_mask.png"
+    },
+    "is_changed": [
+      "229026de306ce95a8d04cc3b358c688b5c392845fd78b9589cfedc6df6f5953a"
+    ]
+  },
+  "7": {
+    "class_type": "ImageToMask",
+    "inputs": {
+      "image": [
+        "6",
+        0
+      ],
+      "channel": "red"
+    }
+  },
+  "8": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "5",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "9": {
+    "class_type": "SetLatentNoiseMask",
+    "inputs": {
+      "samples": [
+        "8",
+        0
+      ],
+      "mask": [
+        "7",
+        0
+      ]
+    }
+  },
+  "10": {
+    "class_type": "ControlNetLoader",
+    "inputs": {
+      "control_net_name": "controlnet-union-sdxl-promax.safetensors"
+    }
+  },
+  "11": {
+    "class_type": "SetUnionControlNetType",
+    "inputs": {
+      "control_net": [
+        "10",
+        0
+      ],
+      "type": "canny/lineart/anime_lineart/mlsd"
+    }
+  },
+  "16": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "daughter_teen_same_outfit11_control.png"
+    },
+    "is_changed": [
+      "7eadf84902c945d85e31fdbb972ebc74dad8369e3329b94712bd1ef20ace74f0"
+    ]
+  },
+  "12": {
+    "class_type": "ControlNetApplyAdvanced",
+    "inputs": {
+      "positive": [
+        "3",
+        0
+      ],
+      "negative": [
+        "4",
+        0
+      ],
+      "control_net": [
+        "11",
+        0
+      ],
+      "image": [
+        "16",
+        0
+      ],
+      "strength": 0.8,
+      "start_percent": 0.0,
+      "end_percent": 0.8,
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "13": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "2",
+        0
+      ],
+      "positive": [
+        "12",
+        0
+      ],
+      "negative": [
+        "12",
+        1
+      ],
+      "latent_image": [
+        "9",
+        0
+      ],
+      "seed": 11,
+      "steps": 30,
+      "cfg": 5.5,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal",
+      "denoise": 0.8
+    }
+  },
+  "14": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "13",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "15": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "14",
+        0
+      ],
+      "filename_prefix": "daughter_teen_same_outfit11"
+    }
+  }
+}

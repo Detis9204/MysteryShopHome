@@ -1,0 +1,52 @@
+[
+  {
+    "id": "warm_start",
+    "name": "넉넉한 이사 자금",
+    "description": "이사 올 때 조금 더 챙겨 왔어요. 시작 자금 +100.",
+    "unlock": "",
+    "hint": "",
+    "cost": 2,
+    "start": "money+100",
+    "modifier": null
+  },
+  {
+    "id": "dreaming_child",
+    "name": "꿈꾸는 아이",
+    "description": "창밖을 보며 이야기를 짓는 아이로 자라기 시작해요. 몽상 쪽으로 3칸.",
+    "unlock": "meta:daydreamer",
+    "hint": "딸이 ‘몽상가’가 된 채로 이야기를 끝내 보면 열려요",
+    "cost": 2,
+    "start": "tend:dreamer+3",
+    "modifier": null
+  },
+  {
+    "id": "regular_memory",
+    "name": "단골의 기억",
+    "description": "복순 할머니가 처음부터 딸을 알아봐 줘요. 할머니와 친밀도 2단계로 시작.",
+    "unlock": "meta:regular_darling",
+    "hint": "딸이 ‘단골의 귀염둥이’가 된 채로 이야기를 끝내 보면 열려요",
+    "cost": 3,
+    "start": "guest:halmeoni+3",
+    "modifier": null
+  },
+  {
+    "id": "eager_learner",
+    "name": "배움의 즐거움",
+    "description": "배우는 일이 조금 더 즐거워요. 배움 활동의 성장 +5%.",
+    "unlock": "runs>=2",
+    "hint": "이야기를 두 번 끝내 보면 열려요",
+    "cost": 4,
+    "start": "",
+    "modifier": { "type": "activity_bonus", "target": "learn", "value": 0.05 }
+  },
+  {
+    "id": "busy_shop",
+    "name": "입소문 난 가게",
+    "description": "해거름 상회에 대한 좋은 소문이 먼저 와 있어요. 평판 +1, 가게 수입 +10%.",
+    "unlock": "meta:end_young_appraiser",
+    "hint": "‘어린 감정사’ 결말을 보면 열려요",
+    "cost": 4,
+    "start": "rep+1",
+    "modifier": { "type": "shop_income", "target": null, "value": 0.10 }
+  }
+]

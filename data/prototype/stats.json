@@ -1,0 +1,76 @@
+[
+  {
+    "id": "stamina",
+    "name": "체력",
+    "group": "basic",
+    "min": 0,
+    "max": 500,
+    "cap": {
+      "child": 200,
+      "teen": 350,
+      "young": 500
+    },
+    "order": 1,
+    "display": "graph"
+  },
+  {
+    "id": "intellect",
+    "name": "지성",
+    "group": "basic",
+    "min": 0,
+    "max": 500,
+    "cap": {
+      "child": 200,
+      "teen": 350,
+      "young": 500
+    },
+    "order": 2,
+    "display": "graph"
+  },
+  {
+    "id": "social",
+    "name": "사교",
+    "group": "basic",
+    "min": 0,
+    "max": 500,
+    "cap": {
+      "child": 200,
+      "teen": 350,
+      "young": 500
+    },
+    "order": 3,
+    "display": "graph"
+  },
+  {
+    "id": "appraisal",
+    "name": "감정안",
+    "group": "shop",
+    "min": 0,
+    "max": 500,
+    "cap": {
+      "child": 200,
+      "teen": 350,
+      "young": 500
+    },
+    "order": 4,
+    "display": "graph"
+  },
+  {
+    "id": "fatigue",
+    "name": "피로",
+    "group": "gauge",
+    "min": 0,
+    "max": 100,
+    "order": 5,
+    "display": "bar"
+  },
+  {
+    "id": "bond",
+    "name": "유대",
+    "group": "gauge",
+    "min": 0,
+    "max": 100,
+    "order": 6,
+    "display": "bar"
+  }
+]

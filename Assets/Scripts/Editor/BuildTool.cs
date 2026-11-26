@@ -1,0 +1,53 @@
+using System;
+using System.IO;
+using UnityEditor;
+using UnityEditor.Build.Reporting;
+using UnityEngine;
+
+namespace MysteryShop.EditorTools
+{
+    // 윈도우용 실행 파일을 만든다. 게임 데이터(data/prototype)는 빌드 폴더의 StreamingAssets/prototype에 복사한다.
+    public static class BuildTool
+    {
+        const string DefaultOutput = "Builds/Windows/MysteryShopHome.exe";
+
+        [MenuItem("신비한 가게/윈도우용 실행 파일 만들기")]
+        static void BuildFromMenu()
+        {
+            string problem = Build(DefaultOutput);
+            if (problem == null) EditorUtility.RevealInFinder(DefaultOutput);
+            else Debug.LogError(problem);
+        }
+
+        // 사용법: Unity.exe -batchmode -projectPath . -executeMethod MysteryShop.EditorTools.BuildTool.BuildFromCommandLine [-output 경로.exe]
+        public static void BuildFromCommandLine()
+        {
+            var args = Environment.GetCommandLineArgs();
+            int index = Array.IndexOf(args, "-output");
+            string output = index >= 0 && index + 1 < args.Length ? args[index + 1] : DefaultOutput;
+            string problem = Build(output);
+            if (problem != null) Debug.LogError(problem);
+            EditorApplication.Exit(problem == null ? 0 : 1);
+        }
+
+        static string Build(string output)
+        {
+            var options = new BuildPlayerOptions
+            {
+                scenes = new[] { "Assets/Scenes/Main.unity" },
+                locationPathName = output,
+                target = BuildTarget.StandaloneWindows64,
+            };
+            var report = BuildPipeline.BuildPlayer(options);
+            if (report.summary.result != BuildResult.Succeeded) return $"빌드 실패: {report.summary.result}";
+
+            string dataFolder = Path.Combine(Path.GetDirectoryName(output), Path.GetFileNameWithoutExtension(output) + "_Data",
+                                             "StreamingAssets", "prototype");
+            Directory.CreateDirectory(dataFolder);
+            foreach (var file in Directory.GetFiles(Path.Combine("data", "prototype"), "*.json"))
+                File.Copy(file, Path.Combine(dataFolder, Path.GetFileName(file)), true);
+            Debug.Log($"빌드 완료: {output}");
+            return null;
+        }
+    }
+}
