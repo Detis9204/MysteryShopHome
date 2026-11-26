@@ -39,7 +39,7 @@ def gen(kind, ident, seed, what):
     neg = c.NEG.replace("people, character, 1girl, humans, ", "") + ", " + SAFE_NEG
     if kind == "cut":   # 배경용 제외어의 '(yellow tint)·sepia'가 따뜻한 색을 빼 엔딩 그림이 온통 파랗게 나왔다(2026-11-20)
         neg = neg.replace("(yellow tint:1.3), sepia, ", "") + ", (blue tint:1.3), monochrome blue, cold colors"
-        prompt = "(warm colors:1.2), " + prompt
+        prompt = __import__("os").environ.get("CG_WARM", "(warm colors:1.2)") + ", " + prompt   # [조정값] 엔딩 12장은 이 값이 노랑 한 색으로 만들어 낮춤(CG_WARM)
     wf = c.base_wf(f"{ident}_{seed}", seed, prompt, w, h, neg)
     c.save(c.run(wf, "17"), f"{ident}_{seed}")
 

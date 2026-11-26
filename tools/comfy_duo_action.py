@@ -60,7 +60,7 @@ SCENES = {
                    "stirring a pot and chopping vegetables:1.3), warm evening light",
                    "adult woman, kitsune, fox ears, (nine fluffy white fox tails:1.3), long silver-white hair, golden eyes, cream knit cardigan, "
                    "light blue long skirt, apron, cooking", "child, nude, cleavage"),
-    "help_kkamang": ("a little girl on the left carrying a small parcel and a black cat with two tails on the right carrying a letter in its mouth, "
+    "help_kkamang": ("(one human girl and one cat:1.3), a little girl on the left carrying a small parcel and a black cat with two tails on the right carrying a letter in its mouth, "
                      "(walking side by side together on an errand:1.3), evening alley, street lamp",
                      "black cat, nekomata, (two tails:1.3), bell collar, four legs, walking, carrying a letter in its mouth",
                      "human, humanoid, girl"),
@@ -96,7 +96,9 @@ def half_fix(src, out, side, prompt, neg, seed):
 
 def make(sid, seed):
     scene, guest, guest_neg = SCENES[sid]
-    wf = c.base_wf(f"act_{sid}", seed, f"(warm colors:1.2), (2 characters:1.2), {scene}, wide shot, soft cel shading, brown outlines, "
+    # 사람이 크게 잘리거나 물건만 나오지 않게 '온몸·넓게·딱 두 명'을 앞에 둔다(2026-11-26, 1차에서 윤서·강 선생·도윤이 그랬음)
+    wf = c.base_wf(f"act_{sid}", seed, f"(warm colors:1.2), (wide shot:1.3), (full body:1.3), (exactly two characters:1.3), {scene}, "
+                   "soft cel shading, brown outlines, "
                    "visual novel event cg", 1344, 768, neg_base())
     raw = c.CAND / f"cut_{sid}_act{seed}_raw.png"
     Image.open(OUTPUT / c.run(wf, "17")).convert("RGB").save(raw)
