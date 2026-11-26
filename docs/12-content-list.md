@@ -256,3 +256,71 @@
 | `bb_status` | status | `` | 90 | smile | 나 많이 컸지? |
 
 <!-- bubble:end -->
+
+<!-- decor:begin -->
+## 가게 장식 26개 (기본안, 확인 필요, 2026-11-27 — `04` 171~175, 데이터에는 확인 뒤 넣음)
+
+규칙 12 ‘가게 장식’. 계절 상품 4 · 손님 선물 10 · 진열장 3 · 특별한 날 3 · 트로피 2 · 가게 꾸미기 4. 정산 끝에 조건을 채운 장식이 보이고(손님 선물은 선반 5칸 규칙), 키 재기 줄·간판 별은 지금처럼 코드로 그린다. 새로 그릴 그림 6장.
+
+### 계절 상품
+
+| id | 이름 | 칸 | 보일 때 | 그림 |
+| --- | --- | --- | --- | --- |
+| `deco_spring_vase` | 봄 꽃병 | 선반 위칸 | `season:spring` | `prop_season_spring_vase` (있음) |
+| `deco_summer_fan` | 여름 부채 | 선반 위칸 | `season:summer` | `prop_season_summer_fan` (있음) |
+| `deco_autumn_persimmon` | 가을 곶감 | 선반 위칸 | `season:autumn` | `prop_season_autumn_persimmon` (있음) |
+| `deco_winter_mittens` | 겨울 벙어리장갑 | 선반 위칸 | `season:winter` | `prop_season_winter_mittens` (있음) |
+
+### 손님 선물
+
+| id | 이름 | 칸 | 보일 때 | 그림 |
+| --- | --- | --- | --- | --- |
+| `gift_halmeoni` | 복순 할머니의 선물 | 선반 가운데칸 | `받은 뒤` | `prop_gift_halmeoni` (있음) |
+| `gift_friend` | 윤서의 선물 | 선반 가운데칸 | `받은 뒤` | `prop_gift_friend` (있음) |
+| `gift_dokkaebi` | 두두리의 선물 | 선반 가운데칸 | `받은 뒤` | `prop_gift_dokkaebi` (있음) |
+| `gift_collector` | 강 선생의 선물 | 선반 가운데칸 | `받은 뒤` | `prop_gift_collector` (있음) |
+| `gift_woodworker` | 도윤의 선물 | 선반 가운데칸 | `받은 뒤` | `prop_gift_woodworker` (있음) |
+| `gift_sori` | 솔이의 선물 | 선반 가운데칸 | `받은 뒤` | `prop_gift_sori` (있음) |
+| `gift_question` | 물음표의 선물 | 선반 가운데칸 | `받은 뒤` | `prop_gift_question` (있음) |
+| `gift_yeoro` | 여로의 선물 | 선반 가운데칸 | `받은 뒤` | `prop_gift_yeoro` (있음) |
+| `gift_kkamang` | 까망이의 선물 | 선반 가운데칸 | `받은 뒤` | `prop_gift_kkamang` (있음) |
+| `gift_firstsnow` | 첫눈 손님의 선물 | 선반 가운데칸 | `받은 뒤` | `prop_gift_firstsnow` (있음) |
+
+### 진열장
+
+| id | 이름 | 칸 | 보일 때 | 그림 |
+| --- | --- | --- | --- | --- |
+| `showcase_1` | 유리문 진열장 | 진열장(계산대 옆) | `rep>=1 & !rep>=2` (조건: rep>=1 → 평판 2단계부터는 다음 진열장으로) | `prop_showcase_1` (있음) |
+| `showcase_2` | 조명 단 진열장 | 진열장(계산대 옆) | `rep>=2 & !rep>=3` | `prop_showcase_2` (새로: 유리문 진열장에 작은 노란 전구 줄과 놋쇠 손잡이를 더한 것) |
+| `showcase_3` | 자개 진열장 | 진열장(계산대 옆) | `rep>=3` | `prop_showcase_3` (새로: 자개 무늬 나무 틀의 큰 진열장, 유리 선반 3단) |
+
+### 특별한 날
+
+| id | 이름 | 칸 | 보일 때 | 그림 |
+| --- | --- | --- | --- | --- |
+| `special_birthday` | 딸 생일 케이크 | 벽 | `birthday:child` (조건: season:summer → 딸 생일 계절) | `prop_special_birthday` (있음) |
+| `special_seollal` | 설날 복주머니 | 벽 | `season:winter` | `prop_special_seollal` (새로: 벽에 거는 빨강·금색 복주머니 세 개와 매듭) |
+| `special_festival` | 가을 축제 깃발 | 벽 | `season:autumn` | `prop_special_festival` (새로: 골목 축제 삼각 깃발 줄(주황·노랑·초록)) |
+
+### 트로피
+
+| id | 이름 | 칸 | 보일 때 | 그림 |
+| --- | --- | --- | --- | --- |
+| `trophy_festival` | 축제 금 트로피 | 진열장(계산대 옆) | `flag:ev_festival_trophy_gold` | `prop_trophy_festival` (있음) |
+| `trophy_festival_silver` | 축제 은 트로피 | 진열장(계산대 옆) | `flag:ev_festival_trophy_silver` | `prop_trophy_festival_silver` (있음) |
+
+### 가게 꾸미기
+
+| id | 이름 | 칸 | 보일 때 | 그림 |
+| --- | --- | --- | --- | --- |
+| `custom_lamp` | 처마 등불 | 벽 | `count:count_lamp>=1` | `prop_custom_lamp` (있음) |
+| `custom_extension` | 가게 증축 | 벽 | `flag:ev_shop_extension` | `prop_custom_extension` (있음) |
+| `custom_windchime` | 처마 풍경 | 벽 | `count:count_windchime>=1` | `prop_custom_windchime` (새로: 작은 놋쇠 풍경, 물고기 모양 추에 붉은 끈) |
+| `custom_clock` | 골동품 괘종시계 | 진열장(계산대 옆) | `count:count_clock>=1` | `prop_custom_clock` (새로: 나무 괘종시계, 진자가 보이는 유리문) |
+
+### 새 가게 꾸미기 아이템
+
+- 처마 풍경 (`item_windchime`): 값 40, 파는 때 `언제나`, 사면 `count:count_windchime+1; gauge:mood+1`
+- 골동품 괘종시계 (`item_clock`): 값 150, 파는 때 `age:teen | age:young`, 사면 `count:count_clock+1; rep+1`
+
+<!-- decor:end -->
