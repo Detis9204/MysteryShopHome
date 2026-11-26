@@ -190,6 +190,19 @@ namespace MysteryShop.Definitions
         public string Cg { get; set; }
         public List<string> Epilogue { get; set; }
         public string Dream { get; set; }   // 청년기 진입 때 딸이 말하는 꿈 한 줄(대사 변수 {dream}, 규칙 10). 비면 후보 아님
+        // 엔딩 등급(규칙 9-2, 2026-11-26). 없으면 언제나 1단계
+        [JsonProperty(Required = Required.Default)]
+        public EndingGradeDef Grade { get; set; }
+        // 단계별 엔딩 한 줄 [[1단계], [2단계], [3단계]]. 없으면 Epilogue
+        [JsonProperty(Required = Required.Default)]
+        public List<List<string>> EpilogueByGrade { get; set; }
+    }
+
+    // 엔딩 등급 점수와 기준(규칙 9-2)
+    public class EndingGradeDef
+    {
+        public string By { get; set; }            // stat:<성장 능력치 id> 또는 gauge:<관리 게이지 id>
+        public List<int> Steps { get; set; }      // [조정값] [2단계 기준, 3단계 기준]
     }
 
     // 가게 장식(규칙 12): 계절 상품·손님 선물·진열장·특별한 날·트로피·가게 꾸미기

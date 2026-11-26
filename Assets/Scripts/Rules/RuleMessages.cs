@@ -215,6 +215,7 @@ namespace MysteryShop.Rules
     {
         public string EndingId;
         public bool NewInGallery;
+        public int Grade;   // 엔딩 등급 1~3(규칙 9-2)
     }
 
     public class GameSaved

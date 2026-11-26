@@ -334,6 +334,15 @@ def main(folder):
     if len(defaults) != 1: rep.err("endings", f"조건 없는 기본 엔딩이 {len(defaults)}개(정확히 1개여야 함)")
     for e in endings:
         check_cond(e["requires"], f"endings/{e['id']}"); check_cond(e["childWish"], f"endings/{e['id']}")
+        w = f"endings/{e['id']}"
+        g = e.get("grade")   # 엔딩 등급(규칙 9-2)
+        if g is not None:
+            kind, _, sid = (g.get("by") or "").partition(":")
+            if not ((kind == "stat" and sid in ids["stat"]) or (kind == "gauge" and sid in ids["gauge"])):
+                rep.err(w, f"grade.by '{g.get('by')}'가 성장 능력치도 관리 게이지도 아님")
+            steps = g.get("steps") or []
+            if len(steps) != 2 or steps[0] >= steps[1]: rep.err(w, "grade.steps는 오름차순 2개여야 함")
+        if e.get("epilogueByGrade") is not None and len(e["epilogueByGrade"]) != 3: rep.err(w, "epilogueByGrade는 3단계여야 함")
 
     for f, where in flags_read.items():
         if f not in flags_set: rep.warn(where, f"플래그 '{f}'를 설정하는 곳이 없음(영원히 열리지 않을 수 있음)")

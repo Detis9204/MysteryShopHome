@@ -19,7 +19,7 @@
 | 계층 | 구성 요소 |
 | --- | --- |
 | 정의 | StatDef, ActivityDef, GuestDef, RequestDef, EventDef, ItemDef, TraitDef, LocationDef, EndingDef, DecorDef, OutfitDef, BubbleDef, SeasonDef, 플래그 규약 |
-| 상태 | GameState: Calendar(턴·계절·나이·연령 단계), Child(능력치·피로·기분·유대·성향·특성·숙련도·의상), Wallet, Inventory, Shop(평판), GuestRelations, Flags, Counters, MemoryLog, World(해금 장소·예약 이벤트 큐), **TurnReport**(이번 턴 능력치·돈 변화, 만난 손님, 열린 엔딩, 한 활동. 최근 4턴 보관), **Album**(생일 사진 9장: 옷·계절·장식 id 묶음), **Diary**(계절별 일기 문장), **ShopDecor**(진열된 장식, 키 재기 표시), **Wardrobe**(가진 옷·입은 옷·작아진 옷), 한마디 최근 사용 기록, Profile(부모 생일 계절 포함) / MetaProgress: 엔딩 갤러리, 손님 도감, 다회차 해금, **기록된 특성**(엔딩 때 딸의 특성), **추억 포인트·끝낸 회차 수**(시작 혜택), **지난 회차 기록**(회차마다 앨범·일기·요약 한 권), 설정(‘숫자 자세히’, 본 이벤트 자동 넘김) |
+| 상태 | GameState: Calendar(턴·계절·나이·연령 단계), Child(능력치·피로·기분·유대·성향·특성·숙련도·의상), Wallet, Inventory, Shop(평판), GuestRelations, Flags, Counters, MemoryLog, World(해금 장소·예약 이벤트 큐), **TurnReport**(이번 턴 능력치·돈 변화, 만난 손님, 열린 엔딩, 한 활동. 최근 4턴 보관), **Album**(생일 사진 9장: 옷·계절·장식 id 묶음), **Diary**(계절별 일기 문장), **ShopDecor**(진열된 장식, 키 재기 표시), **Wardrobe**(가진 옷·입은 옷·작아진 옷), 한마디 최근 사용 기록, Profile(부모 생일 계절 포함) / MetaProgress: 엔딩 갤러리, **엔딩별 가장 높은 등급**, 손님 도감, 다회차 해금, **기록된 특성**(엔딩 때 딸의 특성), **추억 포인트·끝낸 회차 수**(시작 혜택), **지난 회차 기록**(회차마다 앨범·일기·요약 한 권), 설정(‘숫자 자세히’, 본 이벤트 자동 넘김) |
 | 공통 | ICondition 18종 + All/Any/Not/Chance, IEffect 14종 (`03-data-format.md`). 이벤트를 지금 재생할 수 있는지(반복 규칙·조건)는 `EventRules`가 판단해 이벤트 처리와 대화 풀이 같이 쓴다. 지금 입은 옷은 `OutfitRules`가 정해 옷장·가족 앨범·딸 그림 조합이 같이 쓴다. `Describe`는 **말로 된 설명**(‘지성이 올라요’)과 **숫자 설명**(‘지성 +3~5’) 두 가지를 낸다. 화면은 ‘숫자 자세히’ 설정에 따라 고른다 |
 | 규칙 | TurnController, 아래 시스템 14종 |
 | 표현 | 화면(`08-ui.md`), AppearanceResolver(딸 그림 조합), DialoguePlayer, GameEventBus |
@@ -35,7 +35,7 @@
 5. **정산 마무리**: ShopDecorSystem(가게 장식 갱신, 선물 진열) → HighlightPicker(정산 3줄 → Diary) → 딸 생일이면 Album에 사진 1장
 6. **턴 넘김**: 피로 −10, 기분 복귀, 성장통 상태가 있으면 그 효과와 남은 턴(다 되면 저절로 풀림) → 달력 넘김(나이·계절)
 7. **연령 확인**: 연령 단계 전환(바뀌었으면 연령 전환 이벤트를 바로 재생, 작아진 옷 정리) → 장소 해금 → 특성 부여 (규칙 8-1)
-8. **다음 턴** 또는 마지막 턴 종료 시 **엔딩**: 선택 직전 저장 → 열린 엔딩 목록(CG 미리보기, ‘처음’ 표시) → 선택 → 갤러리 등록 → 회고 6단계(규칙 9)
+8. **다음 턴** 또는 마지막 턴 종료 시 **엔딩**: 선택 직전 저장 → 열린 엔딩 목록(CG 미리보기, ‘처음’ 표시, 등급 별) → 선택 → 갤러리 등록 → 회고 6단계(규칙 9)
 
 자동 저장(1·8단계)은 메인 화면 썸네일을 함께 남긴다. 하루 진행(2단계) 중에는 저장할 수 없다.
 
@@ -53,7 +53,7 @@
 | TendencySystem | 턴마다 활동의 성향 이동(축마다 최대 1칸), 새 게임의 시작 성향 | `balance.json` `tendency`, 활동표 `tend` | 성향 | 6·11 |
 | FestivalSystem | 매년 축제 계절의 능력치 판정: 부문 고르기, 점수와 상, 상 효과, 관객 손님, 작년과 비교 출품 준비 플래그(`festival.prepFlag`)가 있으면 점수 + `prepBonus`, 판정 뒤 플래그를 지움(2026-11-24) | `balance.json` `festival` | 축제 결과 | 7 |
 | ProgressionSystem | 연령 단계, 장소 해금, 특성, 해마다 새 역할(10·12·14·16·17세), 옷장(작아진 옷 정리, 옷 고르기·사춘기 거절·딸에게 맡기기) | `balance.json` `stages`·`wardrobe`, LocationDef, TraitDef, OutfitDef | 달력(연령 단계), 월드(해금 장소), 특성, 옷장·입은 옷 | 5·6·8·8-1 |
-| EndingSystem | 자격 판정, 열린 목록, 선택, 등록, 회고 6단계(엔딩 CG → 앨범 몽타주 → 손님 후일담 → 키 재기 마지막 줄 → 딸의 편지 → 부모의 마지막 대사), ‘처음 보는 엔딩’ 표시, 고를 때 딸의 특성 기록·추억 포인트·끝낸 회차 수·그 회차의 앨범·일기·요약을 다회차 기록에 더함 | EndingDef | MetaProgress | 9 |
+| EndingSystem | 자격 판정, 열린 목록, **등급 판정(규칙 9-2: 엔딩표 `grade`로 1~3단계, 고를 때 다회차 기록에 가장 높은 등급)**, 선택, 등록, 회고 6단계(엔딩 CG → 앨범 몽타주 → 손님 후일담 → 키 재기 마지막 줄 → 딸의 편지 → 부모의 마지막 대사), ‘처음 보는 엔딩’ 표시, 고를 때 딸의 특성 기록·추억 포인트·끝낸 회차 수·그 회차의 앨범·일기·요약을 다회차 기록에 더함 | EndingDef | MetaProgress | 9 |
 | **PerkSystem**(새, 2026-11-20) | 시작 혜택: 열린 혜택 목록(다회차 기록으로 판정), 고른 혜택의 비용 합 검사, 새 게임 직후 시작 효과 적용, 켠 혜택 기록. 회차 내 배율은 활동 성장(ActivityResolver)과 가게 수입(EconomySystem)이 공통 보정 목록(특성 + 켠 혜택)에서 읽는다 | PerkDef, `balance.json` `perks` | GameState.Perks, 효과가 바꾸는 상태 | 11 |
 | HintSystem | 조건 Describe()로 힌트. ‘가까워진 엔딩’(열린 엔딩 + 조건 충족 비율 높은 2개)은 청년기부터 | EndingDef, GuestDef | — | 10 |
 | SaveSystem | 자동·수동 저장(10칸), 엔딩 직전 저장. 칸마다 썸네일·메모, 하루 진행 중 저장 불가 | — | 저장 파일 | 11 |

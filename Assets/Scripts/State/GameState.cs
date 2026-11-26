@@ -194,6 +194,8 @@ namespace MysteryShop.State
         public int Runs;
         // 지난 회차 기록(엔딩을 고를 때 한 권씩, 규칙 12 육아 일기). 예전 meta.json에는 없어 빈 목록
         public List<RunRecord> RunRecords = new List<RunRecord>();
+        // 엔딩마다 본 등급 중 가장 높은 것(규칙 9-2). 예전 meta.json에는 없어 빈 목록 → 본 엔딩은 1단계로 본다
+        public Dictionary<string, int> EndingGrades = new Dictionary<string, int>();
     }
 
     // 한 회차의 기록: 기록실 ‘키운 기록’과 엔딩 상세가 읽는다
@@ -209,6 +211,7 @@ namespace MysteryShop.State
         public string TopActivity;      // 가장 많이 한 활동 id(없으면 null)
         public List<AlbumPhoto> Album = new List<AlbumPhoto>();
         public List<DiaryEntry> Diary = new List<DiaryEntry>();
+        public int Grade;               // 그 회차 엔딩 등급(규칙 9-2). 예전 기록은 0 → 1단계로 본다
     }
 
     // 회차와 상관없이 남는 설정

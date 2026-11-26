@@ -420,7 +420,7 @@ namespace MysteryShop.Presentation
             {
                 GUI.enabled = o.Open;
                 string label = o.Open
-                    ? $"{o.Name}{(o.ChildWish ? "   ★ 아이의 바람" : "")}{(o.InGallery ? "   (본 엔딩)" : "")}"
+                    ? $"{o.Name}  (등급 {o.Grade}){(o.ChildWish ? "   ★ 아이의 바람" : "")}{(o.InGallery ? "   (본 엔딩)" : "")}"
                     : $"{o.Name}   — {o.Hint}";
                 if (GUI.Button(new Rect(0, y, w, 60), label)) session.ChooseEnding(o.Id);
                 GUI.enabled = true;

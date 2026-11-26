@@ -16,6 +16,8 @@ namespace MysteryShop.Rules
         public bool ChildWish;   // "아이의 바람" 표시
         public string Hint;      // 못 연 엔딩의 한 줄 힌트
         public bool InGallery;   // 이전 회차에 이미 본 엔딩(아니면 화면에 ‘처음’ 표시)
+        public int Grade;        // 지금 고르면 받을 등급 1~3(열린 엔딩만, 규칙 9-2)
+        public int BestGrade;    // 이전 회차까지 본 가장 높은 등급(못 봤으면 0)
     }
 
     public class GuestAfterword
@@ -30,6 +32,7 @@ namespace MysteryShop.Rules
         public string EndingId;
         public string Name;
         public string Cg;
+        public int Grade = 1;    // 엔딩 등급(규칙 9-2)
         public List<AlbumPhoto> Album = new List<AlbumPhoto>();
         public List<GuestAfterword> Afterwords = new List<GuestAfterword>();
         public List<string> Epilogue = new List<string>();
@@ -64,9 +67,47 @@ namespace MysteryShop.Rules
                     ChildWish = wish,
                     Hint = open ? "" : (string.IsNullOrWhiteSpace(ending.Hint) ? requires.Describe(ctx) : ending.Hint),
                     InGallery = ctx.Meta.EndingGallery.Contains(ending.Id),
+                    Grade = open ? Grade(ctx, ending) : 0,
+                    BestGrade = BestGrade(ctx.Meta, ending.Id),
                 });
             }
             return list;
+        }
+
+        // 엔딩 등급(규칙 9-2): grade.by의 지금 값이 steps[0] 이상이면 2단계, steps[1] 이상이면 3단계. 없으면 1단계
+        public const int MaxGrade = 3;
+
+        public static int Grade(GameContext ctx, EndingDef ending)
+        {
+            var grade = ending.Grade;
+            if (grade == null || grade.Steps == null || string.IsNullOrWhiteSpace(grade.By)) return 1;
+            int score = GradeScore(ctx, grade.By);
+            return 1 + grade.Steps.Count(step => score >= step);   // [조정값] endings.grade.steps
+        }
+
+        static int GradeScore(GameContext ctx, string by)
+        {
+            int colon = by.IndexOf(':');
+            if (colon < 0) return 0;
+            string kind = by.Substring(0, colon), id = by.Substring(colon + 1);
+            if (kind == "gauge") return GaugeAccess.Get(ctx, id);
+            return ctx.State.Child.Stats.TryGetValue(id, out int value) ? value : 0;
+        }
+
+        // 다회차 기록의 가장 높은 등급. 등급이 생기기 전에 본 엔딩은 1단계, 못 본 엔딩은 0
+        public static int BestGrade(MetaProgress meta, string endingId)
+        {
+            if (meta.EndingGrades != null && meta.EndingGrades.TryGetValue(endingId, out int best) && best > 0) return best;
+            return meta.EndingGallery.Contains(endingId) ? 1 : 0;
+        }
+
+        // 단계에 맞는 엔딩 한 줄(없으면 epilogue)
+        public static List<string> EpilogueFor(EndingDef ending, int grade)
+        {
+            var byGrade = ending.EpilogueByGrade;
+            if (byGrade != null && grade >= 1 && grade <= byGrade.Count && byGrade[grade - 1] != null && byGrade[grade - 1].Count > 0)
+                return byGrade[grade - 1];
+            return ending.Epilogue ?? new List<string>();
         }
 
         // 이 회차를 한 권으로: 앨범·일기장 복사 + 요약(능력치 상위, 친해진 손님, 가장 많이 한 활동)
@@ -109,22 +150,28 @@ namespace MysteryShop.Rules
             if (option == null || !option.Open) return null;
             var ending = ctx.Defs.Endings.First(e => e.Id == endingId);
 
+            int grade = Grade(ctx, ending);
             bool isNew = ctx.Meta.EndingGallery.Add(endingId);
+            if (ctx.Meta.EndingGrades == null) ctx.Meta.EndingGrades = new Dictionary<string, int>();
+            ctx.Meta.EndingGrades[endingId] = System.Math.Max(grade, BestGrade(ctx.Meta, endingId));   // 가장 높은 등급만 남김
             foreach (var guest in ctx.State.GuestRelations.Keys) ctx.Meta.GuestDex.Add(guest);
             foreach (var trait in ctx.State.Child.Traits) ctx.Meta.InheritableTraits.Add(trait);   // 특성 기록(규칙 11, 시작 혜택을 엶)
             // 추억 포인트와 끝낸 회차 수(규칙 11 시작 혜택)
             var perks = ctx.Defs.Balance.Perks;
             if (perks != null) ctx.Meta.MemoryPoints += perks.PointsPerEnding + (isNew ? perks.NewEndingBonus : 0);   // [조정값] perks.pointsPerEnding·newEndingBonus
             ctx.Meta.Runs++;
-            ctx.Meta.RunRecords.Add(RecordRun(ctx, endingId));   // 지난 회차 모으기(규칙 12)
-            ctx.Bus.Publish(new EndingChosen { EndingId = endingId, NewInGallery = isNew });
+            var record = RecordRun(ctx, endingId);
+            record.Grade = grade;
+            ctx.Meta.RunRecords.Add(record);   // 지난 회차 모으기(규칙 12)
+            ctx.Bus.Publish(new EndingChosen { EndingId = endingId, NewInGallery = isNew, Grade = grade });
 
             var result = new EndingResult
             {
                 EndingId = ending.Id,
                 Name = ending.Name,
                 Cg = ending.Cg,
-                Epilogue = ending.Epilogue.Select(line => TextVars.Apply(ctx, line)).ToList(),
+                Grade = grade,
+                Epilogue = EpilogueFor(ending, grade).Select(line => TextVars.Apply(ctx, line)).ToList(),
                 Album = ctx.State.Album.ToList(),
             };
 

@@ -183,7 +183,7 @@ namespace MysteryShop.Rules
             ctx.Bus.Subscribe<ParentTalked>(t =>
                 log.AppendLine($"  [대화] {TalkName(t.Kind)}{(t.Hint != "" ? $" → 힌트: {t.Hint}" : "")}"));
             ctx.Bus.Subscribe<EndingChosen>(e =>
-                log.AppendLine($"  갤러리 {(e.NewInGallery ? "새로 등록" : "이미 있음")}: {e.EndingId}"));
+                log.AppendLine($"  갤러리 {(e.NewInGallery ? "새로 등록" : "이미 있음")}: {e.EndingId} (등급 {e.Grade})"));
             ctx.Bus.Subscribe<TalkOffered>(t => log.AppendLine($"  [딸이 할 말] {t.Line}"));
             ctx.Bus.Subscribe<BubbleShown>(b => log.AppendLine($"  [한마디·{b.Screen}] {b.Text} ({b.Face})"));
             ctx.Bus.Subscribe<FestivalJudged>(j => log.AppendLine($"  [축제] {FestivalSystem.Describe(ctx.Defs, j)} (점수 {j.Score})"));

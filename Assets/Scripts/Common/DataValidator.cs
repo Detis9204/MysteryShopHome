@@ -285,6 +285,8 @@ namespace MysteryShop.Common
             }
         }
 
+        const int EndingSystemGrades = 3;   // 엔딩 등급 단계 수(규칙 9-2)
+
         void CheckEndings()
         {
             int defaults = defs.Endings.Count(e => string.IsNullOrWhiteSpace(e.Requires));
@@ -294,6 +296,19 @@ namespace MysteryShop.Common
                 string where = $"endings/{e.Id}";
                 CheckCondition(e.Requires, where);
                 CheckCondition(e.ChildWish, where);
+                // 엔딩 등급(규칙 9-2)
+                if (e.Grade != null)
+                {
+                    string by = e.Grade.By ?? "";
+                    int colon = by.IndexOf(':');
+                    string kind = colon < 0 ? "" : by.Substring(0, colon), id = colon < 0 ? "" : by.Substring(colon + 1);
+                    if (!((kind == "stat" && ids["stat"].Contains(id)) || (kind == "gauge" && ids["gauge"].Contains(id))))
+                        report.Error(where, $"grade.by '{by}'가 성장 능력치도 관리 게이지도 아님");
+                    var steps = e.Grade.Steps;
+                    if (steps == null || steps.Count != 2 || steps[0] >= steps[1]) report.Error(where, "grade.steps는 오름차순 2개여야 함");
+                }
+                if (e.EpilogueByGrade != null && e.EpilogueByGrade.Count != EndingSystemGrades)
+                    report.Error(where, $"epilogueByGrade는 {EndingSystemGrades}단계여야 함");
             }
         }
 

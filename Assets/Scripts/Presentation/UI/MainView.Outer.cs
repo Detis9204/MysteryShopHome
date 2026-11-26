@@ -425,10 +425,11 @@ namespace MysteryShop.Presentation.UI
             {
                 var head = Place(Ui.Box("col"), 60, 140, 1100, 300);
                 if (pick.ChildWish) head.Add(Ui.Box("name-chip").With(Ui.Text("아이의 바람")));
-                var name = Light(Ui.Text(pick.Name, "text-big"));
+                var name = Light(Ui.Text($"{pick.Name}  {GradeStars(pick.Grade)}", "text-big"));
                 name.style.fontSize = 66;
                 head.Add(name);
-                head.Add(Light(Ui.Text((ending.Epilogue.FirstOrDefault() != null ? S.Text(ending.Epilogue[0]) : "") +
+                var epilogue = EndingSystem.EpilogueFor(ending, pick.Grade);   // 등급에 맞는 엔딩 한 줄(규칙 9-2)
+                head.Add(Light(Ui.Text((epilogue.FirstOrDefault() != null ? S.Text(epilogue[0]) : "") +
                                        (pick.InGallery ? "" : "  처음 보는 엔딩이에요."), "text-sub")));
                 scene.Add(head);
                 var say = Place(Ui.Box("dialog-box", "col"), 60, 630, 1140, 130);
@@ -443,7 +444,7 @@ namespace MysteryShop.Presentation.UI
                 var t = Ui.CardButton(() => { careerPick = o.Id; Refresh(); }, pick != null && o.Id == pick.Id, null, "card-act");
                 t.style.width = 225;
                 t.style.height = 140;
-                t.Add(Ui.Box("card-art").With(Ui.Text(o.InGallery ? "" : "처음")));
+                t.Add(Ui.Box("card-art").With(Ui.Text((o.InGallery ? "" : "처음  ") + GradeStars(o.Grade))));
                 t.Add(Ui.Box("card-name").With(Ui.Text(o.Name)));
                 thumbs.Add(t);
             }
@@ -483,7 +484,7 @@ namespace MysteryShop.Presentation.UI
             {
                 case 0:
                     body.Add(Place(Ui.Box("art-spot").With(Light(Ui.Text($"엔딩 그림{Tail(result.Cg)}", "text-head", "text-center"))), 0, 0, 1600, 640));
-                    var n = Light(Ui.Text(result.Name, "text-big", "text-center"));
+                    var n = Light(Ui.Text($"{result.Name}  {GradeStars(result.Grade)}", "text-big", "text-center"));
                     n.style.position = Position.Absolute;
                     n.style.top = 670;
                     n.style.width = 1600;
@@ -641,7 +642,7 @@ namespace MysteryShop.Presentation.UI
                 card.style.height = 250;
                 card.style.marginBottom = 16;
                 card.Add(Ui.Box("card-art").With(Ui.Text(seen ? "엔딩 그림" : (def.Hidden ? "?" : hint))));
-                card.Add(Ui.Box("card-name").With(Ui.Text(seen ? def.Name : "???")));
+                card.Add(Ui.Box("card-name").With(Ui.Text(seen ? $"{def.Name}\n{GradeStars(EndingSystem.BestGrade(S.Meta, def.Id))}" : "???")));
                 grid.Add(card);
             }
             scene.Add(grid);
@@ -657,7 +658,8 @@ namespace MysteryShop.Presentation.UI
                 art.style.position = Position.Relative;
                 art.style.height = 300;
                 side.Add(art);
-                side.Add(Spaced(Ui.Text(picked.def.Name, "text-big")));
+                int best = EndingSystem.BestGrade(S.Meta, picked.def.Id);
+                side.Add(Spaced(Ui.Text($"{picked.def.Name}  {GradeStars(best)}", "text-big")));
                 // 이 엔딩을 고른 가장 최근 회차(규칙 12, 2026-11-24)
                 int last = S.Meta.RunRecords.FindLastIndex(r => r.EndingId == picked.def.Id);
                 if (last >= 0)
@@ -665,7 +667,7 @@ namespace MysteryShop.Presentation.UI
                     side.Add(Ui.Text(RunTitle(S.Meta.RunRecords[last]), "text-sub"));
                     side.Add(Spaced(Ui.PlainButton("이 회차의 9년 돌아보기", () => { archiveTab = "diary"; archiveRun = last; Refresh(); })));
                 }
-                foreach (var line in picked.def.Epilogue) side.Add(Spaced(Ui.Text(S.Text(line), "text-sub", "font-read")));
+                foreach (var line in EndingSystem.EpilogueFor(picked.def, best)) side.Add(Spaced(Ui.Text(S.Text(line), "text-sub", "font-read")));
             }
             scene.Add(side);
             return scene;
@@ -676,7 +678,14 @@ namespace MysteryShop.Presentation.UI
         {
             string parent = r.Parent == "dad" ? "아빠" : "엄마";
             string name = string.IsNullOrWhiteSpace(r.ParentName) ? "" : $"({r.ParentName})";
-            return $"{r.Run}회차 · {r.ChildName} · {parent}{name}와 함께";
+            return $"{r.Run}회차 · {r.ChildName} · {parent}{name}와 함께  {GradeStars(System.Math.Max(1, r.Grade))}";
+        }
+
+        // 엔딩 등급 별(규칙 9-2): ★★☆
+        static string GradeStars(int grade)
+        {
+            grade = System.Math.Max(0, System.Math.Min(EndingSystem.MaxGrade, grade));
+            return new string('★', grade) + new string('☆', EndingSystem.MaxGrade - grade);
         }
 
         string EndingName(string id) => S.Defs.Endings.FirstOrDefault(e => e.Id == id)?.Name ?? id;
