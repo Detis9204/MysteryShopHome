@@ -364,10 +364,11 @@ def doc():
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "doc"
     if mode == "doc":
-        path = os.path.join(ROOT, "docs", "11-event-script.md")
-        head = ("# 이벤트 대본\n\n이벤트·의뢰의 대사 초안을 묶음별로 모은다(2026-11-26 시작). 확인을 받으면 `data/full`에 넣고 각 절 제목의 ‘확인 필요’를 지운다. "
-                "손님 부분은 `docs/drafts/guest_script.py`가 만든다(손으로 고치면 다시 만들 때 덮어써지므로 대사는 그 파일에서 고친다).\n\n")
-        open(path, "w", encoding="utf-8").write(head + doc())
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from script_doc import write_section, PATH
+        if os.path.exists(PATH) and "<!-- guest:begin -->" not in open(PATH, encoding="utf-8").read():
+            os.remove(PATH)   # 절 표시가 없던 첫 판은 새로 만든다
+        write_section("guest", doc())
         print("doc ok")
     elif mode == "data":
         p = os.path.join(ROOT, "data", "full", "events.json")
