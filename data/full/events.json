@@ -1792,19 +1792,19 @@
     "speakerFace": null,
     "crisis": false,
     "lines": [
-      "아이가 계산대에 엎드려 잠들어 있다. 요즘 너무 바빴던 걸까."
+      "{child}가 계산대에 엎드려 잠들어 있다. 요즘 너무 바빴던 걸까."
     ],
     "choices": [
       {
-        "text": "오늘은 가게 문을 일찍 닫고 함께 쉰다",
+        "text": "업어서 방에 눕힌다",
         "condition": "",
-        "effects": "gauge:fatigue-20; gauge:bond+3",
+        "effects": "gauge:fatigue-15; gauge:bond+2",
         "tag": null
       },
       {
-        "text": "좋아하는 간식을 사 온다",
-        "condition": "money>=10",
-        "effects": "money-10; gauge:mood+1; gauge:fatigue-10",
+        "text": "깨워서 일정 이야기를 한다",
+        "condition": "",
+        "effects": "gauge:fatigue-5; stat:intellect+1",
         "tag": null
       }
     ],
@@ -1825,7 +1825,7 @@
     "speakerFace": null,
     "crisis": false,
     "lines": [
-      "공원 벤치 밑에서 꼬리가 두 갈래인 고양이가 아이를 빤히 쳐다본다."
+      "공원 벤치 밑에서 꼬리가 두 갈래인 고양이가 {child}를 빤히 쳐다본다."
     ],
     "choices": [
       {
@@ -2111,9 +2111,9 @@
     "id": "ev_sulky",
     "kind": "growth",
     "timing": "after",
-    "condition": "count:study>=2 & !flag:ev_sulky_seen",
+    "condition": "count:study>=2 & age:child & !flag:ev_sulky_seen",
     "forced": false,
-    "priority": 5,
+    "priority": 4,
     "repeat": "once",
     "carryOver": 0,
     "speaker": null,
@@ -2124,15 +2124,15 @@
     ],
     "choices": [
       {
-        "text": "조금 내버려 둔다",
+        "text": "문 앞에 간식을 두고 기다린다",
         "condition": "",
-        "effects": "pain:sulky",
+        "effects": "gauge:bond+2",
         "tag": null
       },
       {
-        "text": "문 앞에서 이야기를 건다",
+        "text": "그래도 해야 할 건 해야 한다고 말한다",
         "condition": "",
-        "effects": "gauge:bond+1",
+        "effects": "stat:intellect+2; pain:sulky",
         "tag": null
       }
     ],
@@ -2173,25 +2173,24 @@
     "speakerFace": null,
     "crisis": false,
     "lines": [
-      "해 질 녘 공원, 풀숲 위로 작은 불빛들이 둥실 떠다닌다.",
-      "반딧불이가 아니다. {child}에게만 보이는 아주 작은 정령들이다."
+      "해 질 녘 공원, 풀숲 위로 작은 불빛들이 둥실 떠다닌다. 그중 하나가 {child}의 손끝에 내려앉았다."
     ],
     "choices": [
       {
-        "text": "가만히 손을 내밀어 본다",
+        "text": "불빛을 따라 산책로를 걷는다",
         "condition": "",
-        "effects": "stat:appraisal+2; gauge:mood+1",
+        "effects": "stat:inspiration+2; gauge:mood+1",
         "tag": null
       },
       {
-        "text": "{parent}에게 이야기해 주려고 기억해 둔다",
+        "text": "가만히 앉아 불빛을 센다",
         "condition": "",
-        "effects": "gauge:bond+1",
+        "effects": "stat:sensitivity+2",
         "tag": null
       }
     ],
-    "effects": "memory:ev_park_firefly",
-    "memory": true,
+    "effects": "",
+    "memory": false,
     "cg": null
   },
   {
@@ -3045,6 +3044,1030 @@
       }
     ],
     "effects": "flag:ev_parent_sick_seen; memory:ev_parent_sick",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_park_kite",
+    "kind": "daily",
+    "timing": "during",
+    "condition": "chance:40",
+    "forced": false,
+    "priority": 5,
+    "repeat": "cooldown 4",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "바람 센 날, 공원 언덕에 연이 가득하다. 꼬마 하나가 엉킨 연줄을 붙들고 울상이다."
+    ],
+    "choices": [
+      {
+        "text": "연줄을 같이 풀어 준다",
+        "condition": "",
+        "effects": "stat:dexterity+2; stat:social+2",
+        "tag": null
+      },
+      {
+        "text": "내 연을 빌려주고 같이 날린다",
+        "condition": "",
+        "effects": "stat:stamina+2; gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "",
+    "memory": false,
+    "cg": null
+  },
+  {
+    "id": "ev_park_janggi",
+    "kind": "daily",
+    "timing": "during",
+    "condition": "chance:40",
+    "forced": false,
+    "priority": 5,
+    "repeat": "cooldown 4",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "정자 아래서 어르신들이 장기를 둔다. 한 분이 {child}를 보고 손짓했다. \"훈수 한번 둬 볼 테냐?\""
+    ],
+    "choices": [
+      {
+        "text": "곰곰이 생각해 한 수 짚어 드린다",
+        "condition": "stat:intellect>=60",
+        "effects": "stat:intellect+3",
+        "tag": "intellect"
+      },
+      {
+        "text": "어르신들 옛날이야기를 듣는다",
+        "condition": "",
+        "effects": "stat:social+2; gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "",
+    "memory": false,
+    "cg": null
+  },
+  {
+    "id": "ev_park_shadow",
+    "kind": "daily",
+    "timing": "during",
+    "condition": "chance:40",
+    "forced": false,
+    "priority": 5,
+    "repeat": "cooldown 4",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "가로등이 켜지자 {child}의 그림자 옆에 그림자가 하나 더 생겼다. 주인이 보이지 않는 그림자다."
+    ],
+    "choices": [
+      {
+        "text": "그림자에게 손을 흔들어 본다",
+        "condition": "",
+        "effects": "stat:inspiration+3",
+        "tag": null
+      },
+      {
+        "text": "얼른 집으로 돌아간다",
+        "condition": "",
+        "effects": "gauge:bond+1",
+        "tag": null
+      }
+    ],
+    "effects": "",
+    "memory": false,
+    "cg": null
+  },
+  {
+    "id": "ev_market_haggle",
+    "kind": "daily",
+    "timing": "during",
+    "condition": "chance:40",
+    "forced": false,
+    "priority": 5,
+    "repeat": "cooldown 4",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "시장 과일 가게 앞에서 손님과 주인이 신나게 흥정 중이다. 듣다 보니 둘 다 웃고 있다."
+    ],
+    "choices": [
+      {
+        "text": "값이 어떻게 정해지는지 눈여겨본다",
+        "condition": "",
+        "effects": "stat:appraisal+3",
+        "tag": null
+      },
+      {
+        "text": "둘 사이에 끼어 맞장구를 친다",
+        "condition": "",
+        "effects": "stat:social+2; gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "",
+    "memory": false,
+    "cg": null
+  },
+  {
+    "id": "ev_market_lost_child",
+    "kind": "daily",
+    "timing": "during",
+    "condition": "chance:40",
+    "forced": false,
+    "priority": 5,
+    "repeat": "cooldown 4",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "시장 한복판에서 작은 너구리 수인 꼬마가 엄마를 찾으며 울고 있다."
+    ],
+    "choices": [
+      {
+        "text": "손을 잡고 안내 방송실까지 데려다준다",
+        "condition": "",
+        "effects": "stat:social+3; rep+1",
+        "tag": null
+      },
+      {
+        "text": "꼬마 옆에 앉아 함께 기다린다",
+        "condition": "",
+        "effects": "stat:sensitivity+2; gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "",
+    "memory": false,
+    "cg": null
+  },
+  {
+    "id": "ev_market_tasting",
+    "kind": "daily",
+    "timing": "during",
+    "condition": "chance:40",
+    "forced": false,
+    "priority": 5,
+    "repeat": "cooldown 4",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "떡집 아주머니가 갓 나온 떡을 잘라 {child}에게 내밀었다. \"가게 집 딸이지? 맛 좀 봐 줘.\""
+    ],
+    "choices": [
+      {
+        "text": "맛을 꼼꼼히 말해 드린다",
+        "condition": "",
+        "effects": "stat:sensitivity+2; stat:social+2",
+        "tag": null
+      },
+      {
+        "text": "가게 손님들께 드릴 떡을 산다",
+        "condition": "money>=10",
+        "effects": "money-10; rep+1",
+        "tag": null
+      }
+    ],
+    "effects": "",
+    "memory": false,
+    "cg": null
+  },
+  {
+    "id": "ev_market_dokkaebi_stall",
+    "kind": "daily",
+    "timing": "during",
+    "condition": "chance:40",
+    "forced": false,
+    "priority": 5,
+    "repeat": "cooldown 4",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "파장 무렵, 시장 끝에 못 보던 좌판이 섰다. 파는 사람도, 사는 사람도 {child}에게만 보인다."
+    ],
+    "choices": [
+      {
+        "text": "좌판 물건을 하나하나 감정해 본다",
+        "condition": "stat:appraisal>=60",
+        "effects": "stat:appraisal+3; stat:inspiration+2",
+        "tag": "appraisal"
+      },
+      {
+        "text": "구경만 하고 지나간다",
+        "condition": "",
+        "effects": "stat:inspiration+2",
+        "tag": null
+      }
+    ],
+    "effects": "",
+    "memory": false,
+    "cg": null
+  },
+  {
+    "id": "ev_market_closing",
+    "kind": "daily",
+    "timing": "during",
+    "condition": "chance:40",
+    "forced": false,
+    "priority": 5,
+    "repeat": "cooldown 4",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "\"떨이요, 떨이!\" 문 닫을 시간, 채소 가게 아저씨가 남은 배추를 쌓아 두었다."
+    ],
+    "choices": [
+      {
+        "text": "짐 나르는 걸 돕고 배추 한 통을 얻는다",
+        "condition": "",
+        "effects": "stat:stamina+2; gauge:mood+1",
+        "tag": null
+      },
+      {
+        "text": "아저씨께 오늘 장사 이야기를 듣는다",
+        "condition": "",
+        "effects": "stat:social+2",
+        "tag": null
+      }
+    ],
+    "effects": "",
+    "memory": false,
+    "cg": null
+  },
+  {
+    "id": "ev_library_old_book",
+    "kind": "daily",
+    "timing": "during",
+    "condition": "chance:40",
+    "forced": false,
+    "priority": 5,
+    "repeat": "cooldown 4",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "오래된 동화책을 펼치자 누렇게 바랜 쪽지가 떨어졌다. \"이 책을 읽는 너에게. 오늘도 좋은 하루.\""
+    ],
+    "choices": [
+      {
+        "text": "쪽지에 답장을 써서 다시 끼워 둔다",
+        "condition": "",
+        "effects": "stat:sensitivity+3",
+        "tag": null
+      },
+      {
+        "text": "쪽지를 쓴 사람을 상상해 본다",
+        "condition": "",
+        "effects": "stat:inspiration+2",
+        "tag": null
+      }
+    ],
+    "effects": "",
+    "memory": false,
+    "cg": null
+  },
+  {
+    "id": "ev_library_librarian",
+    "kind": "daily",
+    "timing": "during",
+    "condition": "chance:40",
+    "forced": false,
+    "priority": 5,
+    "repeat": "cooldown 4",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "사서 선생님이 {child}가 빌려 가는 책들을 보더니 한 권을 더 얹어 주었다. \"이것도 좋아할 거야.\""
+    ],
+    "choices": [
+      {
+        "text": "추천받은 책을 끝까지 읽는다",
+        "condition": "",
+        "effects": "stat:intellect+3",
+        "tag": null
+      },
+      {
+        "text": "다음엔 내가 추천해 드리겠다고 한다",
+        "condition": "",
+        "effects": "stat:social+2; gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "",
+    "memory": false,
+    "cg": null
+  },
+  {
+    "id": "ev_library_nap",
+    "kind": "daily",
+    "timing": "during",
+    "condition": "chance:40",
+    "forced": false,
+    "priority": 5,
+    "repeat": "cooldown 4",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "햇살 드는 창가 자리에서 책을 읽다가 깜빡 졸았다. 눈을 뜨니 누군가 겉옷을 덮어 주고 갔다."
+    ],
+    "choices": [
+      {
+        "text": "고마운 사람을 찾아본다",
+        "condition": "",
+        "effects": "stat:social+2",
+        "tag": null
+      },
+      {
+        "text": "개운하게 기지개를 켠다",
+        "condition": "",
+        "effects": "gauge:fatigue-5; gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "",
+    "memory": false,
+    "cg": null
+  },
+  {
+    "id": "ev_library_page_turner",
+    "kind": "daily",
+    "timing": "during",
+    "condition": "chance:40",
+    "forced": false,
+    "priority": 5,
+    "repeat": "cooldown 4",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "폐관 직전 열람실, 아무도 없는 자리에서 책장이 한 장씩 넘어간다. 보이지 않는 손님이 책을 읽고 있다."
+    ],
+    "choices": [
+      {
+        "text": "옆자리에 앉아 같이 읽는다",
+        "condition": "",
+        "effects": "stat:intellect+2; stat:inspiration+2",
+        "tag": null
+      },
+      {
+        "text": "방해하지 않게 조용히 나온다",
+        "condition": "",
+        "effects": "stat:sensitivity+2",
+        "tag": null
+      }
+    ],
+    "effects": "",
+    "memory": false,
+    "cg": null
+  },
+  {
+    "id": "ev_library_closing_music",
+    "kind": "daily",
+    "timing": "during",
+    "condition": "chance:40",
+    "forced": false,
+    "priority": 5,
+    "repeat": "cooldown 4",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "폐관을 알리는 오르골 음악이 흘러나온다. {child}는 그 선율이 가게 오르골과 닮았다고 생각했다."
+    ],
+    "choices": [
+      {
+        "text": "선율을 흥얼거리며 집으로 간다",
+        "condition": "",
+        "effects": "stat:sensitivity+2; gauge:mood+1",
+        "tag": null
+      },
+      {
+        "text": "빌린 책을 품에 안고 서둘러 나온다",
+        "condition": "",
+        "effects": "stat:intellect+2",
+        "tag": null
+      }
+    ],
+    "effects": "",
+    "memory": false,
+    "cg": null
+  },
+  {
+    "id": "ev_forest_squirrel",
+    "kind": "daily",
+    "timing": "during",
+    "condition": "chance:40",
+    "forced": false,
+    "priority": 5,
+    "repeat": "cooldown 4",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "숲길에서 다람쥐가 도토리를 떨어뜨리고 갔다. 돌아보니 나무 위에서 {child}를 내려다본다."
+    ],
+    "choices": [
+      {
+        "text": "도토리를 나무 밑동에 돌려놓는다",
+        "condition": "",
+        "effects": "stat:sensitivity+2; stat:inspiration+1",
+        "tag": null
+      },
+      {
+        "text": "다람쥐를 따라 숲 깊이 걸어간다",
+        "condition": "",
+        "effects": "stat:stamina+3",
+        "tag": null
+      }
+    ],
+    "effects": "",
+    "memory": false,
+    "cg": null
+  },
+  {
+    "id": "ev_forest_stream",
+    "kind": "daily",
+    "timing": "during",
+    "condition": "chance:40",
+    "forced": false,
+    "priority": 5,
+    "repeat": "cooldown 4",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "숲 안쪽 개울물이 맑다. 신발을 벗고 발을 담그자 차가운 물이 발가락 사이를 간질인다."
+    ],
+    "choices": [
+      {
+        "text": "징검다리를 놓아 본다",
+        "condition": "",
+        "effects": "stat:stamina+2; stat:dexterity+2",
+        "tag": null
+      },
+      {
+        "text": "물소리를 들으며 한참 앉아 있는다",
+        "condition": "",
+        "effects": "gauge:fatigue-5; stat:sensitivity+2",
+        "tag": null
+      }
+    ],
+    "effects": "",
+    "memory": false,
+    "cg": null
+  },
+  {
+    "id": "ev_forest_mushroom",
+    "kind": "daily",
+    "timing": "during",
+    "condition": "chance:40",
+    "forced": false,
+    "priority": 5,
+    "repeat": "cooldown 4",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "나무 그늘에 버섯이 동그랗게 고리를 그리고 나 있다. 그 안에 들어가면 안 될 것 같은 기분이 든다."
+    ],
+    "choices": [
+      {
+        "text": "고리 밖에서 그림으로 남긴다",
+        "condition": "",
+        "effects": "stat:sensitivity+2; stat:inspiration+2",
+        "tag": null
+      },
+      {
+        "text": "고리를 피해 돌아간다",
+        "condition": "",
+        "effects": "stat:intellect+2",
+        "tag": null
+      }
+    ],
+    "effects": "",
+    "memory": false,
+    "cg": null
+  },
+  {
+    "id": "ev_forest_will_o",
+    "kind": "daily",
+    "timing": "during",
+    "condition": "chance:40",
+    "forced": false,
+    "priority": 5,
+    "repeat": "cooldown 4",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "어두워진 숲길에 푸른 불빛이 점점이 이어져 있다. 길을 잃지 말라는 듯 {child} 앞을 비춘다."
+    ],
+    "choices": [
+      {
+        "text": "불빛을 따라 숲 끝까지 가 본다",
+        "condition": "",
+        "effects": "stat:inspiration+3; stat:stamina+1",
+        "tag": null
+      },
+      {
+        "text": "불빛에게 고맙다고 인사한다",
+        "condition": "",
+        "effects": "stat:inspiration+2; gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "",
+    "memory": false,
+    "cg": null
+  },
+  {
+    "id": "ev_forest_owl",
+    "kind": "daily",
+    "timing": "during",
+    "condition": "chance:40",
+    "forced": false,
+    "priority": 5,
+    "repeat": "cooldown 4",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "숲 저편에서 부엉이가 운다. 우는 소리가 꼭 말을 거는 것 같다. \"늦었다, 늦었다.\""
+    ],
+    "choices": [
+      {
+        "text": "서둘러 숲을 내려온다",
+        "condition": "",
+        "effects": "stat:stamina+2; gauge:bond+1",
+        "tag": null
+      },
+      {
+        "text": "부엉이 쪽으로 대답해 본다",
+        "condition": "",
+        "effects": "stat:inspiration+2; stat:social+1",
+        "tag": null
+      }
+    ],
+    "effects": "",
+    "memory": false,
+    "cg": null
+  },
+  {
+    "id": "ev_broken_vase",
+    "kind": "growth",
+    "timing": "after",
+    "condition": "age:child & count:shop>=3 & !flag:ev_broken_vase_seen",
+    "forced": false,
+    "priority": 4,
+    "repeat": "once",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "진열장 꽃병 하나가 사라졌다. 창고 구석에서 조각을 모아 둔 상자가 나왔다.",
+      "{child}가 눈치를 보며 서 있다."
+    ],
+    "choices": [
+      {
+        "text": "먼저 말해 줄 때까지 기다린다",
+        "condition": "",
+        "effects": "gauge:bond+3; tend:dreamer-1",
+        "tag": null
+      },
+      {
+        "text": "왜 숨겼냐고 묻는다",
+        "condition": "",
+        "effects": "stat:appraisal+2; pain:sulky",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_broken_vase_seen; memory:ev_broken_vase",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_lost_race",
+    "kind": "growth",
+    "timing": "after",
+    "condition": "age:child & stat:stamina>=40 & !flag:ev_lost_race_seen",
+    "forced": false,
+    "priority": 4,
+    "repeat": "once",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "운동장 달리기에서 꼴찌를 했다며 {child}가 운동화를 벗어 던졌다. \"다신 안 뛰어.\""
+    ],
+    "choices": [
+      {
+        "text": "내일 아침 같이 뛰자고 한다",
+        "condition": "",
+        "effects": "stat:stamina+3; gauge:bond+2",
+        "tag": null
+      },
+      {
+        "text": "꼴찌도 괜찮다고만 말한다",
+        "condition": "",
+        "effects": "gauge:mood+1; pain:gloomy",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_lost_race_seen; memory:ev_lost_race",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_unbelieved",
+    "kind": "growth",
+    "timing": "after",
+    "condition": "age:child & stat:inspiration>=30 & !flag:ev_unbelieved_seen",
+    "forced": false,
+    "priority": 4,
+    "repeat": "once",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "학교에서 가게의 보이지 않는 손님 이야기를 했다가 거짓말쟁이라고 놀림을 받았다고 한다."
+    ],
+    "choices": [
+      {
+        "text": "{parent}는 믿는다고 말해 준다",
+        "condition": "",
+        "effects": "gauge:bond+3; stat:inspiration+2",
+        "tag": null
+      },
+      {
+        "text": "밖에서는 말하지 않는 게 좋겠다고 한다",
+        "condition": "",
+        "effects": "stat:social+2; pain:gloomy",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_unbelieved_seen; memory:ev_unbelieved",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_jealous_friend",
+    "kind": "growth",
+    "timing": "after",
+    "condition": "age:child & guest:friend>=1 & !flag:ev_jealous_friend_seen",
+    "forced": false,
+    "priority": 4,
+    "repeat": "once",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "윤서가 다른 친구들과 노는 걸 봤다며 {child}가 입을 삐죽 내밀었다."
+    ],
+    "choices": [
+      {
+        "text": "서운한 마음을 윤서에게 직접 말해 보라고 한다",
+        "condition": "",
+        "effects": "stat:social+3; guest:friend+1",
+        "tag": null
+      },
+      {
+        "text": "다른 친구도 사귀어 보라고 한다",
+        "condition": "",
+        "effects": "stat:social+1; pain:sulky",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_jealous_friend_seen; memory:ev_jealous_friend",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_closed_door",
+    "kind": "growth",
+    "timing": "after",
+    "condition": "age:teen & !flag:ev_closed_door_seen",
+    "forced": false,
+    "priority": 4,
+    "repeat": "once",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "요즘 {child}의 방문이 자주 닫혀 있다. 노크하면 \"왜.\" 한마디가 돌아온다."
+    ],
+    "choices": [
+      {
+        "text": "노크만 하고 기다린다",
+        "condition": "",
+        "effects": "gauge:bond+2; tend:extrovert-1",
+        "tag": null
+      },
+      {
+        "text": "문을 열고 들어가 이야기하자고 한다",
+        "condition": "",
+        "effects": "gauge:bond-1; pain:sulky",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_closed_door_seen; memory:ev_closed_door",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_old_shop",
+    "kind": "growth",
+    "timing": "after",
+    "condition": "age:teen & stat:social>=80 & !flag:ev_old_shop_seen",
+    "forced": false,
+    "priority": 4,
+    "repeat": "once",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "\"친구들은 큰 카페 가는데, 우리 가게는 왜 이렇게 낡았어?\" {child}가 툭 내뱉었다."
+    ],
+    "choices": [
+      {
+        "text": "가게에 쌓인 이야기를 들려준다",
+        "condition": "",
+        "effects": "stat:appraisal+3; gauge:bond+2",
+        "tag": null
+      },
+      {
+        "text": "그럼 네가 바꿔 보라고 한다",
+        "condition": "",
+        "effects": "stat:dexterity+2; pain:restless",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_old_shop_seen; memory:ev_old_shop",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_late_home",
+    "kind": "growth",
+    "timing": "after",
+    "condition": "age:teen & stat:social>=120 & !flag:ev_late_home_seen",
+    "forced": false,
+    "priority": 4,
+    "repeat": "once",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "밤 열 시가 넘어서야 {child}가 들어왔다. 휴대폰은 꺼져 있었다."
+    ],
+    "choices": [
+      {
+        "text": "걱정했다는 말부터 한다",
+        "condition": "",
+        "effects": "gauge:bond+3; tend:extrovert-1",
+        "tag": null
+      },
+      {
+        "text": "규칙을 정하자고 단단히 말한다",
+        "condition": "",
+        "effects": "gauge:bond+1; pain:sulky",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_late_home_seen; memory:ev_late_home",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_fading_sight",
+    "kind": "growth",
+    "timing": "after",
+    "condition": "age:teen & stat:inspiration>=80 & !flag:ev_fading_sight_seen",
+    "forced": false,
+    "priority": 4,
+    "repeat": "once",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "\"{parent}, 어른이 되면 손님들이 안 보이게 될까?\" {child}가 저녁 가게 구석을 오래 바라봤다."
+    ],
+    "choices": [
+      {
+        "text": "보이든 안 보이든 손님들은 너를 기억할 거라고 한다",
+        "condition": "",
+        "effects": "stat:inspiration+3; gauge:bond+2",
+        "tag": null
+      },
+      {
+        "text": "그건 아무도 모른다고 솔직히 말한다",
+        "condition": "",
+        "effects": "stat:intellect+2; pain:gloomy",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_fading_sight_seen; memory:ev_fading_sight",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_bad_test",
+    "kind": "growth",
+    "timing": "after",
+    "condition": "age:teen & count:study>=6 & !flag:ev_bad_test_seen",
+    "forced": false,
+    "priority": 4,
+    "repeat": "once",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "시험지를 가방 깊숙이 넣은 채 {child}가 저녁도 거르고 방에 들어갔다."
+    ],
+    "choices": [
+      {
+        "text": "시험지 말고 오늘 하루를 물어본다",
+        "condition": "",
+        "effects": "gauge:bond+3; gauge:mood+1",
+        "tag": null
+      },
+      {
+        "text": "틀린 문제를 같이 다시 풀자고 한다",
+        "condition": "",
+        "effects": "stat:intellect+3; pain:gloomy",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_bad_test_seen; memory:ev_bad_test",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_job_argument",
+    "kind": "growth",
+    "timing": "after",
+    "condition": "age:teen & count:shop>=10 & !flag:ev_job_argument_seen",
+    "forced": false,
+    "priority": 4,
+    "repeat": "once",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "\"나도 바깥 아르바이트 해 볼래. 가게 일만 하는 거 지겨워.\""
+    ],
+    "choices": [
+      {
+        "text": "해 보라고 응원한다",
+        "condition": "",
+        "effects": "stat:stamina+2; tend:extrovert+1",
+        "tag": null
+      },
+      {
+        "text": "아직 이르다고 말린다",
+        "condition": "",
+        "effects": "gauge:bond+1; pain:restless",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_job_argument_seen; memory:ev_job_argument",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_future_fear",
+    "kind": "growth",
+    "timing": "after",
+    "condition": "age:young & !flag:ev_future_fear_seen",
+    "forced": false,
+    "priority": 4,
+    "repeat": "once",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "{child}가 진로 안내서를 펼쳐 놓고 한숨을 쉬었다. \"다들 하고 싶은 게 있는데, 나만 모르겠어.\""
+    ],
+    "choices": [
+      {
+        "text": "지금까지 좋아했던 것들을 같이 꼽아 본다",
+        "condition": "",
+        "effects": "gauge:bond+3; gauge:mood+1",
+        "tag": null
+      },
+      {
+        "text": "천천히 정해도 된다고만 한다",
+        "condition": "",
+        "effects": "gauge:mood+1; pain:gloomy",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_future_fear_seen; memory:ev_future_fear",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_far_city",
+    "kind": "growth",
+    "timing": "after",
+    "condition": "age:young & tend:extrovert>=3 & !flag:ev_far_city_seen",
+    "forced": false,
+    "priority": 4,
+    "repeat": "once",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "\"졸업하면 큰 도시로 가 보고 싶어. …가게는 어떡하지?\" {child}가 {parent}의 눈치를 살핀다."
+    ],
+    "choices": [
+      {
+        "text": "가게 걱정은 말고 가 보라고 한다",
+        "condition": "",
+        "effects": "gauge:bond+3; tend:extrovert+1",
+        "tag": null
+      },
+      {
+        "text": "조금 더 생각해 보자고 한다",
+        "condition": "",
+        "effects": "gauge:bond+1; pain:restless",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_far_city_seen; memory:ev_far_city",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_shop_weight",
+    "kind": "growth",
+    "timing": "after",
+    "condition": "age:young & stat:appraisal>=200 & !flag:ev_shop_weight_seen",
+    "forced": false,
+    "priority": 4,
+    "repeat": "once",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "\"손님들이 다 나보고 가게 이어받으라고 해. 근데 그게 꼭 내 꿈인지 모르겠어.\""
+    ],
+    "choices": [
+      {
+        "text": "가게는 네 짐이 아니라고 말해 준다",
+        "condition": "",
+        "effects": "gauge:bond+4",
+        "tag": null
+      },
+      {
+        "text": "이어받으면 좋겠다고 솔직히 말한다",
+        "condition": "",
+        "effects": "stat:appraisal+3; pain:gloomy",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_shop_weight_seen; memory:ev_shop_weight",
     "memory": true,
     "cg": null
   }

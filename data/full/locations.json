@@ -4,31 +4,55 @@
     "name": "공원",
     "unlock": "",
     "randomEvents": [
-      "ev_park_cat"
+      "ev_park_cat",
+      "ev_park_kite",
+      "ev_park_janggi"
     ],
     "duskEvents": [
-      "ev_park_firefly"
+      "ev_park_firefly",
+      "ev_park_shadow"
     ]
   },
   {
     "id": "market",
     "name": "시장",
     "unlock": "",
-    "randomEvents": [],
-    "duskEvents": []
+    "randomEvents": [
+      "ev_market_haggle",
+      "ev_market_lost_child",
+      "ev_market_tasting"
+    ],
+    "duskEvents": [
+      "ev_market_dokkaebi_stall",
+      "ev_market_closing"
+    ]
   },
   {
     "id": "library",
     "name": "도서관",
     "unlock": "stat:intellect>=60 | turn:9-36",
-    "randomEvents": [],
-    "duskEvents": []
+    "randomEvents": [
+      "ev_library_old_book",
+      "ev_library_librarian",
+      "ev_library_nap"
+    ],
+    "duskEvents": [
+      "ev_library_page_turner",
+      "ev_library_closing_music"
+    ]
   },
   {
     "id": "forest",
     "name": "뒷산 숲",
     "unlock": "stat:inspiration>=40 | guest:dokkaebi>=1 | guest:sori>=1 | guest:question>=1 | guest:yeoro>=1 | guest:kkamang>=1",
-    "randomEvents": [],
-    "duskEvents": []
+    "randomEvents": [
+      "ev_forest_squirrel",
+      "ev_forest_stream",
+      "ev_forest_mushroom"
+    ],
+    "duskEvents": [
+      "ev_forest_will_o",
+      "ev_forest_owl"
+    ]
   }
 ]

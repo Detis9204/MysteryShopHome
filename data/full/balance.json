@@ -95,7 +95,9 @@
     ]
   },
   "growingPains": [
-    { "id": "sulky", "name": "조금 토라져 있어요", "perTurn": "gauge:mood-1", "maxTurns": 3, "resolveEffects": "gauge:bond+2; gauge:mood+1" }
+    { "id": "sulky", "name": "조금 토라져 있어요", "perTurn": "gauge:mood-1", "maxTurns": 3, "resolveEffects": "gauge:bond+2; gauge:mood+1" },
+    { "id": "gloomy", "name": "조금 시무룩해요", "perTurn": "gauge:mood-1", "maxTurns": 2, "resolveEffects": "gauge:bond+2; gauge:mood+1" },
+    { "id": "restless", "name": "마음이 바깥에 가 있어요", "perTurn": "gauge:fatigue+5", "maxTurns": 3, "resolveEffects": "gauge:bond+2; gauge:fatigue-10" }
   ],
   "guest": {
     "intimacyThresholds": [

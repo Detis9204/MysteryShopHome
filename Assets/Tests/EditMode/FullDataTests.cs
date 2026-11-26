@@ -68,6 +68,10 @@ namespace MysteryShop.Tests
             }
             Assert.AreEqual(50, defs.Events.Count(e => e.Kind == "guest"));
             Assert.AreEqual(30, defs.Events.Count(e => e.Kind == "seasonal"), "정기 이벤트 30개(2026-11-26 확정)");
+            Assert.AreEqual(20, defs.Events.Count(e => e.Kind == "daily"), "일상 20개");
+            Assert.AreEqual(15, defs.Events.Count(e => e.Kind == "growth" && e.Id != "ev_school_advance"), "성장통 15개(진학 상담 빼고)");
+            foreach (var place in defs.Locations)
+                Assert.AreEqual(5, place.RandomEvents.Count + place.DuskEvents.Count, "장소마다 일상 5개: " + place.Id);
             // 활동 16종 + 손님 돕기 9개 + 의뢰 맡기기
             Assert.AreEqual(2, defs.Activities.Count(a => a.Category == "parttime"));
             Assert.AreEqual(9, defs.Activities.Count(a => a.Category == "job"));
