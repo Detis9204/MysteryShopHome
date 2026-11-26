@@ -1,10 +1,25 @@
 [
   {
+    "id": "end_shop_heir",
+    "name": "가게 계승",
+    "group": "special",
+    "requires": "guest:firstsnow>=5",
+    "childWish": "guest:firstsnow>=5",
+    "order": 1,
+    "hidden": true,
+    "hint": "",
+    "cg": "cg_end_shop_heir",
+    "epilogue": [
+      "첫눈이 오던 날, 해거름 상회의 열쇠는 딸의 손에 건네졌다. 가게는 오늘도 보이는 손님과 보이지 않는 손님을 함께 맞는다."
+    ],
+    "dream": ""
+  },
+  {
     "id": "end_dokkaebi_friend",
     "name": "도깨비의 단짝",
     "group": "guest",
-    "requires": "guest:dokkaebi>=2",
-    "childWish": "guest:dokkaebi>=2",
+    "requires": "guest:dokkaebi>=5 & stat:appraisal>=150",
+    "childWish": "guest:dokkaebi>=4",
     "order": 1,
     "hidden": false,
     "hint": "",
@@ -15,19 +30,184 @@
     "dream": "저녁마다 오는 도깨비 손님 있잖아. 그 친구랑 오래오래 같이 지내고 싶어."
   },
   {
-    "id": "end_young_appraiser",
-    "name": "어린 감정사",
-    "group": "stat",
-    "requires": "stat:appraisal>=35 & stat:intellect>=20",
-    "childWish": "top:appraisal",
+    "id": "end_forest_child",
+    "name": "숲의 아이",
+    "group": "guest",
+    "requires": "guest:sori>=5 & stat:stamina>=150",
+    "childWish": "guest:sori>=4",
     "order": 2,
+    "hidden": false,
+    "hint": "",
+    "cg": "cg_end_forest_child",
+    "epilogue": [
+      "딸은 뒷산 숲을 돌보는 일을 시작했다. 숲길을 걸을 때면 나뭇잎들이 먼저 인사를 건넨다."
+    ],
+    "dream": "뒷산 숲이 오래오래 푸르렀으면 좋겠어. 내가 지켜 주고 싶어."
+  },
+  {
+    "id": "end_appraiser",
+    "name": "골동품 감정사",
+    "group": "stat",
+    "requires": "stat:appraisal>=300 & stat:intellect>=200",
+    "childWish": "top:appraisal",
+    "order": 1,
     "hidden": false,
     "hint": "",
     "cg": "cg_end_appraiser",
     "epilogue": [
-      "낡은 물건 하나에도 사연을 읽어 내는 눈. 동네 사람들은 아이를 ‘꼬마 감정사’라고 부른다."
+      "낡은 물건 하나에도 사연을 읽어 내는 눈. 먼 도시에서도 딸에게 감정을 부탁하러 찾아온다."
     ],
     "dream": "오래된 물건에 담긴 이야기를 읽어 주는 사람이 되고 싶어."
+  },
+  {
+    "id": "end_folklorist",
+    "name": "민속학 연구자",
+    "group": "stat",
+    "requires": "stat:intellect>=350 & stat:inspiration>=150 & flag:ev_school_advanced",
+    "childWish": "top:intellect",
+    "order": 2,
+    "hidden": false,
+    "hint": "",
+    "cg": "cg_end_folklorist",
+    "epilogue": [
+      "딸은 대학에서 옛이야기와 요괴 전설을 연구한다. 논문의 감사 글에는 늘 가게 이름이 들어간다."
+    ],
+    "dream": "옛날이야기 속 존재들을 더 알고 싶어. 공부해서 제대로 기록하고 싶어."
+  },
+  {
+    "id": "end_teacher",
+    "name": "동네 학교 선생님",
+    "group": "stat",
+    "requires": "stat:intellect>=250 & stat:social>=250",
+    "childWish": "top:social",
+    "order": 3,
+    "hidden": false,
+    "hint": "",
+    "cg": "cg_end_teacher",
+    "epilogue": [
+      "딸은 자기가 다녔던 학교의 선생님이 되었다. 아이들은 쉬는 시간마다 가게 이야기를 조른다."
+    ],
+    "dream": "아이들한테 뭔가를 알려 주는 일, 생각보다 재밌더라. 선생님이 되고 싶어."
+  },
+  {
+    "id": "end_runner",
+    "name": "육상 선수",
+    "group": "stat",
+    "requires": "stat:stamina>=350 & tend:extrovert>=3",
+    "childWish": "top:stamina",
+    "order": 4,
+    "hidden": false,
+    "hint": "",
+    "cg": "cg_end_runner",
+    "epilogue": [
+      "결승선을 지나는 순간, 관중석 맨 앞에서 가게 손님들이 이름을 외친다."
+    ],
+    "dream": "끝까지 달려 보고 싶어. 얼마나 멀리 갈 수 있는지 궁금해."
+  },
+  {
+    "id": "end_picturebook",
+    "name": "그림책 작가",
+    "group": "stat",
+    "requires": "stat:sensitivity>=300 & stat:inspiration>=200",
+    "childWish": "top:sensitivity",
+    "order": 5,
+    "hidden": false,
+    "hint": "",
+    "cg": "cg_end_picturebook",
+    "epilogue": [
+      "딸이 그린 첫 그림책은 가게에 오는 신기한 손님들의 이야기였다. 아이들은 그 손님들이 진짜 있다고 믿는다."
+    ],
+    "dream": "내가 본 것들을 그림으로 남기고 싶어. 다른 사람들도 볼 수 있게."
+  },
+  {
+    "id": "end_furniture",
+    "name": "가구 장인",
+    "group": "stat",
+    "requires": "stat:dexterity>=350 & tend:extrovert<=-3",
+    "childWish": "top:dexterity",
+    "order": 6,
+    "hidden": false,
+    "hint": "",
+    "cg": "cg_end_furniture",
+    "epilogue": [
+      "딸이 만든 의자는 오래 앉아도 편하다고 소문이 났다. 가게의 낡은 진열장도 딸의 손으로 새로 태어났다."
+    ],
+    "dream": "오래 쓰는 물건을 만들고 싶어. 손으로 하나하나."
+  },
+  {
+    "id": "end_musicbox",
+    "name": "오르골 장인",
+    "group": "stat",
+    "requires": "stat:dexterity>=250 & stat:sensitivity>=250",
+    "childWish": "stat:dexterity>=200 & stat:sensitivity>=200",
+    "order": 7,
+    "hidden": false,
+    "hint": "",
+    "cg": "cg_end_musicbox",
+    "epilogue": [
+      "딸이 고친 오르골은 잊고 있던 노래를 다시 들려준다. 가게 한쪽에 작은 오르골 공방이 생겼다."
+    ],
+    "dream": "소리가 나는 물건을 만들고 싶어. 태엽을 감으면 추억이 흘러나오는 거."
+  },
+  {
+    "id": "end_guide",
+    "name": "여행 안내자",
+    "group": "stat",
+    "requires": "stat:social>=300 & tend:extrovert>=5",
+    "childWish": "tend:extrovert>=5",
+    "order": 8,
+    "hidden": false,
+    "hint": "",
+    "cg": "cg_end_guide",
+    "epilogue": [
+      "딸은 낯선 도시의 골목을 사람들에게 안내한다. 어디를 가든 꼭 그 동네의 오래된 가게부터 들른다."
+    ],
+    "dream": "더 넓은 세상을 보고 싶어. 그리고 그걸 다른 사람들한테도 보여 주고 싶어."
+  },
+  {
+    "id": "end_mediator",
+    "name": "요괴와 사람 사이",
+    "group": "stat",
+    "requires": "stat:inspiration>=350 & tend:dreamer>=5",
+    "childWish": "top:inspiration",
+    "order": 9,
+    "hidden": false,
+    "hint": "",
+    "cg": "cg_end_mediator",
+    "epilogue": [
+      "사람에게 보이지 않는 손님들의 고민을, 딸은 오늘도 조용히 들어 준다. 두 세계는 딸 덕분에 조금 더 가까워졌다."
+    ],
+    "dream": "보이지 않는 손님들도, 사람들도 서로 덜 외로웠으면 좋겠어."
+  },
+  {
+    "id": "end_vet",
+    "name": "동네 수의사",
+    "group": "stat",
+    "requires": "stat:intellect>=300 & stat:sensitivity>=200 & stat:stamina>=150",
+    "childWish": "stat:intellect>=200 & stat:sensitivity>=200",
+    "order": 10,
+    "hidden": false,
+    "hint": "",
+    "cg": "cg_end_vet",
+    "epilogue": [
+      "딸의 동물 병원 문은 늦은 밤에도 열려 있다. 가끔은 꼬리가 두 갈래인 환자도 찾아온다."
+    ],
+    "dream": "아픈 동물들을 고쳐 주고 싶어. 말 못 하는 애들 마음도 알아주고 싶어."
+  },
+  {
+    "id": "end_reporter",
+    "name": "동네 소식지 기자",
+    "group": "stat",
+    "requires": "stat:social>=250 & stat:intellect>=200 & tend:dreamer<=-3",
+    "childWish": "tend:dreamer<=-3",
+    "order": 11,
+    "hidden": false,
+    "hint": "",
+    "cg": "cg_end_reporter",
+    "epilogue": [
+      "딸이 만드는 동네 소식지는 골목의 작은 일까지 빠짐없이 담는다. 첫 호 1면은 해거름 상회였다."
+    ],
+    "dream": "우리 동네에 무슨 일이 있는지 다 알리고 싶어. 작은 일도 소중하니까."
   },
   {
     "id": "end_default",

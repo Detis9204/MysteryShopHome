@@ -72,6 +72,21 @@ namespace MysteryShop.Tests
         }
 
         [Test]
+        public void 정식_묶음에_엔딩_15개가_있다()
+        {
+            // 01 규칙 9-1(2026-11-26 확정): 특수 1·손님 2·능력치 11·기본 1, 성장 능력치 7개가 모두 어느 엔딩의 조건에 들어감
+            var defs = TestData.LoadFull();
+            Assert.AreEqual(15, defs.Endings.Count);
+            Assert.AreEqual(1, defs.Endings.Count(e => e.Group == "special"));
+            Assert.AreEqual(2, defs.Endings.Count(e => e.Group == "guest"));
+            Assert.AreEqual(11, defs.Endings.Count(e => e.Group == "stat"));
+            Assert.AreEqual("", defs.Endings.Single(e => e.Group == "default").Requires);
+            Assert.IsTrue(defs.Endings.Single(e => e.Group == "special").Hidden);
+            foreach (var stat in new[] { "stamina", "intellect", "social", "appraisal", "sensitivity", "dexterity", "inspiration" })
+                Assert.IsTrue(defs.Endings.Any(e => e.Requires.Contains("stat:" + stat + ">=")), stat);
+        }
+
+        [Test]
         public void 정식_묶음으로_36턴을_끝까지_진행한다()
         {
             var defs = TestData.LoadFull();

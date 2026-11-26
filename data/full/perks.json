@@ -43,7 +43,7 @@
     "id": "busy_shop",
     "name": "입소문 난 가게",
     "description": "해거름 상회에 대한 좋은 소문이 먼저 와 있어요. 평판 +1, 가게 수입 +10%.",
-    "unlock": "meta:end_young_appraiser",
+    "unlock": "meta:end_appraiser",
     "hint": "‘어린 감정사’ 결말을 보면 열려요",
     "cost": 4,
     "start": "rep+1",
