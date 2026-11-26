@@ -82,6 +82,129 @@
     "tend": "extrovert+1"
   },
   {
+    "id": "drawing",
+    "name": "그림 교실",
+    "category": "learn",
+    "ap": 2,
+    "bands": [
+      "morning",
+      "afternoon"
+    ],
+    "cost": 20,
+    "wage": 0,
+    "primary": {
+      "stat": "sensitivity",
+      "amount": 10
+    },
+    "secondary": {
+      "stat": "inspiration",
+      "min": 2,
+      "max": 4
+    },
+    "decrease": [
+      {
+        "stat": "stamina",
+        "amount": 2
+      }
+    ],
+    "fatigue": 10,
+    "unlock": "",
+    "masteryThresholds": [
+      4,
+      10
+    ],
+    "drawsGuest": false,
+    "location": null,
+    "cut": "cut_drawing",
+    "effects": "",
+    "targets": null,
+    "card": "card_drawing",
+    "summary": "감성이 올라요",
+    "tend": "dreamer+1"
+  },
+  {
+    "id": "craft",
+    "name": "만들기 교실",
+    "category": "learn",
+    "ap": 2,
+    "bands": [
+      "morning",
+      "afternoon"
+    ],
+    "cost": 20,
+    "wage": 0,
+    "primary": {
+      "stat": "dexterity",
+      "amount": 10
+    },
+    "secondary": {
+      "stat": "sensitivity",
+      "min": 2,
+      "max": 4
+    },
+    "decrease": [
+      {
+        "stat": "social",
+        "amount": 2
+      }
+    ],
+    "fatigue": 10,
+    "unlock": "",
+    "masteryThresholds": [
+      4,
+      10
+    ],
+    "drawsGuest": false,
+    "location": null,
+    "cut": "cut_craft",
+    "effects": "",
+    "targets": null,
+    "card": "card_craft",
+    "summary": "손재주가 올라요",
+    "tend": "extrovert-1"
+  },
+  {
+    "id": "manners",
+    "name": "예절 교실",
+    "category": "learn",
+    "ap": 2,
+    "bands": [
+      "morning",
+      "afternoon"
+    ],
+    "cost": 20,
+    "wage": 0,
+    "primary": {
+      "stat": "social",
+      "amount": 10
+    },
+    "secondary": {
+      "stat": "intellect",
+      "min": 2,
+      "max": 4
+    },
+    "decrease": [
+      {
+        "stat": "inspiration",
+        "amount": 2
+      }
+    ],
+    "fatigue": 10,
+    "unlock": "turn:9-36",
+    "masteryThresholds": [
+      4,
+      10
+    ],
+    "drawsGuest": false,
+    "location": null,
+    "cut": "cut_manners",
+    "effects": "",
+    "targets": null,
+    "card": "card_manners",
+    "summary": "사교가 올라요",
+    "tend": "dreamer-1"
+  },
+  {
     "id": "display",
     "name": "진열",
     "category": "shop",
@@ -187,6 +310,79 @@
     "tend": "extrovert-1"
   },
   {
+    "id": "daydream",
+    "name": "다락방에서 공상하기",
+    "category": "relax",
+    "ap": 1,
+    "bands": [
+      "morning",
+      "afternoon",
+      "dusk"
+    ],
+    "cost": 0,
+    "wage": 0,
+    "primary": {
+      "stat": "inspiration",
+      "amount": 2
+    },
+    "secondary": {
+      "stat": "sensitivity",
+      "min": 1,
+      "max": 2
+    },
+    "decrease": [],
+    "fatigue": -15,
+    "unlock": "",
+    "masteryThresholds": [
+      4,
+      10
+    ],
+    "drawsGuest": false,
+    "location": null,
+    "cut": "cut_daydream",
+    "effects": "",
+    "targets": null,
+    "card": "card_daydream",
+    "summary": "상상에 잠겨요",
+    "tend": "dreamer+1"
+  },
+  {
+    "id": "bathhouse",
+    "name": "동네 목욕탕",
+    "category": "relax",
+    "ap": 1,
+    "bands": [
+      "afternoon",
+      "dusk"
+    ],
+    "cost": 10,
+    "wage": 0,
+    "primary": {
+      "stat": "bond",
+      "amount": 2
+    },
+    "secondary": {
+      "stat": "stamina",
+      "min": 1,
+      "max": 2
+    },
+    "decrease": [],
+    "fatigue": -35,
+    "unlock": "",
+    "masteryThresholds": [
+      4,
+      10
+    ],
+    "drawsGuest": false,
+    "location": null,
+    "cut": "cut_bathhouse",
+    "effects": "",
+    "targets": null,
+    "card": "card_bathhouse",
+    "summary": "개운하게 풀어요",
+    "tend": "extrovert+1"
+  },
+  {
     "id": "park",
     "name": "공원 산책",
     "category": "outing",
@@ -220,6 +416,114 @@
     "targets": null,
     "card": "card_park",
     "summary": "바람 쐬러 나가요",
+    "tend": "dreamer+1"
+  },
+  {
+    "id": "market_stroll",
+    "name": "시장 구경",
+    "category": "outing",
+    "ap": 1,
+    "bands": [
+      "afternoon",
+      "dusk"
+    ],
+    "cost": 0,
+    "wage": 0,
+    "primary": {
+      "stat": "appraisal",
+      "amount": 3
+    },
+    "secondary": {
+      "stat": "social",
+      "min": 1,
+      "max": 3
+    },
+    "decrease": [],
+    "fatigue": 5,
+    "unlock": "",
+    "masteryThresholds": [
+      4,
+      10
+    ],
+    "drawsGuest": false,
+    "location": "market",
+    "cut": "cut_market_stroll",
+    "effects": "",
+    "targets": null,
+    "card": "card_market_stroll",
+    "summary": "물건 보는 눈이 늘어요",
+    "tend": "extrovert+1"
+  },
+  {
+    "id": "library",
+    "name": "도서관 가기",
+    "category": "outing",
+    "ap": 1,
+    "bands": [
+      "afternoon",
+      "dusk"
+    ],
+    "cost": 0,
+    "wage": 0,
+    "primary": {
+      "stat": "intellect",
+      "amount": 3
+    },
+    "secondary": {
+      "stat": "sensitivity",
+      "min": 1,
+      "max": 3
+    },
+    "decrease": [],
+    "fatigue": 5,
+    "unlock": "",
+    "masteryThresholds": [
+      4,
+      10
+    ],
+    "drawsGuest": false,
+    "location": "library",
+    "cut": "cut_library",
+    "effects": "",
+    "targets": null,
+    "card": "card_library",
+    "summary": "책 냄새 맡으러 가요",
+    "tend": "extrovert-1"
+  },
+  {
+    "id": "forest_walk",
+    "name": "뒷산 숲 산책",
+    "category": "outing",
+    "ap": 1,
+    "bands": [
+      "afternoon",
+      "dusk"
+    ],
+    "cost": 0,
+    "wage": 0,
+    "primary": {
+      "stat": "inspiration",
+      "amount": 3
+    },
+    "secondary": {
+      "stat": "stamina",
+      "min": 1,
+      "max": 3
+    },
+    "decrease": [],
+    "fatigue": 10,
+    "unlock": "",
+    "masteryThresholds": [
+      4,
+      10
+    ],
+    "drawsGuest": false,
+    "location": "forest",
+    "cut": "cut_forest_walk",
+    "effects": "",
+    "targets": null,
+    "card": "card_forest_walk",
+    "summary": "숲 속을 걸어요",
     "tend": "dreamer+1"
   },
   {
@@ -307,7 +611,7 @@
       "amount": 5
     },
     "secondary": {
-      "stat": "intellect",
+      "stat": "inspiration",
       "min": 1,
       "max": 3
     },

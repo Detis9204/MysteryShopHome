@@ -34,18 +34,34 @@ POSES = {   # 손목 튜플은 (그림 왼쪽 팔, 그림 오른쪽 팔). 딸은
     "help_halmeoni": ((620, (None, (690, 500)), 0.3), (780, 540, ((700, 505), None), -0.2)),   # 손을 잡고 나란히 걷기
     "help_friend": ((610, (None, (690, 380)), 0.4), (800, 430, ((708, 378), None), -0.4)),     # 손바닥 마주치기
     "help_dokkaebi": ((600, (None, (700, 440)), 0.5), (830, 600, ((715, 430), None), -0.5)),    # 두두리가 방울을 건넴
+    # 2026-11-26 정식 활동 목록의 새 손님 돕기
+    "help_collector": ((600, (None, (690, 470)), 0.5), (820, 560, ((710, 465), None), -0.5)),   # 노트를 건네받으며 옮겨 적기
+    "help_woodworker": ((600, (None, (695, 480)), 0.5), (830, 600, ((715, 478), None), -0.5)),  # 나뭇조각을 함께 들기
+    "help_sori": ((610, (None, (690, 400)), 0.4), (790, 400, ((706, 398), None), -0.4)),        # 손을 맞잡고 숲 가꾸기
+    "help_question": ((600, (None, (690, 460)), 0.4), (810, 540, ((708, 455), None), -0.4)),    # 기억 조각을 건네기
+    "help_yeoro": ((600, (None, (692, 470)), 0.5), (820, 580, ((712, 468), None), -0.5)),       # 마주 보고 이야기하기(손짓)
 }
 SCENES = {
     "serve": "interior of a cozy curio shop, wooden counter, shelves of antiques, warm afternoon light",
     "help_halmeoni": "small town street with shops and flower pots, warm afternoon",
     "help_friend": "school yard with trees and a fence, sunny afternoon",
     "help_dokkaebi": "night market street with paper lanterns and stalls, dusk",
+    "help_collector": "cozy study room of an antique appraiser, bookshelves, desk with old notebooks and a magnifying glass, warm afternoon",
+    "help_woodworker": "small woodworking workshop, workbench, wood shavings, hanging tools, warm afternoon light",
+    "help_sori": "quiet forest clearing with moss and small flowers, evening, soft glowing spores",
+    "help_question": "quiet small town street at dusk, street lamps, soft blue evening",
+    "help_yeoro": "cozy shop corner at evening, warm lamp light, tea table",
 }
 TOGETHER = {
     "serve": "a little girl handing a wrapped parcel to an old grandmother, both smiling at each other",
     "help_halmeoni": "a little girl holding hands with an old grandmother while walking together, smiling at each other",
     "help_friend": "a little girl giving a high five to her friend, a white rabbit girl, both laughing",
     "help_dokkaebi": "a young dokkaebi man with small horns handing brass bells to a little girl, both smiling",
+    "help_collector": "an owl gentleman in a vest handing an old notebook to a little girl who copies notes, both smiling",
+    "help_woodworker": "a little girl and a kind craftsman sorting wood pieces together, smiling",
+    "help_sori": "a little girl holding hands with a small forest spirit girl, tending the forest together",
+    "help_question": "a little girl handing a small glowing memory fragment to a gentle ghost, both smiling softly",
+    "help_yeoro": "a little girl chatting with a calm fox woman with nine tails, friendly conversation",
 }
 GIRL_ONLY = ("little girl, (short bob light brown hair:1.2), hair clip, grey eyes, yellow cardigan, light blue long skirt, white socks, sneakers, smiling")
 GIRL_ONLY_NEG = "animal ears, rabbit ears, horns, glasses, grey hair, white hair, old"
@@ -56,6 +72,14 @@ GUEST_ONLY = {
                     "human face, human hair, human ears"),
     "help_dokkaebi": ("young man, (two small horns on his forehead:1.4), messy pale hair, men's hanbok vest, holding a bundle of brass bells, "
                       "(floating blue will-o'-the-wisps:1.2), smiling", "1girl, female, child"),
+    "help_collector": ("(anthro:1.4), (furry:1.4), owl, (eurasian eagle-owl head:1.3), feather ear tufts, large orange eyes, beak, "
+                       "beige plaid vest, bow tie, white shirt, holding an old notebook", "human face, human hair, human ears"),
+    "help_woodworker": ("adult man in his thirties, short black hair, light stubble, grey shirt, white canvas work apron, holding wood pieces", "1girl, female, child"),
+    "help_sori": ("(forest spirit girl:1.3), green hair made of leaves and moss, leaf-shaped ears, long white dress, barefoot, glowing spores",
+                  "short dress, shoes"),
+    "help_question": ("(semi-transparent ghost:1.3), pale blue hair, light blue long coat, pink scarf, faint glow, floating, gentle", "horror, nude"),
+    "help_yeoro": ("adult woman, kitsune, fox ears, (nine fluffy white fox tails:1.3), long silver-white hair, golden eyes, cream knit cardigan, "
+                   "light blue long skirt, calm smile", "child, nude, cleavage"),
 }
 
 

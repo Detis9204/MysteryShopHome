@@ -31,6 +31,23 @@ namespace MysteryShop.Tests
         }
 
         [Test]
+        public void 정식_묶음에_활동_목록과_장소_4곳이_있다()
+        {
+            // 01 규칙 0-1(2026-11-26 확정). 공방 보조·새 손님 돕기 6개는 손님 데이터와 함께 들어온다
+            var defs = TestData.LoadFull();
+            var ids = defs.Activities.Select(a => a.Id).ToList();
+            CollectionAssert.IsSubsetOf(new[] { "study", "exercise", "drawing", "craft", "manners", "display", "serve", "market_help",
+                "park", "market_stroll", "library", "forest_walk", "rest", "daydream", "bathhouse" }, ids);
+            Assert.AreEqual(5, defs.Activities.Count(a => a.Category == "learn"));
+            Assert.AreEqual(4, defs.Activities.Count(a => a.Category == "outing"));
+            Assert.AreEqual(3, defs.Activities.Count(a => a.Category == "relax"));
+            CollectionAssert.AreEquivalent(new[] { "park", "market", "library", "forest" }, defs.Locations.Select(l => l.Id));
+            // 일곱 성장 능력치가 모두 어떤 활동의 주 능력치다
+            foreach (var stat in new[] { "stamina", "intellect", "social", "appraisal", "sensitivity", "dexterity", "inspiration" })
+                Assert.IsTrue(defs.Activities.Any(a => a.Primary != null && a.Primary.Stat == stat), stat);
+        }
+
+        [Test]
         public void 정식_묶음으로_36턴을_끝까지_진행한다()
         {
             var defs = TestData.LoadFull();

@@ -16,5 +16,19 @@
     "unlock": "",
     "randomEvents": [],
     "duskEvents": []
+  },
+  {
+    "id": "library",
+    "name": "도서관",
+    "unlock": "stat:intellect>=60 | turn:9-36",
+    "randomEvents": [],
+    "duskEvents": []
+  },
+  {
+    "id": "forest",
+    "name": "뒷산 숲",
+    "unlock": "stat:inspiration>=40 | guest:dokkaebi>=1",
+    "randomEvents": [],
+    "duskEvents": []
   }
 ]
