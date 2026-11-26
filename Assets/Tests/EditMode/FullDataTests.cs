@@ -48,6 +48,30 @@ namespace MysteryShop.Tests
         }
 
         [Test]
+        public void 정식_묶음에_손님_10명과_에피소드_50개가_있다()
+        {
+            // 05 정식 1차 손님표(2026-11-26 확정): 손님마다 1~5단계 에피소드, 3단계 선물 장식, 좋아하는 선물, 돕기 활동(첫눈 손님 제외)
+            var defs = TestData.LoadFull();
+            Assert.AreEqual(10, defs.Guests.Count);
+            var events = defs.Events.Select(e => e.Id).ToHashSet();
+            var decor = defs.Decor.Select(d => d.Id).ToHashSet();
+            foreach (var g in defs.Guests)
+            {
+                CollectionAssert.AreEquivalent(new[] { "1", "2", "3", "4", "5" }, g.Episodes.Keys, g.Id);
+                foreach (var ev in g.Episodes.Values) Assert.IsTrue(events.Contains(ev), ev);
+                Assert.IsTrue(decor.Contains(g.Gift), g.Id);
+                Assert.IsNotNull(defs.Items.SingleOrDefault(i => i.Id == g.Likes), g.Id);
+                if (g.Kind != "special")
+                    Assert.IsTrue(defs.Activities.Any(a => a.Category == "job" && a.Effects == $"guest:{g.Id}+2"), g.Id);
+            }
+            Assert.AreEqual(50, defs.Events.Count(e => e.Kind == "guest"));
+            // 활동 16종 + 손님 돕기 9개 + 의뢰 맡기기
+            Assert.AreEqual(2, defs.Activities.Count(a => a.Category == "parttime"));
+            Assert.AreEqual(9, defs.Activities.Count(a => a.Category == "job"));
+            Assert.AreEqual(26, defs.Activities.Count);
+        }
+
+        [Test]
         public void 정식_묶음으로_36턴을_끝까지_진행한다()
         {
             var defs = TestData.LoadFull();

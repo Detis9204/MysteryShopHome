@@ -234,6 +234,1194 @@
     "cg": null
   },
   {
+    "id": "ev_halmeoni_3",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:halmeoni>=3 & !flag:ev_halmeoni_3_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "halmeoni",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 복순 할머니 — 나의 할머니와의 우정"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_halmeoni_3_seen; memory:ev_halmeoni_3",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_halmeoni_4",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:halmeoni>=4 & !flag:ev_halmeoni_4_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "halmeoni",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 복순 할머니 — 병문안"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_halmeoni_4_seen; memory:ev_halmeoni_4",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_halmeoni_5",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:halmeoni>=5 & !flag:ev_halmeoni_5_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "halmeoni",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 복순 할머니 — 요양을 떠나며 가게의 역사를 딸에게 전함"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_halmeoni_5_seen; memory:ev_halmeoni_5",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_friend_3",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:friend>=3 & !flag:ev_friend_3_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "friend",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 윤서 — 이사 가능성"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_friend_3_seen; memory:ev_friend_3",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_friend_4",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:friend>=4 & !flag:ev_friend_4_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "friend",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 윤서 — 편지 친구"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_friend_4_seen; memory:ev_friend_4",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_friend_5",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:friend>=5 & !flag:ev_friend_5_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "friend",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 윤서 — 어른이 되어 다시 만남"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_friend_5_seen; memory:ev_friend_5",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_collector_1",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:collector>=1 & !flag:ev_collector_1_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "collector",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 강 선생 — 해 질 무렵의 감정가"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_collector_1_seen; memory:ev_collector_1",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_collector_2",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:collector>=2 & !flag:ev_collector_2_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "collector",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 강 선생 — 가짜 감별"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_collector_2_seen; memory:ev_collector_2",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_collector_3",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:collector>=3 & !flag:ev_collector_3_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "collector",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 강 선생 — 인정"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_collector_3_seen; memory:ev_collector_3",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_collector_4",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:collector>=4 & !flag:ev_collector_4_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "collector",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 강 선생 — 스승의 물건 이야기"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_collector_4_seen; memory:ev_collector_4",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_collector_5",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:collector>=5 & !flag:ev_collector_5_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "collector",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 강 선생 — 감정 수업, 재능을 받아들임"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_collector_5_seen; memory:ev_collector_5",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_woodworker_1",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:woodworker>=1 & !flag:ev_woodworker_1_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "woodworker",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 도윤 — 수리 부탁"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_woodworker_1_seen; memory:ev_woodworker_1",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_woodworker_2",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:woodworker>=2 & !flag:ev_woodworker_2_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "woodworker",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 도윤 — 공방 구경"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_woodworker_2_seen; memory:ev_woodworker_2",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_woodworker_3",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:woodworker>=3 & !flag:ev_woodworker_3_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "woodworker",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 도윤 — 첫 작품"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_woodworker_3_seen; memory:ev_woodworker_3",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_woodworker_4",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:woodworker>=4 & !flag:ev_woodworker_4_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "woodworker",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 도윤 — 공방 폐업 위기"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_woodworker_4_seen; memory:ev_woodworker_4",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_woodworker_5",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:woodworker>=5 & !flag:ev_woodworker_5_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "woodworker",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 도윤 — 함께 전시회"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_woodworker_5_seen; memory:ev_woodworker_5",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_dokkaebi_3",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:dokkaebi>=3 & !flag:ev_dokkaebi_3_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "dokkaebi",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 두두리 — 잃어버린 방울"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_dokkaebi_3_seen; memory:ev_dokkaebi_3",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_dokkaebi_4",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:dokkaebi>=4 & !flag:ev_dokkaebi_4_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "dokkaebi",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 두두리 — 도깨비 장터 초대"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_dokkaebi_4_seen; memory:ev_dokkaebi_4",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_dokkaebi_5",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:dokkaebi>=5 & !flag:ev_dokkaebi_5_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "dokkaebi",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 두두리 — 단짝 약속"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_dokkaebi_5_seen; memory:ev_dokkaebi_5",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_sori_1",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:sori>=1 & !flag:ev_sori_1_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "sori",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 솔이 — 숲으로 안내"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_sori_1_seen; memory:ev_sori_1",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_sori_2",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:sori>=2 & !flag:ev_sori_2_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "sori",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 솔이 — 계절 이야기"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_sori_2_seen; memory:ev_sori_2",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_sori_3",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:sori>=3 & !flag:ev_sori_3_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "sori",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 솔이 — 숲 개발 소문"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_sori_3_seen; memory:ev_sori_3",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_sori_4",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:sori>=4 & !flag:ev_sori_4_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "sori",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 솔이 — 숲을 지키는 일"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_sori_4_seen; memory:ev_sori_4",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_sori_5",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:sori>=5 & !flag:ev_sori_5_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "sori",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 솔이 — 숲의 축복"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_sori_5_seen; memory:ev_sori_5",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_question_1",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:question>=1 & !flag:ev_question_1_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "question",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 물음표 — 처음 만남"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_question_1_seen; memory:ev_question_1",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_question_2",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:question>=2 & !flag:ev_question_2_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "question",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 물음표 — 기억 조각"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_question_2_seen; memory:ev_question_2",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_question_3",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:question>=3 & !flag:ev_question_3_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "question",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 물음표 — 이름 찾기"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_question_3_seen; memory:ev_question_3",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_question_4",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:question>=4 & !flag:ev_question_4_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "question",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 물음표 — 가족 소식"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_question_4_seen; memory:ev_question_4",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_question_5",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:question>=5 & !flag:ev_question_5_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "question",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 물음표 — 웃으며 떠남"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_question_5_seen; memory:ev_question_5",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_yeoro_1",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:yeoro>=1 & !flag:ev_yeoro_1_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "yeoro",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 여로 — 정체를 들킴"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_yeoro_1_seen; memory:ev_yeoro_1",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_yeoro_2",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:yeoro>=2 & !flag:ev_yeoro_2_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "yeoro",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 여로 — 인간 생활 상담"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_yeoro_2_seen; memory:ev_yeoro_2",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_yeoro_3",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:yeoro>=3 & !flag:ev_yeoro_3_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "yeoro",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 여로 — 오래된 친구 이야기"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_yeoro_3_seen; memory:ev_yeoro_3",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_yeoro_4",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:yeoro>=4 & !flag:ev_yeoro_4_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "yeoro",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 여로 — 정체 발각 위기"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_yeoro_4_seen; memory:ev_yeoro_4",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_yeoro_5",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:yeoro>=5 & !flag:ev_yeoro_5_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "yeoro",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 여로 — 사람으로 살기로 함"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_yeoro_5_seen; memory:ev_yeoro_5",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_kkamang_1",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:kkamang>=1 & !flag:ev_kkamang_1_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "kkamang",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 까망이 — 가게까지 따라옴"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_kkamang_1_seen; memory:ev_kkamang_1",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_kkamang_2",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:kkamang>=2 & !flag:ev_kkamang_2_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "kkamang",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 까망이 — 동네 고양이 회의"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_kkamang_2_seen; memory:ev_kkamang_2",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_kkamang_3",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:kkamang>=3 & !flag:ev_kkamang_3_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "kkamang",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 까망이 — 길고양이 구출"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_kkamang_3_seen; memory:ev_kkamang_3",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_kkamang_4",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:kkamang>=4 & !flag:ev_kkamang_4_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "kkamang",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 까망이 — 두 번째 꼬리의 비밀"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_kkamang_4_seen; memory:ev_kkamang_4",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_kkamang_5",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:kkamang>=5 & !flag:ev_kkamang_5_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "kkamang",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 까망이 — 가게의 수호묘"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_kkamang_5_seen; memory:ev_kkamang_5",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_firstsnow_1",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:firstsnow>=1 & !flag:ev_firstsnow_1_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "firstsnow",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 첫눈 손님 — 맡긴 물건"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_firstsnow_1_seen; memory:ev_firstsnow_1",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_firstsnow_2",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:firstsnow>=2 & !flag:ev_firstsnow_2_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "firstsnow",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 첫눈 손님 — 해마다 늘어나는 물건"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_firstsnow_2_seen; memory:ev_firstsnow_2",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_firstsnow_3",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:firstsnow>=3 & !flag:ev_firstsnow_3_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "firstsnow",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 첫눈 손님 — 나의 할머니와의 약속"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_firstsnow_3_seen; memory:ev_firstsnow_3",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_firstsnow_4",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:firstsnow>=4 & !flag:ev_firstsnow_4_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "firstsnow",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 첫눈 손님 — 가게가 생긴 이유"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_firstsnow_4_seen; memory:ev_firstsnow_4",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_firstsnow_5",
+    "kind": "guest",
+    "timing": "after",
+    "condition": "guest:firstsnow>=5 & !flag:ev_firstsnow_5_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 2,
+    "speaker": "firstsnow",
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "[대사 준비 중] 첫눈 손님 — 가게 계승"
+    ],
+    "choices": [
+      {
+        "text": "이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_firstsnow_5_seen; memory:ev_firstsnow_5",
+    "memory": true,
+    "cg": null
+  },
+  {
     "id": "ev_tired",
     "kind": "growth",
     "timing": "after",
@@ -295,7 +1483,7 @@
         "tag": null
       }
     ],
-    "effects": "",
+    "effects": "flag:ev_park_cat_seen",
     "memory": false,
     "cg": null
   },

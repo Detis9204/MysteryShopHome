@@ -56,6 +56,62 @@
     "order": 3
   },
   {
+    "id": "gift_collector",
+    "kind": "gift",
+    "slot": "middle",
+    "condition": "",
+    "image": "prop_gift_collector",
+    "order": 4
+  },
+  {
+    "id": "gift_woodworker",
+    "kind": "gift",
+    "slot": "middle",
+    "condition": "",
+    "image": "prop_gift_woodworker",
+    "order": 5
+  },
+  {
+    "id": "gift_sori",
+    "kind": "gift",
+    "slot": "middle",
+    "condition": "",
+    "image": "prop_gift_sori",
+    "order": 6
+  },
+  {
+    "id": "gift_question",
+    "kind": "gift",
+    "slot": "middle",
+    "condition": "",
+    "image": "prop_gift_question",
+    "order": 7
+  },
+  {
+    "id": "gift_yeoro",
+    "kind": "gift",
+    "slot": "middle",
+    "condition": "",
+    "image": "prop_gift_yeoro",
+    "order": 8
+  },
+  {
+    "id": "gift_kkamang",
+    "kind": "gift",
+    "slot": "middle",
+    "condition": "",
+    "image": "prop_gift_kkamang",
+    "order": 9
+  },
+  {
+    "id": "gift_firstsnow",
+    "kind": "gift",
+    "slot": "middle",
+    "condition": "",
+    "image": "prop_gift_firstsnow",
+    "order": 10
+  },
+  {
     "id": "showcase_1",
     "kind": "showcase",
     "slot": "showcase",

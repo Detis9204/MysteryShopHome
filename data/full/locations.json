@@ -27,7 +27,7 @@
   {
     "id": "forest",
     "name": "뒷산 숲",
-    "unlock": "stat:inspiration>=40 | guest:dokkaebi>=1",
+    "unlock": "stat:inspiration>=40 | guest:dokkaebi>=1 | guest:sori>=1 | guest:question>=1 | guest:yeoro>=1 | guest:kkamang>=1",
     "randomEvents": [],
     "duskEvents": []
   }

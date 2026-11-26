@@ -1,14 +1,17 @@
 [
   {
     "id": "halmeoni",
-    "name": "단골 할머니",
+    "name": "복순 할머니",
     "kind": "human",
-    "visit": "",
+    "visit": "!flag:ev_halmeoni_5_seen",
     "weight": 3,
     "likes": "gift_tea",
     "episodes": {
       "1": "ev_halmeoni_1",
-      "2": "ev_halmeoni_2"
+      "2": "ev_halmeoni_2",
+      "3": "ev_halmeoni_3",
+      "4": "ev_halmeoni_4",
+      "5": "ev_halmeoni_5"
     },
     "standing": "st_halmeoni",
     "gift": "gift_halmeoni",
@@ -16,32 +19,164 @@
   },
   {
     "id": "friend",
-    "name": "또래 친구",
+    "name": "윤서",
     "kind": "beastfolk",
     "visit": "",
     "weight": 2,
     "likes": "gift_candy",
     "episodes": {
       "1": "ev_friend_1",
-      "2": "ev_friend_2"
+      "2": "ev_friend_2",
+      "3": "ev_friend_3",
+      "4": "ev_friend_4",
+      "5": "ev_friend_5"
     },
     "standing": "st_friend",
     "gift": "gift_friend",
     "afterword": "윤서는 멀리서도 계절마다 꽃 사진을 보내온다."
   },
   {
+    "id": "collector",
+    "name": "강 선생",
+    "kind": "beastfolk",
+    "visit": "rep>=1",
+    "weight": 2,
+    "likes": "gift_bookmark",
+    "episodes": {
+      "1": "ev_collector_1",
+      "2": "ev_collector_2",
+      "3": "ev_collector_3",
+      "4": "ev_collector_4",
+      "5": "ev_collector_5"
+    },
+    "standing": "st_collector",
+    "gift": "gift_collector",
+    "afterword": "강 선생은 이제 감정이 어려운 물건이 들어오면 먼저 딸에게 묻는다."
+  },
+  {
+    "id": "woodworker",
+    "name": "도윤",
+    "kind": "human",
+    "visit": "age:teen | age:young",
+    "weight": 2,
+    "likes": "gift_ricecake",
+    "episodes": {
+      "1": "ev_woodworker_1",
+      "2": "ev_woodworker_2",
+      "3": "ev_woodworker_3",
+      "4": "ev_woodworker_4",
+      "5": "ev_woodworker_5"
+    },
+    "standing": "st_woodworker",
+    "gift": "gift_woodworker",
+    "afterword": "도윤의 공방 진열장 맨 앞에는 둘이 처음 함께 만든 의자가 놓여 있다."
+  },
+  {
     "id": "dokkaebi",
-    "name": "도깨비 골동품상",
+    "name": "두두리",
     "kind": "yokai",
     "visit": "count:shop>=2",
     "weight": 2,
-    "likes": "gift_candy",
+    "likes": "gift_buckwheat",
     "episodes": {
       "1": "ev_dokkaebi_1",
-      "2": "ev_dokkaebi_2"
+      "2": "ev_dokkaebi_2",
+      "3": "ev_dokkaebi_3",
+      "4": "ev_dokkaebi_4",
+      "5": "ev_dokkaebi_5"
     },
     "standing": "st_dokkaebi",
     "gift": "gift_dokkaebi",
     "afterword": "두두리는 지금도 저녁마다 가게 문 앞에 도깨비불을 하나 걸어 둔다."
+  },
+  {
+    "id": "sori",
+    "name": "솔이",
+    "kind": "yokai",
+    "visit": "stat:inspiration>=40",
+    "weight": 2,
+    "likes": "gift_seeds",
+    "episodes": {
+      "1": "ev_sori_1",
+      "2": "ev_sori_2",
+      "3": "ev_sori_3",
+      "4": "ev_sori_4",
+      "5": "ev_sori_5"
+    },
+    "standing": "st_sori",
+    "gift": "gift_sori",
+    "afterword": "뒷산 숲은 해마다 조금씩 더 푸르러지고, 솔이는 봄마다 첫 꽃을 가게에 보낸다."
+  },
+  {
+    "id": "question",
+    "name": "물음표",
+    "kind": "yokai",
+    "visit": "stat:inspiration>=60 & !flag:ev_question_5_seen",
+    "weight": 2,
+    "likes": "gift_candle",
+    "episodes": {
+      "1": "ev_question_1",
+      "2": "ev_question_2",
+      "3": "ev_question_3",
+      "4": "ev_question_4",
+      "5": "ev_question_5"
+    },
+    "standing": "st_question",
+    "gift": "gift_question",
+    "afterword": "가게 창가의 종이학을 볼 때면, 이름을 찾은 그 아이의 웃음이 떠오른다."
+  },
+  {
+    "id": "yeoro",
+    "name": "여로",
+    "kind": "yokai",
+    "visit": "(age:teen | age:young) & stat:inspiration>=80",
+    "weight": 2,
+    "likes": "gift_yakgwa",
+    "episodes": {
+      "1": "ev_yeoro_1",
+      "2": "ev_yeoro_2",
+      "3": "ev_yeoro_3",
+      "4": "ev_yeoro_4",
+      "5": "ev_yeoro_5"
+    },
+    "standing": "st_yeoro",
+    "gift": "gift_yeoro",
+    "afterword": "여로는 사람의 이름으로 작은 찻집을 열었고, 단골 맨 앞자리는 늘 딸의 것이다."
+  },
+  {
+    "id": "kkamang",
+    "name": "까망이",
+    "kind": "yokai",
+    "visit": "flag:ev_park_cat_seen",
+    "weight": 2,
+    "likes": "gift_fishsnack",
+    "episodes": {
+      "1": "ev_kkamang_1",
+      "2": "ev_kkamang_2",
+      "3": "ev_kkamang_3",
+      "4": "ev_kkamang_4",
+      "5": "ev_kkamang_5"
+    },
+    "standing": "st_kkamang",
+    "gift": "gift_kkamang",
+    "afterword": "까망이는 오늘도 가게 문턱에 누워 두 꼬리를 느긋하게 흔든다."
+  },
+  {
+    "id": "firstsnow",
+    "name": "첫눈 손님",
+    "kind": "special",
+    "visit": "runs>=1 & season:winter",
+    "weight": 1,
+    "likes": "gift_tea",
+    "episodes": {
+      "1": "ev_firstsnow_1",
+      "2": "ev_firstsnow_2",
+      "3": "ev_firstsnow_3",
+      "4": "ev_firstsnow_4",
+      "5": "ev_firstsnow_5"
+    },
+    "standing": "st_firstsnow",
+    "gift": "gift_firstsnow",
+    "afterword": "첫눈이 오는 날이면 가게 선반에 누군가 맡긴 물건이 하나씩 늘어난다."
   }
 ]

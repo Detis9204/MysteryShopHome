@@ -7,7 +7,8 @@
     "sell": "",
     "use": "",
     "likedBy": [
-      "halmeoni"
+      "halmeoni",
+      "firstsnow"
     ],
     "outfit": null
   },
@@ -19,8 +20,91 @@
     "sell": "",
     "use": "gauge:mood+1",
     "likedBy": [
-      "friend",
+      "friend"
+    ],
+    "outfit": null
+  },
+  {
+    "id": "gift_bookmark",
+    "name": "가죽 책갈피",
+    "category": "gift",
+    "price": 18,
+    "sell": "",
+    "use": "",
+    "likedBy": [
+      "collector"
+    ],
+    "outfit": null
+  },
+  {
+    "id": "gift_ricecake",
+    "name": "꿀떡",
+    "category": "gift",
+    "price": 12,
+    "sell": "",
+    "use": "",
+    "likedBy": [
+      "woodworker"
+    ],
+    "outfit": null
+  },
+  {
+    "id": "gift_buckwheat",
+    "name": "메밀묵",
+    "category": "gift",
+    "price": 12,
+    "sell": "",
+    "use": "",
+    "likedBy": [
       "dokkaebi"
+    ],
+    "outfit": null
+  },
+  {
+    "id": "gift_seeds",
+    "name": "꽃씨 봉투",
+    "category": "gift",
+    "price": 10,
+    "sell": "",
+    "use": "",
+    "likedBy": [
+      "sori"
+    ],
+    "outfit": null
+  },
+  {
+    "id": "gift_candle",
+    "name": "향초",
+    "category": "gift",
+    "price": 15,
+    "sell": "",
+    "use": "",
+    "likedBy": [
+      "question"
+    ],
+    "outfit": null
+  },
+  {
+    "id": "gift_yakgwa",
+    "name": "약과",
+    "category": "gift",
+    "price": 14,
+    "sell": "",
+    "use": "",
+    "likedBy": [
+      "yeoro"
+    ],
+    "outfit": null
+  },
+  {
+    "id": "gift_fishsnack",
+    "name": "멸치 과자",
+    "category": "gift",
+    "price": 8,
+    "sell": "",
+    "use": "",
+    "likedBy": [
+      "kkamang"
     ],
     "outfit": null
   },

@@ -632,6 +632,216 @@
     "tend": "dreamer+1"
   },
   {
+    "id": "help_collector",
+    "name": "감정 노트 옮겨 적기",
+    "category": "job",
+    "ap": 1,
+    "bands": [
+      "afternoon"
+    ],
+    "cost": 0,
+    "wage": 6,
+    "primary": {
+      "stat": "intellect",
+      "amount": 5
+    },
+    "secondary": {
+      "stat": "appraisal",
+      "min": 1,
+      "max": 3
+    },
+    "decrease": [],
+    "fatigue": 10,
+    "unlock": "guest:collector>=1",
+    "masteryThresholds": [
+      4,
+      10
+    ],
+    "drawsGuest": false,
+    "location": null,
+    "cut": "cut_help_collector",
+    "effects": "guest:collector+2",
+    "targets": null,
+    "card": "card_help_collector",
+    "summary": "강 선생과 친해져요",
+    "tend": "dreamer-1"
+  },
+  {
+    "id": "help_woodworker",
+    "name": "공방 나뭇조각 정리",
+    "category": "job",
+    "ap": 1,
+    "bands": [
+      "afternoon"
+    ],
+    "cost": 0,
+    "wage": 6,
+    "primary": {
+      "stat": "dexterity",
+      "amount": 5
+    },
+    "secondary": {
+      "stat": "sensitivity",
+      "min": 1,
+      "max": 3
+    },
+    "decrease": [],
+    "fatigue": 10,
+    "unlock": "guest:woodworker>=1",
+    "masteryThresholds": [
+      4,
+      10
+    ],
+    "drawsGuest": false,
+    "location": null,
+    "cut": "cut_help_woodworker",
+    "effects": "guest:woodworker+2",
+    "targets": null,
+    "card": "card_help_woodworker",
+    "summary": "도윤과 친해져요",
+    "tend": "extrovert-1"
+  },
+  {
+    "id": "help_sori",
+    "name": "숲 가꾸기",
+    "category": "job",
+    "ap": 1,
+    "bands": [
+      "dusk"
+    ],
+    "cost": 0,
+    "wage": 6,
+    "primary": {
+      "stat": "stamina",
+      "amount": 5
+    },
+    "secondary": {
+      "stat": "sensitivity",
+      "min": 1,
+      "max": 3
+    },
+    "decrease": [],
+    "fatigue": 10,
+    "unlock": "guest:sori>=1",
+    "masteryThresholds": [
+      4,
+      10
+    ],
+    "drawsGuest": false,
+    "location": null,
+    "cut": "cut_help_sori",
+    "effects": "guest:sori+2",
+    "targets": null,
+    "card": "card_help_sori",
+    "summary": "솔이와 친해져요",
+    "tend": "dreamer+1"
+  },
+  {
+    "id": "help_question",
+    "name": "기억 조각 찾기",
+    "category": "job",
+    "ap": 1,
+    "bands": [
+      "dusk"
+    ],
+    "cost": 0,
+    "wage": 6,
+    "primary": {
+      "stat": "sensitivity",
+      "amount": 5
+    },
+    "secondary": {
+      "stat": "intellect",
+      "min": 1,
+      "max": 3
+    },
+    "decrease": [],
+    "fatigue": 10,
+    "unlock": "guest:question>=1",
+    "masteryThresholds": [
+      4,
+      10
+    ],
+    "drawsGuest": false,
+    "location": null,
+    "cut": "cut_help_question",
+    "effects": "guest:question+2",
+    "targets": null,
+    "card": "card_help_question",
+    "summary": "물음표와 친해져요",
+    "tend": "dreamer+1"
+  },
+  {
+    "id": "help_yeoro",
+    "name": "사람 사는 법 연습 상대",
+    "category": "job",
+    "ap": 1,
+    "bands": [
+      "dusk"
+    ],
+    "cost": 0,
+    "wage": 6,
+    "primary": {
+      "stat": "social",
+      "amount": 5
+    },
+    "secondary": {
+      "stat": "intellect",
+      "min": 1,
+      "max": 3
+    },
+    "decrease": [],
+    "fatigue": 10,
+    "unlock": "guest:yeoro>=1",
+    "masteryThresholds": [
+      4,
+      10
+    ],
+    "drawsGuest": false,
+    "location": null,
+    "cut": "cut_help_yeoro",
+    "effects": "guest:yeoro+2",
+    "targets": null,
+    "card": "card_help_yeoro",
+    "summary": "여로와 친해져요",
+    "tend": "extrovert+1"
+  },
+  {
+    "id": "help_kkamang",
+    "name": "고양이 회의 심부름",
+    "category": "job",
+    "ap": 1,
+    "bands": [
+      "dusk"
+    ],
+    "cost": 0,
+    "wage": 6,
+    "primary": {
+      "stat": "stamina",
+      "amount": 5
+    },
+    "secondary": {
+      "stat": "social",
+      "min": 1,
+      "max": 3
+    },
+    "decrease": [],
+    "fatigue": 10,
+    "unlock": "guest:kkamang>=1",
+    "masteryThresholds": [
+      4,
+      10
+    ],
+    "drawsGuest": false,
+    "location": null,
+    "cut": "cut_help_kkamang",
+    "effects": "guest:kkamang+2",
+    "targets": null,
+    "card": "card_help_kkamang",
+    "summary": "까망이와 친해져요",
+    "tend": "extrovert+1"
+  },
+  {
     "id": "market_help",
     "name": "시장 일손",
     "category": "parttime",
@@ -665,6 +875,41 @@
     "card": "card_market_help",
     "summary": "용돈을 넉넉히 벌어요",
     "tend": "extrovert+1"
+  },
+  {
+    "id": "workshop_help",
+    "name": "공방 보조",
+    "category": "parttime",
+    "ap": 2,
+    "bands": [
+      "afternoon"
+    ],
+    "cost": 0,
+    "wage": 26,
+    "primary": {
+      "stat": "dexterity",
+      "amount": 5
+    },
+    "secondary": {
+      "stat": "sensitivity",
+      "min": 1,
+      "max": 3
+    },
+    "decrease": [],
+    "fatigue": 20,
+    "unlock": "(age:teen | age:young) & guest:woodworker>=1",
+    "masteryThresholds": [
+      4,
+      10
+    ],
+    "drawsGuest": false,
+    "location": null,
+    "cut": "cut_workshop_help",
+    "effects": "",
+    "targets": null,
+    "card": "card_workshop_help",
+    "summary": "공방에서 손을 익혀요",
+    "tend": "extrovert-1"
   },
   {
     "id": "delegate",
