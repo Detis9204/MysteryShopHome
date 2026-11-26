@@ -236,7 +236,8 @@
     "refuseStages": {
       "teen": 25
     },
-    "delegateFrom": "young"
+    "delegateFrom": "young",
+    "sickOutfit": null
   },
   "standing": {
     "canvasFloor": 2300,

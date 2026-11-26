@@ -124,6 +124,7 @@ namespace MysteryShop.Definitions
         public Dictionary<string, string> SeasonVariant { get; set; } // [조정값] 그 계절 평상복 그림이 없을 때 대신 찾을 계절(동복·하복 두 장 시절의 그림)
         public Dictionary<string, int> RefuseStages { get; set; }      // [조정값] 연령 단계 → 골라 준 외출복을 거절할 확률(%)
         public string DelegateFrom { get; set; }                      // [조정값] ‘딸에게 맡기기’가 열리는 연령 단계
+        public string SickOutfit { get; set; }                        // 앓아누운 동안 보여 줄 옷(이벤트표 outfit과 같은 이름 규칙, 예 sleep, 2026-11-26)
     }
 
     // 규칙 8-1: 연령 단계. 순서대로 적고, 앞에서부터 턴 수를 더해 지금 단계를 정한다.

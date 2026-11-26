@@ -10,6 +10,10 @@ namespace MysteryShop.Common
         public static OutfitDef CasualFor(GameDefinitions defs, string stage, string season) =>
             defs.Outfits.FirstOrDefault(o => o.Stage == stage && o.Kind == OutfitDef.Casual && o.Season == season);
 
+        // 장면 옷(이벤트표 outfit, wardrobe.sickOutfit): 지금 단계의 <단계>_<이름> 복장. 없으면 null(입은 옷 그대로)
+        public static OutfitDef ForScene(GameDefinitions defs, string stage, string name) =>
+            string.IsNullOrEmpty(name) ? null : defs.Outfits.FirstOrDefault(o => o.Id == $"{stage}_{name}");
+
         public static OutfitDef Worn(GameContext ctx)
         {
             var state = ctx.State;

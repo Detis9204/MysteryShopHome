@@ -20,6 +20,9 @@ namespace MysteryShop.Common
         static readonly string[] FlagPrefixes = { "ev_", "ch_", "trait_", "end_", "count_", "meta_" };
         static readonly string[] Timings = { "during", "after", "plan", "opening", "ending" };
         static readonly string[] ItemCategories = { "gift", "outfit", "decor", "service" };
+
+        static bool SceneOutfitExists(GameDefinitions defs, string name) =>
+            defs.Balance.Stages.Any(s => defs.Outfits.Any(o => o.Id == $"{s.Id}_{name}"));
         const string GladTag = "glad";
 
         readonly GameDefinitions defs;
@@ -194,6 +197,9 @@ namespace MysteryShop.Common
                     else if (!(defs.Balance.Presentation.GuestFaces ?? new List<string>()).Contains(e.SpeakerFace))
                         report.Error(where, $"없는 손님 표정 '{e.SpeakerFace}'");
                 }
+                // 장면 옷(2026-11-26): 어느 단계에든 <단계>_<이름> 복장이 있어야 함
+                if (!string.IsNullOrEmpty(e.Outfit) && !SceneOutfitExists(defs, e.Outfit))
+                    report.Error(where, $"장면 옷 '{e.Outfit}'에 맞는 복장이 어느 단계에도 없음");
                 if (e.Choices.Count > 0 && e.Choices.All(c => !string.IsNullOrEmpty(c.Condition)))
                     report.Warn(where, "조건 없는 선택지가 없음(막다른 화면 위험)");
                 if (!Timings.Contains(e.Timing)) report.Error(where, $"알 수 없는 timing '{e.Timing}'");
@@ -327,6 +333,7 @@ namespace MysteryShop.Common
             foreach (var o in defs.Outfits)
             {
                 string where = $"outfits/{o.Id}";
+                if (string.IsNullOrEmpty(o.Name)) report.Error(where, "복장의 name이 비어 있음");
                 if (o.Modifier != null && o.Kind != OutfitDef.Outing) report.Error(where, "외출복이 아닌 복장에 modifier가 있음");
                 else CheckModifier(o.Modifier, where);
                 if (!stages.Contains(o.Stage)) report.Error(where, $"없는 나이대 '{o.Stage}'");
@@ -407,6 +414,8 @@ namespace MysteryShop.Common
                 if (!stageIds.Contains(stage)) report.Error("balance/wardrobe", $"없는 나이대 '{stage}'(refuseStages)");
             if (!stageIds.Contains(defs.Balance.Wardrobe.DelegateFrom))
                 report.Error("balance/wardrobe", $"없는 나이대 '{defs.Balance.Wardrobe.DelegateFrom}'(delegateFrom)");
+            if (!string.IsNullOrEmpty(defs.Balance.Wardrobe.SickOutfit) && !SceneOutfitExists(defs, defs.Balance.Wardrobe.SickOutfit))
+                report.Error("balance/wardrobe", $"장면 옷 '{defs.Balance.Wardrobe.SickOutfit}'에 맞는 복장이 어느 단계에도 없음(sickOutfit)");
             foreach (var item in defs.Items)
                 if (!ItemCategories.Contains(item.Category)) report.Error($"items/{item.Id}", $"알 수 없는 종류 '{item.Category}'");
                 else if (item.Category == "outfit" && item.Outfit == null) report.Error($"items/{item.Id}", "의상인데 outfit이 비어 있음");

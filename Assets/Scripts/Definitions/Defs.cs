@@ -119,6 +119,7 @@ namespace MysteryShop.Definitions
         public string Effects { get; set; }
         public bool Memory { get; set; }
         public string Cg { get; set; }
+        public string Outfit { get; set; }   // 그 장면 동안만 보여 줄 옷(복장 id에서 단계 앞머리를 뗀 이름, 예 event_hanbok). 화면만 쓴다, null 가능(2026-11-26)
     }
 
     [JsonObject(ItemRequired = Required.AllowNull)]
@@ -231,6 +232,7 @@ namespace MysteryShop.Definitions
         public static readonly string[] Kinds = { Casual, "work", "outing", "event", "sleep", "uniform" };
 
         public string Id { get; set; }
+        public string Name { get; set; }    // 옷장·시장에 보일 이름(2026-11-26)
         public string Stage { get; set; }
         public string Kind { get; set; }
         public string Season { get; set; }   // 평상복이면 계절, 아니면 null

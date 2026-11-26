@@ -200,6 +200,9 @@ def main(folder):
         check_eff(r["growth"], w)
         check_choices(r["choices"], w)
         if all(c["condition"] for c in r["choices"]): rep.warn(w, "조건 없는 선택지가 없음(막다른 화면 위험)")
+    def scene_outfit_exists(name):
+        return any(f"{st['id']}_{name}" in ids["outfit"] for st in balance["stages"])
+
     for e in events:
         w = f"events/{e['id']}"
         check_cond(e["condition"], w); check_eff(e["effects"], w)
@@ -207,13 +210,15 @@ def main(folder):
         if e.get("speakerFace"):   # 손님 표정(2026-11-20): speaker가 있을 때만, presentation.guestFaces 안의 이름
             if not e.get("speaker"): rep.err(w, "speaker 없이 speakerFace만 있음")
             elif e["speakerFace"] not in ((balance.get("presentation") or {}).get("guestFaces") or []): rep.err(w, f"없는 손님 표정 '{e['speakerFace']}'")
+        # 장면 옷(2026-11-26): 어느 단계에든 <단계>_<이름> 복장이 있어야 함
+        if e.get("outfit") and not scene_outfit_exists(e["outfit"]): rep.err(w, f"장면 옷 '{e['outfit']}'에 맞는 복장이 어느 단계에도 없음")
         check_choices(e["choices"], w)
         if e["choices"] and all(c["condition"] for c in e["choices"]): rep.warn(w, "조건 없는 선택지가 없음(막다른 화면 위험)")
         if e["timing"] not in TIMINGS: rep.err(w, f"알 수 없는 timing '{e['timing']}'")
         if (e["kind"] == "talk") != (e["timing"] == "plan"): rep.err(w, "부모 대화(kind talk)는 timing plan으로만 씀")
         if e["timing"] in ("opening", "ending") and e["choices"]: rep.err(w, "오프닝·떠나는 날 이벤트에는 선택지를 둘 수 없음")
     for i in items:
-        check_cond(i["sell"], f"items/{i['id']}"); check_eff(i["use"], f"items/{i['id']}")
+        check_cond(i["sell"] or "", f"items/{i['id']}"); check_eff(i["use"], f"items/{i['id']}")
         for gid in i["likedBy"]:
             if gid not in ids["guest"]: rep.err(f"items/{i['id']}", f"없는 손님 '{gid}'")
         if i["outfit"] is not None and i["outfit"] not in ids["outfit"]: rep.err(f"items/{i['id']}", f"없는 복장 '{i['outfit']}'")
@@ -257,6 +262,7 @@ def main(folder):
         if x["slot"] not in DECOR_SLOTS: rep.err(w, f"알 수 없는 칸 '{x['slot']}'")
     for o in outfits:
         w = f"outfits/{o['id']}"
+        if not o.get("name"): rep.err(w, "복장의 name이 비어 있음")
         if o.get("modifier") and o["kind"] != "outing": rep.err(w, "외출복이 아닌 복장에 modifier가 있음")
         else: check_mod(o.get("modifier"), w)
         if o["stage"] not in stage_ids: rep.err(w, f"없는 나이대 '{o['stage']}'")
@@ -311,6 +317,8 @@ def main(folder):
         if stage not in stage_ids: rep.err("balance/wardrobe", f"없는 나이대 '{stage}'(refuseStages)")
     if balance["wardrobe"]["delegateFrom"] not in stage_ids:
         rep.err("balance/wardrobe", f"없는 나이대 '{balance['wardrobe']['delegateFrom']}'(delegateFrom)")
+    sick = balance["wardrobe"].get("sickOutfit")
+    if sick and not scene_outfit_exists(sick): rep.err("balance/wardrobe", f"장면 옷 '{sick}'에 맞는 복장이 어느 단계에도 없음(sickOutfit)")
     for i in items:
         if i["category"] not in ("gift", "outfit", "decor", "service"): rep.err(f"items/{i['id']}", f"알 수 없는 종류 '{i['category']}'")
         elif i["category"] == "outfit" and i["outfit"] is None: rep.err(f"items/{i['id']}", "의상인데 outfit이 비어 있음")

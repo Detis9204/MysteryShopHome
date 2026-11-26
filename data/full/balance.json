@@ -244,7 +244,8 @@
     "refuseStages": {
       "teen": 25
     },
-    "delegateFrom": "young"
+    "delegateFrom": "young",
+    "sickOutfit": "sleep"
   },
   "standing": {
     "canvasFloor": 2300,

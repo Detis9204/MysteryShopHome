@@ -109,16 +109,6 @@
     "outfit": null
   },
   {
-    "id": "item_onepiece",
-    "name": "봄 원피스",
-    "category": "outfit",
-    "price": 40,
-    "sell": "age:child",
-    "use": "",
-    "likedBy": [],
-    "outfit": "child_outing_onepiece"
-  },
-  {
     "id": "item_lamp",
     "name": "처마 등불",
     "category": "decor",
@@ -147,5 +137,95 @@
     "use": "flag:ev_festival_prep",
     "likedBy": [],
     "outfit": null
+  },
+  {
+    "id": "item_onepiece",
+    "name": "꽃 원피스",
+    "category": "outfit",
+    "price": 40,
+    "sell": "age:child",
+    "use": "",
+    "likedBy": [],
+    "outfit": "child_outing_onepiece"
+  },
+  {
+    "id": "item_overall",
+    "name": "멜빵바지와 줄무늬 티",
+    "category": "outfit",
+    "price": 35,
+    "sell": "age:child",
+    "use": "",
+    "likedBy": [],
+    "outfit": "child_outing_overall"
+  },
+  {
+    "id": "item_gift_vest",
+    "name": "할머니표 털조끼",
+    "category": "outfit",
+    "price": 0,
+    "sell": null,
+    "use": "",
+    "likedBy": [],
+    "outfit": "child_outing_vest"
+  },
+  {
+    "id": "item_check_shirt",
+    "name": "체크 셔츠와 청바지",
+    "category": "outfit",
+    "price": 60,
+    "sell": "age:teen",
+    "use": "",
+    "likedBy": [],
+    "outfit": "teen_outing_check"
+  },
+  {
+    "id": "item_cardigan",
+    "name": "단정한 카디건 차림",
+    "category": "outfit",
+    "price": 60,
+    "sell": "age:teen",
+    "use": "",
+    "likedBy": [],
+    "outfit": "teen_outing_cardigan"
+  },
+  {
+    "id": "item_gift_track",
+    "name": "윤서와 맞춘 운동복",
+    "category": "outfit",
+    "price": 0,
+    "sell": null,
+    "use": "",
+    "likedBy": [],
+    "outfit": "teen_outing_track"
+  },
+  {
+    "id": "item_trench",
+    "name": "트렌치코트",
+    "category": "outfit",
+    "price": 90,
+    "sell": "age:young",
+    "use": "",
+    "likedBy": [],
+    "outfit": "young_outing_trench"
+  },
+  {
+    "id": "item_formal",
+    "name": "블라우스와 정장 치마",
+    "category": "outfit",
+    "price": 90,
+    "sell": "age:young",
+    "use": "",
+    "likedBy": [],
+    "outfit": "young_outing_formal"
+  },
+  {
+    "id": "item_gift_fox_dress",
+    "name": "여로의 여우 매듭 원피스",
+    "category": "outfit",
+    "price": 0,
+    "sell": null,
+    "use": "",
+    "likedBy": [],
+    "outfit": "young_outing_yeoro"
   }
 ]

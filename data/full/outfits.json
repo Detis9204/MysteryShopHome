@@ -1,6 +1,7 @@
 [
   {
     "id": "child_casual_spring",
+    "name": "봄 평상복",
     "stage": "child",
     "kind": "casual",
     "season": "spring",
@@ -10,6 +11,7 @@
   },
   {
     "id": "child_casual_summer",
+    "name": "여름 평상복",
     "stage": "child",
     "kind": "casual",
     "season": "summer",
@@ -19,6 +21,7 @@
   },
   {
     "id": "child_casual_autumn",
+    "name": "가을 평상복",
     "stage": "child",
     "kind": "casual",
     "season": "autumn",
@@ -28,6 +31,7 @@
   },
   {
     "id": "child_casual_winter",
+    "name": "겨울 평상복",
     "stage": "child",
     "kind": "casual",
     "season": "winter",
@@ -37,6 +41,7 @@
   },
   {
     "id": "child_work",
+    "name": "작은 앞치마",
     "stage": "child",
     "kind": "work",
     "season": null,
@@ -46,6 +51,7 @@
   },
   {
     "id": "child_outing_onepiece",
+    "name": "꽃 원피스",
     "stage": "child",
     "kind": "outing",
     "season": null,
@@ -56,5 +62,357 @@
       "value": 0.05
     },
     "image": "daughter_child_outfit_outing_onepiece"
+  },
+  {
+    "id": "child_outing_overall",
+    "name": "멜빵바지와 줄무늬 티",
+    "stage": "child",
+    "kind": "outing",
+    "season": null,
+    "source": "item_overall",
+    "modifier": {
+      "type": "activity_bonus",
+      "target": "learn",
+      "value": 0.05
+    },
+    "image": "daughter_child_outfit_outing_overall"
+  },
+  {
+    "id": "child_outing_vest",
+    "name": "할머니표 털조끼",
+    "stage": "child",
+    "kind": "outing",
+    "season": null,
+    "source": "item_gift_vest",
+    "modifier": {
+      "type": "shop_income",
+      "target": null,
+      "value": 0.05
+    },
+    "image": "daughter_child_outfit_outing_vest"
+  },
+  {
+    "id": "child_event_hanbok",
+    "name": "색동 설빔",
+    "stage": "child",
+    "kind": "event",
+    "season": null,
+    "source": "default",
+    "modifier": null,
+    "image": "daughter_child_outfit_event_hanbok"
+  },
+  {
+    "id": "child_event_festival",
+    "name": "축제 리본 차림",
+    "stage": "child",
+    "kind": "event",
+    "season": null,
+    "source": "default",
+    "modifier": null,
+    "image": "daughter_child_outfit_event_festival"
+  },
+  {
+    "id": "child_event_birthday",
+    "name": "생일 레이스 원피스",
+    "stage": "child",
+    "kind": "event",
+    "season": null,
+    "source": "default",
+    "modifier": null,
+    "image": "daughter_child_outfit_event_birthday"
+  },
+  {
+    "id": "child_sleep",
+    "name": "별무늬 잠옷",
+    "stage": "child",
+    "kind": "sleep",
+    "season": null,
+    "source": "default",
+    "modifier": null,
+    "image": "daughter_child_outfit_sleep"
+  },
+  {
+    "id": "teen_casual_spring",
+    "name": "봄 평상복",
+    "stage": "teen",
+    "kind": "casual",
+    "season": "spring",
+    "source": "default",
+    "modifier": null,
+    "image": "daughter_teen_outfit_casual_spring"
+  },
+  {
+    "id": "teen_casual_summer",
+    "name": "여름 평상복",
+    "stage": "teen",
+    "kind": "casual",
+    "season": "summer",
+    "source": "default",
+    "modifier": null,
+    "image": "daughter_teen_outfit_casual_summer"
+  },
+  {
+    "id": "teen_casual_autumn",
+    "name": "가을 평상복",
+    "stage": "teen",
+    "kind": "casual",
+    "season": "autumn",
+    "source": "default",
+    "modifier": null,
+    "image": "daughter_teen_outfit_casual_autumn"
+  },
+  {
+    "id": "teen_casual_winter",
+    "name": "겨울 평상복",
+    "stage": "teen",
+    "kind": "casual",
+    "season": "winter",
+    "source": "default",
+    "modifier": null,
+    "image": "daughter_teen_outfit_casual_winter"
+  },
+  {
+    "id": "teen_work",
+    "name": "가게 앞치마",
+    "stage": "teen",
+    "kind": "work",
+    "season": null,
+    "source": "default",
+    "modifier": null,
+    "image": "daughter_teen_outfit_work"
+  },
+  {
+    "id": "teen_uniform",
+    "name": "중학교 교복",
+    "stage": "teen",
+    "kind": "uniform",
+    "season": null,
+    "source": "default",
+    "modifier": null,
+    "image": "daughter_teen_outfit_uniform"
+  },
+  {
+    "id": "teen_outing_check",
+    "name": "체크 셔츠와 청바지",
+    "stage": "teen",
+    "kind": "outing",
+    "season": null,
+    "source": "item_check_shirt",
+    "modifier": {
+      "type": "activity_bonus",
+      "target": "outing",
+      "value": 0.05
+    },
+    "image": "daughter_teen_outfit_outing_check"
+  },
+  {
+    "id": "teen_outing_cardigan",
+    "name": "단정한 카디건 차림",
+    "stage": "teen",
+    "kind": "outing",
+    "season": null,
+    "source": "item_cardigan",
+    "modifier": {
+      "type": "activity_bonus",
+      "target": "learn",
+      "value": 0.05
+    },
+    "image": "daughter_teen_outfit_outing_cardigan"
+  },
+  {
+    "id": "teen_outing_track",
+    "name": "윤서와 맞춘 운동복",
+    "stage": "teen",
+    "kind": "outing",
+    "season": null,
+    "source": "item_gift_track",
+    "modifier": {
+      "type": "activity_bonus",
+      "target": "exercise",
+      "value": 0.1
+    },
+    "image": "daughter_teen_outfit_outing_track"
+  },
+  {
+    "id": "teen_event_hanbok",
+    "name": "분홍 설빔",
+    "stage": "teen",
+    "kind": "event",
+    "season": null,
+    "source": "default",
+    "modifier": null,
+    "image": "daughter_teen_outfit_event_hanbok"
+  },
+  {
+    "id": "teen_event_festival",
+    "name": "축제 무대 티셔츠",
+    "stage": "teen",
+    "kind": "event",
+    "season": null,
+    "source": "default",
+    "modifier": null,
+    "image": "daughter_teen_outfit_event_festival"
+  },
+  {
+    "id": "teen_event_birthday",
+    "name": "생일 니트 원피스",
+    "stage": "teen",
+    "kind": "event",
+    "season": null,
+    "source": "default",
+    "modifier": null,
+    "image": "daughter_teen_outfit_event_birthday"
+  },
+  {
+    "id": "teen_sleep",
+    "name": "체크 잠옷",
+    "stage": "teen",
+    "kind": "sleep",
+    "season": null,
+    "source": "default",
+    "modifier": null,
+    "image": "daughter_teen_outfit_sleep"
+  },
+  {
+    "id": "young_casual_spring",
+    "name": "봄 평상복",
+    "stage": "young",
+    "kind": "casual",
+    "season": "spring",
+    "source": "default",
+    "modifier": null,
+    "image": "daughter_young_outfit_casual_spring"
+  },
+  {
+    "id": "young_casual_summer",
+    "name": "여름 평상복",
+    "stage": "young",
+    "kind": "casual",
+    "season": "summer",
+    "source": "default",
+    "modifier": null,
+    "image": "daughter_young_outfit_casual_summer"
+  },
+  {
+    "id": "young_casual_autumn",
+    "name": "가을 평상복",
+    "stage": "young",
+    "kind": "casual",
+    "season": "autumn",
+    "source": "default",
+    "modifier": null,
+    "image": "daughter_young_outfit_casual_autumn"
+  },
+  {
+    "id": "young_casual_winter",
+    "name": "겨울 평상복",
+    "stage": "young",
+    "kind": "casual",
+    "season": "winter",
+    "source": "default",
+    "modifier": null,
+    "image": "daughter_young_outfit_casual_winter"
+  },
+  {
+    "id": "young_work",
+    "name": "이름 새긴 앞치마",
+    "stage": "young",
+    "kind": "work",
+    "season": null,
+    "source": "default",
+    "modifier": null,
+    "image": "daughter_young_outfit_work"
+  },
+  {
+    "id": "young_uniform",
+    "name": "고등학교 교복",
+    "stage": "young",
+    "kind": "uniform",
+    "season": null,
+    "source": "default",
+    "modifier": null,
+    "image": "daughter_young_outfit_uniform"
+  },
+  {
+    "id": "young_outing_trench",
+    "name": "트렌치코트",
+    "stage": "young",
+    "kind": "outing",
+    "season": null,
+    "source": "item_trench",
+    "modifier": {
+      "type": "activity_bonus",
+      "target": "outing",
+      "value": 0.05
+    },
+    "image": "daughter_young_outfit_outing_trench"
+  },
+  {
+    "id": "young_outing_formal",
+    "name": "블라우스와 정장 치마",
+    "stage": "young",
+    "kind": "outing",
+    "season": null,
+    "source": "item_formal",
+    "modifier": {
+      "type": "shop_income",
+      "target": null,
+      "value": 0.05
+    },
+    "image": "daughter_young_outfit_outing_formal"
+  },
+  {
+    "id": "young_outing_yeoro",
+    "name": "여로의 여우 매듭 원피스",
+    "stage": "young",
+    "kind": "outing",
+    "season": null,
+    "source": "item_gift_fox_dress",
+    "modifier": {
+      "type": "activity_bonus",
+      "target": "relax",
+      "value": 0.05
+    },
+    "image": "daughter_young_outfit_outing_yeoro"
+  },
+  {
+    "id": "young_event_hanbok",
+    "name": "단아한 설빔",
+    "stage": "young",
+    "kind": "event",
+    "season": null,
+    "source": "default",
+    "modifier": null,
+    "image": "daughter_young_outfit_event_hanbok"
+  },
+  {
+    "id": "young_event_festival",
+    "name": "축제 진행 조끼",
+    "stage": "young",
+    "kind": "event",
+    "season": null,
+    "source": "default",
+    "modifier": null,
+    "image": "daughter_young_outfit_event_festival"
+  },
+  {
+    "id": "young_event_birthday",
+    "name": "생일 원피스와 카디건",
+    "stage": "young",
+    "kind": "event",
+    "season": null,
+    "source": "default",
+    "modifier": null,
+    "image": "daughter_young_outfit_event_birthday"
+  },
+  {
+    "id": "young_sleep",
+    "name": "면 잠옷 세트",
+    "stage": "young",
+    "kind": "sleep",
+    "season": null,
+    "source": "default",
+    "modifier": null,
+    "image": "daughter_young_outfit_sleep"
   }
 ]

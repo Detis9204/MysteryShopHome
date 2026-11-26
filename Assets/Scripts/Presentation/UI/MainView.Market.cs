@@ -188,6 +188,7 @@ namespace MysteryShop.Presentation.UI
 
         string OutfitName(OutfitDef o)
         {
+            if (!string.IsNullOrEmpty(o.Name)) return o.Name;
             var item = S.Defs.Items.FirstOrDefault(i => i.Outfit == o.Id);
             return item?.Name ?? (o.Kind == OutfitDef.Casual ? $"{GameScreen.SeasonName(o.Season)} 평상복" : KindName(o));
         }

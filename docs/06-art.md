@@ -204,6 +204,37 @@ art-source/                                                    (레이어 원본
 | 교복 | 사춘기·청년기 1 | `daughter_teen_outfit_uniform` |
 
 - 맨몸·속옷 그림을 만들지 않는 규칙은 복장이 늘어도 그대로다. 모든 복장은 관절인형 체형 가이드 위에서 만든다.
+
+**새로 그릴 옷 26벌 (2026-11-26 확정, `12-content-list.md` 복장 절)** — 파일은 `art-source/export/daughter_<나이대>_stand_<이름>.png`(지금 평상복과 같은 한 장짜리 스탠딩 규격). 복장표 `image`는 `daughter_<나이대>_outfit_<이름>`이고, 화면은 `_outfit_`을 `_stand_`로 바꿔 찾는다. 그림이 없는 동안은 그 계절 평상복 그림으로 대신 보인다(입혀 보기만 예외). 모든 옷은 목·어깨를 덮고 긴소매 또는 무릎 아래 길이, 잠옷도 긴소매·긴바지로 그린다.
+
+| 파일 | 이름 | 그림 |
+| --- | --- | --- |
+| `daughter_child_stand_work` | 작은 앞치마 | 어린이용 짧은 앞치마, 주머니에 돋보기 |
+| `daughter_child_stand_outing_onepiece` | 꽃 원피스 | 작은 꽃무늬 긴소매 원피스(지금 데이터 그대로) |
+| `daughter_child_stand_outing_overall` | 멜빵바지와 줄무늬 티 | 청 멜빵바지 + 줄무늬 긴소매 티 |
+| `daughter_child_stand_outing_vest` | 할머니표 털조끼 | 손뜨개 털조끼 + 흰 블라우스 + 긴 치마 |
+| `daughter_child_stand_event_hanbok` | 색동 설빔 | 색동저고리 + 다홍 치마 |
+| `daughter_child_stand_event_festival` | 축제 리본 차림 | 큰 리본 머리띠 + 반짝이 조끼 + 긴 치마 |
+| `daughter_child_stand_event_birthday` | 생일 레이스 원피스 | 레이스 깃 긴소매 원피스 |
+| `daughter_child_stand_sleep` | 별무늬 잠옷 | 긴소매·긴바지 별무늬 면 잠옷 |
+| `daughter_teen_stand_work` | 가게 앞치마 | 허리 앞치마 + 소매 걷은 셔츠 |
+| `daughter_teen_stand_uniform` | 중학교 교복 | 남색 재킷 + 무릎 아래 주름치마 + 리본 |
+| `daughter_teen_stand_outing_check` | 체크 셔츠와 청바지 | 빨간 체크 셔츠 + 청바지 + 운동화 |
+| `daughter_teen_stand_outing_cardigan` | 단정한 카디건 차림 | 크림색 카디건 + 셔츠 깃 + 긴 치마 |
+| `daughter_teen_stand_outing_track` | 윤서와 맞춘 운동복 | 윤서와 같은 색 긴 운동복 세트 |
+| `daughter_teen_stand_event_hanbok` | 분홍 설빔 | 연분홍 저고리 + 남색 치마 |
+| `daughter_teen_stand_event_festival` | 축제 무대 티셔츠 | 축제 이름이 찍힌 반팔 티 위에 긴소매 셔츠 + 청바지 |
+| `daughter_teen_stand_event_birthday` | 생일 니트 원피스 | 목 폴라 니트 원피스 |
+| `daughter_teen_stand_sleep` | 체크 잠옷 | 긴소매·긴바지 체크 잠옷 |
+| `daughter_young_stand_work` | 이름 새긴 앞치마 | 가슴에 이름을 수놓은 긴 앞치마 |
+| `daughter_young_stand_uniform` | 고등학교 교복 | 회색 재킷 + 넥타이 + 무릎 아래 치마 |
+| `daughter_young_stand_outing_trench` | 트렌치코트 | 베이지 트렌치코트 + 긴 치마 |
+| `daughter_young_stand_outing_formal` | 블라우스와 정장 치마 | 단추 끝까지 채운 블라우스 + 긴 정장 치마 |
+| `daughter_young_stand_outing_yeoro` | 여로의 여우 매듭 원피스 | 여우 매듭 장식 긴소매 원피스, 붉은 끈 |
+| `daughter_young_stand_event_hanbok` | 단아한 설빔 | 옥색 저고리 + 감색 긴 치마 |
+| `daughter_young_stand_event_festival` | 축제 진행 조끼 | ‘진행’ 완장 + 조끼 + 긴소매 셔츠 + 면바지 |
+| `daughter_young_stand_event_birthday` | 생일 원피스와 카디건 | 긴 원피스 + 짧은 카디건 |
+| `daughter_young_stand_sleep` | 면 잠옷 세트 | 긴소매·긴바지 무지 면 잠옷 |
 - 작아진 옷(이전 단계 옷)은 옷장 화면에서 그 단계 그림을 작게 보여 준다. 따로 그리지 않는다.
 
 ## 캐릭터 외형 초안 (확인 필요)

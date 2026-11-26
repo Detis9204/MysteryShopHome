@@ -68,7 +68,7 @@ namespace MysteryShop.Tests
             }
             Assert.AreEqual(50, defs.Events.Count(e => e.Kind == "guest"));
             Assert.AreEqual(30, defs.Events.Count(e => e.Kind == "seasonal"), "정기 이벤트 30개(2026-11-26 확정)");
-            Assert.AreEqual(20, defs.Events.Count(e => e.Kind == "daily"), "일상 20개");
+            Assert.AreEqual(20, defs.Events.Count(e => e.Kind == "daily" && e.Timing == "during"), "일상 20개(정산 후 손님 옷 선물 3개 빼고)");
             Assert.AreEqual(15, defs.Events.Count(e => e.Kind == "growth" && e.Id != "ev_school_advance"), "성장통 15개(진학 상담 빼고)");
             // 연령 전환 4·새 역할 5(2026-11-26 확정, 04 151~155): 역할은 그 나이 첫 봄(5·13·21·29·33턴) 강제
             Assert.AreEqual(4, defs.Events.Count(e => e.Kind == "age"), "연령 전환 4개");

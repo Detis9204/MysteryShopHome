@@ -474,9 +474,9 @@ namespace MysteryShop.Presentation.UI
         }
 
         // 딸 그림(AppearanceResolver): 레이어가 다 있으면 겹친 목록, 아니면 한 장짜리 하나, 없으면 빈 목록
-        System.Collections.Generic.List<Texture2D> DaughterTextures(string face = null, string outfitOverride = null) =>
+        System.Collections.Generic.List<Texture2D> DaughterTextures(string face = null, string outfitOverride = null, string sceneOutfit = null) =>
             screen.Art != null
-                ? screen.Art.Daughter(AppearanceResolver.Daughter(S.Ctx, face, outfitOverride))
+                ? screen.Art.Daughter(AppearanceResolver.Daughter(S.Ctx, face, outfitOverride, sceneOutfit))
                 : new System.Collections.Generic.List<Texture2D>();
 
         // 그림 한 장 또는 겹친 레이어를 같은 상자 안에 쌓는다(모두 같은 공통 캔버스라 위치가 맞는다).
@@ -574,9 +574,9 @@ namespace MysteryShop.Presentation.UI
 
         // 대화·스케줄·상태 화면의 딸: 메인과 같은 배율·바닥선으로 크게 세우고 가로 위치만 바꾼다(다리는 화면 아래나 대화창에 가려짐).
         // 그림이 없으면 예전처럼 상자 안 자리 표시.
-        VisualElement DaughterStage(float centerX, string face = null)
+        VisualElement DaughterStage(float centerX, string face = null, string sceneOutfit = null)
         {
-            var pictures = DaughterTextures(face);
+            var pictures = DaughterTextures(face, null, sceneOutfit);
             var place = CurrentPlace();
             var standing = S.Defs.Balance.Standing;
             if (pictures.Count == 0 || place == null) return DaughterInBox(centerX - 250, 165, 500, 900, face);

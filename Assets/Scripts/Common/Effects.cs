@@ -149,6 +149,13 @@ namespace MysteryShop.Common
         public string Describe(GameContext ctx, bool numbers) => numbers ? $"{ctx.Defs.Items.FirstOrDefault(i => i.Id == item)?.Name ?? item} {NumberText.Signed(amount)}" : $"{Hangul.Object(ctx.Defs.Items.FirstOrDefault(i => i.Id == item)?.Name ?? item)} {(amount >= 0 ? "얻어요" : "써요")}";
         public void Apply(GameContext ctx)
         {
+            // 의상 아이템은 소지품 대신 옷장에 그 복장을 넣는다(손님 옷 선물, 2026-11-26)
+            var outfit = ctx.Defs.Items.FirstOrDefault(i => i.Id == item && i.Category == "outfit")?.Outfit;
+            if (outfit != null)
+            {
+                if (amount > 0 && !ctx.State.Wardrobe.Owned.Contains(outfit)) ctx.State.Wardrobe.Owned.Add(outfit);
+                return;
+            }
             ctx.State.Inventory.TryGetValue(item, out int current);
             int next = current + amount;
             if (next < 0)

@@ -28,6 +28,7 @@ namespace MysteryShop.Rules
         {
             var item = System.Linq.Enumerable.FirstOrDefault(ctx.Defs.Items, i => i.Id == itemId);
             if (item == null) return $"알 수 없는 물건 '{itemId}'";
+            if (item.Sell == null) return "시장에서 팔지 않는 물건이에요";   // 손님 선물 옷 등(2026-11-26)
             if (!EventRules.IsMet(ctx, item.Sell)) return "지금은 팔지 않아요";
             if (item.Outfit != null && ctx.State.Wardrobe.Owned.Contains(item.Outfit)) return "이미 가진 옷이에요";
             if (item.Category == DecorCategory && ctx.State.Inventory.TryGetValue(itemId, out int had) && had > 0) return "이미 꾸몄어요";

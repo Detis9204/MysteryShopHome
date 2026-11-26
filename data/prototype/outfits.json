@@ -1,6 +1,7 @@
 [
   {
     "id": "child_casual_spring",
+    "name": "봄 평상복",
     "stage": "child",
     "kind": "casual",
     "season": "spring",
@@ -10,6 +11,7 @@
   },
   {
     "id": "child_casual_summer",
+    "name": "여름 평상복",
     "stage": "child",
     "kind": "casual",
     "season": "summer",
@@ -19,6 +21,7 @@
   },
   {
     "id": "child_casual_autumn",
+    "name": "가을 평상복",
     "stage": "child",
     "kind": "casual",
     "season": "autumn",
@@ -28,6 +31,7 @@
   },
   {
     "id": "child_casual_winter",
+    "name": "겨울 평상복",
     "stage": "child",
     "kind": "casual",
     "season": "winter",
@@ -37,6 +41,7 @@
   },
   {
     "id": "child_work",
+    "name": "작은 앞치마",
     "stage": "child",
     "kind": "work",
     "season": null,
@@ -46,6 +51,7 @@
   },
   {
     "id": "child_outing_onepiece",
+    "name": "꽃 원피스",
     "stage": "child",
     "kind": "outing",
     "season": null,

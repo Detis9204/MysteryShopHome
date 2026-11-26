@@ -1,6 +1,6 @@
 # 복장 38벌 목록 초안(2026-11-26, 01 규칙 5·06 복장 목록).
 #   python docs/drafts/outfit_script.py doc   → docs/12-content-list.md 의 복장 절을 다시 씀
-# data 모드는 확정 뒤에 만든다(복장표 name 칸, item: 효과로 받은 옷을 옷장에 넣기, 이벤트 outfit 칸 — 코드 변경이 함께 필요).
+#   python docs/drafts/outfit_script.py data  → data/full 의 outfits·items·events·balance 에 반영(2026-11-26 확정)
 # 효과·값은 모두 [조정값]. 잠옷·한복 등 모든 옷은 긴소매·긴바지/긴치마 기준(06 그림 안전 규칙).
 import os, sys
 
@@ -48,7 +48,7 @@ OUTFITS = [
     ("young_sleep", "young", "sleep", "면 잠옷 세트", "기본", None, None, "긴소매·긴바지 무지 면 잠옷"),
 ]
 
-# 손님 옷 선물 이벤트(한 번, 그 연령 단계일 때만). 대사 초안
+# 손님 옷 선물 이벤트(한 번, 그 연령 단계일 때만). 손님 에피소드(kind guest)는 손님표로만 큐에 들어가므로, 조건으로 나오는 일상(daily, 정산 후)으로 둔다
 GIFTS = [
     ("ev_gift_outfit_halmeoni", "child_outing_vest", "guest:halmeoni>=4 & age:child",
      ["복순 할머니가 보자기를 풀었다. 털실 냄새가 났다.", "\"겨울 내내 떴단다. {child} 품에 맞으려나.\"", "{child}가 조끼를 입고 빙그르 돌았다. 꼭 맞았다."]),
@@ -60,7 +60,7 @@ GIFTS = [
 
 
 def doc():
-    out = ["## 복장 38벌 (기본안, 확인 필요, 2026-11-26 — `04` 156~163, 데이터에는 확인 뒤 넣음)", "",
+    out = ["## 복장 38벌 (2026-11-26 사용자 확정, `04` 156~163)", "",
            "규칙 5. 단계마다 계절 평상복 4 · 가게 작업복 1 · 외출복 3 · 행사복 3 · 잠옷 1, 사춘기·청년기는 교복 1을 더한다(유년기 12, 사춘기 13, 청년기 13, 합계 38). "
            "외출복만 입고 있는 동안 작은 효과가 있다. 계절 평상복 12벌은 그림이 이미 있고, 새로 그릴 옷은 26벌이다. 모든 옷은 목·어깨를 덮고 긴소매 또는 무릎 아래 길이로 그린다(그림 안전 규칙).", ""]
     for st, label in STAGES.items():
@@ -82,6 +82,62 @@ def doc():
     return "\n".join(out)
 
 
+# 시장 옷 아이템 id(복장 id → 아이템 id). 손님 선물 옷은 sell null(시장에 안 나옴)
+ITEM_IDS = {"child_outing_onepiece": "item_onepiece", "child_outing_overall": "item_overall", "child_outing_vest": "item_gift_vest",
+            "teen_outing_check": "item_check_shirt", "teen_outing_cardigan": "item_cardigan", "teen_outing_track": "item_gift_track",
+            "young_outing_trench": "item_trench", "young_outing_formal": "item_formal", "young_outing_yeoro": "item_gift_fox_dress"}
+MODIFIERS = {"외출 +5%": ("activity_bonus", "outing", 0.05), "배움 +5%": ("activity_bonus", "learn", 0.05),
+             "가게 수입 +5%": ("shop_income", None, 0.05), "운동 +10%": ("activity_bonus", "exercise", 0.10),
+             "쉼 +5%": ("activity_bonus", "relax", 0.05)}   # [조정값] 외출복 효과
+SCENE = {"event_birthday": ["ev_birthday", "ev_birthday_teen", "ev_birthday_young"],
+         "event_festival": ["ev_festival", "ev_festival_teen", "ev_festival_young"],
+         "event_hanbok": ["ev_seollal", "ev_seollal_teen", "ev_seollal_young"],
+         "uniform": ["ev_middle_school", "ev_high_school", "ev_school_advance"]}
+GIFT_GUEST = {"ev_gift_outfit_halmeoni": "halmeoni", "ev_gift_outfit_friend": "friend", "ev_gift_outfit_yeoro": "yeoro"}
+
+
+def outfit_rows():
+    rows = []
+    for st in STAGES:
+        for se, label in SEASON.items():
+            rows.append({"id": f"{st}_casual_{se}", "name": f"{label} 평상복", "stage": st, "kind": "casual", "season": se,
+                         "source": "default", "modifier": None, "image": f"daughter_{st}_outfit_casual_{se}"})
+        for oid, ost, kind, name, src, price, eff, desc in OUTFITS:
+            if ost != st: continue
+            mod = None
+            if eff:
+                t, target, v = MODIFIERS[eff]
+                mod = {"type": t, "target": target, "value": v}
+            rows.append({"id": oid, "name": name, "stage": st, "kind": kind, "season": None,
+                         "source": ITEM_IDS.get(oid, "default"), "modifier": mod, "image": f"daughter_{st}_outfit_{oid[len(st) + 1:]}"})
+    return rows
+
+
+def data():
+    import json
+    full = os.path.join(ROOT, "data", "full")
+    load = lambda n: json.load(open(os.path.join(full, n + ".json"), encoding="utf-8"))
+    save = lambda n, v: open(os.path.join(full, n + ".json"), "w", encoding="utf-8").write(json.dumps(v, ensure_ascii=False, indent=2) + "\n")
+    save("outfits", outfit_rows())
+    items = [i for i in load("items") if i["category"] != "outfit"]
+    for oid, ost, kind, name, src, price, eff, desc in OUTFITS:
+        if oid not in ITEM_IDS: continue
+        gift = price is None
+        items.append({"id": ITEM_IDS[oid], "name": name, "category": "outfit", "price": 0 if gift else price,
+                      "sell": None if gift else f"age:{ost}", "use": "", "likedBy": [], "outfit": oid})
+    save("items", items)
+    evs = load("events")
+    scene = {eid: name for name, ids in SCENE.items() for eid in ids}
+    for e in evs: e["outfit"] = scene.get(e["id"])
+    evs = [e for e in evs if e["id"] not in GIFT_GUEST]
+    for eid, outfit, cond, lines in GIFTS:
+        evs.append({"id": eid, "kind": "daily", "timing": "after", "condition": f"{cond} & !flag:{eid}_seen", "forced": False,
+                    "priority": 3, "repeat": "once", "carryOver": 2, "speaker": GIFT_GUEST[eid], "speakerFace": None, "crisis": False,
+                    "lines": lines, "choices": [], "effects": f"item:{ITEM_IDS[outfit]}+1; flag:{eid}_seen", "memory": False, "cg": None, "outfit": None})
+    save("events", evs)
+    # balance.json 은 손으로 줄 맞춘 파일이라 다시 쓰지 않는다: wardrobe.sickOutfit = "sleep" 한 줄을 직접 넣었다(2026-11-26)
+
+
 def write_section(name, text):
     s = open(PATH, encoding="utf-8").read() if os.path.exists(PATH) else HEAD
     begin, end = f"<!-- {name}:begin -->", f"<!-- {name}:end -->"
@@ -100,3 +156,6 @@ if __name__ == "__main__":
     if mode == "doc":
         write_section("outfit", doc())
         print("doc ok", len(OUTFITS) + 12, "gifts", len(GIFTS))
+    elif mode == "data":
+        data()
+        print("data ok", len(outfit_rows()))

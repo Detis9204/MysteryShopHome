@@ -17,7 +17,7 @@ namespace MysteryShop.Presentation
         public List<(ItemDef item, bool locked, string hint)> MarketItems()
         {
             var names = NameTable.From(Defs);
-            return Defs.Items.Select(i =>
+            return Defs.Items.Where(i => i.Sell != null).Select(i =>   // sell이 null이면 시장에 나오지 않음(손님 선물 옷, 2026-11-26)
             {
                 var sell = ConditionParser.Parse(i.Sell, names).Root;
                 bool open = sell.IsMet(Ctx);

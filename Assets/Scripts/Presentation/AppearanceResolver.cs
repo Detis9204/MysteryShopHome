@@ -18,12 +18,16 @@ namespace MysteryShop.Presentation
 
     public static class AppearanceResolver
     {
-        // sceneFace: 장면이 정한 표정(없으면 피로 → 기분 순서). outfitOverride: 시장 ‘입혀 보기’
-        public static DaughterLook Daughter(GameContext ctx, string sceneFace = null, string outfitOverride = null)
+        // sceneFace: 장면이 정한 표정(없으면 피로 → 기분 순서). outfitOverride: 시장 ‘입혀 보기’(복장 id).
+        // sceneOutfit: 그 장면 동안만 입힐 옷(이벤트표 outfit, 예 event_hanbok). 없으면 앓아누운 동안은 wardrobe.sickOutfit, 아니면 입은 옷
+        public static DaughterLook Daughter(GameContext ctx, string sceneFace = null, string outfitOverride = null, string sceneOutfit = null)
         {
             var defs = ctx.Defs;
             var cal = ctx.State.Calendar;
-            var outfit = outfitOverride != null ? defs.Outfits.FirstOrDefault(o => o.Id == outfitOverride) : OutfitRules.Worn(ctx);
+            var outfit = outfitOverride != null ? defs.Outfits.FirstOrDefault(o => o.Id == outfitOverride)
+                : OutfitRules.ForScene(defs, cal.AgeStage, sceneOutfit)
+                  ?? (ctx.State.World.LockedSlot != null ? OutfitRules.ForScene(defs, cal.AgeStage, defs.Balance.Wardrobe.SickOutfit) : null)
+                  ?? OutfitRules.Worn(ctx);
             var look = new DaughterLook { OutfitId = outfit?.Id, Face = sceneFace ?? AutoFace(ctx) };
 
             string stage = $"daughter_{cal.AgeStage}";
@@ -35,8 +39,11 @@ namespace MysteryShop.Presentation
 
             // 한 장짜리: 옷 그림 이름의 outfit을 stand로 바꾼 것 → (평상복) 대신 찾을 계절 → 계절을 뺀 이름
             if (outfit != null) look.Stands.Add(outfit.Image.Replace("_outfit_", "_stand_"));
-            if (outfit == null || outfit.Kind == OutfitDef.Casual)
+            // 입혀 보기가 아니면, 아직 그림이 없는 옷은 그 계절 평상복 그림으로 대신 보여 준다(2026-11-26)
+            if (outfit == null || outfit.Kind == OutfitDef.Casual || outfitOverride == null)
             {
+                var casual = OutfitRules.CasualFor(defs, cal.AgeStage, cal.Season);
+                if (outfit != null && outfit.Kind != OutfitDef.Casual && casual != null) look.Stands.Add(casual.Image.Replace("_outfit_", "_stand_"));
                 var variant = defs.Balance.Wardrobe.SeasonVariant;
                 if (variant != null && variant.TryGetValue(cal.Season, out var other))
                     look.Stands.Add($"{stage}_stand_{OutfitDef.Casual}_{other}");                  // [조정값] wardrobe.seasonVariant
