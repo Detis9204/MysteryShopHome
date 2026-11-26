@@ -15,6 +15,8 @@ namespace MysteryShop.Tests
         {
             var report = DataValidator.Validate(TestData.LoadFull());
             CollectionAssert.IsEmpty(report.Errors, string.Join("\n", report.Errors));
+            // 손님 의뢰를 넣은 뒤(2026-11-26)로는 경고도 없다
+            CollectionAssert.IsEmpty(report.Warnings, string.Join("\n", report.Warnings));
         }
 
         [Test]

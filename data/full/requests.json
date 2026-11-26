@@ -7,7 +7,7 @@
     "deadline": 2,
     "growth": "stat:appraisal+3",
     "lines": [
-      "할머니: 아이고, 찻잔 한 짝을 깨뜨렸지 뭐야. 이 무늬랑 같은 게 있을까?"
+      "복순 할머니: 아이고, 찻잔 한 짝을 깨뜨렸지 뭐야. 이 무늬랑 같은 게 있을까?"
     ],
     "choices": [
       {
@@ -32,7 +32,7 @@
     "deadline": 2,
     "growth": "stat:social+3",
     "lines": [
-      "친구: 엄마 생신 선물을 사고 싶은데, 뭐가 좋을지 모르겠어."
+      "윤서: 엄마 생신 선물을 사고 싶은데, 뭐가 좋을지 모르겠어."
     ],
     "choices": [
       {
@@ -57,7 +57,7 @@
     "deadline": 2,
     "growth": "stat:appraisal+3",
     "lines": [
-      "도깨비: 방망이에 달려 있던 방울이 없어졌어. 이 가게 물건들 사이에서 그 기운이 느껴지는데."
+      "두두리: 방망이에 달려 있던 방울이 없어졌어. 이 가게 물건들 사이에서 그 기운이 느껴지는데."
     ],
     "choices": [
       {
@@ -70,6 +70,356 @@
         "text": "가게 구석구석을 뒤져 본다",
         "condition": "",
         "effects": "",
+        "tag": null
+      }
+    ]
+  },
+  {
+    "id": "req_collector_ledger",
+    "guest": "collector",
+    "appear": "",
+    "reward": 25,
+    "deadline": 2,
+    "growth": "stat:intellect+3",
+    "lines": [
+      "강 선생: 감정 기록장이 뒤죽박죽이 됐어요. 연도별로 정리를 좀 부탁해도 될까요?"
+    ],
+    "choices": [
+      {
+        "text": "기록마다 시대를 따져 정리한다",
+        "condition": "stat:intellect>=40",
+        "effects": "guest:collector+2; stat:intellect+2",
+        "tag": "intellect"
+      },
+      {
+        "text": "표지 색깔별로 나눠 둔다",
+        "condition": "",
+        "effects": "",
+        "tag": null
+      }
+    ]
+  },
+  {
+    "id": "req_collector_fake",
+    "guest": "collector",
+    "appear": "guest:collector>=2",
+    "reward": 30,
+    "deadline": 2,
+    "growth": "stat:appraisal+3",
+    "lines": [
+      "강 선생: 경매에 나온 물건인데, 아무래도 수상해요. 같이 봐 줄래요?"
+    ],
+    "choices": [
+      {
+        "text": "굽과 유약을 꼼꼼히 비교한다",
+        "condition": "stat:appraisal>=80",
+        "effects": "guest:collector+2; rep+1",
+        "tag": "appraisal"
+      },
+      {
+        "text": "느낌대로 말해 본다",
+        "condition": "",
+        "effects": "",
+        "tag": null
+      }
+    ]
+  },
+  {
+    "id": "req_woodworker_sand",
+    "guest": "woodworker",
+    "appear": "",
+    "reward": 20,
+    "deadline": 2,
+    "growth": "stat:dexterity+3",
+    "lines": [
+      "도윤: 주문이 밀렸어. 의자 다리 사포질만 좀 도와줄 수 있을까?"
+    ],
+    "choices": [
+      {
+        "text": "결 따라 고르게 다듬는다",
+        "condition": "stat:dexterity>=40",
+        "effects": "guest:woodworker+2; stat:dexterity+2",
+        "tag": "dexterity"
+      },
+      {
+        "text": "열심히 문지른다",
+        "condition": "",
+        "effects": "",
+        "tag": null
+      }
+    ]
+  },
+  {
+    "id": "req_woodworker_design",
+    "guest": "woodworker",
+    "appear": "guest:woodworker>=2",
+    "reward": 30,
+    "deadline": 2,
+    "growth": "stat:sensitivity+3",
+    "lines": [
+      "도윤: 아이 방에 둘 서랍장 문양을 못 정하겠어. 네가 그려 볼래?"
+    ],
+    "choices": [
+      {
+        "text": "손님 아이가 좋아할 무늬를 그린다",
+        "condition": "stat:sensitivity>=80",
+        "effects": "guest:woodworker+2; gauge:mood+1",
+        "tag": "sensitivity"
+      },
+      {
+        "text": "가게 진열장 무늬를 따라 그린다",
+        "condition": "",
+        "effects": "",
+        "tag": null
+      }
+    ]
+  },
+  {
+    "id": "req_sori_water",
+    "guest": "sori",
+    "appear": "",
+    "reward": 15,
+    "deadline": 2,
+    "growth": "stat:stamina+3",
+    "lines": [
+      "솔이: 가뭄이라 숲 아래쪽 어린 나무들이 목말라해. 물을 나를 수 있어?"
+    ],
+    "choices": [
+      {
+        "text": "물통을 메고 여러 번 오르내린다",
+        "condition": "stat:stamina>=60",
+        "effects": "guest:sori+2; stat:stamina+2",
+        "tag": "stamina"
+      },
+      {
+        "text": "가까운 나무부터 물을 준다",
+        "condition": "",
+        "effects": "",
+        "tag": null
+      }
+    ]
+  },
+  {
+    "id": "req_sori_seeds",
+    "guest": "sori",
+    "appear": "guest:sori>=2",
+    "reward": 20,
+    "deadline": 2,
+    "growth": "stat:sensitivity+3",
+    "lines": [
+      "솔이: 바람에 흩어진 꽃씨를 모아 줄래? 어디에 심으면 좋을지도 같이 봐 줘."
+    ],
+    "choices": [
+      {
+        "text": "햇볕과 흙을 살펴 자리를 고른다",
+        "condition": "stat:sensitivity>=80",
+        "effects": "guest:sori+2; gauge:mood+1",
+        "tag": "sensitivity"
+      },
+      {
+        "text": "눈에 띄는 꽃씨부터 줍는다",
+        "condition": "",
+        "effects": "",
+        "tag": null
+      }
+    ]
+  },
+  {
+    "id": "req_question_photo",
+    "guest": "question",
+    "appear": "",
+    "reward": 15,
+    "deadline": 2,
+    "growth": "stat:sensitivity+3",
+    "lines": [
+      "물음표: 이 사진 속 골목… 어딘지 알 것 같은데 기억이 안 나. 찾아 줄 수 있어?"
+    ],
+    "choices": [
+      {
+        "text": "사진의 그림자로 시간과 방향을 짚는다",
+        "condition": "stat:intellect>=60",
+        "effects": "guest:question+2; stat:intellect+2",
+        "tag": "intellect"
+      },
+      {
+        "text": "동네 어른들께 사진을 보여 드린다",
+        "condition": "",
+        "effects": "",
+        "tag": null
+      }
+    ]
+  },
+  {
+    "id": "req_question_crane",
+    "guest": "question",
+    "appear": "guest:question>=2",
+    "reward": 15,
+    "deadline": 2,
+    "growth": "stat:dexterity+3",
+    "lines": [
+      "물음표: 종이학을 접고 싶은데 손이 자꾸 종이를 통과해. 대신 접어 줄래?"
+    ],
+    "choices": [
+      {
+        "text": "하람이 말하는 대로 한 마리씩 정성껏 접는다",
+        "condition": "stat:dexterity>=60",
+        "effects": "guest:question+2; gauge:mood+1",
+        "tag": "dexterity"
+      },
+      {
+        "text": "빨리빨리 여러 마리를 접는다",
+        "condition": "",
+        "effects": "",
+        "tag": null
+      }
+    ]
+  },
+  {
+    "id": "req_yeoro_market",
+    "guest": "yeoro",
+    "appear": "",
+    "reward": 25,
+    "deadline": 2,
+    "growth": "stat:social+3",
+    "lines": [
+      "여로: 시장에서 흥정이라는 걸 해 보고 싶어. 옆에서 좀 도와줄래?"
+    ],
+    "choices": [
+      {
+        "text": "가게 주인과 웃으며 흥정하는 법을 보여 준다",
+        "condition": "stat:social>=100",
+        "effects": "guest:yeoro+2; stat:social+2",
+        "tag": "social"
+      },
+      {
+        "text": "정가대로 사는 것도 괜찮다고 알려 준다",
+        "condition": "",
+        "effects": "",
+        "tag": null
+      }
+    ]
+  },
+  {
+    "id": "req_yeoro_letter",
+    "guest": "yeoro",
+    "appear": "guest:yeoro>=2",
+    "reward": 30,
+    "deadline": 2,
+    "growth": "stat:intellect+3",
+    "lines": [
+      "여로: 동네 모임 안내문을 받았는데, 요즘 말투가 너무 어려워. 같이 읽어 줘."
+    ],
+    "choices": [
+      {
+        "text": "한 줄씩 풀어서 설명한다",
+        "condition": "stat:intellect>=100",
+        "effects": "guest:yeoro+2; gauge:mood+1",
+        "tag": "intellect"
+      },
+      {
+        "text": "중요한 날짜에만 동그라미를 친다",
+        "condition": "",
+        "effects": "",
+        "tag": null
+      }
+    ]
+  },
+  {
+    "id": "req_kkamang_fish",
+    "guest": "kkamang",
+    "appear": "",
+    "reward": 10,
+    "deadline": 2,
+    "growth": "stat:social+3",
+    "lines": [
+      "까망이: 생선 가게 아저씨가 요즘 꼬리만 줘. 사람 말로 잘 좀 부탁해 줘."
+    ],
+    "choices": [
+      {
+        "text": "아저씨께 길고양이 사정을 잘 설명한다",
+        "condition": "stat:social>=50",
+        "effects": "guest:kkamang+2; rep+1",
+        "tag": "social"
+      },
+      {
+        "text": "가게 간식을 나눠 준다",
+        "condition": "",
+        "effects": "",
+        "tag": null
+      }
+    ]
+  },
+  {
+    "id": "req_kkamang_roof",
+    "guest": "kkamang",
+    "appear": "guest:kkamang>=2",
+    "reward": 15,
+    "deadline": 2,
+    "growth": "stat:stamina+3",
+    "lines": [
+      "까망이: 지붕 위에 새끼가 올라가서 못 내려와. 사다리 좀!"
+    ],
+    "choices": [
+      {
+        "text": "사다리를 받치고 조심조심 올라간다",
+        "condition": "stat:stamina>=80",
+        "effects": "guest:kkamang+2; stat:stamina+2",
+        "tag": "stamina"
+      },
+      {
+        "text": "어른을 불러와 함께 내린다",
+        "condition": "",
+        "effects": "",
+        "tag": null
+      }
+    ]
+  },
+  {
+    "id": "req_firstsnow_box",
+    "guest": "firstsnow",
+    "appear": "",
+    "reward": 30,
+    "deadline": 2,
+    "growth": "stat:inspiration+3",
+    "lines": [
+      "첫눈 손님: 이 상자에서 소리가 나요. 무엇이 깨어났는지 봐 주시겠어요?"
+    ],
+    "choices": [
+      {
+        "text": "상자에 귀를 대고 기운을 읽는다",
+        "condition": "stat:inspiration>=100",
+        "effects": "guest:firstsnow+3",
+        "tag": "inspiration"
+      },
+      {
+        "text": "상자를 따뜻한 곳으로 옮겨 둔다",
+        "condition": "",
+        "effects": "guest:firstsnow+1",
+        "tag": null
+      }
+    ]
+  },
+  {
+    "id": "req_firstsnow_memory",
+    "guest": "firstsnow",
+    "appear": "guest:firstsnow>=1",
+    "reward": 30,
+    "deadline": 2,
+    "growth": "stat:sensitivity+3",
+    "lines": [
+      "첫눈 손님: 올해 골목의 겨울을 하나 담아 가고 싶어요. 무엇이 좋을까요?"
+    ],
+    "choices": [
+      {
+        "text": "이 골목만의 겨울 소리를 골라 드린다",
+        "condition": "stat:sensitivity>=120",
+        "effects": "guest:firstsnow+3",
+        "tag": "sensitivity"
+      },
+      {
+        "text": "가게 앞 눈사람을 담아 가시라고 한다",
+        "condition": "",
+        "effects": "guest:firstsnow+1",
         "tag": null
       }
     ]

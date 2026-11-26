@@ -78,13 +78,20 @@
     "speakerFace": "smile",
     "crisis": false,
     "lines": [
-      "할머니가 손뜨개 목도리를 들고 왔다. \"요즘 가게 일 돕는 게 기특해서.\""
+      "복순 할머니가 손뜨개 목도리를 들고 가게에 들어섰다.",
+      "\"요즘 {child}가 가게 일 돕는 게 하도 기특해서. 한 코 한 코 떴단다.\""
     ],
     "choices": [
       {
-        "text": "고맙다고 인사한다",
+        "text": "목도리를 두르고 고맙다고 꼭 안아 드린다",
+        "condition": "stat:social>=20",
+        "effects": "stat:social+4; guest:halmeoni+1",
+        "tag": "social"
+      },
+      {
+        "text": "할머니 뜨개 솜씨를 구경한다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:appraisal+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -102,16 +109,23 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "halmeoni",
-    "speakerFace": null,
+    "speakerFace": "joy",
     "crisis": false,
     "lines": [
-      "할머니가 젊은 시절 이 가게의 첫 손님이었다고 이야기해 준다."
+      "할머니는 이 가게가 생겼을 때부터 다녔다고 한다.",
+      "\"그땐 저 선반이 다 사탕 단지였어. 나는 첫 손님이었고.\""
     ],
     "choices": [
       {
-        "text": "옛날 이야기를 더 듣는다",
+        "text": "그때 가게 이야기를 더 여쭤본다",
+        "condition": "stat:social>=50",
+        "effects": "stat:social+5; guest:halmeoni+1",
+        "tag": "social"
+      },
+      {
+        "text": "옛 사탕 단지를 창고에서 찾아본다",
         "condition": "",
-        "effects": "stat:intellect+3; gauge:bond+2",
+        "effects": "stat:appraisal+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -129,22 +143,24 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "friend",
-    "speakerFace": "joy",
+    "speakerFace": "angry",
     "crisis": false,
     "lines": [
-      "친구가 방과 후에 가게로 놀러 왔다. 둘이서 진열장 앞에서 한참 떠들었다."
+      "새 학교 첫날, 짝꿍이 된 토끼 수인 아이 윤서의 귀가 자꾸 눈에 들어온다.",
+      "살짝 만져 보려다 들켰다. \"귀는 함부로 만지는 거 아니거든!\"",
+      "윤서는 그날 오후, 화가 덜 풀린 얼굴로 가게 앞을 기웃거렸다."
     ],
     "choices": [
       {
-        "text": "같이 숙제를 한다",
-        "condition": "",
-        "effects": "stat:intellect+2",
-        "tag": null
+        "text": "먼저 다가가 미안하다고 사과한다",
+        "condition": "stat:stamina>=20",
+        "effects": "stat:stamina+4; guest:friend+1",
+        "tag": "stamina"
       },
       {
-        "text": "동네를 뛰어다니며 논다",
+        "text": "가게 사탕을 하나 내밀어 본다",
         "condition": "",
-        "effects": "stat:stamina+2",
+        "effects": "stat:social+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -165,13 +181,20 @@
     "speakerFace": "sad",
     "crisis": false,
     "lines": [
-      "친구가 이사를 갈지도 모른다고 털어놓았다."
+      "운동회 이어달리기 순서를 두고 윤서와 크게 다퉜다.",
+      "며칠 말도 안 하다가, 윤서가 꽃집 배달 가방을 멘 채 가게 문을 열었다. \"…같이 갈래?\""
     ],
     "choices": [
       {
-        "text": "꼭 편지하자고 약속한다",
+        "text": "배달 길을 같이 뛰며 화해한다",
+        "condition": "stat:stamina>=50",
+        "effects": "stat:stamina+5; guest:friend+1",
+        "tag": "stamina"
+      },
+      {
+        "text": "말없이 나란히 걷다가 웃음이 터진다",
         "condition": "",
-        "effects": "stat:social+3; gauge:mood-1",
+        "effects": "stat:social+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -192,13 +215,20 @@
     "speakerFace": "joy",
     "crisis": false,
     "lines": [
-      "도깨비가 아이에게만 보이는 작은 도깨비불을 선물했다."
+      "저녁 가게에 젊은 도깨비 두두리가 들렀다. 이마에 작은 뿔이 반짝인다.",
+      "\"너 나 보이지? 보이는구나! 그럼 이거 줄게.\" 두두리가 손바닥만 한 도깨비불을 건넸다."
     ],
     "choices": [
       {
-        "text": "조심스럽게 받아 든다",
+        "text": "도깨비불을 조심스럽게 받아 든다",
+        "condition": "stat:appraisal>=20",
+        "effects": "stat:appraisal+4; guest:dokkaebi+1",
+        "tag": "appraisal"
+      },
+      {
+        "text": "도깨비불에 이름을 붙여 준다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:inspiration+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -216,16 +246,23 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "dokkaebi",
-    "speakerFace": null,
-    "crisis": true,
+    "speakerFace": "smile",
+    "crisis": false,
     "lines": [
-      "도깨비가 오래된 물건마다 주인의 기억이 깃든다고 가르쳐 준다."
+      "두두리가 낡은 놋그릇을 톡톡 두드렸다.",
+      "\"오래된 물건엔 주인의 기억이 배어. 귀 기울이면 들려. 해 볼래?\""
     ],
     "choices": [
       {
-        "text": "물건을 함께 들여다본다",
+        "text": "놋그릇에 귀를 대고 기억을 더듬어 본다",
+        "condition": "stat:appraisal>=50",
+        "effects": "stat:appraisal+5; guest:dokkaebi+1",
+        "tag": "appraisal"
+      },
+      {
+        "text": "두두리가 들려주는 옛 주인 이야기를 듣는다",
         "condition": "",
-        "effects": "stat:appraisal+5",
+        "effects": "stat:inspiration+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -243,16 +280,23 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "halmeoni",
-    "speakerFace": null,
+    "speakerFace": "smile",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 복순 할머니 — 나의 할머니와의 우정"
+      "할머니가 빛바랜 사진 한 장을 꺼냈다. 가게 앞에서 웃고 있는 두 소녀.",
+      "\"이쪽이 사장님 할머니야. 우리 둘이 단짝이었지. {child}가 그 눈매를 쏙 빼닮았어.\""
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "사진 속 이야기를 하나하나 듣는다",
+        "condition": "stat:social>=90",
+        "effects": "stat:social+6; guest:halmeoni+1",
+        "tag": "social"
+      },
+      {
+        "text": "사진을 액자에 넣어 드린다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:appraisal+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -270,16 +314,23 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "halmeoni",
-    "speakerFace": null,
-    "crisis": false,
+    "speakerFace": "sad",
+    "crisis": true,
     "lines": [
-      "[대사 준비 중] 복순 할머니 — 병문안"
+      "복순 할머니가 한동안 가게에 오지 않았다. 감기가 깊어 누워 계신다고 한다.",
+      "{child}는 {parent}와 함께 따뜻한 죽을 싸 들고 할머니 댁을 찾았다."
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "할머니 곁에서 가게 소식을 조잘조잘 들려 드린다",
+        "condition": "stat:social>=140",
+        "effects": "stat:social+7; guest:halmeoni+1",
+        "tag": "social"
+      },
+      {
+        "text": "할머니 대신 뜨개방 화분에 물을 준다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:appraisal+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -297,16 +348,24 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "halmeoni",
-    "speakerFace": null,
+    "speakerFace": "smile",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 복순 할머니 — 요양을 떠나며 가게의 역사를 딸에게 전함"
+      "기운을 되찾은 할머니는 바닷가 요양원으로 떠나기로 했다.",
+      "\"이 가게에는 보이는 손님도, 안 보이는 손님도 다 쉬어 가. {child}라면 잘 지킬 거야.\"",
+      "할머니는 낡은 손님 장부 한 권을 {child}의 손에 쥐여 주었다."
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "장부를 소중히 받아 들고 편지하겠다고 약속한다",
+        "condition": "stat:social>=200",
+        "effects": "stat:social+8; guest:halmeoni+1",
+        "tag": "social"
+      },
+      {
+        "text": "할머니를 버스 정류장까지 배웅한다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:appraisal+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -324,16 +383,23 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "friend",
-    "speakerFace": null,
-    "crisis": false,
+    "speakerFace": "sad",
+    "crisis": true,
     "lines": [
-      "[대사 준비 중] 윤서 — 이사 가능성"
+      "윤서가 가게 계단에 앉아 귀를 축 늘어뜨렸다.",
+      "\"우리 집, 꽃집을 큰 도시로 옮길지도 몰라. 그럼 나 전학 가.\""
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "남은 시간 동안 하고 싶은 일을 목록으로 같이 적는다",
+        "condition": "stat:stamina>=90",
+        "effects": "stat:stamina+6; guest:friend+1",
+        "tag": "stamina"
+      },
+      {
+        "text": "윤서 손을 꼭 잡고 아무 말 없이 곁에 있는다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:social+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -351,16 +417,23 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "friend",
-    "speakerFace": null,
+    "speakerFace": "smile",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 윤서 — 편지 친구"
+      "윤서가 이사한 지 한 계절. 가게 우편함에 꽃잎이 든 편지가 왔다.",
+      "\"여기 학교도 재밌어. 그래도 너랑 달리기할 때가 제일 좋았어.\""
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "답장에 가게 소식을 빼곡히 적어 보낸다",
+        "condition": "stat:stamina>=140",
+        "effects": "stat:stamina+7; guest:friend+1",
+        "tag": "stamina"
+      },
+      {
+        "text": "답장에 동네 공원 사진을 붙여 보낸다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:social+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -378,16 +451,24 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "friend",
-    "speakerFace": null,
+    "speakerFace": "joy",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 윤서 — 어른이 되어 다시 만남"
+      "가게 문이 열리고, 키가 훌쩍 자란 토끼 수인 아가씨가 들어섰다.",
+      "\"나 여기 근처 대학 붙었어! 이제 매일 놀러 올 거야.\"",
+      "윤서는 어릴 때처럼 진열장 앞에 쪼그려 앉아 웃었다."
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "그동안 못 한 이야기를 밤늦도록 나눈다",
+        "condition": "stat:stamina>=200",
+        "effects": "stat:stamina+8; guest:friend+1",
+        "tag": "stamina"
+      },
+      {
+        "text": "둘이서 옛날 배달 길을 다시 달려 본다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:social+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -405,16 +486,24 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "collector",
-    "speakerFace": null,
+    "speakerFace": "normal",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 강 선생 — 해 질 무렵의 감정가"
+      "해 질 무렵, 둥근 안경을 쓴 수리부엉이 수인이 가게에 들어섰다.",
+      "\"밤눈이 밝아서 늦게 다니는 버릇이 있지요. 감정사 강이라고 합니다.\"",
+      "강 선생은 선반의 찻주전자를 오래 들여다보았다."
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "찻주전자의 무늬에 대해 아는 대로 말해 본다",
+        "condition": "stat:intellect>=20",
+        "effects": "stat:intellect+4; guest:collector+1",
+        "tag": "intellect"
+      },
+      {
+        "text": "강 선생이 감정하는 모습을 조용히 지켜본다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:appraisal+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -432,16 +521,23 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "collector",
-    "speakerFace": null,
+    "speakerFace": "surprise",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 강 선생 — 가짜 감별"
+      "강 선생이 똑같이 생긴 도자기 두 개를 계산대에 올려놓았다.",
+      "\"하나는 진짜, 하나는 잘 만든 가짜예요. {child} 양은 어느 쪽 같아요?\""
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "굽 아래 흙빛을 비교해 고른다",
+        "condition": "stat:intellect>=50",
+        "effects": "stat:intellect+5; guest:collector+1",
+        "tag": "intellect"
+      },
+      {
+        "text": "어느 쪽이 더 정이 가는지 솔직히 말한다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:appraisal+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -459,16 +555,23 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "collector",
-    "speakerFace": null,
+    "speakerFace": "smile",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 강 선생 — 인정"
+      "강 선생이 감정 노트를 펼쳐 {child}가 적은 메모를 짚었다.",
+      "\"이건 내가 놓친 부분이군요. 눈이 좋아요. 아니, 마음이 좋은 거겠지.\""
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "놓친 부분을 함께 다시 정리한다",
+        "condition": "stat:intellect>=90",
+        "effects": "stat:intellect+6; guest:collector+1",
+        "tag": "intellect"
+      },
+      {
+        "text": "칭찬에 쑥스러워 노트로 얼굴을 가린다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:appraisal+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -486,16 +589,23 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "collector",
-    "speakerFace": null,
+    "speakerFace": "sad",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 강 선생 — 스승의 물건 이야기"
+      "강 선생이 금이 간 돋보기 하나를 꺼냈다.",
+      "\"내 스승이 쓰던 거예요. 고치지 않고 들고 다니죠. 금 사이로 보이는 것도 있거든요.\""
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "스승에게서 배운 것들을 여쭤본다",
+        "condition": "stat:intellect>=140",
+        "effects": "stat:intellect+7; guest:collector+1",
+        "tag": "intellect"
+      },
+      {
+        "text": "돋보기를 닦을 부드러운 천을 골라 드린다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:appraisal+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -513,16 +623,23 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "collector",
-    "speakerFace": null,
+    "speakerFace": "joy",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 강 선생 — 감정 수업, 재능을 받아들임"
+      "강 선생이 정식으로 감정 수업을 해 주겠다고 했다.",
+      "\"가르칠 게 별로 없더군요. 이미 자기 눈을 믿을 줄 아니까. 오늘은 그걸 확인하는 날이에요.\""
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "마지막 감정을 혼자 해낸다",
+        "condition": "stat:intellect>=200",
+        "effects": "stat:intellect+8; guest:collector+1",
+        "tag": "intellect"
+      },
+      {
+        "text": "선생님께 배운 것을 공책에 꼼꼼히 남긴다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:appraisal+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -540,16 +657,24 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "woodworker",
-    "speakerFace": null,
+    "speakerFace": "normal",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 도윤 — 수리 부탁"
+      "목공방을 하는 도윤이 다리가 흔들리는 의자를 들고 왔다.",
+      "\"가게 물건인데 손님이 고쳐 달래서요. 사장님, 나무 냄새 좋은 데 아시죠?\"",
+      "{child}는 의자 다리를 이리저리 살펴보았다."
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "흔들리는 다리를 같이 맞춰 본다",
+        "condition": "stat:dexterity>=20",
+        "effects": "stat:dexterity+4; guest:woodworker+1",
+        "tag": "dexterity"
+      },
+      {
+        "text": "공방 이야기를 졸라서 듣는다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:sensitivity+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -567,16 +692,23 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "woodworker",
-    "speakerFace": null,
+    "speakerFace": "smile",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 도윤 — 공방 구경"
+      "도윤의 공방은 대팻밥 냄새로 가득했다.",
+      "\"손 다칠 일은 안 시킬게. 사포질부터 해 볼래?\""
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "사포로 나뭇결을 매끄럽게 다듬는다",
+        "condition": "stat:dexterity>=50",
+        "effects": "stat:dexterity+5; guest:woodworker+1",
+        "tag": "dexterity"
+      },
+      {
+        "text": "나뭇결 무늬를 공책에 따라 그린다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:sensitivity+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -594,16 +726,23 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "woodworker",
-    "speakerFace": null,
+    "speakerFace": "joy",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 도윤 — 첫 작품"
+      "{child}가 처음으로 혼자 만든 작은 나무 상자가 완성됐다.",
+      "도윤은 상자를 이리저리 돌려 보더니 활짝 웃었다. \"이거, 가게에 진열해도 되겠는데?\""
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "상자 뚜껑에 가게 이름을 새긴다",
+        "condition": "stat:dexterity>=90",
+        "effects": "stat:dexterity+6; guest:woodworker+1",
+        "tag": "dexterity"
+      },
+      {
+        "text": "상자를 {parent}에게 선물한다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:sensitivity+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -621,16 +760,23 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "woodworker",
-    "speakerFace": null,
-    "crisis": false,
+    "speakerFace": "sad",
+    "crisis": true,
     "lines": [
-      "[대사 준비 중] 도윤 — 공방 폐업 위기"
+      "공방 건물 주인이 바뀌어 도윤이 자리를 비워야 할지도 모른다고 한다.",
+      "\"괜찮아. 어디서든 나무는 깎을 수 있으니까.\" 도윤은 그렇게 말하면서도 연장을 오래 쓰다듬었다."
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "가게 손님들에게 공방 물건을 소개해 일감을 모은다",
+        "condition": "stat:dexterity>=140",
+        "effects": "stat:dexterity+7; guest:woodworker+1",
+        "tag": "dexterity"
+      },
+      {
+        "text": "공방 연장들을 하나하나 닦는 걸 돕는다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:sensitivity+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -648,16 +794,24 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "woodworker",
-    "speakerFace": null,
+    "speakerFace": "joy",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 도윤 — 함께 전시회"
+      "동네 문화관에서 도윤과 {child}의 작은 목공 전시회가 열렸다.",
+      "\"내 이름 옆에 네 이름이 있는 게 이상하게 든든하네.\"",
+      "가게 손님들이 하나둘 전시장을 찾아왔다."
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "손님들에게 작품을 직접 설명한다",
+        "condition": "stat:dexterity>=200",
+        "effects": "stat:dexterity+8; guest:woodworker+1",
+        "tag": "dexterity"
+      },
+      {
+        "text": "전시장 한쪽에서 방명록을 정리한다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:sensitivity+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -675,16 +829,23 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "dokkaebi",
-    "speakerFace": null,
+    "speakerFace": "sad",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 두두리 — 잃어버린 방울"
+      "두두리가 방망이를 흔들어 보이며 시무룩해했다. 방울 하나가 없다.",
+      "\"할아버지한테 받은 건데… 이 동네 어딘가에서 소리가 나.\""
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "가게 물건들 사이에서 방울 기운을 찾는다",
+        "condition": "stat:appraisal>=90",
+        "effects": "stat:appraisal+6; guest:dokkaebi+1",
+        "tag": "appraisal"
+      },
+      {
+        "text": "같이 동네를 돌며 방울 소리를 찾는다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:inspiration+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -702,16 +863,24 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "dokkaebi",
-    "speakerFace": null,
+    "speakerFace": "joy",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 두두리 — 도깨비 장터 초대"
+      "보름달 뜨는 밤, 두두리가 가게 뒷문을 두드렸다.",
+      "\"오늘 도깨비 장터 열려. 사람은 못 오는데… 너는 특별히 데려가 줄게.\"",
+      "골목 끝이 도깨비불로 환하게 열렸다."
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "장터의 신기한 물건들을 감정해 본다",
+        "condition": "stat:appraisal>=140",
+        "effects": "stat:appraisal+7; guest:dokkaebi+1",
+        "tag": "appraisal"
+      },
+      {
+        "text": "도깨비들과 어울려 장터 구경을 실컷 한다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:inspiration+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -729,16 +898,24 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "dokkaebi",
-    "speakerFace": null,
+    "speakerFace": "smile",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 두두리 — 단짝 약속"
+      "가게 앞 평상에 두두리와 나란히 앉았다.",
+      "\"너 어른 되면 나 안 보일까 봐 걱정했는데, 너는 계속 보이더라.\"",
+      "\"그러니까 약속. 우리 계속 단짝이다.\""
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "새끼손가락을 걸고 약속한다",
+        "condition": "stat:appraisal>=200",
+        "effects": "stat:appraisal+8; guest:dokkaebi+1",
+        "tag": "appraisal"
+      },
+      {
+        "text": "도깨비불 하나를 나눠 들고 별을 본다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:inspiration+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -756,16 +933,23 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "sori",
-    "speakerFace": null,
+    "speakerFace": "smile",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 솔이 — 숲으로 안내"
+      "저녁 가게 문틈으로 연둣빛 잎사귀가 날아들었다. 뒤따라 들어온 건 머리에 새싹이 난 작은 정령, 솔이.",
+      "\"너, 우리 숲에 와 볼래? 길은 내가 알려 줄게.\""
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "솔이를 따라 뒷산 길을 끝까지 올라간다",
+        "condition": "stat:stamina>=20",
+        "effects": "stat:stamina+4; guest:sori+1",
+        "tag": "stamina"
+      },
+      {
+        "text": "숲 입구에서 나뭇잎 소리를 들어 본다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:sensitivity+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -783,16 +967,23 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "sori",
-    "speakerFace": null,
+    "speakerFace": "joy",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 솔이 — 계절 이야기"
+      "솔이가 계절마다 숲이 하는 일을 들려준다.",
+      "\"봄엔 깨우고, 여름엔 키우고, 가을엔 나눠 주고, 겨울엔 재워. 숲도 바빠.\""
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "솔이와 함께 숲길 낙엽을 쓸어 준다",
+        "condition": "stat:stamina>=50",
+        "effects": "stat:stamina+5; guest:sori+1",
+        "tag": "stamina"
+      },
+      {
+        "text": "계절마다 숲 그림을 그려 주겠다고 한다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:sensitivity+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -810,16 +1001,23 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "sori",
-    "speakerFace": null,
-    "crisis": false,
+    "speakerFace": "sad",
+    "crisis": true,
     "lines": [
-      "[대사 준비 중] 솔이 — 숲 개발 소문"
+      "뒷산에 큰길이 난다는 소문이 돌았다. 솔이의 새싹이 시들시들하다.",
+      "\"나무들이 무섭대. 나는… 아무것도 못 하고.\""
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "동네 어른들에게 숲 이야기를 들려주며 다닌다",
+        "condition": "stat:stamina>=90",
+        "effects": "stat:stamina+6; guest:sori+1",
+        "tag": "stamina"
+      },
+      {
+        "text": "솔이 곁에서 시든 새싹에 물을 준다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:sensitivity+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -837,16 +1035,23 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "sori",
-    "speakerFace": null,
+    "speakerFace": "normal",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 솔이 — 숲을 지키는 일"
+      "{child}가 숲을 소개하는 동네 산책 모임을 열었다. 사람들이 숲길을 걷고 웃는다.",
+      "솔이가 나뭇가지 위에서 속삭였다. \"사람들이 숲을 좋아하면, 숲도 버틸 수 있어.\""
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "산책 모임을 앞장서서 이끈다",
+        "condition": "stat:stamina>=140",
+        "effects": "stat:stamina+7; guest:sori+1",
+        "tag": "stamina"
+      },
+      {
+        "text": "숲길 안내판을 손으로 그려 세운다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:sensitivity+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -864,16 +1069,24 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "sori",
-    "speakerFace": null,
+    "speakerFace": "joy",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 솔이 — 숲의 축복"
+      "큰길 계획은 숲을 비켜 가기로 했다. 그날 밤, 숲 전체가 반딧불처럼 빛났다.",
+      "\"고마워, {child}. 이제 숲은 너를 기억해. 언제든 와.\"",
+      "솔이가 {child}의 머리에 작은 꽃 하나를 얹었다."
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "숲 한가운데서 크게 숨을 들이마신다",
+        "condition": "stat:stamina>=200",
+        "effects": "stat:stamina+8; guest:sori+1",
+        "tag": "stamina"
+      },
+      {
+        "text": "솔이와 함께 숲에 첫 나무를 심는다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:sensitivity+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -891,16 +1104,23 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "question",
-    "speakerFace": null,
+    "speakerFace": "surprise",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 물음표 — 처음 만남"
+      "저녁 가게 구석에 반투명한 아이가 웅크리고 있었다. 얼굴이 흐릿하다.",
+      "\"나… 내가 누군지 모르겠어. 이름도.\" {child}는 그 아이를 ‘물음표’라고 부르기로 했다."
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "곁에 앉아 천천히 말을 건다",
+        "condition": "stat:sensitivity>=20",
+        "effects": "stat:sensitivity+4; guest:question+1",
+        "tag": "sensitivity"
+      },
+      {
+        "text": "따뜻한 코코아를 한 잔 내민다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:intellect+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -918,16 +1138,23 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "question",
-    "speakerFace": null,
+    "speakerFace": "normal",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 물음표 — 기억 조각"
+      "물음표가 가게 진열장의 종이학을 보고 멈춰 섰다.",
+      "\"이거… 누가 접어 줬었어. 천 마리 접으면 소원이 이뤄진대.\""
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "종이학 이야기를 실마리 삼아 함께 떠올려 본다",
+        "condition": "stat:sensitivity>=50",
+        "effects": "stat:sensitivity+5; guest:question+1",
+        "tag": "sensitivity"
+      },
+      {
+        "text": "같이 종이학을 접는다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:intellect+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -945,16 +1172,23 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "question",
-    "speakerFace": null,
+    "speakerFace": "joy",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 물음표 — 이름 찾기"
+      "오래된 동네 신문 속에서, 종이학을 든 아이의 사진을 찾았다.",
+      "물음표의 얼굴이 처음으로 또렷해졌다. \"…하람. 내 이름은 하람이야.\""
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "이름을 불러 주며 함께 기뻐한다",
+        "condition": "stat:sensitivity>=90",
+        "effects": "stat:sensitivity+6; guest:question+1",
+        "tag": "sensitivity"
+      },
+      {
+        "text": "찾은 신문 기사를 곱게 오려 건넨다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:intellect+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -972,16 +1206,23 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "question",
-    "speakerFace": null,
+    "speakerFace": "sad",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 물음표 — 가족 소식"
+      "하람의 가족은 이 동네를 떠나 바닷가 마을에 산다고 한다.",
+      "\"보고 싶어. 근데 내가 가면 놀랄까 봐.\""
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "가족에게 보낼 편지를 대신 써 주겠다고 한다",
+        "condition": "stat:sensitivity>=140",
+        "effects": "stat:sensitivity+7; guest:question+1",
+        "tag": "sensitivity"
+      },
+      {
+        "text": "바닷가 마을 사진을 함께 찾아본다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:intellect+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -999,16 +1240,24 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "question",
-    "speakerFace": null,
+    "speakerFace": "smile",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 물음표 — 웃으며 떠남"
+      "종이학 천 마리가 다 접힌 날, 하람이 환하게 웃었다.",
+      "\"이제 갈 수 있을 것 같아. {child}, 내 이름 불러 줘서 고마워.\"",
+      "종이학 한 줄이 바람도 없이 흔들렸다."
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "웃으며 하람의 이름을 한 번 더 불러 준다",
+        "condition": "stat:sensitivity>=200",
+        "effects": "stat:sensitivity+8; guest:question+1",
+        "tag": "sensitivity"
+      },
+      {
+        "text": "종이학 한 줄을 창가에 걸어 둔다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:intellect+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -1026,16 +1275,23 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "yeoro",
-    "speakerFace": null,
+    "speakerFace": "surprise",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 여로 — 정체를 들킴"
+      "저녁 가게에 우아한 여자 손님이 들렀다. {child}의 눈에는 그 뒤로 하얀 꼬리 아홉 개가 보였다.",
+      "\"…어머, 보이는구나. 비밀로 해 줄래? 사람으로 사는 연습 중이거든.\""
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "비밀은 꼭 지키겠다고 약속한다",
+        "condition": "stat:social>=20",
+        "effects": "stat:social+4; guest:yeoro+1",
+        "tag": "social"
+      },
+      {
+        "text": "꼬리가 몇 개인지 세어 보다가 웃음이 터진다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:intellect+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -1053,16 +1309,23 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "yeoro",
-    "speakerFace": null,
+    "speakerFace": "smile",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 여로 — 인간 생활 상담"
+      "여로가 진지한 얼굴로 공책을 펼쳤다.",
+      "\"버스 카드는 왜 찍는 거야? 단골 가게에선 뭐라고 인사해? 하나씩 알려 줘.\""
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "버스 타기부터 차근차근 연습시켜 준다",
+        "condition": "stat:social>=50",
+        "effects": "stat:social+5; guest:yeoro+1",
+        "tag": "social"
+      },
+      {
+        "text": "동네 가게 인사말을 적어 준다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:intellect+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -1080,16 +1343,23 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "yeoro",
-    "speakerFace": null,
+    "speakerFace": "sad",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 여로 — 오래된 친구 이야기"
+      "여로가 오래전 사람 친구 이야기를 꺼냈다.",
+      "\"그 애는 늙고, 나는 그대로였지. 그래서 사람 곁에 오래 있는 게 무서웠어.\""
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "그 친구가 여로에게 남긴 것을 함께 떠올린다",
+        "condition": "stat:social>=90",
+        "effects": "stat:social+6; guest:yeoro+1",
+        "tag": "social"
+      },
+      {
+        "text": "말없이 따뜻한 차를 따라 준다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:intellect+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -1107,16 +1377,23 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "yeoro",
-    "speakerFace": null,
-    "crisis": false,
+    "speakerFace": "surprise",
+    "crisis": true,
     "lines": [
-      "[대사 준비 중] 여로 — 정체 발각 위기"
+      "동네 축제 날, 들뜬 여로의 꼬리가 사람들 눈에 언뜻 비쳤다는 소문이 돌았다.",
+      "\"어쩌지… 또 떠나야 하나.\" 여로가 가게 구석에서 몸을 웅크렸다."
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "축제 가장행렬 의상이었다고 자연스럽게 둘러댄다",
+        "condition": "stat:social>=140",
+        "effects": "stat:social+7; guest:yeoro+1",
+        "tag": "social"
+      },
+      {
+        "text": "여로 곁을 지키며 소문이 잠잠해지길 기다린다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:intellect+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -1134,16 +1411,24 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "yeoro",
-    "speakerFace": null,
+    "speakerFace": "joy",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 여로 — 사람으로 살기로 함"
+      "여로가 동네에 작은 찻집을 열기로 했다.",
+      "\"이번엔 도망 안 가려고. 늙지 않아도, 곁에 있는 법을 배웠으니까.\"",
+      "찻집 간판 글씨는 {child}가 써 주었다."
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "찻집 첫 손님이 되어 차를 주문한다",
+        "condition": "stat:social>=200",
+        "effects": "stat:social+8; guest:yeoro+1",
+        "tag": "social"
+      },
+      {
+        "text": "찻집 간판 글씨를 정성껏 쓴다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:intellect+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -1161,16 +1446,23 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "kkamang",
-    "speakerFace": null,
+    "speakerFace": "normal",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 까망이 — 가게까지 따라옴"
+      "공원에서 본 꼬리 두 갈래 검은 고양이가 가게 문턱에 앉아 있었다.",
+      "\"흠. 여기 따뜻하네. 당분간 신세 좀 지지.\" 고양이가 사람 말을 했다."
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "방석을 하나 내어 준다",
+        "condition": "stat:stamina>=20",
+        "effects": "stat:stamina+4; guest:kkamang+1",
+        "tag": "stamina"
+      },
+      {
+        "text": "고양이 요괴에게 이름을 묻는다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:social+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -1188,16 +1480,23 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "kkamang",
-    "speakerFace": null,
+    "speakerFace": "joy",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 까망이 — 동네 고양이 회의"
+      "까망이가 {child}를 공원 뒤 담장으로 데려갔다. 동네 고양이들이 둥글게 모여 있다.",
+      "\"오늘 안건은 생선 가게 아저씨의 인심이다. 사람 쪽 의견을 들려줘.\""
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "고양이들 앞에서 사람 쪽 사정을 설명한다",
+        "condition": "stat:stamina>=50",
+        "effects": "stat:stamina+5; guest:kkamang+1",
+        "tag": "stamina"
+      },
+      {
+        "text": "회의 내내 고양이들을 쓰다듬는다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:social+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -1215,16 +1514,23 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "kkamang",
-    "speakerFace": null,
-    "crisis": false,
+    "speakerFace": "surprise",
+    "crisis": true,
     "lines": [
-      "[대사 준비 중] 까망이 — 길고양이 구출"
+      "비 오는 밤, 까망이가 헐레벌떡 가게로 뛰어 들어왔다.",
+      "\"새끼 하나가 배수로에 갇혔다! 사람 손이 필요해!\""
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "빗속을 달려가 새끼 고양이를 꺼낸다",
+        "condition": "stat:stamina>=90",
+        "effects": "stat:stamina+6; guest:kkamang+1",
+        "tag": "stamina"
+      },
+      {
+        "text": "수건과 상자를 챙겨 따뜻한 잠자리를 만든다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:social+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -1242,16 +1548,23 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "kkamang",
-    "speakerFace": null,
+    "speakerFace": "sad",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 까망이 — 두 번째 꼬리의 비밀"
+      "까망이가 두 번째 꼬리를 천천히 흔들었다.",
+      "\"오래 산 고양이는 꼬리가 갈라져. 그만큼 많이 떠나보냈다는 뜻이지.\""
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "까망이가 지켜 온 고양이들 이야기를 듣는다",
+        "condition": "stat:stamina>=140",
+        "effects": "stat:stamina+7; guest:kkamang+1",
+        "tag": "stamina"
+      },
+      {
+        "text": "까망이를 무릎에 올리고 가만히 있는다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:social+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -1269,16 +1582,23 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "kkamang",
-    "speakerFace": null,
+    "speakerFace": "smile",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 까망이 — 가게의 수호묘"
+      "까망이가 가게 문턱 한가운데 자리를 잡고 앉았다.",
+      "\"결정했다. 이 가게는 내가 지킨다. 나쁜 기운은 문턱을 못 넘어.\""
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "까망이 전용 방석을 문턱에 놓아 준다",
+        "condition": "stat:stamina>=200",
+        "effects": "stat:stamina+8; guest:kkamang+1",
+        "tag": "stamina"
+      },
+      {
+        "text": "까망이에게 가게 열쇠고리를 걸어 준다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:social+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -1296,16 +1616,24 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "firstsnow",
-    "speakerFace": null,
+    "speakerFace": "normal",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 첫눈 손님 — 맡긴 물건"
+      "첫눈 내리는 저녁, 하얀 목도리를 두른 손님이 작은 상자를 맡기고 갔다.",
+      "\"봄이 오기 전엔 찾으러 오지 않을 거예요. 잘 부탁해요.\"",
+      "손님이 서 있던 자리엔 눈송이 하나 녹지 않고 남아 있었다."
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "상자를 가장 좋은 선반에 올려 둔다",
+        "condition": "stat:inspiration>=20",
+        "effects": "stat:inspiration+4; guest:firstsnow+1",
+        "tag": "inspiration"
+      },
+      {
+        "text": "녹지 않는 눈송이를 유리병에 담는다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:sensitivity+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -1323,16 +1651,23 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "firstsnow",
-    "speakerFace": null,
+    "speakerFace": "smile",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 첫눈 손님 — 해마다 늘어나는 물건"
+      "첫눈이 올 때마다 그 손님이 와서 상자를 하나씩 더 맡긴다.",
+      "\"이 가게는 기억을 오래 지켜 주니까요.\""
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "맡은 상자들을 장부에 꼼꼼히 적는다",
+        "condition": "stat:inspiration>=50",
+        "effects": "stat:inspiration+5; guest:firstsnow+1",
+        "tag": "inspiration"
+      },
+      {
+        "text": "상자마다 눈꽃 모양 꼬리표를 단다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:sensitivity+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -1350,16 +1685,23 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "firstsnow",
-    "speakerFace": null,
+    "speakerFace": "sad",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 첫눈 손님 — 나의 할머니와의 약속"
+      "손님이 사장님의 할머니 이름을 불렀다.",
+      "\"오래전 그분과 약속했어요. 이 가게가 이어지는 동안, 겨울의 기억을 맡기겠다고.\""
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "할머니가 남긴 장부에서 그 약속을 찾아본다",
+        "condition": "stat:inspiration>=90",
+        "effects": "stat:inspiration+6; guest:firstsnow+1",
+        "tag": "inspiration"
+      },
+      {
+        "text": "약속 이야기를 {parent}에게 전한다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:sensitivity+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -1377,16 +1719,23 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "firstsnow",
-    "speakerFace": null,
+    "speakerFace": "normal",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 첫눈 손님 — 가게가 생긴 이유"
+      "손님이 처음으로 상자 하나를 열어 보였다. 그 안엔 이 골목의 옛 겨울 풍경이 들어 있었다.",
+      "\"이 가게는 사라지는 것들이 쉬어 가는 곳이에요. 그래서 생겼죠.\""
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "상자 속 풍경을 오래 들여다본다",
+        "condition": "stat:inspiration>=140",
+        "effects": "stat:inspiration+7; guest:firstsnow+1",
+        "tag": "inspiration"
+      },
+      {
+        "text": "골목의 지금 겨울을 상자에 담아 드리자고 한다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:sensitivity+2; gauge:mood+1",
         "tag": null
       }
     ],
@@ -1404,16 +1753,23 @@
     "repeat": "once",
     "carryOver": 2,
     "speaker": "firstsnow",
-    "speakerFace": null,
+    "speakerFace": "smile",
     "crisis": false,
     "lines": [
-      "[대사 준비 중] 첫눈 손님 — 가게 계승"
+      "올해 첫눈과 함께 온 손님이 상자 대신 열쇠 하나를 내밀었다.",
+      "\"이제 당신 차례예요, {child}. 보이는 손님도, 보이지 않는 손님도 잘 부탁해요.\""
     ],
     "choices": [
       {
-        "text": "이야기를 듣는다",
+        "text": "열쇠를 두 손으로 받아 든다",
+        "condition": "stat:inspiration>=200",
+        "effects": "stat:inspiration+8; guest:firstsnow+1",
+        "tag": "inspiration"
+      },
+      {
+        "text": "손님에게 첫눈 같은 차를 대접한다",
         "condition": "",
-        "effects": "gauge:mood+1",
+        "effects": "stat:sensitivity+2; gauge:mood+1",
         "tag": null
       }
     ],
