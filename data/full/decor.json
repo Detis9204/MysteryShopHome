@@ -115,25 +115,49 @@
     "id": "showcase_1",
     "kind": "showcase",
     "slot": "showcase",
-    "condition": "rep>=1",
+    "condition": "rep>=1 & !rep>=2",
     "image": "prop_showcase_1",
+    "order": 1
+  },
+  {
+    "id": "showcase_2",
+    "kind": "showcase",
+    "slot": "showcase",
+    "condition": "rep>=2 & !rep>=3",
+    "image": "prop_showcase_2",
+    "order": 1
+  },
+  {
+    "id": "showcase_3",
+    "kind": "showcase",
+    "slot": "showcase",
+    "condition": "rep>=3",
+    "image": "prop_showcase_3",
     "order": 1
   },
   {
     "id": "special_birthday",
     "kind": "special",
     "slot": "wall",
-    "condition": "season:summer",
+    "condition": "birthday:child",
     "image": "prop_special_birthday",
     "order": 1
   },
   {
-    "id": "custom_lamp",
-    "kind": "custom",
+    "id": "special_seollal",
+    "kind": "special",
     "slot": "wall",
-    "condition": "count:count_lamp>=1",
-    "image": "prop_custom_lamp",
-    "order": 2
+    "condition": "season:winter",
+    "image": "prop_special_seollal",
+    "order": 1
+  },
+  {
+    "id": "special_festival",
+    "kind": "special",
+    "slot": "wall",
+    "condition": "season:autumn",
+    "image": "prop_special_festival",
+    "order": 1
   },
   {
     "id": "trophy_festival",
@@ -152,11 +176,35 @@
     "order": 3
   },
   {
+    "id": "custom_lamp",
+    "kind": "custom",
+    "slot": "wall",
+    "condition": "count:count_lamp>=1",
+    "image": "prop_custom_lamp",
+    "order": 2
+  },
+  {
     "id": "custom_extension",
     "kind": "custom",
     "slot": "wall",
     "condition": "flag:ev_shop_extension",
     "image": "prop_custom_extension",
     "order": 2
+  },
+  {
+    "id": "custom_windchime",
+    "kind": "custom",
+    "slot": "wall",
+    "condition": "count:count_windchime>=1",
+    "image": "prop_custom_windchime",
+    "order": 3
+  },
+  {
+    "id": "custom_clock",
+    "kind": "custom",
+    "slot": "showcase",
+    "condition": "count:count_clock>=1",
+    "image": "prop_custom_clock",
+    "order": 4
   }
 ]

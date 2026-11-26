@@ -117,6 +117,31 @@ namespace MysteryShop.Tests
         }
 
         [Test]
+        public void 정식_묶음에_가게_장식_26개가_있고_진열장은_평판마다_하나다()
+        {
+            // 규칙 12 가게 장식(2026-11-27 확정, 04 171~175)
+            var defs = TestData.LoadFull();
+            Assert.AreEqual(26, defs.Decor.Count);
+            Assert.AreEqual(3, defs.Decor.Count(d => d.Kind == "showcase"));
+            Assert.AreEqual(3, defs.Decor.Count(d => d.Kind == "special"));
+            Assert.AreEqual(4, defs.Decor.Count(d => d.Kind == "custom"));
+            Assert.AreEqual("birthday:child", defs.Decor.Single(d => d.Id == "special_birthday").Condition);
+            var ctx = new GameContext(defs, TurnController.NewGameState(defs, 1), new MetaProgress());
+            foreach (int rep in new[] { 1, 2, 3 })
+            {
+                ctx.State.Shop.ReputationPoints = 0;
+                while (Progress.ReputationLevel(ctx) < rep) ctx.State.Shop.ReputationPoints++;
+                var shown = defs.Decor.Where(d => d.Kind == "showcase" && EventRules.IsMet(ctx, d.Condition)).Select(d => d.Id).ToList();
+                CollectionAssert.AreEqual(new[] { $"showcase_{rep}" }, shown, "평판 " + rep);
+            }
+            // 새 꾸미기는 사면 바로 보인다
+            ctx.State.Wallet.Money = 1000;
+            ctx.State.Calendar.AgeStage = "teen";
+            Assert.IsNull(EconomySystem.Buy(ctx, "item_clock"));   // 산 뒤 평판 +1이라 진열장 단계와 상관없이 확인
+            Assert.IsTrue(EventRules.IsMet(ctx, defs.Decor.Single(d => d.Id == "custom_clock").Condition));
+        }
+
+        [Test]
         public void 정식_묶음으로_36턴을_끝까지_진행한다()
         {
             var defs = TestData.LoadFull();

@@ -227,5 +227,25 @@
     "use": "",
     "likedBy": [],
     "outfit": "young_outing_yeoro"
+  },
+  {
+    "id": "item_windchime",
+    "name": "처마 풍경",
+    "category": "decor",
+    "price": 40,
+    "sell": "",
+    "use": "count:count_windchime+1; gauge:mood+1",
+    "likedBy": [],
+    "outfit": null
+  },
+  {
+    "id": "item_clock",
+    "name": "골동품 괘종시계",
+    "category": "decor",
+    "price": 150,
+    "sell": "age:teen | age:young",
+    "use": "count:count_clock+1; rep+1",
+    "likedBy": [],
+    "outfit": null
   }
 ]

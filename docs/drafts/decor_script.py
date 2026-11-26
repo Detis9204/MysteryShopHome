@@ -48,7 +48,7 @@ def doc():
     from collections import Counter
     n = Counter(d[1] for d in DECOR)
     new = [d for d in DECOR if d[7]]
-    out = ["## 가게 장식 %d개 (기본안, 확인 필요, 2026-11-27 — `04` 171~175, 데이터에는 확인 뒤 넣음)" % len(DECOR), "",
+    out = ["## 가게 장식 %d개 (2026-11-27 사용자 확정, `04` 171~175)" % len(DECOR), "",
            "규칙 12 ‘가게 장식’. " + " · ".join(f"{KIND[k]} {n[k]}" for k in KIND) +
            f". 정산 끝에 조건을 채운 장식이 보이고(손님 선물은 선반 5칸 규칙), 키 재기 줄·간판 별은 지금처럼 코드로 그린다. 새로 그릴 그림 {len(new)}장.", ""]
     for k in KIND:
