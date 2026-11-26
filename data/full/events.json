@@ -1858,19 +1858,21 @@
     "speakerFace": null,
     "crisis": false,
     "lines": [
-      "봄이 왔다. 아이가 거울 앞에서 한참 머리를 매만지더니 말했다. \"{parent}, 나 이제 혼자 가게 볼 수 있어.\""
+      "열세 살 봄, 등굣길 골목 어귀에서 {child}가 걸음을 멈췄다.",
+      "\"{parent}, 이제 등굣길 같이 안 가도 돼.\" 그러고는 뒤돌아보지 않고 뛰어갔다.",
+      "그날 저녁 방을 정리하던 {child}가 낡은 곰 인형을 안고 한참 서 있었다."
     ],
     "choices": [
       {
-        "text": "\"그럼 오늘 저녁은 {child}가 사장님이네.\"",
+        "text": "곰 인형을 방 선반 맨 위에 앉혀 둔다",
         "condition": "",
-        "effects": "gauge:mood+1; gauge:bond+2",
+        "effects": "gauge:bond+3; flag:ev_teen_bear_room",
         "tag": null
       },
       {
-        "text": "\"그래도 힘들면 언제든 불러.\"",
+        "text": "곰 인형을 가게 진열장에 맡긴다",
         "condition": "",
-        "effects": "gauge:bond+3",
+        "effects": "gauge:mood+1; stat:appraisal+2; flag:ev_teen_bear_shop",
         "tag": null
       }
     ],
@@ -1891,7 +1893,8 @@
     "speakerFace": null,
     "crisis": false,
     "lines": [
-      "가게 문을 닫은 밤, 아이가 계산대에 턱을 괴고 앉았다. \"{parent}, 나 하고 싶은 일이 생긴 것 같아.\"",
+      "가게 문을 닫은 밤, {child}가 계산대에 턱을 괴고 앉았다.",
+      "\"{parent}, 나 하고 싶은 일이 생긴 것 같아.\"",
       "\"{dream}\""
     ],
     "choices": [
@@ -1959,7 +1962,9 @@
     "speakerFace": null,
     "crisis": false,
     "lines": [
-      "이사 온 날. 짐을 다 풀고 나서 가게 기둥에 {child}의 키를 처음 표시했다. \"{parent}, 이 줄 매년 그어 줄 거지?\""
+      "골목 끝, 오래된 가게 ‘해거름 상회’. 오늘부터 {child}와 {parent}의 집이다.",
+      "짐을 다 풀고 나서 가게 기둥에 {child}의 키를 처음 표시했다.",
+      "\"{parent}, 이 줄 매년 그어 줄 거지?\" 그때, 아무도 없는 진열장 쪽에서 작은 방울 소리가 났다."
     ],
     "choices": [],
     "effects": "flag:ev_age_moving_seen",
@@ -1979,7 +1984,9 @@
     "speakerFace": null,
     "crisis": false,
     "lines": [
-      "떠나는 날 아침, 가게 기둥에 마지막 줄을 그었다. 아홉 살의 첫 줄이 까마득히 아래에 있었다."
+      "떠나는 날 아침, 가게 기둥에 마지막 줄을 그었다. 아홉 살의 첫 줄이 까마득히 아래에 있었다.",
+      "\"{parent}, 이 줄들 지우지 마. 가끔 와서 볼 거야.\"",
+      "진열장 쪽에서, 처음 이사 온 날과 같은 작은 방울 소리가 났다."
     ],
     "choices": [],
     "effects": "",
@@ -1999,10 +2006,11 @@
     "speakerFace": null,
     "crisis": false,
     "lines": [
-      "오늘부터 {child}가 계산대를 맡기로 했다. 거스름돈을 세는 손이 진지하다."
+      "오늘부터 {child}가 계산대를 맡기로 했다. 거스름돈을 세는 손이 진지하다.",
+      "첫 손님이 나가자 {child}가 작게 주먹을 쥐었다. \"한 번도 안 틀렸어!\""
     ],
     "choices": [],
-    "effects": "flag:ev_role_counter_seen; memory:ev_role_counter",
+    "effects": "stat:appraisal+3; flag:ev_role_counter_seen; memory:ev_role_counter",
     "memory": true,
     "cg": null
   },
@@ -4068,6 +4076,129 @@
       }
     ],
     "effects": "flag:ev_shop_weight_seen; memory:ev_shop_weight",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_role_appraise",
+    "kind": "role",
+    "timing": "after",
+    "condition": "turn:13-13",
+    "forced": true,
+    "priority": 10,
+    "repeat": "once",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "손님이 맡긴 낡은 회중시계를 {child}가 먼저 들여다보았다.",
+      "\"{parent}, 이거 내가 감정해 봐도 돼?\" 돋보기를 쥔 손에 힘이 들어가 있다."
+    ],
+    "choices": [
+      {
+        "text": "감정을 끝까지 맡겨 본다",
+        "condition": "stat:appraisal>=60",
+        "effects": "stat:appraisal+5; rep+1",
+        "tag": "appraisal"
+      },
+      {
+        "text": "옆에서 하나씩 같이 짚어 준다",
+        "condition": "",
+        "effects": "stat:appraisal+3; gauge:bond+2",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_role_appraise_seen; memory:ev_role_appraise",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_role_festival",
+    "kind": "role",
+    "timing": "after",
+    "condition": "turn:21-21",
+    "forced": true,
+    "priority": 10,
+    "repeat": "once",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "\"올해 가을 축제, 나 혼자 출품해 볼래. {parent}는 손대지 마.\"",
+      "{child}가 출품 신청서에 또박또박 이름을 적었다."
+    ],
+    "choices": [
+      {
+        "text": "필요하면 말하라고만 하고 지켜본다",
+        "condition": "",
+        "effects": "gauge:mood+1; tend:extrovert+1",
+        "tag": null
+      },
+      {
+        "text": "준비할 재료값을 조금 보태 준다",
+        "condition": "money>=20",
+        "effects": "money-20; gauge:bond+2",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_role_festival_seen; memory:ev_role_festival",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_role_shopday",
+    "kind": "role",
+    "timing": "after",
+    "condition": "turn:29-29",
+    "forced": true,
+    "priority": 10,
+    "repeat": "once",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "{parent}가 동네 상인 모임에 가는 날, 가게 하루를 {child}에게 통째로 맡겼다.",
+      "저녁에 돌아오니 장부 맨 아래에 한 줄이 적혀 있었다. \"오늘 보이지 않는 손님 세 분. 모두 웃으며 가심.\""
+    ],
+    "choices": [],
+    "effects": "stat:appraisal+3; stat:social+3; rep+1; flag:ev_role_shopday_seen; memory:ev_role_shopday",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_role_career",
+    "kind": "role",
+    "timing": "after",
+    "condition": "turn:33-33",
+    "forced": true,
+    "priority": 10,
+    "repeat": "once",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "학교 진로 체험 주간. {child}가 하고 싶은 일을 하루 해 보고 돌아왔다.",
+      "\"생각보다 힘들었어. 근데… 더 해 보고 싶어.\" {child}의 눈이 반짝였다."
+    ],
+    "choices": [
+      {
+        "text": "어떤 하루였는지 처음부터 들려 달라고 한다",
+        "condition": "",
+        "effects": "gauge:bond+3",
+        "tag": null
+      },
+      {
+        "text": "다음 체험도 응원하겠다고 한다",
+        "condition": "",
+        "effects": "gauge:mood+1; tend:dreamer+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_role_career_seen; memory:ev_role_career",
     "memory": true,
     "cg": null
   }

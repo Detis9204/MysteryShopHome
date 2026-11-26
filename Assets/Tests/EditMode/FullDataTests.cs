@@ -70,6 +70,11 @@ namespace MysteryShop.Tests
             Assert.AreEqual(30, defs.Events.Count(e => e.Kind == "seasonal"), "정기 이벤트 30개(2026-11-26 확정)");
             Assert.AreEqual(20, defs.Events.Count(e => e.Kind == "daily"), "일상 20개");
             Assert.AreEqual(15, defs.Events.Count(e => e.Kind == "growth" && e.Id != "ev_school_advance"), "성장통 15개(진학 상담 빼고)");
+            // 연령 전환 4·새 역할 5(2026-11-26 확정, 04 151~155): 역할은 그 나이 첫 봄(5·13·21·29·33턴) 강제
+            Assert.AreEqual(4, defs.Events.Count(e => e.Kind == "age"), "연령 전환 4개");
+            CollectionAssert.AreEquivalent(new[] { "turn:5-5", "turn:13-13", "turn:21-21", "turn:29-29", "turn:33-33" },
+                defs.Events.Where(e => e.Kind == "role").Select(e => e.Condition), "새 역할 5개");
+            Assert.IsTrue(defs.Events.Where(e => e.Kind == "role").All(e => e.Forced));
             foreach (var place in defs.Locations)
                 Assert.AreEqual(5, place.RandomEvents.Count + place.DuskEvents.Count, "장소마다 일상 5개: " + place.Id);
             // 활동 16종 + 손님 돕기 9개 + 의뢰 맡기기
