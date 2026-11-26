@@ -1,0 +1,47 @@
+[
+  {
+    "id": "halmeoni",
+    "name": "단골 할머니",
+    "kind": "human",
+    "visit": "",
+    "weight": 3,
+    "likes": "gift_tea",
+    "episodes": {
+      "1": "ev_halmeoni_1",
+      "2": "ev_halmeoni_2"
+    },
+    "standing": "st_halmeoni",
+    "gift": "gift_halmeoni",
+    "afterword": "복순 할머니는 요양지에서 보낸 편지 끝에 늘 가게 안부를 묻는다."
+  },
+  {
+    "id": "friend",
+    "name": "또래 친구",
+    "kind": "beastfolk",
+    "visit": "",
+    "weight": 2,
+    "likes": "gift_candy",
+    "episodes": {
+      "1": "ev_friend_1",
+      "2": "ev_friend_2"
+    },
+    "standing": "st_friend",
+    "gift": "gift_friend",
+    "afterword": "윤서는 멀리서도 계절마다 꽃 사진을 보내온다."
+  },
+  {
+    "id": "dokkaebi",
+    "name": "도깨비 골동품상",
+    "kind": "yokai",
+    "visit": "count:shop>=2",
+    "weight": 2,
+    "likes": "gift_candy",
+    "episodes": {
+      "1": "ev_dokkaebi_1",
+      "2": "ev_dokkaebi_2"
+    },
+    "standing": "st_dokkaebi",
+    "gift": "gift_dokkaebi",
+    "afterword": "두두리는 지금도 저녁마다 가게 문 앞에 도깨비불을 하나 걸어 둔다."
+  }
+]

@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace MysteryShop.EditorTools
 {
-    // 윈도우용 실행 파일을 만든다. 게임 데이터(data/prototype)는 빌드 폴더의 StreamingAssets/prototype에 복사한다.
+    // 윈도우용 실행 파일을 만든다. 게임 데이터(data/prototype·data/full)는 빌드 폴더의 StreamingAssets/<묶음>에 복사한다.
     public static class BuildTool
     {
         const string DefaultOutput = "Builds/Windows/MysteryShopHome.exe";
@@ -41,11 +41,16 @@ namespace MysteryShop.EditorTools
             var report = BuildPipeline.BuildPlayer(options);
             if (report.summary.result != BuildResult.Succeeded) return $"빌드 실패: {report.summary.result}";
 
-            string dataFolder = Path.Combine(Path.GetDirectoryName(output), Path.GetFileNameWithoutExtension(output) + "_Data",
-                                             "StreamingAssets", "prototype");
-            Directory.CreateDirectory(dataFolder);
-            foreach (var file in Directory.GetFiles(Path.Combine("data", "prototype"), "*.json"))
-                File.Copy(file, Path.Combine(dataFolder, Path.GetFileName(file)), true);
+            // 데이터 묶음(prototype·full)을 모두 StreamingAssets/<묶음>에 복사한다(docs/03 ‘데이터 묶음’)
+            foreach (var set in new[] { "prototype", "full" })
+            {
+                if (!Directory.Exists(Path.Combine("data", set))) continue;
+                string dataFolder = Path.Combine(Path.GetDirectoryName(output), Path.GetFileNameWithoutExtension(output) + "_Data",
+                                                 "StreamingAssets", set);
+                Directory.CreateDirectory(dataFolder);
+                foreach (var file in Directory.GetFiles(Path.Combine("data", set), "*.json"))
+                    File.Copy(file, Path.Combine(dataFolder, Path.GetFileName(file)), true);
+            }
             Debug.Log($"빌드 완료: {output}");
             return null;
         }

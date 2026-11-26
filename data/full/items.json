@@ -1,0 +1,67 @@
+[
+  {
+    "id": "gift_tea",
+    "name": "찻잎 꾸러미",
+    "category": "gift",
+    "price": 15,
+    "sell": "",
+    "use": "",
+    "likedBy": [
+      "halmeoni"
+    ],
+    "outfit": null
+  },
+  {
+    "id": "gift_candy",
+    "name": "사탕 상자",
+    "category": "gift",
+    "price": 10,
+    "sell": "",
+    "use": "gauge:mood+1",
+    "likedBy": [
+      "friend",
+      "dokkaebi"
+    ],
+    "outfit": null
+  },
+  {
+    "id": "item_onepiece",
+    "name": "봄 원피스",
+    "category": "outfit",
+    "price": 40,
+    "sell": "age:child",
+    "use": "",
+    "likedBy": [],
+    "outfit": "child_outing_onepiece"
+  },
+  {
+    "id": "item_lamp",
+    "name": "처마 등불",
+    "category": "decor",
+    "price": 60,
+    "sell": "",
+    "use": "count:count_lamp+1",
+    "likedBy": [],
+    "outfit": null
+  },
+  {
+    "id": "item_extension",
+    "name": "가게 증축",
+    "category": "decor",
+    "price": 300,
+    "sell": "(age:teen | age:young) & rep>=2",
+    "use": "rep+2; flag:ev_shop_extension",
+    "likedBy": [],
+    "outfit": null
+  },
+  {
+    "id": "item_festival_prep",
+    "name": "축제 출품 준비",
+    "category": "service",
+    "price": 40,
+    "sell": "(season:summer | season:autumn) & !flag:ev_festival_prep",
+    "use": "flag:ev_festival_prep",
+    "likedBy": [],
+    "outfit": null
+  }
+]

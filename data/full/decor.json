@@ -1,0 +1,106 @@
+[
+  {
+    "id": "deco_spring_vase",
+    "kind": "season",
+    "slot": "top",
+    "condition": "season:spring",
+    "image": "prop_season_spring_vase",
+    "order": 1
+  },
+  {
+    "id": "deco_summer_fan",
+    "kind": "season",
+    "slot": "top",
+    "condition": "season:summer",
+    "image": "prop_season_summer_fan",
+    "order": 1
+  },
+  {
+    "id": "deco_autumn_persimmon",
+    "kind": "season",
+    "slot": "top",
+    "condition": "season:autumn",
+    "image": "prop_season_autumn_persimmon",
+    "order": 1
+  },
+  {
+    "id": "deco_winter_mittens",
+    "kind": "season",
+    "slot": "top",
+    "condition": "season:winter",
+    "image": "prop_season_winter_mittens",
+    "order": 1
+  },
+  {
+    "id": "gift_halmeoni",
+    "kind": "gift",
+    "slot": "middle",
+    "condition": "",
+    "image": "prop_gift_halmeoni",
+    "order": 1
+  },
+  {
+    "id": "gift_friend",
+    "kind": "gift",
+    "slot": "middle",
+    "condition": "",
+    "image": "prop_gift_friend",
+    "order": 2
+  },
+  {
+    "id": "gift_dokkaebi",
+    "kind": "gift",
+    "slot": "middle",
+    "condition": "",
+    "image": "prop_gift_dokkaebi",
+    "order": 3
+  },
+  {
+    "id": "showcase_1",
+    "kind": "showcase",
+    "slot": "showcase",
+    "condition": "rep>=1",
+    "image": "prop_showcase_1",
+    "order": 1
+  },
+  {
+    "id": "special_birthday",
+    "kind": "special",
+    "slot": "wall",
+    "condition": "season:summer",
+    "image": "prop_special_birthday",
+    "order": 1
+  },
+  {
+    "id": "custom_lamp",
+    "kind": "custom",
+    "slot": "wall",
+    "condition": "count:count_lamp>=1",
+    "image": "prop_custom_lamp",
+    "order": 2
+  },
+  {
+    "id": "trophy_festival",
+    "kind": "trophy",
+    "slot": "showcase",
+    "condition": "flag:ev_festival_trophy_gold",
+    "image": "prop_trophy_festival",
+    "order": 2
+  },
+  {
+    "id": "trophy_festival_silver",
+    "kind": "trophy",
+    "slot": "showcase",
+    "condition": "flag:ev_festival_trophy_silver",
+    "image": "prop_trophy_festival_silver",
+    "order": 3
+  },
+  {
+    "id": "custom_extension",
+    "kind": "custom",
+    "slot": "wall",
+    "condition": "flag:ev_shop_extension",
+    "image": "prop_custom_extension",
+    "order": 2
+  }
+]

@@ -69,9 +69,19 @@
 - 표의 `hint` 열을 채우면 자동 문구보다 우선한다.
 - Not, Chance, MoneyAtLeast는 힌트에서 제외한다.
 
+## 데이터 묶음 (기본안, 확인 필요, 2026-11-26)
+
+| 폴더 | 내용 | 쓰는 곳 |
+| --- | --- | --- |
+| `data/prototype/` | 프로토타입 범위(1년 4턴, 손님 3명). 작고 고정된 묶음 | EditMode 테스트, 텍스트 실행, 검증(`tools/verify.ps1`) |
+| `data/full/` | 정식 1차(36턴). 프로토타입을 복사해 시작하고 콘텐츠를 여기에 늘린다 | 게임(장면의 `GameScreen.DataSet`이 `full`일 때), 검증의 데이터 검사와 36턴 완주 테스트 |
+
+- 두 묶음은 같은 표 형식·같은 검사 규칙을 쓴다. `balance.json`의 `prototype` 묶음 이름은 그대로 두고(`turns`·`intimacyMaxLevel`·`seasons`·`startAge`), 정식 묶음에서는 `turns` 36, `intimacyMaxLevel` 5.
+- 게임이 읽는 묶음은 장면의 `GameScreen.DataSet`(기본 `prototype`)으로 고른다. 정식 콘텐츠가 어느 정도 차면 `full`로 바꾼다. 빌드는 두 묶음을 모두 `StreamingAssets/<묶음>`에 복사한다.
+
 ## 능력치 id (2026-11-21 사용자 확정)
 
-프로토타입 능력치표(`stats.json`)에는 stamina(체력)·intellect(지성)·social(사교)·appraisal(감정안)과 게이지 fatigue(피로)·bond(유대)가 있다. 정식 1차에 더할 능력치 id는 **sensitivity(감성)·dexterity(손재주)·inspiration(영감)**으로 정했다(감성은 처음 sensibility로 전해졌다가 이 문서의 예와 같게 sensitivity로 통일). 능력치 데이터 자체는 콘텐츠 작업 때 넣는다. 능력치 id를 쓰는 그림 이름(딸의 방 소품 `prop_room_<id>`)도 이 id를 따른다.
+프로토타입 능력치표(`stats.json`)에는 stamina(체력)·intellect(지성)·social(사교)·appraisal(감정안)과 게이지 fatigue(피로)·bond(유대)가 있다. 정식 1차에 더할 능력치 id는 **sensitivity(감성)·dexterity(손재주)·inspiration(영감)**으로 정했다(감성은 처음 sensibility로 전해졌다가 이 문서의 예와 같게 sensitivity로 통일). 2026-11-26 `data/full/stats.json`에 넣었다(감성·손재주는 basic, 영감은 shop 묶음, 상한은 다른 능력치와 같은 200/350/500). 감성 200 재능 줄도 `data/full/balance.json`에 있다. 능력치 id를 쓰는 그림 이름(딸의 방 소품 `prop_room_<id>`)도 이 id를 따른다.
 
 ## 데이터 표 15종 (2026-11-11에 4종, 2026-11-20에 시작 혜택표 추가)
 

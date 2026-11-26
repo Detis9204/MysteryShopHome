@@ -1,0 +1,20 @@
+[
+  {
+    "id": "park",
+    "name": "공원",
+    "unlock": "",
+    "randomEvents": [
+      "ev_park_cat"
+    ],
+    "duskEvents": [
+      "ev_park_firefly"
+    ]
+  },
+  {
+    "id": "market",
+    "name": "시장",
+    "unlock": "",
+    "randomEvents": [],
+    "duskEvents": []
+  }
+]

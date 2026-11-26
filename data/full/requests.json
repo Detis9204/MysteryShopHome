@@ -1,0 +1,77 @@
+[
+  {
+    "id": "req_halmeoni_teacup",
+    "guest": "halmeoni",
+    "appear": "",
+    "reward": 20,
+    "deadline": 2,
+    "growth": "stat:appraisal+3",
+    "lines": [
+      "할머니: 아이고, 찻잔 한 짝을 깨뜨렸지 뭐야. 이 무늬랑 같은 게 있을까?"
+    ],
+    "choices": [
+      {
+        "text": "창고를 같이 뒤져 본다",
+        "condition": "stat:appraisal>=20",
+        "effects": "guest:halmeoni+2; rep+1",
+        "tag": "appraisal"
+      },
+      {
+        "text": "비슷해 보이는 찻잔을 골라 드린다",
+        "condition": "",
+        "effects": "",
+        "tag": null
+      }
+    ]
+  },
+  {
+    "id": "req_friend_gift",
+    "guest": "friend",
+    "appear": "",
+    "reward": 15,
+    "deadline": 2,
+    "growth": "stat:social+3",
+    "lines": [
+      "친구: 엄마 생신 선물을 사고 싶은데, 뭐가 좋을지 모르겠어."
+    ],
+    "choices": [
+      {
+        "text": "같이 골라 준다",
+        "condition": "stat:social>=20",
+        "effects": "guest:friend+2; gauge:mood+1",
+        "tag": "social"
+      },
+      {
+        "text": "가게 물건을 추천한다",
+        "condition": "",
+        "effects": "",
+        "tag": null
+      }
+    ]
+  },
+  {
+    "id": "req_dokkaebi_lost",
+    "guest": "dokkaebi",
+    "appear": "",
+    "reward": 25,
+    "deadline": 2,
+    "growth": "stat:appraisal+3",
+    "lines": [
+      "도깨비: 방망이에 달려 있던 방울이 없어졌어. 이 가게 물건들 사이에서 그 기운이 느껴지는데."
+    ],
+    "choices": [
+      {
+        "text": "물건의 기운을 하나씩 살펴본다",
+        "condition": "stat:appraisal>=30",
+        "effects": "guest:dokkaebi+2; stat:appraisal+2",
+        "tag": "appraisal"
+      },
+      {
+        "text": "가게 구석구석을 뒤져 본다",
+        "condition": "",
+        "effects": "",
+        "tag": null
+      }
+    ]
+  }
+]

@@ -1,0 +1,394 @@
+[
+  {
+    "id": "study",
+    "name": "공부",
+    "category": "learn",
+    "ap": 2,
+    "bands": [
+      "morning",
+      "afternoon"
+    ],
+    "cost": 20,
+    "wage": 0,
+    "primary": {
+      "stat": "intellect",
+      "amount": 10
+    },
+    "secondary": {
+      "stat": "appraisal",
+      "min": 2,
+      "max": 4
+    },
+    "decrease": [
+      {
+        "stat": "stamina",
+        "amount": 2
+      }
+    ],
+    "fatigue": 10,
+    "unlock": "",
+    "masteryThresholds": [
+      4,
+      10
+    ],
+    "drawsGuest": false,
+    "location": null,
+    "cut": "cut_study",
+    "effects": "",
+    "targets": null,
+    "card": "card_study",
+    "summary": "지성이 올라요",
+    "tend": "dreamer-1"
+  },
+  {
+    "id": "exercise",
+    "name": "운동",
+    "category": "learn",
+    "ap": 2,
+    "bands": [
+      "morning",
+      "afternoon"
+    ],
+    "cost": 20,
+    "wage": 0,
+    "primary": {
+      "stat": "stamina",
+      "amount": 10
+    },
+    "secondary": {
+      "stat": "social",
+      "min": 2,
+      "max": 4
+    },
+    "decrease": [
+      {
+        "stat": "intellect",
+        "amount": 2
+      }
+    ],
+    "fatigue": 15,
+    "unlock": "",
+    "masteryThresholds": [
+      4,
+      10
+    ],
+    "drawsGuest": false,
+    "location": null,
+    "cut": "cut_exercise",
+    "effects": "",
+    "targets": null,
+    "card": "card_exercise",
+    "summary": "체력이 올라요",
+    "tend": "extrovert+1"
+  },
+  {
+    "id": "display",
+    "name": "진열",
+    "category": "shop",
+    "ap": 1,
+    "bands": [
+      "afternoon",
+      "dusk"
+    ],
+    "cost": 0,
+    "wage": 8,
+    "primary": {
+      "stat": "appraisal",
+      "amount": 5
+    },
+    "secondary": {
+      "stat": "intellect",
+      "min": 1,
+      "max": 3
+    },
+    "decrease": [],
+    "fatigue": 10,
+    "unlock": "",
+    "masteryThresholds": [
+      4,
+      10
+    ],
+    "drawsGuest": true,
+    "location": null,
+    "cut": "cut_display",
+    "effects": "",
+    "targets": null,
+    "card": "card_display",
+    "summary": "감정안이 올라요",
+    "tend": "extrovert-1"
+  },
+  {
+    "id": "serve",
+    "name": "접객",
+    "category": "shop",
+    "ap": 1,
+    "bands": [
+      "afternoon",
+      "dusk"
+    ],
+    "cost": 0,
+    "wage": 8,
+    "primary": {
+      "stat": "social",
+      "amount": 5
+    },
+    "secondary": {
+      "stat": "appraisal",
+      "min": 1,
+      "max": 3
+    },
+    "decrease": [],
+    "fatigue": 10,
+    "unlock": "",
+    "masteryThresholds": [
+      4,
+      10
+    ],
+    "drawsGuest": true,
+    "location": null,
+    "cut": "cut_serve",
+    "effects": "",
+    "targets": null,
+    "card": "card_serve",
+    "summary": "사교가 올라요",
+    "tend": "extrovert+1"
+  },
+  {
+    "id": "rest",
+    "name": "집에서 쉬기",
+    "category": "relax",
+    "ap": 1,
+    "bands": [
+      "morning",
+      "afternoon",
+      "dusk"
+    ],
+    "cost": 0,
+    "wage": 0,
+    "primary": {
+      "stat": "bond",
+      "amount": 2
+    },
+    "secondary": null,
+    "decrease": [],
+    "fatigue": -25,
+    "unlock": "",
+    "masteryThresholds": [
+      4,
+      10
+    ],
+    "drawsGuest": false,
+    "location": null,
+    "cut": "cut_rest",
+    "effects": "",
+    "targets": null,
+    "card": "card_rest",
+    "summary": "푹 쉬어요",
+    "tend": "extrovert-1"
+  },
+  {
+    "id": "park",
+    "name": "공원 산책",
+    "category": "outing",
+    "ap": 1,
+    "bands": [
+      "afternoon",
+      "dusk"
+    ],
+    "cost": 0,
+    "wage": 0,
+    "primary": {
+      "stat": "social",
+      "amount": 3
+    },
+    "secondary": {
+      "stat": "stamina",
+      "min": 2,
+      "max": 4
+    },
+    "decrease": [],
+    "fatigue": 5,
+    "unlock": "",
+    "masteryThresholds": [
+      4,
+      10
+    ],
+    "drawsGuest": false,
+    "location": "park",
+    "cut": "cut_park",
+    "effects": "",
+    "targets": null,
+    "card": "card_park",
+    "summary": "바람 쐬러 나가요",
+    "tend": "dreamer+1"
+  },
+  {
+    "id": "help_halmeoni",
+    "name": "뜨개방 정리 돕기",
+    "category": "job",
+    "ap": 1,
+    "bands": [
+      "afternoon"
+    ],
+    "cost": 0,
+    "wage": 6,
+    "primary": {
+      "stat": "social",
+      "amount": 5
+    },
+    "secondary": {
+      "stat": "appraisal",
+      "min": 1,
+      "max": 3
+    },
+    "decrease": [],
+    "fatigue": 10,
+    "unlock": "guest:halmeoni>=1",
+    "masteryThresholds": [
+      4,
+      10
+    ],
+    "drawsGuest": false,
+    "location": null,
+    "cut": "cut_help_halmeoni",
+    "effects": "guest:halmeoni+2",
+    "targets": null,
+    "card": "card_help_halmeoni",
+    "summary": "할머니와 친해져요",
+    "tend": "extrovert+1"
+  },
+  {
+    "id": "help_friend",
+    "name": "꽃집 배달 돕기",
+    "category": "job",
+    "ap": 1,
+    "bands": [
+      "afternoon"
+    ],
+    "cost": 0,
+    "wage": 6,
+    "primary": {
+      "stat": "stamina",
+      "amount": 5
+    },
+    "secondary": {
+      "stat": "social",
+      "min": 1,
+      "max": 3
+    },
+    "decrease": [],
+    "fatigue": 10,
+    "unlock": "guest:friend>=1",
+    "masteryThresholds": [
+      4,
+      10
+    ],
+    "drawsGuest": false,
+    "location": null,
+    "cut": "cut_help_friend",
+    "effects": "guest:friend+2",
+    "targets": null,
+    "card": "card_help_friend",
+    "summary": "윤서와 친해져요",
+    "tend": "extrovert+1"
+  },
+  {
+    "id": "help_dokkaebi",
+    "name": "도깨비 장터 물건 정리",
+    "category": "job",
+    "ap": 1,
+    "bands": [
+      "dusk"
+    ],
+    "cost": 0,
+    "wage": 6,
+    "primary": {
+      "stat": "appraisal",
+      "amount": 5
+    },
+    "secondary": {
+      "stat": "intellect",
+      "min": 1,
+      "max": 3
+    },
+    "decrease": [],
+    "fatigue": 10,
+    "unlock": "guest:dokkaebi>=1",
+    "masteryThresholds": [
+      4,
+      10
+    ],
+    "drawsGuest": false,
+    "location": null,
+    "cut": "cut_help_dokkaebi",
+    "effects": "guest:dokkaebi+2",
+    "targets": null,
+    "card": "card_help_dokkaebi",
+    "summary": "두두리와 친해져요",
+    "tend": "dreamer+1"
+  },
+  {
+    "id": "market_help",
+    "name": "시장 일손",
+    "category": "parttime",
+    "ap": 1,
+    "bands": [
+      "afternoon"
+    ],
+    "cost": 0,
+    "wage": 12,
+    "primary": {
+      "stat": "stamina",
+      "amount": 5
+    },
+    "secondary": {
+      "stat": "social",
+      "min": 1,
+      "max": 3
+    },
+    "decrease": [],
+    "fatigue": 15,
+    "unlock": "age:teen | age:young",
+    "masteryThresholds": [
+      4,
+      10
+    ],
+    "drawsGuest": false,
+    "location": "market",
+    "cut": "cut_market_help",
+    "effects": "",
+    "targets": null,
+    "card": "card_market_help",
+    "summary": "용돈을 넉넉히 벌어요",
+    "tend": "extrovert+1"
+  },
+  {
+    "id": "delegate",
+    "name": "의뢰 맡기기",
+    "category": "request",
+    "ap": 2,
+    "bands": [
+      "afternoon",
+      "dusk"
+    ],
+    "cost": 0,
+    "wage": 0,
+    "primary": null,
+    "secondary": null,
+    "decrease": [],
+    "fatigue": 10,
+    "unlock": "",
+    "masteryThresholds": [
+      4,
+      10
+    ],
+    "drawsGuest": false,
+    "location": null,
+    "cut": "cut_delegate",
+    "effects": "",
+    "targets": "request",
+    "card": "card_delegate",
+    "summary": "의뢰를 맡겨요",
+    "tend": ""
+  }
+]

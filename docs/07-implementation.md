@@ -6,7 +6,7 @@
 
 - **마일스톤**: M0~M5 구현 완료. M5의 "마우스만으로 1회차 완주"는 개발 쪽에서 실행 파일로 한 번 눌러 확인했고, 사용자 확인이 남았다. 2026-11-11 기획 변경(그림 중심 UI·감성 장치·반복 방지·복장)의 **M7(규칙)은 2026-11-12, M8(화면)·M9(복장·장식 코드)는 2026-11-13에 구현**했고, 11-14~20에 화면 디자인(테마 C)과 성향·성장통·바깥 아르바이트를 더했다. 남은 것은 6-3의 기능과 그림·콘텐츠다. M6 플레이 검증은 기능을 다 만든 뒤에 한다.
 - **플레이할 수 있는 범위**: 프로토타입 데이터(1년 4턴, 손님 3명, 의뢰 3개, 이벤트 12개, 엔딩 3개)로 타이틀 → 일정 짜기 → 턴 진행·선택지 → 진로 상담(엔딩 선택) → 회고 → 갤러리까지.
-- **확인 상태**: EditMode 테스트 260개 통과(36턴 완주 포함), 텍스트 실행 4턴 + 엔딩 정상(오프닝·정산 3줄·한마디·회고 6단계가 기록에 보임), 데이터 검사 오류·경고 0건(Unity·Python 모두).
+- **확인 상태**: EditMode 테스트 263개 통과(36턴 완주 포함), 텍스트 실행 4턴 + 엔딩 정상(오프닝·정산 3줄·한마디·회고 6단계가 기록에 보임), 데이터 검사 오류·경고 0건(Unity·Python 모두).
 
 ## 1. 기획 규칙별 구현 상태
 
@@ -84,7 +84,7 @@
 
 | 무엇 | 어디 | 확인하는 것 |
 | --- | --- | --- |
-| EditMode 테스트 260개 | `Assets/Tests/EditMode/` | 조건·효과 문법, 데이터 로드·검사, 경제 검산·스케줄·피로(`TurnTests`), 이벤트·손님·의뢰(`EventGuestTests`), 엔딩·저장·대화(`EndingSaveTests`), 연령 전환·장소 해금·특성·단계별 기억(`ProgressionTests`), 화면 진행 1회차 완주(`GameSessionTests`), 화면 이름표·모양 파일·URP 연결(`UiTests`), 캐릭터 스탠딩 연결·표정 조각 얹기·손님 전신 그림(`CharacterArtTests`), 감성 장치와 흐름 규칙(`M7FlowTests`), 스케줄 예상·지난 계절과 같게·설정·계절 정산(`M8ScreenTests`), 새 게임·이어하기·저장 칸·실행 연출 멈춤·선택지 표시(`M8SessionTests`), 옷 고르기·시장·그림 찾는 순서·썸네일(`M9WardrobeTests`), 그림 버튼 구조·버튼 그림 파일·큰 진행 버튼·알약 버튼·대답 버튼·탭·카드·일반 버튼(`UiButtonTests`), 한글 줄바꿈·글자 대비·내부 이름 숨기기(`UiPolishTests`), 성향 2축·특성 보정·시작 성향(`TendencyTests`), 성장통 상태(`GrowingPainTests`), 바깥 아르바이트·저녁 산책(`OutsideJobTests`), 축제 판정(`FestivalTests`), 도감 힌트·꿈 이야기(`GuideHintTests`), 다회차 시작 혜택(`MultiRunTests`), 장면별 손님 표정(`GuestFaceTests`), 외출복 효과·돈 쓸 곳(`MoneySinkTests`), 지난 회차 모으기(`ArchiveTests`), 조건·효과 설명 두 가지(`DescribeTests`), 숙련 승급 재능(`TalentTests`) |
+| EditMode 테스트 263개 | `Assets/Tests/EditMode/` | 조건·효과 문법, 데이터 로드·검사, 경제 검산·스케줄·피로(`TurnTests`), 이벤트·손님·의뢰(`EventGuestTests`), 엔딩·저장·대화(`EndingSaveTests`), 연령 전환·장소 해금·특성·단계별 기억(`ProgressionTests`), 화면 진행 1회차 완주(`GameSessionTests`), 화면 이름표·모양 파일·URP 연결(`UiTests`), 캐릭터 스탠딩 연결·표정 조각 얹기·손님 전신 그림(`CharacterArtTests`), 감성 장치와 흐름 규칙(`M7FlowTests`), 스케줄 예상·지난 계절과 같게·설정·계절 정산(`M8ScreenTests`), 새 게임·이어하기·저장 칸·실행 연출 멈춤·선택지 표시(`M8SessionTests`), 옷 고르기·시장·그림 찾는 순서·썸네일(`M9WardrobeTests`), 그림 버튼 구조·버튼 그림 파일·큰 진행 버튼·알약 버튼·대답 버튼·탭·카드·일반 버튼(`UiButtonTests`), 한글 줄바꿈·글자 대비·내부 이름 숨기기(`UiPolishTests`), 성향 2축·특성 보정·시작 성향(`TendencyTests`), 성장통 상태(`GrowingPainTests`), 바깥 아르바이트·저녁 산책(`OutsideJobTests`), 축제 판정(`FestivalTests`), 도감 힌트·꿈 이야기(`GuideHintTests`), 다회차 시작 혜택(`MultiRunTests`), 장면별 손님 표정(`GuestFaceTests`), 외출복 효과·돈 쓸 곳(`MoneySinkTests`), 지난 회차 모으기(`ArchiveTests`), 조건·효과 설명 두 가지(`DescribeTests`), 숙련 승급 재능(`TalentTests`), 정식 데이터 묶음(`FullDataTests`) |
 | 텍스트 실행 | 메뉴 `신비한 가게 → 텍스트로 4턴 실행` | 턴별 기록과 진로 상담·회고 |
 | 데이터 검사 | 메뉴 `신비한 가게 → 데이터 검사`, `python tools/validate_data.py data/prototype` | 데이터 오류·경고 |
 | UI 버튼 그림 만들기 | `python tools/make_ui_buttons.py` | 버튼 바탕(아이콘 버튼·큰 진행 버튼·알약 버튼·대답 버튼·탭·카드·일반 버튼, 상태별)·아이콘을 코드로 그려 `Assets/Art/UI/`에 저장, 확인 그림 `art-source/preview/ui_buttons_sheet.png`. 버튼은 바탕·아이콘·글자 세 겹(`Ui.ArtButton`, `08-ui.md` 5-1) |
@@ -139,12 +139,12 @@ M2~M5의 임시 기본안 17건은 2026-11-03에 모두 확정되어 `01-game-de
 
 ### 6-4. 콘텐츠 (데이터 작업)
 
-프로토타입 → 정식 1차 수량. 코드 변경 없이 데이터만 추가하면 된다.
+프로토타입 → 정식 1차 수량. 코드 변경 없이 데이터만 추가하면 된다. 정식 데이터는 `data/full/`에 늘리고, `data/prototype/`은 테스트용으로 그대로 둔다(2026-11-26, `03` 데이터 묶음).
 
 | 단위 | 지금 | 정식 1차 |
 | --- | --- | --- |
-| 기간 | 4턴 | 36턴 |
-| 성장 능력치 | 4 | 7(감성·손재주·영감 추가) |
+| 기간 | 4턴 | 36턴(`data/full/`, 2026-11-26 뼈대) |
+| 성장 능력치 | 4 | 7(감성·손재주·영감 추가 — `data/full/`에 넣음, 2026-11-26) |
 | 활동 | 10 | 16 + 손님 돕기 |
 | 손님 | 3 | 10 |
 | 이벤트 | 12 | 약 119(정기 30, 연령 전환 4, 새 역할 5 포함) |

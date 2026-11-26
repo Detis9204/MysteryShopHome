@@ -19,8 +19,13 @@ function RunUnity([string[]]$arguments) {
 }
 
 "[1/4] data check (python)"
-& python (Join-Path $proj "tools\validate_data.py") (Join-Path $proj "data\prototype") | Select-Object -Last 1
-if ($LASTEXITCODE -ne 0) { $failed = $true }
+foreach ($set in @("prototype", "full")) {
+  $folder = Join-Path $proj "data\$set"
+  if (-not (Test-Path $folder)) { continue }
+  "  [$set]"
+  & python (Join-Path $proj "tools\validate_data.py") $folder | Select-Object -Last 1
+  if ($LASTEXITCODE -ne 0) { $failed = $true }
+}
 
 "[2/4] play scene"
 $code = RunUnity @("-batchmode","-projectPath",$proj,"-executeMethod","MysteryShop.EditorTools.SceneSetupTool.BuildFromCommandLine","-logFile","$out\scene.log")

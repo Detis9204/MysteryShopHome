@@ -1,0 +1,50 @@
+[
+  {
+    "id": "bb_hello",
+    "screen": "main",
+    "condition": "",
+    "priority": 90,
+    "face": "smile",
+    "text": "{parent}, 오늘은 가게 정리 도와줄까?"
+  },
+  {
+    "id": "bb_tired",
+    "screen": "main",
+    "condition": "gauge:fatigue>=60",
+    "priority": 10,
+    "face": "tired",
+    "text": "조금만 쉬고 싶어…"
+  },
+  {
+    "id": "bb_cat",
+    "screen": "main",
+    "condition": "mem:ev_park_cat",
+    "priority": 20,
+    "face": "smile",
+    "text": "그때 공원에서 본 꼬리 두 개 고양이, 또 볼 수 있을까?"
+  },
+  {
+    "id": "bb_shop",
+    "screen": "main",
+    "condition": "count:shop>=2",
+    "priority": 40,
+    "face": "normal",
+    "text": "저녁에 가게 보는 거 좋아."
+  },
+  {
+    "id": "bb_plan",
+    "screen": "schedule",
+    "condition": "",
+    "priority": 90,
+    "face": "normal",
+    "text": "이번 계절엔 뭐 할까?"
+  },
+  {
+    "id": "bb_status",
+    "screen": "status",
+    "condition": "",
+    "priority": 90,
+    "face": "smile",
+    "text": "나 많이 컸지?"
+  }
+]

@@ -14,6 +14,8 @@ namespace MysteryShop.Presentation
         const float Width = 1280f, Height = 720f;   // 기준 해상도. 창 크기에 맞춰 늘이고 줄인다.
 
         public CharacterArt Art;   // 캐릭터 스탠딩 그림 목록. 장면 만들기 도구가 넣는다.
+        // 게임이 읽는 데이터 묶음(docs/03 ‘데이터 묶음’): prototype(4턴) 또는 full(정식 36턴). 정식 콘텐츠가 찰 때까지 prototype
+        public string DataSet = "prototype";
 
         GameSession session;
         public GameSession Session => session;
@@ -28,7 +30,7 @@ namespace MysteryShop.Presentation
         {
             try
             {
-                var defs = GameDefinitions.LoadFromFolder(DataFolder());
+                var defs = GameDefinitions.LoadFromFolder(DataFolder(DataSet));
                 // 화면 둘러보기(-uiTour)일 때는 그 폴더에만 저장해 사용자 저장·갤러리를 건드리지 않는다
                 string tour = UI.MainView.TourFolder();
                 var saves = new SaveStore(Path.Combine(tour ?? Application.persistentDataPath, "saves"));
@@ -40,11 +42,12 @@ namespace MysteryShop.Presentation
             }
         }
 
-        // 에디터에서는 프로젝트의 data/prototype을 바로 읽고, 빌드에서는 StreamingAssets/prototype을 읽는다.
-        static string DataFolder()
+        // 에디터에서는 프로젝트의 data/<묶음>을 바로 읽고, 빌드에서는 StreamingAssets/<묶음>을 읽는다.
+        static string DataFolder(string set)
         {
-            string project = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "data", "prototype"));
-            return Directory.Exists(project) ? project : Path.Combine(Application.streamingAssetsPath, "prototype");
+            if (string.IsNullOrWhiteSpace(set)) set = "prototype";
+            string project = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "data", set));
+            return Directory.Exists(project) ? project : Path.Combine(Application.streamingAssetsPath, set);
         }
 
         bool hasMainView;
