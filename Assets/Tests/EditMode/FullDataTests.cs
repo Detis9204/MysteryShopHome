@@ -67,6 +67,7 @@ namespace MysteryShop.Tests
                     Assert.IsTrue(defs.Activities.Any(a => a.Category == "job" && a.Effects == $"guest:{g.Id}+2"), g.Id);
             }
             Assert.AreEqual(50, defs.Events.Count(e => e.Kind == "guest"));
+            Assert.AreEqual(30, defs.Events.Count(e => e.Kind == "seasonal"), "정기 이벤트 30개(2026-11-26 확정)");
             // 활동 16종 + 손님 돕기 9개 + 의뢰 맡기기
             Assert.AreEqual(2, defs.Activities.Count(a => a.Category == "parttime"));
             Assert.AreEqual(9, defs.Activities.Count(a => a.Category == "job"));

@@ -3,20 +3,21 @@
     "id": "ev_birthday",
     "kind": "seasonal",
     "timing": "after",
-    "condition": "season:summer & !flag:ev_birthday_seen",
+    "condition": "birthday:child & age:child",
     "forced": true,
     "priority": 2,
-    "repeat": "once",
+    "repeat": "cooldown 4",
     "carryOver": 0,
     "speaker": null,
     "speakerFace": null,
     "crisis": false,
     "lines": [
-      "오늘은 아이의 생일이다. 가게 손님들이 작은 선물을 놓고 갔다."
+      "오늘은 {child}의 생일이다. 가게 손님들이 계산대 위에 작은 선물을 하나씩 놓고 갔다.",
+      "\"{parent}, 케이크에 초 몇 개 꽂아?\" {child}가 손가락을 꼽으며 웃는다."
     ],
     "choices": [
       {
-        "text": "가게 문을 닫고 둘이서 케이크를 먹는다",
+        "text": "가게 문을 일찍 닫고 둘이서 케이크를 먹는다",
         "condition": "",
         "effects": "gauge:bond+5; gauge:mood+1",
         "tag": null
@@ -28,7 +29,7 @@
         "tag": null
       }
     ],
-    "effects": "flag:ev_birthday_seen; memory:ev_birthday",
+    "effects": "memory:ev_birthday",
     "memory": true,
     "cg": "cg_birthday"
   },
@@ -36,20 +37,21 @@
     "id": "ev_festival",
     "kind": "seasonal",
     "timing": "after",
-    "condition": "season:autumn & !flag:ev_festival_seen",
+    "condition": "season:autumn & age:child",
     "forced": false,
     "priority": 2,
-    "repeat": "once",
+    "repeat": "cooldown 4",
     "carryOver": 0,
     "speaker": null,
     "speakerFace": null,
     "crisis": false,
     "lines": [
-      "동네 가을 축제가 열렸다. 가게도 작은 좌판을 냈다."
+      "동네 가을 축제가 열렸다. 가게도 골목 어귀에 작은 좌판을 냈다.",
+      "{child}는 솜사탕을 들고 좌판과 무대 사이를 쉴 새 없이 오간다."
     ],
     "choices": [
       {
-        "text": "아이에게 좌판을 맡겨 본다",
+        "text": "{child}에게 좌판을 잠깐 맡겨 본다",
         "condition": "stat:appraisal>=25",
         "effects": "money+30; rep+2",
         "tag": "appraisal"
@@ -61,7 +63,7 @@
         "tag": null
       }
     ],
-    "effects": "flag:ev_festival_seen; memory:ev_festival",
+    "effects": "memory:ev_festival",
     "memory": true,
     "cg": "cg_festival"
   },
@@ -2008,7 +2010,7 @@
     "id": "ev_parent_birthday",
     "kind": "seasonal",
     "timing": "after",
-    "condition": "birthday:parent",
+    "condition": "birthday:parent & age:child",
     "forced": true,
     "priority": 20,
     "repeat": "cooldown 4",
@@ -2017,7 +2019,8 @@
     "speakerFace": null,
     "crisis": false,
     "lines": [
-      "{child}가 등 뒤에 뭔가를 숨기고 다가왔다. \"{parent}, 생일 축하해!\""
+      "{child}가 등 뒤에 뭔가를 숨기고 다가왔다. \"{parent}, 생일 축하해!\"",
+      "크레용으로 그린 가게 그림이었다. 그림 속 {parent}는 커다랗게 웃고 있다."
     ],
     "choices": [],
     "effects": "gauge:bond+3; memory:ev_parent_birthday",
@@ -2188,6 +2191,860 @@
       }
     ],
     "effects": "memory:ev_park_firefly",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_birthday_teen",
+    "kind": "seasonal",
+    "timing": "after",
+    "condition": "birthday:child & age:teen",
+    "forced": true,
+    "priority": 2,
+    "repeat": "cooldown 4",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "{child}의 생일. 친구들과 놀다 오겠다더니, 저녁 무렵 슬그머니 가게로 돌아왔다.",
+      "\"…케이크는 집에서 먹는 게 제일 맛있더라.\""
+    ],
+    "choices": [
+      {
+        "text": "모른 척 케이크에 불을 붙인다",
+        "condition": "",
+        "effects": "gauge:bond+5; gauge:mood+1",
+        "tag": null
+      },
+      {
+        "text": "친구들도 가게로 불러 함께 먹는다",
+        "condition": "",
+        "effects": "stat:social+3; gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "memory:ev_birthday_teen",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_birthday_young",
+    "kind": "seasonal",
+    "timing": "after",
+    "condition": "birthday:child & age:young",
+    "forced": true,
+    "priority": 2,
+    "repeat": "cooldown 4",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "{child}의 생일 아침, 가게 문을 열자 단골손님들의 쪽지가 문틈마다 꽂혀 있었다.",
+      "\"이제 내가 받는 것보다 챙길 사람이 더 많아진 것 같아.\" {child}가 쪽지를 하나하나 펼쳐 본다."
+    ],
+    "choices": [
+      {
+        "text": "쪽지마다 답장을 써서 붙여 둔다",
+        "condition": "",
+        "effects": "stat:social+3; rep+1",
+        "tag": null
+      },
+      {
+        "text": "{parent}와 둘이서 옛날 사진을 꺼내 본다",
+        "condition": "",
+        "effects": "gauge:bond+5",
+        "tag": null
+      }
+    ],
+    "effects": "memory:ev_birthday_young",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_parent_birthday_teen",
+    "kind": "seasonal",
+    "timing": "after",
+    "condition": "birthday:parent & age:teen",
+    "forced": true,
+    "priority": 20,
+    "repeat": "cooldown 4",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "저녁 밥상에 처음 보는 반찬이 하나 올라와 있었다. 조금 짜다.",
+      "\"…생일이잖아. 맛없으면 먹지 마.\" {child}가 고개를 돌린 채 말했다."
+    ],
+    "choices": [],
+    "effects": "gauge:bond+3; memory:ev_parent_birthday_teen",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_parent_birthday_young",
+    "kind": "seasonal",
+    "timing": "after",
+    "condition": "birthday:parent & age:young",
+    "forced": true,
+    "priority": 20,
+    "repeat": "cooldown 4",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "{child}가 아르바이트로 모은 돈으로 산 작은 상자를 내밀었다.",
+      "\"{parent}, 늘 가게 지켜 줘서 고마워. 오늘은 내가 가게 볼게. 푹 쉬어.\""
+    ],
+    "choices": [],
+    "effects": "gauge:bond+4; memory:ev_parent_birthday_young",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_parents_day",
+    "kind": "seasonal",
+    "timing": "after",
+    "condition": "season:spring & age:child",
+    "forced": false,
+    "priority": 2,
+    "repeat": "cooldown 4",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "{child}가 삐뚤빼뚤한 글씨의 카드를 내밀었다.",
+      "\"{parent} 사랑해요. 가게 일 많이 도와줄게요.\" 맞춤법이 두 군데 틀렸다."
+    ],
+    "choices": [],
+    "effects": "gauge:bond+3; memory:ev_parents_day",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_parents_day_teen",
+    "kind": "seasonal",
+    "timing": "after",
+    "condition": "season:spring & age:teen",
+    "forced": false,
+    "priority": 2,
+    "repeat": "cooldown 4",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "계산대 서랍을 열자 쪽지 한 장이 들어 있었다.",
+      "\"말로 하기 좀 그래서. 고마워. —{child}\" 딱 한 줄이었다."
+    ],
+    "choices": [],
+    "effects": "gauge:bond+3; memory:ev_parents_day_teen",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_parents_day_young",
+    "kind": "seasonal",
+    "timing": "after",
+    "condition": "season:spring & age:young",
+    "forced": false,
+    "priority": 2,
+    "repeat": "cooldown 4",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "{child}가 두툼한 편지 봉투를 건넸다. 몇 장을 빼곡히 채운 글씨.",
+      "\"어릴 때 쓴 카드는 너무 짧았잖아. 그동안 못 한 말 다 적었어.\""
+    ],
+    "choices": [],
+    "effects": "gauge:bond+4; memory:ev_parents_day_young",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_festival_teen",
+    "kind": "seasonal",
+    "timing": "after",
+    "condition": "season:autumn & age:teen",
+    "forced": false,
+    "priority": 2,
+    "repeat": "cooldown 4",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "올해 축제에는 {child}도 출품자다. 무대 뒤에서 손을 꼭 쥐고 차례를 기다린다.",
+      "\"{parent}, 앞에서 보지 마. 떨린단 말이야.\""
+    ],
+    "choices": [
+      {
+        "text": "멀리서 조용히 응원한다",
+        "condition": "",
+        "effects": "gauge:mood+1; gauge:bond+2",
+        "tag": "glad"
+      },
+      {
+        "text": "맨 앞줄에서 손을 크게 흔든다",
+        "condition": "",
+        "effects": "gauge:bond+3; stat:social+2",
+        "tag": null
+      }
+    ],
+    "effects": "memory:ev_festival_teen",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_festival_young",
+    "kind": "seasonal",
+    "timing": "after",
+    "condition": "season:autumn & age:young",
+    "forced": false,
+    "priority": 2,
+    "repeat": "cooldown 4",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "이번 축제 좌판은 처음부터 끝까지 {child}가 꾸렸다. 진열도, 흥정도, 손님 응대도.",
+      "\"사장님, 오늘은 손님으로 오세요.\" {child}가 장난스럽게 고개를 숙였다."
+    ],
+    "choices": [
+      {
+        "text": "손님인 척 물건 값을 깎아 본다",
+        "condition": "stat:social>=200",
+        "effects": "money+50; rep+2",
+        "tag": "social"
+      },
+      {
+        "text": "좌판 옆에서 조용히 지켜본다",
+        "condition": "",
+        "effects": "gauge:bond+3; stat:appraisal+3",
+        "tag": null
+      }
+    ],
+    "effects": "memory:ev_festival_young",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_seollal",
+    "kind": "seasonal",
+    "timing": "after",
+    "condition": "season:winter & age:child",
+    "forced": false,
+    "priority": 2,
+    "repeat": "cooldown 4",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "설빔 한복을 차려입은 {child}가 가게 손님들에게 세배를 다닌다.",
+      "복순 할머니가 복주머니에 사탕을 가득 넣어 주었다."
+    ],
+    "choices": [
+      {
+        "text": "떡국을 함께 끓인다",
+        "condition": "",
+        "effects": "gauge:bond+3; gauge:mood+1",
+        "tag": null
+      },
+      {
+        "text": "손님들께 새해 인사 카드를 돌린다",
+        "condition": "",
+        "effects": "stat:social+3; rep+1",
+        "tag": null
+      }
+    ],
+    "effects": "memory:ev_seollal",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_seollal_teen",
+    "kind": "seasonal",
+    "timing": "after",
+    "condition": "season:winter & age:teen",
+    "forced": false,
+    "priority": 2,
+    "repeat": "cooldown 4",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "\"한복 이제 작아.\" {child}가 소매를 걷어 보였다. 그래도 떡국 떡은 혼자 다 썰었다.",
+      "떡국 그릇에서 김이 모락모락 올랐다."
+    ],
+    "choices": [
+      {
+        "text": "한 살 더 먹었다며 떡국을 한 그릇 더 퍼 준다",
+        "condition": "",
+        "effects": "gauge:bond+3; stat:stamina+2",
+        "tag": null
+      },
+      {
+        "text": "올해 목표를 하나씩 말해 본다",
+        "condition": "",
+        "effects": "stat:intellect+2; gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "memory:ev_seollal_teen",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_seollal_young",
+    "kind": "seasonal",
+    "timing": "after",
+    "condition": "season:winter & age:young",
+    "forced": false,
+    "priority": 2,
+    "repeat": "cooldown 4",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "올해는 {child}가 {parent}에게 먼저 세배를 했다.",
+      "\"이제 세뱃돈 말고, 내가 가게 새해 첫 장사 해 볼게.\""
+    ],
+    "choices": [
+      {
+        "text": "첫 손님 맞이를 맡긴다",
+        "condition": "stat:appraisal>=200",
+        "effects": "money+40; rep+1",
+        "tag": "appraisal"
+      },
+      {
+        "text": "나란히 앉아 새해 첫 해를 본다",
+        "condition": "",
+        "effects": "gauge:bond+4",
+        "tag": null
+      }
+    ],
+    "effects": "memory:ev_seollal_young",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_chuseok",
+    "kind": "seasonal",
+    "timing": "after",
+    "condition": "season:autumn & age:child & !flag:ev_chuseok_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "추석 전날, 가게 안쪽 마루에서 송편을 빚었다.",
+      "{child}의 송편은 반달이 아니라 별 모양이다. \"이건 두두리 거, 이건 할머니 거.\""
+    ],
+    "choices": [
+      {
+        "text": "모양 예쁜 송편을 손님들 몫으로 싼다",
+        "condition": "",
+        "effects": "stat:dexterity+3; rep+1",
+        "tag": null
+      },
+      {
+        "text": "못생긴 송편부터 둘이서 먹는다",
+        "condition": "",
+        "effects": "gauge:bond+3; gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_chuseok_seen; memory:ev_chuseok",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_moon_tea",
+    "kind": "seasonal",
+    "timing": "after",
+    "condition": "season:autumn & (age:teen | age:young) & guest:dokkaebi>=1 & !flag:ev_moon_tea_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "한가위 보름달 밤, 저녁 가게 마당에 보이지 않는 손님들이 모여들었다.",
+      "두두리가 도깨비불로 등을 밝히고, {child}는 송편 접시를 날랐다. {parent}의 눈에는 빈 마당에 접시만 둥둥 떠다니는 것처럼 보인다."
+    ],
+    "choices": [
+      {
+        "text": "손님들 사이를 오가며 다과를 대접한다",
+        "condition": "stat:social>=150",
+        "effects": "stat:inspiration+5; rep+1",
+        "tag": "social"
+      },
+      {
+        "text": "{parent} 곁에 앉아 손님들 이야기를 대신 전해 준다",
+        "condition": "",
+        "effects": "gauge:bond+4; stat:inspiration+2",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_moon_tea_seen; memory:ev_moon_tea",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_cherry_blossom",
+    "kind": "seasonal",
+    "timing": "after",
+    "condition": "season:spring & age:child & turn:5-16 & !flag:ev_cherry_blossom_seen",
+    "forced": false,
+    "priority": 4,
+    "repeat": "once",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "공원 벚꽃이 한꺼번에 피었다. 가게 문에 ‘잠시 꽃구경’ 팻말을 걸었다.",
+      "{child}가 꽃잎을 손바닥에 받아 들고 달려왔다. \"{parent}, 소원 빌어!\""
+    ],
+    "choices": [
+      {
+        "text": "꽃잎에 소원을 빈다",
+        "condition": "",
+        "effects": "gauge:mood+1; stat:sensitivity+3",
+        "tag": null
+      },
+      {
+        "text": "벤치에 앉아 도시락을 나눠 먹는다",
+        "condition": "",
+        "effects": "gauge:bond+3",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_cherry_blossom_seen; memory:ev_cherry_blossom",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_rainy_season",
+    "kind": "seasonal",
+    "timing": "after",
+    "condition": "season:summer & age:child & turn:6-16 & !flag:ev_rainy_season_seen",
+    "forced": false,
+    "priority": 4,
+    "repeat": "once",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "며칠째 장맛비가 내린다. 손님이 뜸한 가게에서 {child}가 창문에 김을 불어 그림을 그린다.",
+      "빗소리 사이로 처마 밑에서 누군가 비를 피하는 기척이 났다."
+    ],
+    "choices": [
+      {
+        "text": "처마 밑 손님에게 우산을 빌려준다",
+        "condition": "",
+        "effects": "stat:inspiration+3; rep+1",
+        "tag": null
+      },
+      {
+        "text": "함께 창고 물건을 닦으며 비를 구경한다",
+        "condition": "",
+        "effects": "stat:appraisal+3; gauge:bond+2",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_rainy_season_seen; memory:ev_rainy_season",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_summer_sea",
+    "kind": "seasonal",
+    "timing": "after",
+    "condition": "season:summer & age:teen & !flag:ev_summer_sea_seen",
+    "forced": false,
+    "priority": 4,
+    "repeat": "once",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "가게 문에 ‘여름휴가’ 팻말을 걸고 바다에 왔다.",
+      "\"다음엔 가게 손님들이랑도 오고 싶다.\" {child}가 파도를 보며 말했다."
+    ],
+    "choices": [
+      {
+        "text": "바닷가를 끝까지 달려 본다",
+        "condition": "",
+        "effects": "stat:stamina+4; gauge:mood+1",
+        "tag": null
+      },
+      {
+        "text": "조개껍데기를 주워 가게 장식을 만든다",
+        "condition": "",
+        "effects": "stat:dexterity+3; stat:sensitivity+2",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_summer_sea_seen; memory:ev_summer_sea",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_first_snow",
+    "kind": "seasonal",
+    "timing": "after",
+    "condition": "season:winter & age:child & turn:4-16 & !flag:ev_first_snow_seen",
+    "forced": false,
+    "priority": 4,
+    "repeat": "once",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "아침에 일어나니 골목이 하얗다. 올해 첫눈이다.",
+      "{child}가 가게 앞에 눈사람을 세우더니, 목에 오래된 가게 목도리를 둘러 주었다. \"우리 가게 문지기야.\""
+    ],
+    "choices": [
+      {
+        "text": "눈사람 옆에 작은 눈사람을 하나 더 세운다",
+        "condition": "",
+        "effects": "gauge:bond+3; gauge:mood+1",
+        "tag": null
+      },
+      {
+        "text": "골목 눈을 함께 쓴다",
+        "condition": "",
+        "effects": "stat:stamina+3; rep+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_first_snow_seen; memory:ev_first_snow",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_year_end",
+    "kind": "seasonal",
+    "timing": "after",
+    "condition": "season:winter & age:teen & !flag:ev_year_end_seen",
+    "forced": false,
+    "priority": 4,
+    "repeat": "once",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "한 해의 끝, {child}가 가게 진열장을 반짝이 전구로 꾸몄다.",
+      "단골손님들이 하나둘 연말 카드를 놓고 간다. 보이지 않는 손님들의 카드도 섞여 있다."
+    ],
+    "choices": [
+      {
+        "text": "카드를 진열장 한쪽에 모두 걸어 둔다",
+        "condition": "",
+        "effects": "rep+1; stat:sensitivity+3",
+        "tag": null
+      },
+      {
+        "text": "{parent}와 올해 있었던 일을 하나씩 꼽아 본다",
+        "condition": "",
+        "effects": "gauge:bond+4",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_year_end_seen; memory:ev_year_end",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_spring_cleaning",
+    "kind": "seasonal",
+    "timing": "after",
+    "condition": "season:spring & age:teen & turn:21-28 & !flag:ev_spring_cleaning_seen",
+    "forced": false,
+    "priority": 4,
+    "repeat": "once",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "봄맞이 대청소 날. 다락 깊은 곳에서 먼지 쌓인 나무 상자가 나왔다.",
+      "안에는 이 가게를 처음 연 날의 장부가 들어 있었다."
+    ],
+    "choices": [
+      {
+        "text": "옛 장부의 물건들을 하나하나 찾아본다",
+        "condition": "stat:appraisal>=120",
+        "effects": "stat:appraisal+5; stat:intellect+2",
+        "tag": "appraisal"
+      },
+      {
+        "text": "장부를 {parent}에게 보여 주며 이야기를 듣는다",
+        "condition": "",
+        "effects": "gauge:bond+4",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_spring_cleaning_seen; memory:ev_spring_cleaning",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_kimjang",
+    "kind": "seasonal",
+    "timing": "after",
+    "condition": "season:winter & (age:child | age:teen) & guest:halmeoni>=1 & turn:8-28 & !flag:ev_kimjang_seen",
+    "forced": false,
+    "priority": 4,
+    "repeat": "once",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "복순 할머니네 김장하는 날. {child}가 고무장갑을 끼고 배추 앞에 앉았다.",
+      "\"양념은 이렇게, 손끝으로 살살.\" 할머니가 웃으며 손을 잡아 주었다."
+    ],
+    "choices": [
+      {
+        "text": "배춧잎 사이사이 양념을 꼼꼼히 바른다",
+        "condition": "",
+        "effects": "stat:dexterity+3; guest:halmeoni+1",
+        "tag": null
+      },
+      {
+        "text": "김장 김치를 동네에 나르는 일을 맡는다",
+        "condition": "",
+        "effects": "stat:stamina+3; rep+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_kimjang_seen; memory:ev_kimjang",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_new_semester",
+    "kind": "seasonal",
+    "timing": "after",
+    "condition": "turn:5-5 & !flag:ev_new_semester_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "새 학년 첫날. {child}가 새 교과서에 이름을 쓰다 말고 물었다.",
+      "\"{parent}, 새 반에서 친구 못 사귀면 어떡하지?\""
+    ],
+    "choices": [
+      {
+        "text": "가게 손님 대하듯 먼저 인사해 보라고 말해 준다",
+        "condition": "",
+        "effects": "stat:social+3; gauge:mood+1",
+        "tag": null
+      },
+      {
+        "text": "괜찮다고, 천천히 해도 된다고 안아 준다",
+        "condition": "",
+        "effects": "gauge:bond+3",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_new_semester_seen; memory:ev_new_semester",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_sports_day",
+    "kind": "seasonal",
+    "timing": "after",
+    "condition": "season:autumn & age:child & turn:7-16 & !flag:ev_sports_day_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "가을 운동회. {child}가 청팀 머리띠를 질끈 묶었다.",
+      "가게 손님들까지 응원석에 나와 있다. 저 끝에 토끼 귀 하나가 유난히 높이 흔들린다."
+    ],
+    "choices": [
+      {
+        "text": "이어달리기 마지막 주자로 나선다",
+        "condition": "stat:stamina>=80",
+        "effects": "stat:stamina+5; gauge:mood+1",
+        "tag": "stamina"
+      },
+      {
+        "text": "응원단장을 맡아 목청껏 응원한다",
+        "condition": "",
+        "effects": "stat:social+3; gauge:mood+1",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_sports_day_seen; memory:ev_sports_day",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_middle_school",
+    "kind": "seasonal",
+    "timing": "after",
+    "condition": "turn:17-17 & !flag:ev_middle_school_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "교복이 아직 조금 크다. {child}가 거울 앞에서 넥타이를 몇 번이나 다시 맸다.",
+      "\"사진은 한 장만이야. 진짜 한 장만.\""
+    ],
+    "choices": [
+      {
+        "text": "가게 앞에서 기념사진을 한 장 찍는다",
+        "condition": "",
+        "effects": "gauge:bond+3; gauge:mood+1",
+        "tag": null
+      },
+      {
+        "text": "교문 앞까지만 같이 걷는다",
+        "condition": "",
+        "effects": "gauge:bond+2; stat:social+2",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_middle_school_seen; memory:ev_middle_school",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_school_trip",
+    "kind": "seasonal",
+    "timing": "after",
+    "condition": "season:spring & age:teen & turn:21-28 & !flag:ev_school_trip_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "수학여행에서 돌아온 {child}가 가방에서 기념품을 줄줄이 꺼냈다.",
+      "\"이건 {parent} 거, 이건 할머니 거, 이건… 두두리 거.\" 보이지 않는 손님 몫까지 챙겼다."
+    ],
+    "choices": [
+      {
+        "text": "기념품을 손님들에게 직접 나눠 주라고 한다",
+        "condition": "",
+        "effects": "rep+1; stat:social+3",
+        "tag": null
+      },
+      {
+        "text": "여행 이야기를 밤늦도록 듣는다",
+        "condition": "",
+        "effects": "gauge:bond+4",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_school_trip_seen; memory:ev_school_trip",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_high_school",
+    "kind": "seasonal",
+    "timing": "after",
+    "condition": "turn:29-29 & !flag:ev_high_school_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "고등학교 입학식 날 아침, {child}가 먼저 가게 문을 열어 두고 나갔다.",
+      "계산대 위에 쪽지가 있었다. \"다녀올게. 오늘 첫 손님은 {parent}가 맞아 줘.\""
+    ],
+    "choices": [
+      {
+        "text": "쪽지를 장부 사이에 끼워 둔다",
+        "condition": "",
+        "effects": "gauge:bond+3",
+        "tag": null
+      },
+      {
+        "text": "하굣길에 맞춰 좋아하는 간식을 준비한다",
+        "condition": "",
+        "effects": "gauge:mood+1; gauge:bond+2",
+        "tag": null
+      }
+    ],
+    "effects": "flag:ev_high_school_seen; memory:ev_high_school",
+    "memory": true,
+    "cg": null
+  },
+  {
+    "id": "ev_parent_sick",
+    "kind": "seasonal",
+    "timing": "after",
+    "condition": "season:winter & age:young & !flag:ev_parent_sick_seen",
+    "forced": false,
+    "priority": 3,
+    "repeat": "once",
+    "carryOver": 0,
+    "speaker": null,
+    "speakerFace": null,
+    "crisis": false,
+    "lines": [
+      "{parent}가 감기로 일어나지 못한 아침. 가게 문이 열리는 소리가 들렸다.",
+      "\"오늘은 내가 볼게. 장부도 다 알아. 누워 있어.\" {child}가 이불을 끝까지 덮어 주고 나갔다.",
+      "그날 저녁, 장부에는 반듯한 글씨로 하루 매상이 적혀 있었다."
+    ],
+    "choices": [
+      {
+        "text": "장부를 넘겨 보며 고맙다고 말한다",
+        "condition": "",
+        "effects": "gauge:bond+5",
+        "tag": null
+      },
+      {
+        "text": "다음 날부터 가게 일 하나를 정식으로 맡긴다",
+        "condition": "stat:appraisal>=250",
+        "effects": "rep+2; stat:appraisal+5",
+        "tag": "appraisal"
+      }
+    ],
+    "effects": "flag:ev_parent_sick_seen; memory:ev_parent_sick",
     "memory": true,
     "cg": null
   }
