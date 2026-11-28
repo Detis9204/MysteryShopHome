@@ -18,7 +18,7 @@ function RunUnity([string[]]$arguments) {
   return $p.ExitCode
 }
 
-"[1/4] data check (python)"
+"[1/5] data check (python)"
 foreach ($set in @("prototype", "full")) {
   $folder = Join-Path $proj "data\$set"
   if (-not (Test-Path $folder)) { continue }
@@ -27,12 +27,12 @@ foreach ($set in @("prototype", "full")) {
   if ($LASTEXITCODE -ne 0) { $failed = $true }
 }
 
-"[2/4] play scene"
+"[2/5] play scene"
 $code = RunUnity @("-batchmode","-projectPath",$proj,"-executeMethod","MysteryShop.EditorTools.SceneSetupTool.BuildFromCommandLine","-logFile","$out\scene.log")
 "  exit $code"
 if ($code -ne 0) { $failed = $true; Select-String -Path "$out\scene.log" -Pattern "error CS" | Select-Object -First 20 | ForEach-Object { "  " + $_.Line } }
 
-"[3/4] EditMode tests"
+"[3/5] EditMode tests"
 $code = RunUnity @("-batchmode","-projectPath",$proj,"-runTests","-testPlatform","EditMode","-testResults","$out\edit.xml","-logFile","$out\tests.log")
 if (Test-Path "$out\edit.xml") {
   [xml]$x = Get-Content "$out\edit.xml" -Encoding UTF8
@@ -46,9 +46,15 @@ if (Test-Path "$out\edit.xml") {
   Select-String -Path "$out\tests.log" -Pattern "error CS" | Select-Object -First 20 | ForEach-Object { "  " + $_.Line }
 }
 
-"[4/4] text run (seed $Seed)"
+"[4/5] text run (seed $Seed, prototype)"
 $code = RunUnity @("-batchmode","-projectPath",$proj,"-executeMethod","MysteryShop.EditorTools.TextRunTool.RunFromCommandLine","-seed","$Seed","-reportFile","$out\run.txt","-logFile","$out\run.log")
 "  exit $code  (report: Logs\verify\run.txt)"
 if ($code -ne 0) { $failed = $true }
+
+"[5/5] text run (seed $Seed, full 36 turns)"
+Remove-Item "$out\run_full.txt" -ErrorAction SilentlyContinue
+$code = RunUnity @("-batchmode","-projectPath",$proj,"-executeMethod","MysteryShop.EditorTools.TextRunTool.RunFromCommandLine","-seed","$Seed","-dataFolder","data/full","-reportFile","$out\run_full.txt","-logFile","$out\run_full.log")
+"  exit $code  (report: Logs\verify\run_full.txt)"
+if ($code -ne 0) { $failed = $true; if ($code -eq 2) { "  did not reach the ending" } }
 
 if ($failed) { "RESULT: FAILED"; exit 1 } else { "RESULT: OK"; exit 0 }

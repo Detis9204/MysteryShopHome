@@ -30,6 +30,7 @@ namespace MysteryShop.EditorTools
                 var defs = GameDefinitions.LoadFromFolder(FullPath(Argument("-dataFolder") ?? DefaultFolder));
                 uint seed = uint.TryParse(Argument("-seed"), out uint s) ? s : 42;
                 text = DebugTextRunner.Run(defs, seed, Argument("-plan") ?? DebugTextRunner.DefaultScript);
+                if (!text.Contains("== 진로 상담")) exitCode = 2;   // 엔딩까지 가지 못함(verify가 실패로 봄)
             }
             catch (Exception e)
             {

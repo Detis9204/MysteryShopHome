@@ -74,10 +74,10 @@
 | 폴더 | 내용 | 쓰는 곳 |
 | --- | --- | --- |
 | `data/prototype/` | 프로토타입 범위(1년 4턴, 손님 3명). 작고 고정된 묶음 | EditMode 테스트, 텍스트 실행, 검증(`tools/verify.ps1`) |
-| `data/full/` | 정식 1차(36턴). 프로토타입을 복사해 시작하고 콘텐츠를 여기에 늘린다 | 게임(장면의 `GameScreen.DataSet`이 `full`일 때), 검증의 데이터 검사와 36턴 완주 테스트 |
+| `data/full/` | 정식 1차(36턴). 프로토타입을 복사해 시작하고 콘텐츠를 여기에 늘린다 | 게임(기본, 2026-11-28부터), 검증의 데이터 검사·36턴 완주 테스트·정식 텍스트 실행 |
 
 - 두 묶음은 같은 표 형식·같은 검사 규칙을 쓴다. `balance.json`의 `prototype` 묶음 이름은 그대로 두고(`turns`·`intimacyMaxLevel`·`seasons`·`startAge`), 정식 묶음에서는 `turns` 36, `intimacyMaxLevel` 5.
-- 게임이 읽는 묶음은 장면의 `GameScreen.DataSet`(기본 `prototype`)으로 고른다. 정식 콘텐츠가 어느 정도 차면 `full`로 바꾼다. 빌드는 두 묶음을 모두 `StreamingAssets/<묶음>`에 복사한다.
+- 게임이 읽는 묶음은 장면의 `GameScreen.DataSet`으로 고른다. 정식 1차 콘텐츠를 다 넣어 2026-11-28부터 기본이 `full`이다. 저장·갤러리는 묶음마다 따로 둔다(`saves_full`, 프로토타입은 예전 `saves`) — 엔딩·이벤트 id가 달라 섞이면 읽을 수 없기 때문. 빌드는 두 묶음을 모두 `StreamingAssets/<묶음>`에 복사한다.
 
 ## 능력치 id (2026-11-21 사용자 확정)
 
