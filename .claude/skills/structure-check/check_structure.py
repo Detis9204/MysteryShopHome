@@ -138,7 +138,7 @@ def check_hardcoded_content(ids):
 # ---------------------------------------------------------------- 규칙 3: 시스템끼리 직접 호출
 SYSTEM_SUFFIX = ("System", "Resolver", "Scheduler", "Picker")
 DRIVERS = {"TurnController"}          # 부르는 순서를 정하는 곳
-RUNNERS = {"DebugTextRunner"}         # 텍스트 실행 경로(규칙 4). 직접 호출은 참고로만 알린다
+RUNNERS = {"DebugTextRunner", "SimulationRunner"}   # 텍스트 실행·자동 시뮬레이션 경로(플레이어 역할). 직접 호출은 참고로만 알린다
 
 
 def check_system_calls():
