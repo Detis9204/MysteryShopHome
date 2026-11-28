@@ -5,7 +5,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 PATH = os.path.join(ROOT, "docs", "11-event-script.md")
 HEAD = ("# 이벤트 대본\n\n이벤트·의뢰의 대사 초안을 묶음별로 모은다(2026-11-26 시작). 확인을 받으면 `data/full`에 넣고 각 절 제목의 ‘확인 필요’를 지운다. "
         "각 절은 `docs/drafts/`의 대본 파일이 만든다(손으로 고치면 다시 만들 때 덮어써지므로 대사는 그 파일에서 고친다).\n")
-ORDER = ["guest", "seasonal", "daily", "age"]   # 문서 안 절 순서
+ORDER = ["guest", "seasonal", "daily", "age", "talk"]   # 문서 안 절 순서
 
 
 def write_section(name, text):

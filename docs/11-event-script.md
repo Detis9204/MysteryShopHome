@@ -744,3 +744,48 @@
 
 - 선택: 어떤 하루였는지 처음부터 들려 달라고 한다 / 다음 체험도 응원하겠다고 한다
 <!-- age:end -->
+
+<!-- talk:begin -->
+## 부모 대화 24개 (기본안, 확인 필요, 2026-11-28 — `04` 176~180, 데이터에는 확인 뒤 넣음)
+
+규칙 3. 나이대별 8개씩, 모두 한 번만 나오고 딸이 먼저 꺼내는 첫마디 한 줄이다. 지금 있는 5개(첫날·피곤·가게·일상·성장통)는 그대로 두고 함께 쓴다. 효과는 부모의 대답(칭찬·타이르기·이야기 듣기) 효과에 더해지는 작은 것만.
+
+### 유년기 — 무릎에 앉아서
+
+| id | 나올 때 | 순 | 첫마디 | 효과 |
+| --- | --- | --- | --- | --- |
+| `talk_c_school` | `age:child & turn:2-8 & chance:50` | 40 | 학교에서 우리 가게 얘기했더니, 다들 놀러 오고 싶대! | tend:extrovert+1 |
+| `talk_c_bell` | `age:child & turn:3-16 & chance:40` | 45 | 진열장 방울 소리, {parent}는 정말 하나도 안 들려? | tend:dreamer+1 |
+| `talk_c_guest` | `age:child & guest:dokkaebi>=1` | 25 | {parent}, 저녁에 오는 뿔 달린 손님 있잖아. 나한테 놋쇠 단추 줬어! | — |
+| `talk_c_friend` | `age:child & guest:friend>=2` | 28 | 윤서랑 비밀 기지 만들었어. 어딘지는 {parent}한테도 비밀! | tend:extrovert+1 |
+| `talk_c_shop` | `age:child & count:serve>=4` | 32 | 손님이 나보고 ‘꼬마 사장님’이래. 헤헤. | stat:social+1 |
+| `talk_c_study` | `age:child & count:learn>=6` | 30 | 공부는 재밌는데… 가끔은 그냥 놀고 싶어. | — |
+| `talk_c_height` | `age:child & season:spring & turn:5-16 & chance:50` | 35 | {parent}, 기둥 줄 보니까 나 진짜 많이 컸다. 그치? | — |
+| `talk_c_night` | `age:child & season:winter & turn:8-16` | 38 | {parent}, 밤에 창문 밖에서 누가 노래해. 무서운 거 아니지? | tend:dreamer+1 |
+
+### 사춘기 — 방문 너머로
+
+| id | 나올 때 | 순 | 첫마디 | 효과 |
+| --- | --- | --- | --- | --- |
+| `talk_t_door` | `age:teen & turn:17-20` | 25 | …방에 들어올 땐 노크해 줘. 그게 다야. | tend:extrovert-1 |
+| `talk_t_fight` | `age:teen & mood:low` | 20 | 친구랑 좀 싸웠어. 아니, 해결해 달라는 건 아니고. | — |
+| `talk_t_secret` | `age:teen & guest:yeoro>=2` | 28 | 여로가 사람 흉내 연습하는 거 알아? …나만 아는 비밀이 좀 많아. | — |
+| `talk_t_rep` | `age:teen & rep>=2` | 30 | 요즘 우리 가게 소문 좋대. 나도 좀 보탬이 된 거지? | — |
+| `talk_t_exam` | `age:teen & count:learn>=15 & chance:50` | 33 | 시험 기간이라 가게 일 좀 줄여도 돼? 끝나면 몰아서 할게. | — |
+| `talk_t_dream` | `age:teen & turn:22-28 & chance:50` | 35 | {parent}는 어릴 때 뭐가 되고 싶었어? | tend:dreamer+1 |
+| `talk_t_sight` | `age:teen & turn:25-28` | 36 | 저녁 손님들… 어른이 되면 정말 안 보이게 될까? | — |
+| `talk_t_music` | `age:teen & season:summer & chance:50` | 40 | 요즘 듣는 노래 있는데, {parent}도 들어 볼래? 싫음 말고. | — |
+
+### 청년기 — 차 한잔
+
+| id | 나올 때 | 순 | 첫마디 | 효과 |
+| --- | --- | --- | --- | --- |
+| `talk_y_ledger` | `age:young & turn:29-30` | 25 | 장부 보는 법, 이제 제대로 알려 줘. 진지하게. | stat:appraisal+2 |
+| `talk_y_dream` | `age:young & flag:ev_age_young_seen & turn:30-33` | 28 | 하고 싶은 거, 아직 그대로야. {parent}는 어떻게 생각해? | — |
+| `talk_y_job` | `age:young & count:parttime>=2` | 30 | 바깥 일 해 보니까 알겠어. {parent}가 얼마나 애썼는지. | — |
+| `talk_y_guests` | `age:young & turn:31-36 & chance:50` | 35 | 내가 떠나도, 저녁 손님들 잘 부탁해. | — |
+| `talk_y_album` | `age:young & season:summer & chance:50` | 40 | 앨범 봤어. 아홉 살 때 나 진짜 작았다. | — |
+| `talk_y_cook` | `age:young & chance:50` | 45 | 오늘 저녁은 내가 할게. 맛없어도 다 먹기다? | — |
+| `talk_y_promise` | `age:young & turn:34-36` | 20 | {parent}, 나 없어도 밥 잘 챙겨 먹어. 약속해. | — |
+| `talk_y_thanks` | `age:young & turn:36-36` | 10 | …그동안 고마웠어. 그냥, 한 번은 말하고 싶었어. | gauge:bond+2 |
+<!-- talk:end -->
