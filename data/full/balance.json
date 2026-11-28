@@ -270,6 +270,7 @@
   "presentation": {
     "cutTimes": 3,
     "toastSeconds": 2,
+    "textSpeed": 40,
     "cutSeconds": 2.5,
     "biasShare": 0.66,
     "faces": {

@@ -137,7 +137,7 @@
 | --- | --- | --- |
 | `guest` | 응대 장면 턴당 최대(`scenesPerTurn`), 선물을 주는 친밀도 단계(`giftLevel`), 가게 선반 칸 수(`giftShelf`) | 2, 3, 5 |
 | `conversation` | 대화 3종의 효과(`effects`: praise·scold·listen → 효과 문자열, 예전에는 묶음 바로 아래에 있었음), 대화 발생 목표(`targetMin`·`targetMax`, 데이터를 쓸 때의 기준), 대화 없이 기다리는 최대 턴(`maxGap`) | 18, 24, 2 |
-| `presentation` | 활동 컷을 보여 주는 횟수(`cutTimes`), 결과 알림이 떠 있는 초(`toastSeconds`), 스케줄 표정의 편중 기준(`biasShare`: 한 분류가 AP의 이 비율 이상), 스케줄 표정(`faces`: tired·bias·good·normal·low → 표정 id, 다섯 개 모두 있어야 함) | 3, 2, 0.66, 지침·고민·웃음·기본·슬픔 |
+| `presentation` | 활동 컷을 보여 주는 횟수(`cutTimes`), 결과 알림이 떠 있는 초(`toastSeconds`), 대사가 한 자씩 나오는 빠르기(`textSpeed`, 초당 글자 수, 0이면 한꺼번에, 2026-11-28), 스케줄 표정의 편중 기준(`biasShare`: 한 분류가 AP의 이 비율 이상), 스케줄 표정(`faces`: tired·bias·good·normal·low → 표정 id, 다섯 개 모두 있어야 함) | 3, 2, 40, 0.66, 지침·고민·웃음·기본·슬픔 |
 | `bubble` | 같은 한마디를 다시 쓰기까지 턴(`cooldown`), 말수가 줄어드는 단계의 한마디 확률(`quietStages`: 단계 → %, 없는 단계는 100) | 4, `{ "teen": 50 }` |
 | `crisis` | 턴당 위기 에피소드(`perTurn`), 같은 손님 화 사이 최소 턴(`gap`), 청년기에만 나오는 화(`youngOnlyFrom`) | 1, 3, 5 |
 | `highlight` | 정산 요약 줄 수(`lines`), 보관할 최근 턴 보고 수(`keepReports`), 일기 문장 틀(`templates`: ending·reputation·newGuest·stat·moneyUp·moneyDown, `{child}`·`{name}`·`{level}`·`{before}`·`{after}`, 조사가 붙은 `{subject}`(지성이)·`{with}`(할머니와)를 바꿔 넣음) | 3, 4 |

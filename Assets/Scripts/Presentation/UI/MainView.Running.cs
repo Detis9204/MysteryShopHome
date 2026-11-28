@@ -155,6 +155,8 @@ namespace MysteryShop.Presentation.UI
             return new string('♥', level) + new string('♡', System.Math.Max(0, max - level));
         }
 
+        readonly DialoguePlayer dialogue = new DialoguePlayer();
+
         VisualElement Dialogue(string speaker, System.Collections.Generic.List<string> lines, string hearts)
         {
             var box = Place(Ui.Box("dialog-box", "col"), 60, 840, 1800, 200);
@@ -173,7 +175,15 @@ namespace MysteryShop.Presentation.UI
                 box.Add(head);
             }
             else box.AddToClassList("dialog-narration");
-            box.Add(Ui.Text(string.Join("\n", lines.Select(S.Text))));
+            // 대사는 한 자씩 나오고, 대화창을 누르면 다 보인다(DialoguePlayer, 08 대화창)
+            string full = string.Join("\n", lines.Select(S.Text));
+            dialogue.CharsPerSecond = S.Defs.Balance.Presentation.TextSpeed;   // [조정값] presentation.textSpeed
+            var label = Ui.Text(dialogue.Visible(full, UnityEngine.Time.realtimeSinceStartupAsDouble));
+            box.Add(label);
+            if (!dialogue.IsDone(full))
+                label.schedule.Execute(() => label.text = dialogue.Visible(full, UnityEngine.Time.realtimeSinceStartupAsDouble))
+                    .Every(30).Until(() => dialogue.IsDone(full));
+            box.RegisterCallback<ClickEvent>(_ => { dialogue.Complete(full); label.text = full; });
             return box;
         }
 
