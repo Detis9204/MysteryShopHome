@@ -24,6 +24,8 @@
 | `docs/08-ui.md` | 화면 목록, 화면 흐름, 화면별 구성, 공통 요소(정식 UI 기준) |
 | `docs/09-direction-2026-11.md` | 2026-11-11 사용자 확정 변경의 기록(그림 중심 UI, 감성 장치, 반복 방지 규칙, 복장 계획). 2026-11-12에 01~08로 반영 완료, 구현은 M7~M9 |
 | `docs/10-screen-art-guide.md` | `06-art.md` "화면 원화"로 합쳤다는 안내만 남음 |
+| `docs/11-event-script.md` | 이벤트 대본(손님 에피소드·의뢰·정기·일상·성장통·연령 전환·새 역할·부모 대화). 만드는 파일은 `docs/drafts/*_script.py` |
+| `docs/12-content-list.md` | 복장·딸의 한마디·가게 장식 목록. 만드는 파일은 `docs/drafts/*_script.py` |
 | `docs/ui-mockups/*.png` | 그림 중심 화면 시안 21장(1280×720) |
 | `data/prototype/*.json` | 프로토타입 범위(1년 4턴)의 실제 데이터 |
 
@@ -75,7 +77,9 @@
    - 상태에 칸을 더하면 예전 세이브에 그 칸이 없을 때도 돌아가게 한다.
 6. **데이터 검사기 두 개를 같이**: 새 검사 규칙은 `Common/DataValidator.cs`와 `tools/validate_data.py`에 같은 문구로 넣는다. 콘텐츠 예시가 필요하면 `data/prototype/`에 최소한으로 넣는다.
 7. **테스트**: `Assets/Tests/EditMode/`에 기능별 테스트 파일을 만든다. 프로토타입 길이(4턴)로 확인할 수 없는 기능은 테스트 안에서 `balance` 값을 줄이거나 늘려서 확인한다. 데이터 개수를 세는 기존 테스트도 맞춘다.
-8. **검증**: Unity 에디터를 닫고 `powershell -ExecutionPolicy Bypass -File tools\verify.ps1`을 실행한다(데이터 검사 → 플레이 장면 → EditMode 테스트 → 텍스트 실행, 결과는 `Logs\verify\`). 마지막 줄이 `RESULT: OK`여야 한다. Unity 실행은 몇 분 걸리므로 백그라운드로 돌린다.
+8. **검증**: Unity 에디터를 닫고 `powershell -ExecutionPolicy Bypass -File tools\verify.ps1`을 실행한다(데이터 검사 → 플레이 장면 → EditMode 테스트 → 텍스트 실행 4턴 → 정식 36턴 텍스트 실행, 결과는 `Logs\verify\`). 마지막 줄이 `RESULT: OK`여야 한다. Unity 실행은 몇 분 걸리므로 백그라운드로 돌린다.
+   - 커밋 전에 구조 점검 `python -I .claude/skills/structure-check/check_structure.py`를 돌려 위반이 0인지 본다(스킬 `structure-check`).
+   - 화면을 바꾼 뒤에는 스킬 `screen-check`로 캡처 기반 화면 점검을 한다.
 9. **문서 마무리**: `07-implementation.md`(규칙별 상태, 코드 표, 데이터 표, 테스트 개수, 남은 작업), 필요하면 `README.md`(사용자가 직접 확인하는 방법)를 고친다.
 10. **보고**: 무엇이 바뀌었는지, 사용자가 어떻게 직접 확인하는지(메뉴·파일·값), 확인이 필요한 기본안 목록을 쉬운 말로 알린다.
 11. **확정 처리**: 사용자가 기본안을 확정하면 `01`의 "(기본안, 확인 필요)"를 지우고, `04`의 목록을 "확정" 요약으로 바꾸고, `07`의 확인 필요 항목에서 뺀다. 바꾸라고 하면 문서 → 코드 → 검증 순서를 다시 밟는다.
