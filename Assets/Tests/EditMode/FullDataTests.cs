@@ -142,6 +142,20 @@ namespace MysteryShop.Tests
         }
 
         [Test]
+        public void 정식_묶음에_부모_대화가_나이대별_8개씩_있다()
+        {
+            // 규칙 3(2026-11-28 확정, 04 176~180): 새 대화 24개는 한 번만, 지금 있던 talk_shop은 한 번만·talk_tired는 6턴 간격
+            var defs = TestData.LoadFull();
+            var talks = defs.Events.Where(e => e.Kind == "talk").ToList();
+            Assert.AreEqual(29, talks.Count);
+            foreach (var stage in new[] { "c", "t", "y" })
+                Assert.AreEqual(8, talks.Count(e => e.Id.StartsWith($"talk_{stage}_") && e.Repeat == "once"), stage);
+            Assert.AreEqual("once", talks.Single(e => e.Id == "talk_shop").Repeat);
+            Assert.AreEqual("cooldown 6", talks.Single(e => e.Id == "talk_tired").Repeat);
+            Assert.IsTrue(talks.All(e => e.Timing == "plan" && e.Lines.Count == 1));
+        }
+
+        [Test]
         public void 정식_묶음으로_36턴을_끝까지_진행한다()
         {
             var defs = TestData.LoadFull();
