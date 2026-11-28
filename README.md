@@ -11,25 +11,28 @@
 - 그림: `docs/06-art.md`
 - 구현 현황과 남은 작업: `docs/07-implementation.md`
 - 화면 구성: `docs/08-ui.md`
-- 프로토타입 데이터: `data/prototype/`
+- 이벤트 대본: `docs/11-event-script.md`, 복장·한마디·장식 목록: `docs/12-content-list.md`
+- 게임 데이터: `data/full/`(정식 1차 36턴, 게임이 읽는 것) · `data/prototype/`(4턴, 테스트용)
 
 ## Unity에서 열기
 
 Unity Hub → Add → 이 폴더(`D:\Project\MysteryShopHome`) 선택. 에디터 버전은 6000.6.3f1이다. 렌더 파이프라인은 URP(2D)이고, 처음 열 때 패키지를 불러오느라 시간이 조금 걸린다.
 
-## 플레이하기 (프로토타입)
+## 플레이하기 (정식 1차, 36턴)
+
+2026-11-28부터 게임은 정식 묶음(`data/full/`, 9세~18세 36턴, 손님 10명, 엔딩 15개)을 읽는다.
 
 1. Project 창에서 `Assets/Scenes/Main.unity`를 더블클릭해 연다. 장면이 없거나 망가졌으면 상단 메뉴 `신비한 가게 → 플레이 장면 다시 만들기`.
 2. 위쪽 가운데 ▶(Play) 버튼을 누른다.
-3. 타이틀에서 엄마·아빠와 딸 이름을 고르고 `새로 시작`. 이후는 마우스만으로 진행한다.
-   - 일정 짜기(정식 화면으로 바뀐 첫 화면): 오른쪽 일정표에서 빈칸(+)을 누르면 아래에 그 시간대에 넣을 수 있는 활동이 나온다. 활동을 누르면 들어가고, 넣은 칸을 누르면 뺀다. 아래에서 딸과 이야기하기(턴마다 1번)를 고르고 `이번 턴 진행`. 위쪽 `장부`는 손님 친밀도를 보여 준다. 색·글자 크기는 `Assets/UI/Game.uss` 맨 위 색 이름표에서 바꿀 수 있다.
-   - 캐릭터 그림: 메인 화면 왼쪽에 딸 스탠딩(여름 턴은 하복, 나머지는 동복), 손님 의뢰·에피소드 선택지 창 왼쪽에 그 손님 스탠딩이 나온다. 그림을 새로 넣으려면 `python tools/export_character_art.py`로 내보낸 뒤 `신비한 가게 → 플레이 장면 다시 만들기`.
-   - 선택지가 나오면 하나를 누른다. 회색 선택지는 조건이 모자란 것이고 괄호 안이 힌트다.
-   - 4턴이 끝나면 진로 상담에서 열린 엔딩 하나를 고른다. 고른 엔딩만 갤러리에 남는다.
-   - 다른 엔딩을 보려면 타이틀 → 불러오기 → `자동(엔딩 직전)` 칸.
-4. 에디터 없이 실행 파일로 해 보려면 상단 메뉴 `신비한 가게 → 윈도우용 실행 파일 만들기` → `Builds/Windows/MysteryShopHome.exe`.
-5. 연령 전환(유년기 16턴 → 사춘기 → 청년기)을 직접 보려면 `data/prototype/balance.json`의 `"turns": 4`를 `36`으로 바꾸고 새로 시작한다. 프로토타입 데이터는 1년치라 4턴 뒤로는 같은 활동·손님이 반복되지만, 17턴(13세 봄)에 사춘기 진입 장면, 29턴(16세 봄)에 청년기 진입 장면이 나오고 AP가 6 → 8 → 9로 늘어난다. 확인한 뒤에는 `4`로 되돌린다.
-6. 저장 파일 위치: `%USERPROFILE%\AppData\LocalLow\<회사 이름>\<제품 이름>\saves` (Unity의 `Application.persistentDataPath`). 지우면 갤러리도 초기화된다.
+3. 타이틀에서 `새로 시작` → 엄마·아빠, 딸 이름, 생일 계절, 시작 성향을 고른다. 이후는 마우스만으로 진행한다.
+   - 메인 화면: 딸의 한마디가 뜨고, 딸이 할 말이 있는 계절에는 아래 `이야기` 아이콘으로 대화한다. `○○ 스케줄 짜기`로 아침·낮·저녁에 활동 카드를 누르기로 넣고 `이대로 보내기`.
+   - 하루 진행: 활동 컷과 2초 알림. `2배속`·`결과만 보기`로 빨리 넘길 수 있다. 이벤트 대사는 한 자씩 나오고, 대화창을 누르면 다 보인다.
+   - 선택지의 회색은 조건이 모자란 것이다. 상태·도감·시장(옷장·소지품)·기록실·저장·설정은 아래 아이콘 줄에 있다.
+   - 36턴이 끝나면 진로 상담에서 열린 엔딩 하나를 고른다. 고른 엔딩만 갤러리에 남는다. 다른 엔딩은 불러오기 → `엔딩 직전` 칸.
+4. 그림이 아직 없는 옷(새 복장 26벌)은 그 계절 평상복 그림으로, 새 장식 6장은 이름 상자로 보인다.
+5. 4턴 프로토타입으로 해 보려면 Hierarchy의 `GameScreen`을 누르고 Inspector의 `Data Set`을 `prototype`으로 바꾼다(장면을 다시 만들면 `full`로 돌아감).
+6. 에디터 없이 실행 파일로 해 보려면 상단 메뉴 `신비한 가게 → 윈도우용 실행 파일 만들기` → `Builds/Windows/MysteryShopHome.exe`.
+7. 저장 파일 위치: `%USERPROFILE%\AppData\LocalLow\<회사 이름>\<제품 이름>\saves_full`(프로토타입은 `saves`). 지우면 그 묶음의 갤러리도 초기화된다.
 
 ## 확인 방법
 
@@ -37,6 +40,7 @@ Unity Hub → Add → 이 폴더(`D:\Project\MysteryShopHome`) 선택. 에디터
 
 - 데이터 검사: 상단 메뉴 `신비한 가게 → 데이터 검사` → Console 창에 결과 표시
 - 텍스트 실행: 상단 메뉴 `신비한 가게 → 텍스트로 4턴 실행` → Console 창에 턴별 활동·능력치·돈·피로, 손님 방문·의뢰·이벤트 기록 표시(시드 42, 기본 일정, 선택지는 고를 수 있는 첫 번째). 마지막에 진로 상담(엔딩 목록, 고른 엔딩, 회고)까지 나온다
+- 자동 시뮬레이션: 상단 메뉴 `신비한 가게 → 정식 묶음 36턴 시뮬레이션` → `Logs/sim/report.md`에 일정 전략 5가지 × 시드 10개의 열린 엔딩 수·부모 대화 횟수·돈·능력치·손님 5단계 도달 턴 표
 - 테스트: 상단 메뉴 `Window → General → Test Runner` → EditMode 또는 PlayMode → `Run All`
 
 **명령줄에서** (에디터를 닫은 상태로, 이 폴더에서 실행)
@@ -47,7 +51,7 @@ Unity Hub → Add → 이 폴더(`D:\Project\MysteryShopHome`) 선택. 에디터
 "/c/Program Files/Unity/Hub/Editor/6000.6.3f1/Editor/Unity.exe" -batchmode -projectPath . -executeMethod MysteryShop.EditorTools.DataCheckTool.RunFromCommandLine -reportFile data-check.txt -logFile -
 ```
 
-텍스트 실행(결과는 `text-run.txt`). `-seed`로 난수 시드를, `-plan`으로 일정을 바꿀 수 있다. 일정 문법은 `Assets/Scripts/Rules/DebugTextRunner.cs` 맨 위 설명 참고:
+텍스트 실행(결과는 `text-run.txt`). `-seed`로 난수 시드를, `-plan`으로 일정을, `-dataFolder data/full`로 정식 묶음(36턴)을 고를 수 있다. 일정 문법은 `Assets/Scripts/Rules/DebugTextRunner.cs` 맨 위 설명 참고:
 
 ```bash
 "/c/Program Files/Unity/Hub/Editor/6000.6.3f1/Editor/Unity.exe" -batchmode -projectPath . -executeMethod MysteryShop.EditorTools.TextRunTool.RunFromCommandLine -seed 42 -plan "morning:study afternoon:display afternoon:serve dusk:rest" -reportFile text-run.txt -logFile -
@@ -59,7 +63,13 @@ Unity Hub → Add → 이 폴더(`D:\Project\MysteryShopHome`) 선택. 에디터
 "/c/Program Files/Unity/Hub/Editor/6000.6.3f1/Editor/Unity.exe" -batchmode -projectPath . -runTests -testPlatform EditMode -testResults test-results.xml -logFile -
 ```
 
-한 번에 전부(데이터 검사 → 플레이 장면 → 테스트 → 텍스트 실행, 결과는 `Logs\verify\`, 마지막 줄이 `RESULT: OK`면 통과):
+자동 시뮬레이션(결과는 `Logs/sim/report.md`, `-seeds`로 전략마다 시드 수):
+
+```bash
+"/c/Program Files/Unity/Hub/Editor/6000.6.3f1/Editor/Unity.exe" -batchmode -projectPath . -executeMethod MysteryShop.EditorTools.SimulationTool.RunFromCommandLine -seeds 10 -logFile -
+```
+
+한 번에 전부(데이터 검사 → 플레이 장면 → 테스트 → 텍스트 실행 4턴 → 정식 36턴 텍스트 실행, 결과는 `Logs\verify\`, 마지막 줄이 `RESULT: OK`면 통과):
 
 ```bash
 powershell -ExecutionPolicy Bypass -File tools/verify.ps1
@@ -68,5 +78,6 @@ powershell -ExecutionPolicy Bypass -File tools/verify.ps1
 Python 검사기(Unity 없이 빠르게 확인):
 
 ```bash
+python tools/validate_data.py data/full
 python tools/validate_data.py data/prototype
 ```
