@@ -328,6 +328,8 @@ def main(folder):
         pair = slot.split(":")
         if len(pair) != 2 or pair[0] not in balance["schedule"]["bands"] or pair[1] not in ids["act"]:
             rep.err("balance/skipYear", f"일정 형식이 잘못됨 '{slot}'(시간대:활동)")
+    if balance["fatigue"]["collapseLock"] not in ids["act"]:
+        rep.err("balance/fatigue.collapseLock", f"없는 act id '{balance['fatigue']['collapseLock']}'")
     if not balance.get("stages"): rep.err("balance/stages", "연령 단계가 비어 있음")
     for s in balance.get("stages", []):
         if s["id"] not in balance["schedule"]["apByStage"]:

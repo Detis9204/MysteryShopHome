@@ -11,6 +11,7 @@ namespace MysteryShop.Definitions
     {
         public const string MoodId = "mood";
         public const string FatigueId = "fatigue";
+        public const string BondId = "bond";
         public const string GaugeGroup = "gauge";
 
         public List<StatDef> Stats { get; private set; }

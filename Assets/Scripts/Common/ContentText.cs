@@ -1,4 +1,5 @@
 using System.Linq;
+using MysteryShop.Definitions;
 
 // 조건·효과 설명 두 가지(03 힌트 생성 규칙, 2026-11-24): 말로 된 설명과 숫자 설명.
 // 화면은 ‘숫자 자세히’가 꺼져 있으면 말, 켜져 있으면 숫자를 쓴다.
@@ -40,9 +41,9 @@ namespace MysteryShop.Common
         {
             switch (id)
             {
-                case "fatigue": return amount >= 0 ? "조금 피곤해져요" : "피로가 풀려요";
-                case "mood": return amount >= 0 ? "기분이 좋아져요" : "기분이 처져요";
-                case "bond": return amount >= 0 ? "더 가까워져요" : "조금 서먹해져요";
+                case GameDefinitions.FatigueId: return amount >= 0 ? "조금 피곤해져요" : "피로가 풀려요";
+                case GameDefinitions.MoodId: return amount >= 0 ? "기분이 좋아져요" : "기분이 처져요";
+                case GameDefinitions.BondId: return amount >= 0 ? "더 가까워져요" : "조금 서먹해져요";
                 default: return "";
             }
         }

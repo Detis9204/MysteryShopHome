@@ -383,7 +383,7 @@ namespace MysteryShop.Common
             switch (gauge)
             {
                 case GameDefinitions.FatigueId: return child.Fatigue;
-                case "bond": return child.Bond;
+                case GameDefinitions.BondId: return child.Bond;
                 case GameDefinitions.MoodId: return child.Mood;
                 default: return 0;
             }
@@ -395,7 +395,7 @@ namespace MysteryShop.Common
             switch (gauge)
             {
                 case GameDefinitions.FatigueId: child.Fatigue = value; break;
-                case "bond": child.Bond = value; break;
+                case GameDefinitions.BondId: child.Bond = value; break;
                 case GameDefinitions.MoodId: child.Mood = value; break;
             }
         }

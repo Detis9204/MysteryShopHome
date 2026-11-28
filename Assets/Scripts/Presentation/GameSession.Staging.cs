@@ -98,6 +98,7 @@ namespace MysteryShop.Presentation
             bus.Subscribe<GuestVisited>(v =>
                 Toast(v.Scene ? $"[손님] {Hangul.Subject(GuestName(v.GuestId))} 들어왔어요" : $"단골 {Hangul.Subject(GuestName(v.GuestId))} 다녀갔어요"));
             bus.Subscribe<GiftReceived>(g => Toast($"{Hangul.Subject(GuestName(g.GuestId))} 선물을 두고 갔어요"));
+            bus.Subscribe<OutfitsOutgrown>(_ => Toast("옷이 작아졌어요. 옷장에 남겨 둘게요"));   // 연령 단계가 바뀔 때(규칙 5, 2026-11-28)
             bus.Subscribe<EventPlayed>(e =>
             {
                 var ev = Defs.FindEvent(e.EventId);
