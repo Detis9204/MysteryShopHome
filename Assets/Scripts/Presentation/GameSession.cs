@@ -96,6 +96,7 @@ namespace MysteryShop.Presentation
 
         public string Load(string slot)
         {
+            if (Saves.IsTooNew(slot)) return "더 새로운 버전의 게임에서 저장한 칸이라 불러올 수 없어요";
             var state = Saves.Load(slot);
             if (state == null) return "빈 칸이에요";
             Start(state);

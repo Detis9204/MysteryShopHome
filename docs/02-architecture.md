@@ -101,7 +101,7 @@
 
 글꼴은 `Assets/Fonts/`의 파일을 쓴다(2026-11-14, `08-ui.md` 5-2). 장면 만들기 도구가 쓰임별 글꼴 묶음(영어 주 글꼴 + 한글 대체 글꼴)을 `Assets/Fonts/UiFont_<쓰임>.asset`으로 만들고, 공통 모양 파일(`Game.uss`)이 모양 이름(`font-bold`·`font-title`·`font-read`)으로 고른다. 턴 진행 중 선택지는 규칙 계층이 `IDecisionMaker.Choose`를 동기로 부르므로, 화면에서는 턴을 작업 스레드에서 돌리고 선택지가 나오면 그 스레드가 플레이어의 클릭을 기다린다.
 
-저장(`SaveStore`)은 규칙 계층에 있고 GameState를 JSON으로 통째로 쓴다. 저장 칸은 `auto`(턴 시작), `ending`(엔딩 선택 직전), `manual1`~`manual10`이고, MetaProgress는 `meta.json`에 따로 쓴다. 불러온 GameState의 턴이 마지막 턴을 넘었으면 TurnController가 엔딩 선택 단계로 시작한다. 부모 대화를 한 턴은 `World.TalkedTurn`, 새 게임 설정(부모·아이 이름)은 `GameState.Profile`에 둔다.
+저장(`SaveStore`)은 규칙 계층에 있고 GameState를 JSON으로 통째로 쓴다. 저장 칸은 `auto`(턴 시작), `ending`(엔딩 선택 직전), `manual1`~`manual10`이고, MetaProgress는 `meta.json`에 따로 쓴다. 불러온 GameState의 턴이 마지막 턴을 넘었으면 TurnController가 엔딩 선택 단계로 시작한다. 부모 대화를 한 턴은 `World.TalkedTurn`, 새 게임 설정(부모·아이 이름)은 `GameState.Profile`에 둔다. 저장 파일에는 형식 버전(`Version`, 지금 1)이 있다: 상태에 칸만 더한 것은 버전을 올리지 않고(없는 칸은 기본값), 칸 이름·뜻이 바뀌면 1 올리고 예전 버전을 고치는 단계를 `SaveStore.Migrations`에 더한다. 이 게임보다 새 버전이 쓴 칸은 불러오지 않는다(2026-11-28).
 
 규칙 계층의 시스템은 서로 부르지 않는다. TurnController가 턴 흐름 순서대로 각 시스템을 부르고, 각 시스템은 결과를 이벤트 버스로 알린다(`Rules/RuleMessages.cs`). 계획 단계의 일정(`SchedulePlan`)은 세이브하지 않고, 다음 턴에 넘어가는 앓아눕기 고정과 AP 감소만 GameState(`World.LockedSlot`, `World.PendingApPenalty`)에 둔다. 숙련 승급용 실행 횟수는 `Child.ActivityRuns`에 따로 센다.
 

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using MysteryShop.State;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 // 규칙 11: 저장. GameState(한 회차)와 MetaProgress(전 회차)를 따로 JSON 파일로 쓴다.
 // 저장 칸: auto(턴 시작), ending(엔딩 선택 직전), manual1~manualN(수동).
@@ -29,11 +30,17 @@ namespace MysteryShop.Rules
         public string Memo;
         public int Money;
         public long Stamp;
+        public bool TooNew;      // 이 게임보다 새 버전이 쓴 파일(불러올 수 없음)
     }
 
     public class SaveStore
     {
+        // 저장 파일 형식 버전(2026-11-28). 형식이 바뀌면 1 올리고, 예전 버전을 고치는 단계를 Migrations에 더한다.
+        // 상태에 칸만 더한 것은 버전을 올리지 않는다(없는 칸은 기본값으로 읽힘). 칸 이름·뜻이 바뀔 때만 올린다.
         public const int Version = 1;
+
+        // 버전 n → n+1로 고치는 단계(JSON 그대로 손봄). 아직 없음
+        static readonly Dictionary<int, Action<JObject>> Migrations = new Dictionary<int, Action<JObject>>();
         public const string AutoSlot = "auto";
         public const string EndingSlot = "ending";
         const string MetaFile = "meta.json";
@@ -65,11 +72,17 @@ namespace MysteryShop.Rules
             File.WriteAllText(PathOf(slot), JsonConvert.SerializeObject(file, Settings));
         }
 
-        // 없는 칸이면 null
+        // 없는 칸이거나, 깨졌거나, 이 게임보다 새 버전이 쓴 파일이면 null
         public GameState Load(string slot)
         {
             var file = Read(slot);
-            return file?.State;
+            return file == null || file.Version > Version ? null : file.State;
+        }
+
+        public bool IsTooNew(string slot)
+        {
+            var file = Read(slot);
+            return file != null && file.Version > Version;
         }
 
         public bool Exists(string slot) => File.Exists(PathOf(slot));
@@ -111,6 +124,7 @@ namespace MysteryShop.Rules
                 Memo = file.Memo,
                 Money = file.State.Wallet.Money,
                 Stamp = file.Stamp,
+                TooNew = file.Version > Version,
             };
         }
 
@@ -141,7 +155,13 @@ namespace MysteryShop.Rules
             if (!File.Exists(path)) return null;
             try
             {
-                return JsonConvert.DeserializeObject<SaveFile>(File.ReadAllText(path), Settings);
+                var json = JObject.Parse(File.ReadAllText(path));
+                int version = json.Value<int?>("Version") ?? 1;
+                if (version > Version) return new SaveFile { Version = version, State = json["State"]?.ToObject<GameState>(JsonSerializer.Create(Settings)) ?? new GameState() };
+                for (int v = version; v < Version; v++)
+                    if (Migrations.TryGetValue(v, out var migrate)) migrate(json);
+                json["Version"] = Version;
+                return json.ToObject<SaveFile>(JsonSerializer.Create(Settings));
             }
             catch (JsonException)
             {
