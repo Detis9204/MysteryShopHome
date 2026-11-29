@@ -25,6 +25,13 @@ namespace MysteryShop.Presentation.UI
 
         // ── 실행 연출: 활동 컷이 화면 전체, 결과는 2초 알림 ──
 
+        // 장소 배경: 저녁이면 bg_<장소>_dusk, 없으면 bg_<장소>_day(06 ‘가게 배경’ 이름 규칙). 장소 없는 활동이거나 그림이 없으면 null
+        UnityEngine.Texture2D PlaceBackdrop(ActivityDef activity, string band)
+        {
+            if (string.IsNullOrEmpty(activity.Location)) return null;
+            return (band == "dusk" ? Art($"bg_{activity.Location}_dusk") : null) ?? Art($"bg_{activity.Location}_day");
+        }
+
         VisualElement CutScene()
         {
             var scene = Ui.Box("fill", "scene-wall");
@@ -36,6 +43,17 @@ namespace MysteryShop.Presentation.UI
             {
                 art = Place(Ui.Box(), 0, 0, 1920, 1080);
                 art.style.backgroundImage = new StyleBackground(cutPicture);
+            }
+            else if (activity != null && PlaceBackdrop(activity, cut.Band) is UnityEngine.Texture2D placeArt)
+            {
+                // 외출에 컷 그림이 없으면 그 장소 배경 + 딸 스탠딩 + 활동 이름 카드(08 4-4, 04 181)
+                var bg = Place(Ui.Box(), 0, 0, 1920, 1080);
+                bg.style.backgroundImage = new StyleBackground(placeArt);
+                scene.Add(bg);
+                scene.Add(DaughterStage(960));
+                art = Place(Ui.Box("card", "col"), 1260, 120, 560, 140);
+                art.Add(Ui.Text(activity.Name, "text-head", "text-center"));
+                art.Add(Ui.Text(S.BandName(cut.Band), "text-sub", "text-center"));
             }
             else if (activity != null && Art("bg_shop_day") != null)
             {
