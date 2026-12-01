@@ -10,6 +10,8 @@ namespace MysteryShop.EditorTools
     public static class BuildTool
     {
         const string DefaultOutput = "Builds/Windows/MysteryShopHome.exe";
+        // 실행 파일 아이콘(임시: 나무 간판에 ‘상회’, 2026-11-28 04 182). 제품 이름은 ProjectSettings의 ‘신비한 가게의 집’
+        const string IconPath = "Assets/Art/Icon/app_icon.png";
 
         [MenuItem("신비한 가게/윈도우용 실행 파일 만들기")]
         static void BuildFromMenu()
@@ -32,6 +34,8 @@ namespace MysteryShop.EditorTools
 
         static string Build(string output)
         {
+            var icon = AssetDatabase.LoadAssetAtPath<Texture2D>(IconPath);
+            if (icon != null) PlayerSettings.SetIcons(UnityEditor.Build.NamedBuildTarget.Unknown, new[] { icon }, IconKind.Any);
             var options = new BuildPlayerOptions
             {
                 scenes = new[] { "Assets/Scenes/Main.unity" },
