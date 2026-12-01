@@ -41,15 +41,20 @@ namespace MysteryShop.Presentation
         readonly List<(DateTime at, string text)> toasts = new List<(DateTime, string)>();
         readonly SemaphoreSlim storyNext = new SemaphoreSlim(0);
         volatile string storyEvent;
+        volatile FestivalJudged festival;
         Dictionary<string, int> masteryBefore = new Dictionary<string, int>();
 
         // 지금 대화창에 띄울 선택지 없는 이벤트(없으면 null)
         public string StoryEvent => storyEvent;
 
+        // 지금 보여 줄 축제 결과(08 4-5-1, 없으면 null)
+        public FestivalJudged Festival => festival;
+
         public void ContinueStory()
         {
-            if (storyEvent == null) return;
+            if (storyEvent == null && festival == null) return;
             storyEvent = null;
+            festival = null;
             storyNext.Release();
         }
 
@@ -99,6 +104,12 @@ namespace MysteryShop.Presentation
                 Toast(v.Scene ? $"[손님] {Hangul.Subject(GuestName(v.GuestId))} 들어왔어요" : $"단골 {Hangul.Subject(GuestName(v.GuestId))} 다녀갔어요"));
             bus.Subscribe<GiftReceived>(g => Toast($"{Hangul.Subject(GuestName(g.GuestId))} 선물을 두고 갔어요"));
             bus.Subscribe<OutfitsOutgrown>(_ => Toast("옷이 작아졌어요. 옷장에 남겨 둘게요"));   // 연령 단계가 바뀔 때(규칙 5, 2026-11-28)
+            bus.Subscribe<FestivalJudged>(j =>
+            {
+                if (!CanPause()) return;   // 결과만 보기·텍스트 실행은 알림으로 끝
+                festival = j;
+                storyNext.Wait();
+            });
             bus.Subscribe<EventPlayed>(e =>
             {
                 var ev = Defs.FindEvent(e.EventId);

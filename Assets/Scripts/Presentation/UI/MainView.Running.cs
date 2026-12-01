@@ -20,6 +20,7 @@ namespace MysteryShop.Presentation.UI
                 return request != null ? GuestScene(prompt, request) : EventScene(S.Defs.FindEvent(prompt.SourceId), prompt);
             }
             if (S.StoryEvent != null) return EventScene(S.Defs.FindEvent(S.StoryEvent), null);
+            if (S.Festival != null) return FestivalScene(S.Festival);
             return CutScene();
         }
 
@@ -109,6 +110,38 @@ namespace MysteryShop.Presentation.UI
             scene.Add(Place(Choices(prompt), 840, 375, 560, 420));
             scene.Add(Dialogue(request.Guest, prompt.Lines, Hearts(request.Guest)));
             return scene;
+        }
+
+        // ── 축제 결과(08 4-5-1): 축제 그림 위에 결과 한 줄과 금·은 트로피 ──
+
+        VisualElement FestivalScene(FestivalJudged judged)
+        {
+            var scene = Ui.Box("fill", "scene-dusk");
+            var cg = Art(S.Defs.Balance.Festival.Cg);
+            if (cg != null)
+            {
+                var bg = Place(Ui.Box(), 0, 0, 1920, 1080);
+                bg.style.backgroundImage = new StyleBackground(cg);
+                scene.Add(bg);
+            }
+            var card = Place(Ui.Box("card", "col"), 460, 620, 1000, 340);
+            card.Add(Ui.Ribbon("가을 축제"));
+            card.Add(Spaced(Ui.Text(FestivalSystem.Describe(S.Defs, judged), "text-head", "text-center")));
+            var trophy = TrophyFor(judged.GradeId);
+            if (trophy != null) scene.Add(Picture(Place(Ui.Box(), 810, 300, 300, 300), trophy));
+            card.Add(Place(Ui.GoButton("다음", () => { S.ContinueStory(); Refresh(); }), 760, 250, 200, 70));
+            scene.Add(card);
+            return scene;
+        }
+
+        // 그 상의 효과가 켜는 플래그로 보이는 장식표의 트로피 그림(없으면 null). 금·은상만 트로피가 있다.
+        UnityEngine.Texture2D TrophyFor(string gradeId)
+        {
+            var grade = S.Defs.Balance.Festival.Grades.FirstOrDefault(g => g.Id == gradeId);
+            if (grade == null || string.IsNullOrEmpty(grade.Effects)) return null;
+            var decor = S.Defs.Decor.FirstOrDefault(d => d.Kind == "trophy" && d.Condition.StartsWith("flag:")
+                                                        && grade.Effects.Contains(d.Condition));
+            return decor != null ? Art(decor.Image) : null;
         }
 
         // ── 이벤트 대화(시안 09): 인물 둘 + 대화창 + 선택지. 선택지가 없으면 ‘다음’ ──

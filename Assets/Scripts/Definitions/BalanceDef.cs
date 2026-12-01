@@ -281,6 +281,7 @@ namespace MysteryShop.Definitions
         public List<FestivalGrade> Grades { get; set; }    // 높은 상부터. 마지막은 기준 없는 참가상
         public string PrepFlag { get; set; }               // 출품 준비를 사면 켜지는 플래그(판정 뒤 꺼짐, 규칙 5). 비우면 준비 없음
         public int PrepBonus { get; set; }                 // [조정값] 출품 준비가 있으면 점수에 더함
+        public string Cg { get; set; }                     // 축제 결과 장면에 깔 그림 이름(비우면 그림 없이, 2026-11-28 08 4-5-1)
     }
 
     [JsonObject(ItemRequired = Required.AllowNull)]

@@ -150,7 +150,7 @@
 
 엔딩 회고는 `ending` 묶음에 둔다: 회고에서 연령 단계마다 다시 보여 줄 기억 수(`memoryCount`), 유대에 따른 부모의 마지막 대사(`bondLines`: `{ "minBond": 숫자, "text": "대사" }` 목록. 유대가 `minBond` 이상인 것 중 기준이 가장 높은 줄을 쓴다. 대사 안의 `{child}`는 아이 이름으로 바뀐다).
 
-기분(mood)은 능력치표에 넣지 않고 `balance.json`의 범위(−2~+2)를 따르는 게이지로 취급한다. 조건·효과에서는 `gauge:mood`로 쓴다. 성향 축의 범위(−10~+10)도 `balance.json`의 `tendency`에 둔다. `tendency`: min, max, axes[{id, low, high}](low·high = 양 끝 한글 이름), perTurn(활동으로 한 턴에 움직이는 최대 칸), startShift(새 게임 시작 성향 칸 수). `growingPains`: [{id, name(화면에 보일 말, 예 ‘조금 토라져 있어요’), perTurn[E], maxTurns, resolveEffects[E]}](규칙 3-1). `festival`(규칙 7): season(축제 계절), luck(점수에 더하는 운 0~luck), audienceLevel(관객으로 오는 친밀도 단계), entries[{id, name, stat, fromStage}](출품 부문, fromStage부터 열림), grades[{id, name, min{연령 단계: 기준 점수}, effects[E]}](위에서부터 높은 상, 마지막은 기준 없는 참가상).
+기분(mood)은 능력치표에 넣지 않고 `balance.json`의 범위(−2~+2)를 따르는 게이지로 취급한다. 조건·효과에서는 `gauge:mood`로 쓴다. 성향 축의 범위(−10~+10)도 `balance.json`의 `tendency`에 둔다. `tendency`: min, max, axes[{id, low, high}](low·high = 양 끝 한글 이름), perTurn(활동으로 한 턴에 움직이는 최대 칸), startShift(새 게임 시작 성향 칸 수). `growingPains`: [{id, name(화면에 보일 말, 예 ‘조금 토라져 있어요’), perTurn[E], maxTurns, resolveEffects[E]}](규칙 3-1). `festival`(규칙 7): season(축제 계절), luck(점수에 더하는 운 0~luck), audienceLevel(관객으로 오는 친밀도 단계), entries[{id, name, stat, fromStage}](출품 부문, fromStage부터 열림), grades[{id, name, min{연령 단계: 기준 점수}, effects[E]}](위에서부터 높은 상, 마지막은 기준 없는 참가상), cg(축제 결과 장면에 깔 그림 이름, 비우면 그림 없이, 2026-11-28).
 
 재능표(`growth.talent`, 규칙 1)는 줄마다 if[C], category(활동 분류, null이면 모든 활동), multiplier(그 분류 주 능력치 배율, 1이면 없음), masteryStep(숙련 승급 기준을 몇 회 앞당길지, 0이면 없음, 2026-11-24)을 둔다. 검사: category가 활동 분류에 없음, multiplier가 0 이하, masteryStep이 0 미만이면 오류.
 

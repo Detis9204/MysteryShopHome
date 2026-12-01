@@ -99,9 +99,10 @@ namespace MysteryShop.Tests
             // 3턴(가을) = 부모 생일(선택지 없음, 강제)
             s.Place("morning", "rest");
             s.StartTurn();
-            string paused = null;
-            RunUntilDone(s, id => paused = paused ?? id);
-            Assert.AreEqual("ev_parent_birthday", paused);
+            var paused = new System.Collections.Generic.List<string>();
+            RunUntilDone(s, id => paused.Add(id));
+            Assert.AreEqual("ev_parent_birthday", paused.First(id => id != "festival"));
+            CollectionAssert.Contains(paused, "festival", "가을 축제 결과 장면에서도 멈춤");
         }
 
         // 선택지는 첫 번째로, 이야기 멈춤은 기록하고 넘긴다.
@@ -114,6 +115,11 @@ namespace MysteryShop.Tests
                 if (s.StoryEvent != null)
                 {
                     onStory?.Invoke(s.StoryEvent);
+                    s.ContinueStory();
+                }
+                if (s.Festival != null)   // 축제 결과 장면(08 4-5-1)도 ‘다음’을 누를 때까지 멈춘다
+                {
+                    onStory?.Invoke("festival");
                     s.ContinueStory();
                 }
                 if (DateTime.Now > deadline) Assert.Fail("턴이 끝나지 않음");

@@ -75,6 +75,7 @@
     "audienceLevel": 3,
     "prepFlag": "ev_festival_prep",
     "prepBonus": 15,
+    "cg": "cg_festival",
     "entries": [
       { "id": "race", "name": "달리기", "stat": "stamina", "fromStage": "child" },
       { "id": "guessing", "name": "물건 알아맞히기", "stat": "appraisal", "fromStage": "child" },
