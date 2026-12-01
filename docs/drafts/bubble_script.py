@@ -16,7 +16,7 @@ BUBBLES = [
     ("상태", "bb_tired2", "main", "gauge:fatigue>=80", 9, "tired", "눈이 저절로 감겨… 오늘은 일찍 잘래."),
     ("상태", "bb_tired", "main", "gauge:fatigue>=60", 10, "tired", "조금만 쉬고 싶어…"),
     ("상태", "bb_low", "main", "mood:low", 12, "sad", "…아무것도 아니야. 그냥 좀."),
-    ("상태", "bb_bond_low", "main", "gauge:bond<=20", 14, "worry", "{parent} 요즘 바빠? …아니, 그냥."),
+    ("상태", "bb_bond_low", "main", "gauge:bond<=20 & turn:5-36", 14, "worry", "{parent} 요즘 바빠? …아니, 그냥."),
     ("상태", "bb_good", "main", "mood:good & chance:50", 45, "joy", "오늘 기분 좋아! 이유는 비밀."),
     ("상태", "bb_bond_high", "main", "gauge:bond>=70 & chance:50", 46, "smile", "{parent}랑 있으면 가게가 제일 편해."),
     ("상태", "bb_energy", "main", "gauge:fatigue<=10 & chance:50", 47, "joy", "힘이 남아돌아! 뭐든 시켜 줘."),

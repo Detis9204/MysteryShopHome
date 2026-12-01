@@ -35,6 +35,7 @@ namespace MysteryShop.Tests
                 Assert.AreEqual(stage == "child" ? 0 : 1, defs.Outfits.Count(o => o.Stage == stage && o.Kind == "uniform"), stage);
             }
             Assert.IsTrue(defs.Outfits.All(o => !string.IsNullOrEmpty(o.Name)));
+            Assert.AreEqual("생일 니트와 주름치마", defs.Outfits.Single(o => o.Id == "teen_event_birthday").Name, "04 185");
             Assert.IsTrue(defs.Outfits.Where(o => o.Kind == "outing").All(o => o.Modifier != null), "외출복은 모두 효과가 있음");
             // 손님 선물 옷 3벌은 시장에 나오지 않는다(sell null)
             Assert.AreEqual(3, defs.Items.Count(i => i.Category == "outfit" && i.Sell == null));

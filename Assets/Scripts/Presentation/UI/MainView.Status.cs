@@ -138,8 +138,8 @@ namespace MysteryShop.Presentation.UI
             var right = Place(Ui.Box("col"), 1440, 114, 435, 900);
             var condition = Ui.Box("card", "col", "card-narrow");
             condition.Add(Ui.Heading("컨디션"));
-            condition.Add(Spaced(GaugeLine("피로", child.Fatigue, S.Defs.Balance.Fatigue.CollapseAt, new Color32(0xC9, 0x74, 0x3E, 0xFF))));
-            condition.Add(GaugeLine("유대", child.Bond, System.Math.Max(100, child.Bond), new Color32(0x5B, 0x6F, 0xA8, 0xFF)));
+            condition.Add(Spaced(GaugeLine("피로", GameDefinitions.FatigueId, child.Fatigue, S.Defs.Balance.Fatigue.CollapseAt, new Color32(0xC9, 0x74, 0x3E, 0xFF), numbers)));
+            condition.Add(GaugeLine("유대", GameDefinitions.BondId, child.Bond, System.Math.Max(100, child.Bond), new Color32(0x5B, 0x6F, 0xA8, 0xFF), numbers));
             if (numbers) condition.Add(Ui.Text($"기분 {GameScreen.MoodName(Progress.MoodStage(ctx))} ({child.Mood})", "text-soft", "text-sub"));
             right.Add(condition);
 
@@ -173,8 +173,21 @@ namespace MysteryShop.Presentation.UI
             return top?.Name ?? "";
         }
 
-        VisualElement GaugeLine(string name, int value, int max, Color color) =>
-            Ui.Box("stat-line").With(Ui.Text(name, "stat-name"), Ui.Bar(value, max, color), Ui.Text($"{value}", "stat-value"));
+        // 피로·유대 한 줄: 막대 + 말(기본) 또는 숫자(‘숫자로 보기’, 08 원칙·04 188)
+        VisualElement GaugeLine(string name, string gauge, int value, int max, Color color, bool numbers)
+        {
+            var line = Ui.Box("stat-line").With(Ui.Text(name, "stat-name"), Ui.Bar(value, max, color));
+            line.Add(numbers ? Ui.Text($"{value}", "stat-value") : Ui.Text(GaugeWord(gauge, value), "text-sub"));
+            return line;
+        }
+
+        // balance presentation.gaugeWords에서 값이 넘는 가장 높은 말(없으면 빈 글)
+        string GaugeWord(string gauge, int value)
+        {
+            var words = S.Defs.Balance.Presentation.GaugeWords;   // [조정값] presentation.gaugeWords
+            if (words == null || !words.TryGetValue(gauge, out var list)) return "";
+            return list.Where(w => value >= w.Min).OrderByDescending(w => w.Min).Select(w => w.Word).FirstOrDefault() ?? "";
+        }
 
         // 최근 몇 턴 가장 많이 한 활동 두 가지를 말로
         string RecentDays()

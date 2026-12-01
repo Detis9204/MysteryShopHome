@@ -66,11 +66,18 @@ namespace MysteryShop.Definitions
     {
         public int CutTimes { get; set; }      // [조정값] 활동 컷을 보여 주는 처음 횟수
         public int ToastSeconds { get; set; }  // [조정값] 결과 알림이 떠 있는 초
+        public Dictionary<string, List<GaugeWord>> GaugeWords { get; set; }   // [조정값] 상태 화면 피로·유대의 말(낮은 값부터, 2026-12-01 04 188)
         public double TextSpeed { get; set; }  // [조정값] 대사가 한 자씩 나오는 빠르기(초당 글자 수, 0이면 한꺼번에, 2026-11-28)
         public double CutSeconds { get; set; } // [조정값] 활동 컷 하나를 보여 주는 초(2배속이면 절반)
         public double BiasShare { get; set; }  // [조정값] 한 분류가 AP의 이 비율 이상이면 스케줄 표정이 ‘편중’
         public Dictionary<string, string> Faces { get; set; }  // 스케줄 표정: tired·bias·good·normal·low → 표정 id
         public List<string> GuestFaces { get; set; }           // 손님 표정 이름(이벤트표 speakerFace가 쓰는 것, 2026-11-20)
+    }
+
+    public class GaugeWord
+    {
+        public int Min { get; set; }
+        public string Word { get; set; }
     }
 
     // 규칙 12: 딸의 한마디

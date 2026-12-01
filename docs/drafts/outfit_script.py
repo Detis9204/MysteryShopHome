@@ -34,7 +34,7 @@ OUTFITS = [
     ("teen_outing_track", "teen", "outing", "윤서와 맞춘 운동복", "윤서 선물", None, "운동 +10%", "윤서와 같은 색 긴 운동복 세트"),
     ("teen_event_hanbok", "teen", "event", "분홍 설빔", "기본(설날)", None, None, "연분홍 저고리 + 남색 치마"),
     ("teen_event_festival", "teen", "event", "축제 무대 티셔츠", "기본(가을 축제)", None, None, "축제 이름이 찍힌 반팔 티 위에 긴소매 셔츠 + 청바지"),
-    ("teen_event_birthday", "teen", "event", "생일 니트 원피스", "기본(딸 생일)", None, None, "목 폴라 니트 원피스"),
+    ("teen_event_birthday", "teen", "event", "생일 니트와 주름치마", "기본(딸 생일)", None, None, "민트 터틀넥 니트 + 연보라 긴 주름치마(2026-12-01 그림대로)"),
     ("teen_sleep", "teen", "sleep", "체크 잠옷", "기본", None, None, "긴소매·긴바지 체크 잠옷"),
     # 청년기 — 13벌
     ("young_work", "young", "work", "이름 새긴 앞치마", "기본", None, None, "가슴에 이름을 수놓은 긴 앞치마"),

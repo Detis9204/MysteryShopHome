@@ -104,6 +104,7 @@ namespace MysteryShop.Tests
             // 규칙 12(2026-11-27 확정, 04 164~170): 메인 84·스케줄 11·상태 14, 기억 콜백 27줄은 기억이 남는 이벤트를 가리킴
             var defs = TestData.LoadFull();
             Assert.AreEqual(109, defs.Bubbles.Count);
+            StringAssert.Contains("turn:5-36", defs.Bubbles.Single(b => b.Id == "bb_bond_low").Condition, "04 186: 첫 턴부터 서먹한 한마디가 나오지 않게");
             Assert.AreEqual(84, defs.Bubbles.Count(b => b.Screen == "main"));
             Assert.AreEqual(11, defs.Bubbles.Count(b => b.Screen == "schedule"));
             Assert.AreEqual(14, defs.Bubbles.Count(b => b.Screen == "status"));

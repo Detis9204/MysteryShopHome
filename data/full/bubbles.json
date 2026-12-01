@@ -26,7 +26,7 @@
   {
     "id": "bb_bond_low",
     "screen": "main",
-    "condition": "gauge:bond<=20",
+    "condition": "gauge:bond<=20 & turn:5-36",
     "priority": 14,
     "face": "worry",
     "text": "{parent} 요즘 바빠? …아니, 그냥."

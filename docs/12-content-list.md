@@ -39,7 +39,7 @@
 | 윤서와 맞춘 운동복 (`teen_outing_track`) | 외출복 | 윤서 선물 | 운동 +10% | 윤서와 같은 색 긴 운동복 세트 |
 | 분홍 설빔 (`teen_event_hanbok`) | 행사복 | 기본(설날) | — | 연분홍 저고리 + 남색 치마 |
 | 축제 무대 티셔츠 (`teen_event_festival`) | 행사복 | 기본(가을 축제) | — | 축제 이름이 찍힌 반팔 티 위에 긴소매 셔츠 + 청바지 |
-| 생일 니트 원피스 (`teen_event_birthday`) | 행사복 | 기본(딸 생일) | — | 목 폴라 니트 원피스 |
+| 생일 니트와 주름치마 (`teen_event_birthday`) | 행사복 | 기본(딸 생일) | — | 민트 터틀넥 니트 + 연보라 긴 주름치마(2026-12-01 그림대로) |
 | 체크 잠옷 (`teen_sleep`) | 잠옷 | 기본 | — | 긴소매·긴바지 체크 잠옷 |
 
 ### 청년기(16~17세) — 13벌
@@ -93,7 +93,7 @@
 | `bb_tired2` | main | `gauge:fatigue>=80` | 9 | tired | 눈이 저절로 감겨… 오늘은 일찍 잘래. |
 | `bb_tired` | main | `gauge:fatigue>=60` | 10 | tired | 조금만 쉬고 싶어… |
 | `bb_low` | main | `mood:low` | 12 | sad | …아무것도 아니야. 그냥 좀. |
-| `bb_bond_low` | main | `gauge:bond<=20` | 14 | worry | {parent} 요즘 바빠? …아니, 그냥. |
+| `bb_bond_low` | main | `gauge:bond<=20 & turn:5-36` | 14 | worry | {parent} 요즘 바빠? …아니, 그냥. |
 | `bb_good` | main | `mood:good & chance:50` | 45 | joy | 오늘 기분 좋아! 이유는 비밀. |
 | `bb_bond_high` | main | `gauge:bond>=70 & chance:50` | 46 | smile | {parent}랑 있으면 가게가 제일 편해. |
 | `bb_energy` | main | `gauge:fatigue<=10 & chance:50` | 47 | joy | 힘이 남아돌아! 뭐든 시켜 줘. |
