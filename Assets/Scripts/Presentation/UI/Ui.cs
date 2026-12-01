@@ -23,9 +23,14 @@ namespace MysteryShop.Presentation.UI
             return label;
         }
 
+        // 버튼을 누를 때 부를 것(소리 자리, 08 5-3). 화면이 버튼 효과음을 걸어 둔다
+        public static Action Clicked;
+
+        static Action WithSound(Action onClick) => () => { Clicked?.Invoke(); onClick?.Invoke(); };
+
         public static UnityEngine.UIElements.Button Button(string text, Action onClick, params string[] classes)
         {
-            var button = new UnityEngine.UIElements.Button(onClick) { text = text };
+            var button = new UnityEngine.UIElements.Button(WithSound(onClick)) { text = text };
             foreach (var c in classes) button.AddToClassList(c);
             return button;
         }
@@ -35,7 +40,7 @@ namespace MysteryShop.Presentation.UI
         // 아이콘은 그림 목록에서 찾은 것을 넣는다(없으면 글자만).
         public static UnityEngine.UIElements.Button ArtButton(string kind, string label, Texture2D icon, Action onClick)
         {
-            var button = new UnityEngine.UIElements.Button(onClick);
+            var button = new UnityEngine.UIElements.Button(WithSound(onClick));
             button.AddToClassList("art-button");
             button.AddToClassList($"art-button-{kind}");
             var bg = Box("art-bg");
@@ -82,7 +87,7 @@ namespace MysteryShop.Presentation.UI
         // variant: null = 보통 카드, "dusk" = 저녁 일정 칸, "slot" = 빈 일정 칸. on = 고른 카드.
         public static UnityEngine.UIElements.Button CardButton(Action onClick, bool on = false, string variant = null, params string[] classes)
         {
-            var button = new UnityEngine.UIElements.Button(onClick);
+            var button = new UnityEngine.UIElements.Button(WithSound(onClick));
             button.AddToClassList("art-button");
             button.AddToClassList("art-button-card");
             if (variant != null) button.AddToClassList($"card-{variant}");

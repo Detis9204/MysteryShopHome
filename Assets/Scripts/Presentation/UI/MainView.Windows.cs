@@ -61,6 +61,8 @@ namespace MysteryShop.Presentation.UI
             dialog.Add(Spaced(Toggle("숫자 자세히 (모든 화면에서 숫자 보기)", S.ShowNumbers, on => S.SetShowNumbers(on))));
             dialog.Add(Spaced(Toggle("본 이벤트 자동 넘김 (다회차)", S.AutoSkipSeen, on => S.SetAutoSkipSeen(on))));
             dialog.Add(Spaced(Toggle("글자 크게 (모든 글자 1.15배)", S.LargeText, on => S.SetLargeText(on))));
+            dialog.Add(Spaced(VolumeRow("음악", S.MusicVolume, v => S.SetVolumes(v, S.EffectsVolume))));
+            dialog.Add(Spaced(VolumeRow("효과음", S.EffectsVolume, v => S.SetVolumes(S.MusicVolume, v))));
             var row = Spaced(Ui.Box("row"));
             row.Add(Ui.PlainButton("불러오기", () => S.OpenSlots(false), "grow"));
             var title = Ui.PlainButton("타이틀로", () => S.ToTitle(), "grow");
@@ -68,6 +70,18 @@ namespace MysteryShop.Presentation.UI
             row.Add(title);
             dialog.Add(row);
             return Ui.Box("overlay").With(dialog);
+        }
+
+        // 음량 한 줄: 이름 · 값 · −/+ (10씩, 08 5-3)
+        VisualElement VolumeRow(string label, int value, System.Action<int> set)
+        {
+            var row = Ui.Box("row");
+            row.Add(Ui.Text($"{label} 음량  {value}", "grow"));
+            row.Add(Ui.PlainButton("−", () => { set(value - 10); Refresh(); }, "btn-small"));
+            var plus = Ui.PlainButton("+", () => { set(value + 10); Refresh(); }, "btn-small");
+            plus.style.marginLeft = 8;
+            row.Add(plus);
+            return row;
         }
 
         VisualElement Toggle(string label, bool on, System.Action<bool> set)

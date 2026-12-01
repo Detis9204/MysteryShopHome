@@ -1,4 +1,23 @@
 {
+  "sound": {
+    "musicVolume": 70,
+    "effectsVolume": 80,
+    "folder": "Audio",
+    "cues": {
+      "bell": "sfx_bell", "button": "sfx_button", "gift": "sfx_gift",
+      "music_title": "bgm_title", "music_main": "bgm_main", "music_event": "bgm_event", "music_festival": "bgm_festival", "music_ending": "bgm_ending",
+      "ambience_spring": "amb_spring", "ambience_summer": "amb_summer", "ambience_autumn": "amb_autumn", "ambience_winter": "amb_winter"
+    },
+    "music": {
+      "title": "music_title", "slots": "music_title", "gallery": "music_title",
+      "planning": "music_main", "running": "music_main", "report": "music_main",
+      "event": "music_event", "festival": "music_festival",
+      "ending": "music_ending", "retrospective": "music_ending"
+    },
+    "ambience": { "spring": "ambience_spring", "summer": "ambience_summer", "autumn": "ambience_autumn", "winter": "ambience_winter" },
+    "hooks": { "button": "button", "gift": "gift" },
+    "eventCues": { "ev_age_moving": "bell", "ev_age_leave": "bell" }
+  },
   "prototype": {
     "turns": 36,
     "startAge": 9,

@@ -75,10 +75,35 @@ namespace MysteryShop.Presentation.UI
             Destroy(small);
         }
 
+        SoundPlayer sound;
+
+        // 소리 자리(08 5-3): 화면에 맞는 음악·계절 환경음, 쌓인 효과음, 설정 음량
+        void UpdateSound()
+        {
+            if (sound == null)
+            {
+                sound = gameObject.AddComponent<SoundPlayer>();
+                sound.Init(S.Defs.Balance.Sound);
+                Ui.Clicked = () => { var cue = S?.HookCue("button"); if (cue != null) sound.Play(cue); };
+            }
+            sound.MusicVolume = S.MusicVolume / 100f;
+            sound.EffectsVolume = S.EffectsVolume / 100f;
+            var balance = S.Defs.Balance.Sound;
+            if (balance == null) return;
+            string key = S.Page.ToString().ToLowerInvariant();
+            if (S.Page == Page.Running && S.Festival != null) key = "festival";
+            else if (S.Page == Page.Running && (S.StoryEvent != null || S.PendingPrompt != null)) key = "event";
+            sound.SetMusic(balance.Music.TryGetValue(key, out var musicCue) ? musicCue : null);
+            string season = S.Page == Page.Planning ? S.Ctx?.State.Calendar.Season : null;
+            sound.SetAmbience(season != null && balance.Ambience.TryGetValue(season, out var ambienceCue) ? ambienceCue : null);
+            while (S.SoundQueue.TryDequeue(out var cue)) sound.Play(cue);
+        }
+
         void Update()
         {
             if (S == null || layer == null) return;
             S.Interactive = true;
+            UpdateSound();
             Page? want = Draws(S) ? S.Page : (Page?)null;
             if (want != shownPage)
             {

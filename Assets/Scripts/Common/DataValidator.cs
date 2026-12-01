@@ -430,6 +430,19 @@ namespace MysteryShop.Common
             }
             if (!ids["act"].Contains(defs.Balance.Fatigue.CollapseLock))
                 report.Error("balance/fatigue.collapseLock", $"없는 act id '{defs.Balance.Fatigue.CollapseLock}'");
+            var sound = defs.Balance.Sound;
+            if (sound != null)
+            {
+                foreach (var part in new[] { ("music", sound.Music), ("ambience", sound.Ambience), ("hooks", sound.Hooks), ("eventCues", sound.EventCues) })
+                    foreach (var cue in part.Item2.Values)
+                        if (!sound.Cues.ContainsKey(cue)) report.Error("balance/sound", $"없는 소리 '{cue}'({part.Item1})");
+                foreach (var key in sound.Music.Keys)
+                    if (!SoundBalance.Screens.Contains(key)) report.Error("balance/sound", $"알 수 없는 화면 '{key}'(music)");
+                foreach (var key in sound.Ambience.Keys)
+                    if (!defs.Seasons.Any(x => x.Id == key)) report.Error("balance/sound", $"없는 계절 '{key}'(ambience)");
+                foreach (var key in sound.EventCues.Keys)
+                    if (!ids["event"].Contains(key)) report.Error("balance/sound", $"없는 이벤트 '{key}'(eventCues)");
+            }
             if (defs.Balance.Stages.Count == 0) report.Error("balance/stages", "연령 단계가 비어 있음");
             foreach (var stage in defs.Balance.Stages)
             {

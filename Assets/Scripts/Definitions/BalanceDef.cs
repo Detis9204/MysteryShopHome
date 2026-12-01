@@ -33,6 +33,21 @@ namespace MysteryShop.Definitions
         public HighlightBalance Highlight { get; set; }
         public HintBalance Hint { get; set; }
         public SkipYearBalance SkipYear { get; set; }
+        public SoundBalance Sound { get; set; }         // 소리 자리(08 5-3). 없으면 소리 없이
+    }
+
+    // 소리 자리(2026-11-28, 08 5-3): 소리 이름 → 파일, 화면·계절·동작·이벤트 → 소리 이름. 파일이 없으면 조용히
+    public class SoundBalance
+    {
+        public int MusicVolume { get; set; } = 70;      // [조정값] 기본 음악 음량(0~100)
+        public int EffectsVolume { get; set; } = 80;    // [조정값] 기본 효과음 음량(0~100)
+        public string Folder { get; set; } = "Audio";   // Resources 아래 폴더
+        public Dictionary<string, string> Cues { get; set; } = new Dictionary<string, string>();
+        public Dictionary<string, string> Music { get; set; } = new Dictionary<string, string>();
+        public Dictionary<string, string> Ambience { get; set; } = new Dictionary<string, string>();
+        public Dictionary<string, string> Hooks { get; set; } = new Dictionary<string, string>();
+        public Dictionary<string, string> EventCues { get; set; } = new Dictionary<string, string>();
+        public static readonly string[] Screens = { "title", "slots", "gallery", "planning", "running", "report", "event", "festival", "ending", "retrospective" };
     }
 
     // 규칙 3: 부모와의 대화. 대화 3종의 효과와 대화 풀 고르기

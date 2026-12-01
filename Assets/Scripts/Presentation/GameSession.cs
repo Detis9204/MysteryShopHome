@@ -175,6 +175,24 @@ namespace MysteryShop.Presentation
         // 글자 크게: 화면은 맨 위 칸에 text-large를 붙인다(docs/08-ui.md 9-4)
         public bool LargeText => Meta.Settings.LargeText;
 
+        // 소리 음량(08 5-3): 설정이 비어 있으면 balance sound의 기본값. 0~100, 회차가 바뀌어도 남는다
+        public int MusicVolume => Meta.Settings.MusicVolume ?? Defs.Balance.Sound?.MusicVolume ?? 0;     // [조정값] sound.musicVolume
+        public int EffectsVolume => Meta.Settings.EffectsVolume ?? Defs.Balance.Sound?.EffectsVolume ?? 0; // [조정값] sound.effectsVolume
+
+        public void SetVolumes(int musicVolume, int effectsVolume)
+        {
+            Meta.Settings.MusicVolume = System.Math.Max(0, System.Math.Min(100, musicVolume));
+            Meta.Settings.EffectsVolume = System.Math.Max(0, System.Math.Min(100, effectsVolume));
+            Saves.SaveMeta(Meta);
+        }
+
+        // 낼 효과음(소리 이름). 작업 스레드가 넣고 화면이 꺼내 튼다
+        public readonly System.Collections.Concurrent.ConcurrentQueue<string> SoundQueue = new System.Collections.Concurrent.ConcurrentQueue<string>();
+
+        // 화면 동작(button·gift) → 효과음 이름(sound.hooks). 없으면 null
+        public string HookCue(string hook) =>
+            Defs.Balance.Sound != null && Defs.Balance.Sound.Hooks.TryGetValue(hook, out var cue) ? cue : null;
+
         public void SetLargeText(bool on)
         {
             Meta.Settings.LargeText = on;
@@ -411,6 +429,11 @@ namespace MysteryShop.Presentation
             bus.Subscribe<TalkOffered>(t => TalkLine = t.Line);
             bus.Subscribe<FestivalJudged>(j => AddLog($"    가을 축제 · {FestivalSystem.Describe(Defs, j)}"));
             bus.Subscribe<PerksApplied>(p => AddLog($"    시작 혜택 · {PerkSystem.Names(Defs, p.PerkIds)}"));
+            bus.Subscribe<GiftReceived>(_ => { var cue = HookCue("gift"); if (cue != null) SoundQueue.Enqueue(cue); });
+            bus.Subscribe<EventPlayed>(e =>
+            {
+                if (Defs.Balance.Sound != null && Defs.Balance.Sound.EventCues.TryGetValue(e.EventId, out var cue)) SoundQueue.Enqueue(cue);
+            });
             bus.Subscribe<GiftReceived>(g => AddLog($"    {Hangul.Subject(GuestName(g.GuestId))} 고맙다며 선물을 두고 갔다. 가게 선반에 올려 두었다."));
             bus.Subscribe<HeightMarked>(h => AddLog($"가게 기둥에 {h.Age}살 키를 표시했다."));
             bus.Subscribe<SeasonSummarized>(s =>

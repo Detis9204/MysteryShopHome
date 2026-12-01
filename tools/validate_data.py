@@ -7,6 +7,8 @@ docs/03-data-format.md 의 문법과 검사 규칙을 그대로 따른다.
 import json, re, sys
 from pathlib import Path
 
+SOUND_SCREENS = ("title", "slots", "gallery", "planning", "running", "report", "event", "festival", "ending", "retrospective")
+
 FLAG_PREFIXES = ("ev_", "ch_", "trait_", "end_", "count_", "meta_")
 TIMINGS = ("during", "after", "plan", "opening", "ending")
 DECOR_KINDS = ("season", "gift", "showcase", "special", "trophy", "custom")
@@ -330,6 +332,18 @@ def main(folder):
             rep.err("balance/skipYear", f"일정 형식이 잘못됨 '{slot}'(시간대:활동)")
     if balance["fatigue"]["collapseLock"] not in ids["act"]:
         rep.err("balance/fatigue.collapseLock", f"없는 act id '{balance['fatigue']['collapseLock']}'")
+    sound = balance.get("sound")
+    if sound:
+        cues = sound.get("cues") or {}
+        for part in ("music", "ambience", "hooks", "eventCues"):
+            for cue in (sound.get(part) or {}).values():
+                if cue not in cues: rep.err("balance/sound", f"없는 소리 '{cue}'({part})")
+        for key in (sound.get("music") or {}):
+            if key not in SOUND_SCREENS: rep.err("balance/sound", f"알 수 없는 화면 '{key}'(music)")
+        for key in (sound.get("ambience") or {}):
+            if key not in season_ids: rep.err("balance/sound", f"없는 계절 '{key}'(ambience)")
+        for key in (sound.get("eventCues") or {}):
+            if key not in ids["event"]: rep.err("balance/sound", f"없는 이벤트 '{key}'(eventCues)")
     if not balance.get("stages"): rep.err("balance/stages", "연령 단계가 비어 있음")
     for s in balance.get("stages", []):
         if s["id"] not in balance["schedule"]["apByStage"]:

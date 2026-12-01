@@ -1,4 +1,5 @@
 {
+  "sound": null,
   "prototype": {
     "turns": 4,
     "startAge": 9,
