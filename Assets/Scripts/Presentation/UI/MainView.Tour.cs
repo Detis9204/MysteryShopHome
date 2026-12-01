@@ -150,6 +150,17 @@ namespace MysteryShop.Presentation.UI
             Application.Quit();
         }
 
+        // 대사가 한 자씩 다 나올 때까지 기다린다(DialoguePlayer, 2026-11-28). 화면은 0.2초마다 다시 그려져 이어서 나온다
+        IEnumerator WaitLine()
+        {
+            float until = Time.unscaledTime + 2.5f;
+            while (Time.unscaledTime < until)
+            {
+                Refresh();
+                yield return null;
+            }
+        }
+
         // 하루 진행: 컷·선택지·이벤트 대화를 찍고 넘긴다(한 턴에 최대 8장)
         IEnumerator RunTurn(int turn)
         {
@@ -160,12 +171,17 @@ namespace MysteryShop.Presentation.UI
                 var prompt = S.PendingPrompt;
                 if (prompt != null)
                 {
-                    if (shots < 8) { shots++; yield return Shot($"t{turn}_run_choice{shots}"); }
+                    if (shots < 8) { shots++; yield return WaitLine(); yield return Shot($"t{turn}_run_choice{shots}"); }
                     S.Answer(prompt.Options.FindIndex(o => o.Available) is int i && i >= 0 ? i : 0);
                 }
                 else if (S.StoryEvent != null)
                 {
-                    if (shots < 8) { shots++; yield return Shot($"t{turn}_run_story{shots}"); }
+                    if (shots < 8) { shots++; yield return WaitLine(); yield return Shot($"t{turn}_run_story{shots}"); }
+                    S.ContinueStory();
+                }
+                else if (S.Festival != null)   // 축제 결과 장면(08 4-5-1)도 찍고 넘긴다
+                {
+                    yield return Shot($"t{turn}_run_festival");
                     S.ContinueStory();
                 }
                 else if (Time.unscaledTime >= nextShot && shots < 8)

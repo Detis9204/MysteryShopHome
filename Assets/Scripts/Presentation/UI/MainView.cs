@@ -328,7 +328,7 @@ namespace MysteryShop.Presentation.UI
                 board.Add(medal);
             }
             holder.Add(board);
-            holder.Add(Place(Ui.Ribbon("가게 일 · 집안일"), 285, 896, 240, 44));
+            holder.Add(Place(Ui.Ribbon("가게 일 · 집안일"), 260, 896, 290, 44));   // 글자 크게에서도 한 줄(2026-12-01 화면 점검)
             return holder;
         }
 

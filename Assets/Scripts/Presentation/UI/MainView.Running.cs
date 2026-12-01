@@ -124,12 +124,14 @@ namespace MysteryShop.Presentation.UI
                 bg.style.backgroundImage = new StyleBackground(cg);
                 scene.Add(bg);
             }
-            var card = Place(Ui.Box("card", "col"), 460, 620, 1000, 340);
-            card.Add(Ui.Ribbon("가을 축제"));
-            card.Add(Spaced(Ui.Text(FestivalSystem.Describe(S.Defs, judged), "text-head", "text-center")));
+            // 카드는 화면 아래쪽(그림 속 인물을 가리지 않게), 트로피는 카드 안 왼쪽, 리본은 카드 위 가운데(2026-12-01 화면 점검)
+            var card = Place(Ui.Box("card"), 460, 760, 1000, 250);
+            card.Add(Place(Ui.Ribbon("가을 축제"), 340, -34, 320, 60));
             var trophy = TrophyFor(judged.GradeId);
-            if (trophy != null) scene.Add(Picture(Place(Ui.Box(), 810, 300, 300, 300), trophy));
-            card.Add(Place(Ui.GoButton("다음", () => { S.ContinueStory(); Refresh(); }), 760, 250, 200, 70));
+            if (trophy != null) card.Add(Picture(Place(Ui.Box(), 40, 40, 170, 170), trophy));
+            float textLeft = trophy != null ? 230 : 40;
+            card.Add(Place(Ui.Text(FestivalSystem.Describe(S.Defs, judged), "text-head"), textLeft, 60, 960 - textLeft - 20, 110));
+            card.Add(Place(Ui.GoButton("다음", () => { S.ContinueStory(); Refresh(); }), 760, 160, 200, 70));
             scene.Add(card);
             return scene;
         }
