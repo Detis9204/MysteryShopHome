@@ -344,6 +344,9 @@ def main(folder):
             if key not in season_ids: rep.err("balance/sound", f"없는 계절 '{key}'(ambience)")
         for key in (sound.get("eventCues") or {}):
             if key not in ids["event"]: rep.err("balance/sound", f"없는 이벤트 '{key}'(eventCues)")
+    steps = (balance.get("ui") or {}).get("arrowSteps")
+    if steps is not None and (not steps or steps[0] < 1 or any(b <= a for a, b in zip(steps, steps[1:]))):
+        rep.err("balance/ui", "arrowSteps가 1 이상의 오름차순이 아님")
     tutorial = balance.get("tutorial")
     if tutorial:
         check_cond(tutorial.get("when") or "", "balance/tutorial")

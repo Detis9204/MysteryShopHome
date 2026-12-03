@@ -443,6 +443,9 @@ namespace MysteryShop.Common
                 foreach (var key in sound.EventCues.Keys)
                     if (!ids["event"].Contains(key)) report.Error("balance/sound", $"없는 이벤트 '{key}'(eventCues)");
             }
+            var steps = defs.Balance.Ui?.ArrowSteps;
+            if (steps != null && (steps.Count == 0 || steps[0] < 1 || steps.Zip(steps.Skip(1), (a, b) => b > a).Any(ok => !ok)))
+                report.Error("balance/ui", "arrowSteps가 1 이상의 오름차순이 아님");
             var tutorial = defs.Balance.Tutorial;
             if (tutorial != null)
             {

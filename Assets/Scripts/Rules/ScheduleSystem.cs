@@ -48,6 +48,17 @@ namespace MysteryShop.Rules
         public int Money;      // 지금 돈 − 수업료 + 수당(가게 고정 수입·생활비는 치지 않음)
         public int Fatigue;    // 지금 피로 + 활동 피로 + 남긴 AP의 회복(0~피로 최대)
         public string Face;    // 표정 id(balance.json presentation.faces)
+        public Dictionary<string, int> Stats = new Dictionary<string, int>();    // 넣은 활동 능력치 변화 어림 합계(08 4-3 ‘이번 계절이 지나면’)
+        public Dictionary<string, int> Guests = new Dictionary<string, int>();   // 손님 돕기로 오르는 친밀도 합계
+    }
+
+    // 활동 하나의 효과 어림(08 4-3 효과 표시): 주 능력치는 기본값(성장 공식 전), 부 능력치는 범위의 가운데, 줄어드는 것, 활동 효과(능력치·친밀도)
+    public class ActivityEstimate
+    {
+        public Dictionary<string, int> Stats = new Dictionary<string, int>();
+        public Dictionary<string, int> Guests = new Dictionary<string, int>();
+        public int Fatigue;
+        public int Money;   // 수당 − 학비
     }
 
     public static class ScheduleSystem
@@ -72,7 +83,34 @@ namespace MysteryShop.Rules
             if (fatigue >= defs.Balance.Growth.FatigueThreshold) face = faces["tired"];                  // [조정값] growth.fatigueThreshold
             else if (biased) face = faces["bias"];
             else face = faces[Progress.MoodStage(ctx)];
-            return new SchedulePreview { Money = money, Fatigue = fatigue, Face = face };
+            var preview = new SchedulePreview { Money = money, Fatigue = fatigue, Face = face };
+            foreach (var activity in placements)
+            {
+                var estimate = Estimate(ctx, activity);
+                foreach (var s in estimate.Stats) Add(preview.Stats, s.Key, s.Value);
+                foreach (var g in estimate.Guests) Add(preview.Guests, g.Key, g.Value);
+            }
+            return preview;
+        }
+
+        public static ActivityEstimate Estimate(GameContext ctx, ActivityDef activity)
+        {
+            var estimate = new ActivityEstimate { Fatigue = activity.Fatigue, Money = activity.Wage - activity.Cost };
+            if (activity.Primary != null) Add(estimate.Stats, activity.Primary.Stat, activity.Primary.Amount);
+            if (activity.Secondary != null) Add(estimate.Stats, activity.Secondary.Stat, (activity.Secondary.Min + activity.Secondary.Max) / 2);
+            foreach (var down in activity.Decrease ?? new List<StatAmount>()) Add(estimate.Stats, down.Stat, -down.Amount);
+            foreach (var effect in EffectParser.Parse(activity.Effects, NameTable.From(ctx.Defs)).Effects)
+            {
+                if (effect is ModifyStat stat) Add(estimate.Stats, stat.Stat, stat.Amount);
+                else if (effect is AddIntimacy intimacy) Add(estimate.Guests, intimacy.Guest, intimacy.Amount);
+            }
+            return estimate;
+        }
+
+        static void Add(Dictionary<string, int> map, string key, int amount)
+        {
+            map.TryGetValue(key, out int current);
+            map[key] = current + amount;
         }
 
         // 지난 턴 일정을 기억해 둔다(‘지난 계절과 같게’용). 앓아눕기 칸과 대상을 고른 칸(의뢰 맡기기)은 빼고 기억한다.

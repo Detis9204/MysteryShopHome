@@ -3,22 +3,26 @@ using System.Linq;
 using MysteryShop.Common;
 using MysteryShop.Definitions;
 using MysteryShop.Rules;
+using UnityEngine;
 using UnityEngine.UIElements;
 
-// 스케줄 편성(docs/08-ui.md 4-3, 시안 05). 빈칸을 누르면 그 시간대가 골라지고, 아래 그림 카드를 누르면 그 칸에 들어간다
-// (누르기 방식, 끌어다 놓기는 나중에). 고른 카드에만 말로 된 설명이 뜨고, ‘숫자 자세히’를 켜면 숫자가 보인다.
+// 스케줄 편성(docs/08-ui.md 4-3, 시안 22 ‘스케줄 개편’, 2026-12-04). 딸 스탠딩 없이
+// 왼쪽 ‘이번 계절 시간표’ + ‘이번 계절이 지나면’(넣은 활동 합계), 오른쪽 활동 카드 판, 아래 설명 줄.
+// 넣는 법은 그대로 누르기 방식: 빈칸(또는 시간대 이름)을 누르면 그 시간대가 골라지고, 카드를 누르면 들어간다.
+// 효과는 화살표(▲▲·▲·▼)로 보이고, 숫자는 ‘숫자 자세히’에서만(돈은 늘 숫자). 합계 예상은 규칙 쪽 미리보기(ScheduleSystem)가 준다.
 namespace MysteryShop.Presentation.UI
 {
     public partial class MainView
     {
         const string AllTab = "";
-        const float SlotsLeft = 696, SlotsWidth = 600, RowTop = 111, RowHeight = 144, RowGap = 15;
+        const string UpColor = "#4F7A3A", DownColor = "#B0574A";   // 08 5-0 늘어남·줄어듦(모양으로도 구분)
 
         string band;              // 카드를 넣을 시간대
         string tab = AllTab;      // 활동 분류 탭
-        string focusActivity;     // 설명을 보여 줄 카드
+        string focusActivity;     // 설명 줄에 보여 줄 카드
         string pickingActivity;   // 대상을 고르는 중인 활동(의뢰 맡기기)
         BubbleShown scheduleBubble;
+        Label describeLine;       // 설명 줄(카드에 마우스를 올리면 바로 바뀜)
 
         void ResetSchedule()
         {
@@ -40,42 +44,37 @@ namespace MysteryShop.Presentation.UI
             var preview = S.Preview();
 
             var scene = Ui.Box("fill", "scene-wall");
-            scene.Add(Backdrop());   // 흐린 가게 위에 스케줄 판(docs/08-ui.md 5-1-2)
+            scene.Add(Backdrop());   // 흐린 가게 위에 판(08 5-1-2)
             scene.Add(ScheduleHud(preview));
-
-            // 왼쪽: 딸(칸을 채울 때마다 표정이 바뀜)과 한마디
-            scene.Add(DaughterStage(280, preview.Face));
-            if (scheduleBubble != null) scene.Add(Speech(scheduleBubble.Text, 40, 110, 500));
-
-            // 가운데: 시간대 줄
-            int maxSlots = plan.Bands.Max(b => plan.BaseLimits[b]);
-            float slotWidth = (SlotsWidth - RowGap * (maxSlots - 1)) / maxSlots;
-            for (int row = 0; row < plan.Bands.Count; row++)
-                AddBandRow(scene, plan.Bands[row], RowTop + row * (RowHeight + RowGap + 15), slotWidth);
-
-            scene.Add(Place(Describe(), 1320, 111, 570, 300));
-            scene.Add(Place(CardPanel(), 585, 630, 1305, 300));
+            scene.Add(Timetable(preview));
+            scene.Add(ActivityBoard());
+            scene.Add(DescribeBar());
 
             var copy = Ui.PillButton("지난 계절과 같게", () => { S.CopyLast(); Refresh(); });
-            scene.Add(Place(copy, 1310, 966, 295, 84));   // 글자 크게에서도 한 줄(2026-11-14)
-            var go = Ui.GoButton("이대로 보내기", () => { S.StartTurn(); Refresh(); });
-            scene.Add(Place(go, 1620, 966, 270, 84));
-            if (S.Notice != "") scene.Add(Place(Ui.Box("toast").With(Ui.Text(S.Notice)), 585, 966, 705, 64));
+            scene.Add(Place(copy, 1232, 970, 300, 84));
+            var go = Ui.GoButton("이대로 보내기", () => { S.StartTurn(); Refresh(); });   // 진행 버튼은 화면에 하나(08 5-0)
+            scene.Add(Place(go, 1550, 966, 340, 88));
+            if (S.Notice != "") scene.Add(Place(Ui.Box("toast").With(Ui.Text(S.Notice)), 760, 902, 1130, 56));
             return scene;
         }
 
+        // ── 위쪽 줄: 제목 · 할 수 있는 만큼(AP) · 돈·피로 메달 막대 · 숫자 자세히 · 메인으로 ──
         VisualElement ScheduleHud(SchedulePreview preview)
         {
             var plan = S.Plan;
             var ctx = S.Ctx;
-            var hud = Place(Ui.Box("hud"), 30, 27, 1860, 60);
-            hud.Add(Pill($"{GameScreen.SeasonName(ctx.State.Calendar.Season)} 스케줄"));
+            var cal = ctx.State.Calendar;
+            int seasons = S.Defs.Balance.Prototype.Seasons.Count;
+            var hud = Place(Ui.Box("hud"), 30, 22, 1860, 70);
+            hud.Add(Pill($"{(cal.Turn - 1) / seasons + 1}년차 {GameScreen.SeasonName(cal.Season)} · 스케줄"));
             int used = plan.TotalUsed(S.Defs);
-            string dots = new string('●', used) + new string('○', System.Math.Max(0, plan.TotalLimit - used));
-            hud.Add(Pill($"AP  {dots}"));
+            int left = System.Math.Max(0, plan.TotalLimit - used);
+            hud.Add(Pill($"할 수 있는 만큼  {new string('●', used)}{new string('○', left)}  {(left > 0 ? $"{left}칸 남음" : "다 찼어요")}"));
             hud.Add(Ui.Box("spacer"));
-            hud.Add(Pill($"돈 {ctx.State.Wallet.Money} → {preview.Money}"));
-            hud.Add(Pill($"피로 {ctx.State.Child.Fatigue} → {preview.Fatigue}"));
+            float moneyRatio = Mathf.Clamp01(preview.Money / (float)System.Math.Max(1, S.Defs.Balance.Economy.StartMoney * 2));   // [조정값] 메인 게이지판과 같은 기준
+            hud.Add(Gauge("coin", $"{preview.Money}", moneyRatio, new Color32(0xE8, 0xC0, 0x6A, 0xFF)));
+            string tired = S.ShowNumbers ? $"피로 {preview.Fatigue}" : FatigueWord(preview.Fatigue);
+            hud.Add(Gauge("tea", tired, preview.Fatigue / (float)S.Defs.Balance.Fatigue.CollapseAt, new Color32(0x9C, 0xC4, 0xB4, 0xFF)));
             var numbers = Ui.PillButton("숫자 자세히", () => { S.SetShowNumbers(!S.ShowNumbers); Refresh(); });
             if (S.ShowNumbers) numbers.AddToClassList("pill-on");
             hud.Add(numbers);
@@ -83,74 +82,263 @@ namespace MysteryShop.Presentation.UI
             return hud;
         }
 
-        void AddBandRow(VisualElement scene, string b, float top, float slotWidth)
+        // ── 왼쪽 판: 이번 계절 시간표 + 이번 계절이 지나면 ──
+        VisualElement Timetable(SchedulePreview preview)
+        {
+            var plan = S.Plan;
+            var board = Place(Ui.Box("board"), 30, 112, 700, 840);
+            board.Add(Place(Ui.Ribbon("이번 계절 시간표"), 190, -22, 320, 56));
+            if (scheduleBubble != null)
+            {
+                var bubble = Place(Ui.Box("sched-bubble").With(Ui.Text(scheduleBubble.Text, "text-small")), 40, 44, 620, 0);
+                bubble.style.height = StyleKeyword.Auto;
+                board.Add(bubble);
+            }
+
+            int maxSlots = plan.Bands.Max(b => plan.BaseLimits[b]);
+            const float tileWidth = 92, gap = 10, rowHeight = 128, slotsLeft = 40 + tileWidth + gap, slotsWidth = 620 - tileWidth - gap;
+            float slotWidth = (slotsWidth - gap * (maxSlots - 1)) / maxSlots;
+            for (int row = 0; row < plan.Bands.Count; row++)
+                AddBandRow(board, plan.Bands[row], 100 + row * (rowHeight + 12), tileWidth, rowHeight, slotsLeft, slotWidth, gap);
+
+            // 이번 계절이 지나면(지금 넣은 활동을 모두 합친 모습)
+            float top = 100 + plan.Bands.Count * (rowHeight + 12) + 4;
+            board.Add(Place(Ui.Box("sched-rule"), 40, top, 620, 2));
+            var head = Place(Ui.Box("row"), 40, top + 12, 620, 40);
+            head.Add(Ui.Text("이번 계절이 지나면", "text-head"));
+            var sub = Ui.Text("  지금 넣은 활동을 모두 합친 모습", "text-small", "text-soft");
+            sub.style.alignSelf = Align.FlexEnd;
+            head.Add(sub);
+            board.Add(head);
+
+            var chips = Place(Ui.Box("row", "sched-chips"), 40, top + 62, 620, 120);
+            var growth = S.Defs.Stats.Where(s => s.Group != GameDefinitions.GaugeGroup).OrderBy(s => s.Order).ToList();
+            foreach (var stat in growth)
+            {
+                preview.Stats.TryGetValue(stat.Id, out int delta);
+                chips.Add(Chip(stat.Name, Arrows(delta)));
+            }
+            foreach (var guest in preview.Guests.Where(g => g.Value > 0))
+                chips.Add(Chip(S.GuestName(guest.Key), $"<color={UpColor}>♥</color>"));
+            board.Add(chips);
+
+            var note = Place(Ui.Box("sched-note").With(Ui.Text(FatigueNote(preview.Fatigue))), 40, top + 196, 620, 60);
+            board.Add(note);
+            return board;
+        }
+
+        VisualElement Chip(string name, string arrows)
+        {
+            var chip = Ui.Box("sched-chip", "row");
+            chip.Add(Ui.Text(name, "grow"));
+            chip.Add(Ui.Text(arrows));
+            return chip;
+        }
+
+        void AddBandRow(VisualElement board, string b, float top, float tileWidth, float rowHeight, float slotsLeft, float slotWidth, float gap)
         {
             var plan = S.Plan;
             bool dusk = b == plan.Bands.Last();
-            var label = Place(Ui.Box("band-label").With(Ui.Text(S.BandName(b))), 585, top, 96, RowHeight);
-            if (dusk) label.AddToClassList("band-label-dusk");
-            if (b == band) label.AddToClassList("band-label-on");
-            scene.Add(label);
+            string target = b;
+            var tile = Ui.CardButton(() => { if (Room(target) > 0) { band = target; pickingActivity = null; Refresh(); } }, b == band, dusk ? "dusk" : null, "band-tile");
+            tile.Add(Ui.Text(S.BandName(b), "text-head", "text-center"));
+            board.Add(Place(tile, 40, top, tileWidth, rowHeight));
 
-            float x = SlotsLeft;
+            float x = slotsLeft;
             for (int i = 0; i < plan.Placements.Count; i++)
             {
                 var p = plan.Placements[i];
                 if (p.Band != b) continue;
                 var activity = S.Defs.FindActivity(p.ActivityId);
-                float width = slotWidth * activity.Ap + RowGap * (activity.Ap - 1);
+                float width = slotWidth * activity.Ap + gap * (activity.Ap - 1);
                 int index = i;
-                var slot = Ui.CardButton(() => { S.Remove(index); Refresh(); }, variant: dusk ? "dusk" : null);
-                string target = p.Target != null ? $" · {TargetName(p.Target)}" : "";
-                slot.Add(Ui.Box("card-art").With(Ui.Text(p.Locked ? "앓아누움" : "누르면 빼기" + Tail(activity.Card, " · "))));
-                slot.Add(Ui.Box("card-name").With(Ui.Text(activity.Name + target)));
+                var slot = Ui.CardButton(() => { S.Remove(index); Refresh(); }, false, dusk ? "dusk" : null, "sched-slot-card");
+                var row = Ui.Box("row", "fill-row");
+                var picture = Art(activity.Card);
+                if (picture != null && width >= 260)   // 좁은 칸(1칸짜리가 3칸 줄에 들어갈 때)은 글만
+                {
+                    var art = Ui.Box("sched-thumb");
+                    art.style.backgroundImage = new StyleBackground(picture);
+                    row.Add(art);
+                }
+                var words = Ui.Box("col", "grow");
+                string target2 = p.Target != null ? $" · {TargetName(p.Target)}" : "";
+                words.Add(Ui.Text(p.Locked ? "앓아눕기" : activity.Name + target2, "sched-name"));
+                if (!p.Locked) words.Add(Ui.Text(EffectLine(S.Estimate(activity)), "sched-line"));
+                row.Add(words);
+                slot.Add(row);
                 if (p.Locked) slot.SetEnabled(false);
-                scene.Add(Place(slot, x, top, width, RowHeight));
-                x += width + RowGap;
+                board.Add(Place(slot, x, top, width, rowHeight));
+                x += width + gap;
             }
             for (int k = 0; k < Room(b); k++)
             {
-                string target = b;
-                var empty = Ui.CardButton(() => { band = target; pickingActivity = null; Refresh(); }, b == band, "slot");
-                empty.Add(Ui.Text(b == band ? "여기에 넣어요" : "비워 두면 쉬어요"));
-                scene.Add(Place(empty, x, top, slotWidth, RowHeight));
-                x += slotWidth + RowGap;
+                bool chosen = b == band && k == 0;
+                var empty = Ui.CardButton(() => { band = target; pickingActivity = null; Refresh(); }, chosen, dusk ? "dusk" : null, "sched-empty-on");
+                empty.Add(Ui.Text(chosen ? "여기에 넣어요" : "비워 두면 쉬어요", chosen ? "sched-empty-text-on" : "text-soft"));
+                board.Add(Place(empty, x, top, slotWidth, rowHeight));
+                x += slotWidth + gap;
             }
             int cut = plan.BaseLimits[b] - plan.Limit(b);
             for (int k = 0; k < cut; k++)
             {
-                var tired = Ui.Box("sched-slot", "sched-slot-cut").With(Ui.Text("지쳐서 쉼", "text-soft", "text-center"));
-                scene.Add(Place(tired, x, top, slotWidth, RowHeight));
-                x += slotWidth + RowGap;
+                var tired = Ui.Box("sched-empty").With(Ui.Text("지쳐서 쉼", "text-soft", "text-center"));
+                board.Add(Place(tired, x, top, slotWidth, rowHeight));
+                x += slotWidth + gap;
             }
         }
 
-        // 고른 카드의 설명: 말로 된 설명이 기본이고, ‘숫자 자세히’를 켜면 AP·비용·변화량
-        VisualElement Describe()
+        // ── 오른쪽 판: ○ 칸에 넣을 활동(분류 탭 + 카드 5열) ──
+        VisualElement ActivityBoard()
         {
-            var card = Ui.Box("card", "col");
-            var activity = focusActivity != null ? S.Defs.FindActivity(focusActivity) : null;
-            if (activity == null)
+            var plan = S.Plan;
+            var board = Place(Ui.Box("board"), 750, 112, 1140, 840);
+            int penaltyLeft = plan.PenaltyToAssign - plan.PenaltyBands.Count;
+            string title = penaltyLeft > 0 ? "지쳐서 줄어드는 칸" : band == null ? "넣을 활동" : $"{S.BandName(band)} 칸에 넣을 활동";
+            board.Add(Place(Ui.Ribbon(title), 380, -22, 380, 56));
+
+            if (penaltyLeft > 0)
             {
-                card.Add(Ui.Heading("빈칸을 누르고, 아래 카드를 눌러 넣어요"));
-                card.Add(Spaced(Ui.Text("넣은 카드를 누르면 다시 빼요. 비워 둔 칸은 쉬는 시간이 돼요.", "text-soft", "text-sub")));
-                return card;
+                var box = Place(Ui.Box("col"), 40, 80, 1060, 300);
+                box.Add(Ui.Text($"많이 지쳐서 이번 계절은 {plan.PenaltyToAssign}칸을 쉬어야 해요. 쉴 시간대를 골라 주세요(남은 {penaltyLeft}칸).", "text-head"));
+                var row = Spaced(Ui.Box("row"));
+                foreach (var b in plan.Bands.Where(b => b != plan.LockedBand))
+                {
+                    string target = b;
+                    row.Add(Ui.TabButton(S.BandName(b), () => { S.AssignPenalty(target); Refresh(); }));
+                }
+                box.Add(row);
+                board.Add(box);
+                return board;
             }
-            var head = Ui.Box("row");
-            var cardPicture = Art(activity.Card);   // 카드 그림(활동표 card)이 있으면 그림, 없으면 이름 상자
-            var art = cardPicture != null ? Picture(Ui.Box(), cardPicture) : Ui.Box("art-spot").With(Ui.Text(IdOr(activity.Card, "활동 그림"), "text-soft", "text-small", "text-center"));
-            art.style.position = Position.Relative;
-            art.style.width = 150;
-            art.style.height = 140;
-            art.style.marginRight = 20;
-            head.Add(art);
-            var words = Ui.Box("col", "grow");
-            words.Add(Ui.Text(activity.Name, "text-head"));
-            foreach (var line in Words(activity)) words.Add(Ui.Text(line, "text-sub"));
-            head.Add(words);
-            card.Add(head);
-            if (S.ShowNumbers) card.Add(Spaced(Ui.Text(Numbers(activity), "text-soft", "text-sub")));
+
+            var acts = band == null ? new List<ActivityDef>() : S.ActivitiesFor(band);
+            var categories = acts.Select(a => a.Category).Distinct().ToList();
+            if (tab != AllTab && !categories.Contains(tab)) tab = AllTab;
+            var tabs = Place(Ui.Box("row"), 40, 52, 1060, 52);
+            tabs.Add(TabButton("전체", AllTab));
+            foreach (var category in categories) tabs.Add(TabButton(ActivityCategories.Name(category), category));
+            if (plan.PenaltyBands.Count > 0) tabs.Add(Ui.TabButton("쉴 칸 다시 고르기", () => { S.ClearPenalty(); Refresh(); }));
+            board.Add(tabs);
+
+            var list = new ScrollView(ScrollViewMode.Vertical);
+            list.contentContainer.style.flexDirection = FlexDirection.Row;
+            list.contentContainer.style.flexWrap = Wrap.Wrap;
+            int room = band == null ? 0 : Room(band);
+            int spare = S.Ctx.State.Wallet.Money - plan.PlannedCost(S.Defs);
+            if (band == null) list.Add(Ui.Text("빈칸이 없어요 — 시간표에 넣은 카드를 누르면 빠져요", "text-soft"));
+            foreach (var activity in acts.Where(a => tab == AllTab || a.Category == tab))
+            {
+                string reason = activity.Ap > room ? $"{room}칸만 남았어요"
+                    : activity.Cost > spare ? "학비가 모자라요"
+                    : activity.Targets == "request" && S.FreeRequests(activity.Id).Count == 0 ? "맡길 의뢰가 없어요"
+                    : null;
+                list.Add(ActivityCard(activity, reason));
+            }
+            board.Add(Place(list, 36, 116, 1072, 690));
+            return board;
+        }
+
+        Button TabButton(string name, string category)
+        {
+            return Ui.TabButton(name, () => { tab = category; Refresh(); }, tab == category);
+        }
+
+        Button ActivityCard(ActivityDef activity, string reason)
+        {
+            var card = Ui.CardButton(() =>
+            {
+                focusActivity = activity.Id;
+                if (activity.Targets == "request")
+                {
+                    pickingActivity = activity.Id;
+                    Open(Window.Requests);
+                    return;
+                }
+                S.Place(band, activity.Id);
+                Refresh();
+            }, focusActivity == activity.Id, activity.Bands.All(b => b == S.Plan.Bands.Last()) ? "dusk" : null, "sched-card");
+
+            // 위: 카드 그림 + 분류 이름표 + AP
+            var art = Ui.Box("sched-card-art");
+            var picture = Art(activity.Card);
+            if (picture != null) art.style.backgroundImage = new StyleBackground(picture);
+            art.Add(Ui.Box("cat-tag", $"cat-{activity.Category}").With(Ui.Text(ActivityCategories.Name(activity.Category))));
+            art.Add(Ui.Box("ap-tag").With(Ui.Text($"AP {activity.Ap}")));
+            card.Add(art);
+
+            // 아래: 이름, 넣을 수 있는 시간대, 효과 표시
+            var body = Ui.Box("col", "sched-card-body");
+            body.Add(Ui.Text(activity.Name, "sched-name"));
+            body.Add(Ui.Text(string.Join(" · ", activity.Bands.Select(S.BandName)), "sched-line"));
+            body.Add(Ui.Text(reason ?? EffectLine(S.Estimate(activity)), "sched-line"));
+            card.Add(body);
+
+            card.RegisterCallback<PointerEnterEvent>(_ => { if (describeLine != null) describeLine.text = DescribeText(activity); });
+            if (reason != null) card.SetEnabled(false);
             return card;
+        }
+
+        // ── 아래 설명 줄: 마우스를 올리거나 고른 카드의 한 줄 설명 ──
+        VisualElement DescribeBar()
+        {
+            var bar = Place(Ui.Box("sched-describe", "row"), 30, 966, 1186, 92);
+            var activity = focusActivity != null ? S.Defs.FindActivity(focusActivity) : null;
+            describeLine = Ui.Text(activity != null ? DescribeText(activity) : "빈칸을 누르고 오른쪽 카드를 눌러 넣어요. 넣은 카드를 누르면 빠지고, 비워 둔 칸은 쉬는 시간이 돼요.", "grow");
+            bar.Add(describeLine);
+            var legend = Ui.Text(S.ShowNumbers ? $"<color={UpColor}>▲▲</color> 많이 · <color={UpColor}>▲</color> 조금 · <color={DownColor}>▼</color> 줄어요"
+                                               : $"<color={UpColor}>▲▲</color> 많이 · <color={UpColor}>▲</color> 조금 · <color={DownColor}>▼</color> 줄어요\n숫자는 ‘숫자 자세히’에서", "text-small", "text-soft");
+            legend.style.marginLeft = 16;
+            bar.Add(legend);
+            return bar;
+        }
+
+        string DescribeText(ActivityDef activity)
+        {
+            string head = $"{activity.Name} · {ActivityCategories.Name(activity.Category)} · AP {activity.Ap} · {string.Join("/", activity.Bands.Select(S.BandName))}";
+            string words = string.Join(" ", Words(activity));
+            if (S.ShowNumbers) words += "  (" + Numbers(activity) + ")";
+            return head + "\n" + words;
+        }
+
+        // ── 효과 표시: 능력치 ▲▲·▲·▼, 피로(찻잔) ▲/▼, 돈 ±, 손님 ♥ (08 4-3) ──
+        string EffectLine(ActivityEstimate estimate)
+        {
+            var parts = new List<string>();
+            foreach (var stat in estimate.Stats.Where(s => s.Value != 0).OrderByDescending(s => s.Value))
+                parts.Add($"{S.StatName(stat.Key)}{Arrows(stat.Value)}");
+            foreach (var guest in estimate.Guests.Where(g => g.Value > 0))
+                parts.Add($"<color={UpColor}>♥</color>{S.GuestName(guest.Key)}");
+            if (estimate.Fatigue != 0) parts.Add($"피로{Arrows(estimate.Fatigue, true)}");
+            if (estimate.Money != 0) parts.Add($"돈 {(estimate.Money > 0 ? "+" : "−")}{System.Math.Abs(estimate.Money)}");
+            return parts.Count == 0 ? "변화 없음" : string.Join("  ", parts);
+        }
+
+        // 변화량 → 화살표 개수(balance ui.arrowSteps 경계). 피로는 늘어나는 게 나쁜 쪽이라 색을 뒤집는다. 숫자 자세히면 값도
+        string Arrows(int delta, bool badWhenUp = false)
+        {
+            if (delta == 0) return "<color=#8C8279>–</color>";
+            var steps = S.Defs.Balance.Ui?.ArrowSteps ?? new List<int> { 1 };   // [조정값] ui.arrowSteps
+            int count = System.Math.Max(1, steps.Count(s => System.Math.Abs(delta) >= s));
+            bool up = delta > 0;
+            string color = up != badWhenUp ? UpColor : DownColor;
+            string arrows = new string(up ? '▲' : '▼', count);
+            string number = S.ShowNumbers ? $"{(up ? "+" : "−")}{System.Math.Abs(delta)}" : "";
+            return $"<color={color}>{arrows}</color>{number}";
+        }
+
+        // 예상 피로 → 한마디(balance ui.fatigueNotes), 위쪽 막대 옆 짧은 말(상태 화면 gaugeWords)
+        string FatigueNote(int fatigue)
+        {
+            var notes = S.Defs.Balance.Ui?.FatigueNotes;   // [조정값] ui.fatigueNotes
+            return notes?.Where(n => fatigue >= n.Min).OrderByDescending(n => n.Min).Select(n => n.Text).FirstOrDefault() ?? "";
+        }
+
+        string FatigueWord(int fatigue)
+        {
+            var words = S.Defs.Balance.Presentation.GaugeWords;   // [조정값] presentation.gaugeWords
+            if (words == null || !words.TryGetValue(GameDefinitions.FatigueId, out var list)) return "피로";
+            return list.Where(w => fatigue >= w.Min).OrderByDescending(w => w.Min).Select(w => w.Word).FirstOrDefault() ?? "피로";
         }
 
         // 말로 된 설명(활동표 summary + 돈 + 피로)
@@ -178,77 +366,6 @@ namespace MysteryShop.Presentation.UI
             if (activity.Cost > 0) parts.Add($"돈 −{activity.Cost}");
             if (activity.Wage > 0) parts.Add($"돈 +{activity.Wage}");
             return string.Join(" · ", parts);
-        }
-
-        // 아래: 활동 카드 목록(분류 탭). 넣을 수 없는 카드는 회색 + 이유 한 줄.
-        VisualElement CardPanel()
-        {
-            var plan = S.Plan;
-            var panel = Ui.Box("dark-panel", "col");
-            var header = Ui.Box("row");
-            int penaltyLeft = plan.PenaltyToAssign - plan.PenaltyBands.Count;
-            if (penaltyLeft > 0)
-            {
-                header.Add(Ui.Text($"지쳐서 AP가 {plan.PenaltyToAssign} 줄어요 — 뺄 시간대 (남은 {penaltyLeft})", "grow"));
-                foreach (var b in plan.Bands.Where(b => b != plan.LockedBand))
-                {
-                    string target = b;
-                    header.Add(Ui.TabButton(S.BandName(b), () => { S.AssignPenalty(target); Refresh(); }));
-                }
-                panel.Add(header);
-                return panel;
-            }
-
-            header.Add(Ui.Text(band == null ? "빈칸이 없어요 — 넣은 카드를 누르면 빠져요" : $"활동 — {S.BandName(band)} 칸에 넣기", "grow"));
-            if (plan.PenaltyBands.Count > 0) header.Add(Ui.TabButton("AP 뺄 곳 다시", () => { S.ClearPenalty(); Refresh(); }));
-            var acts = band == null ? new List<ActivityDef>() : S.ActivitiesFor(band);
-            var categories = acts.Select(a => a.Category).Distinct().ToList();
-            if (tab != AllTab && !categories.Contains(tab)) tab = AllTab;
-            header.Add(TabButton("전체", AllTab));
-            foreach (var category in categories) header.Add(TabButton(ActivityCategories.Name(category), category));
-            panel.Add(header);
-
-            var list = new ScrollView(ScrollViewMode.Horizontal);
-            list.style.marginTop = 14;
-            list.contentContainer.style.flexDirection = FlexDirection.Row;
-            int room = band == null ? 0 : Room(band);
-            int spare = S.Ctx.State.Wallet.Money - plan.PlannedCost(S.Defs);
-            foreach (var activity in acts.Where(a => tab == AllTab || a.Category == tab))
-            {
-                string reason = activity.Ap > room ? $"{room}AP만 남았어요"
-                    : activity.Cost > spare ? "학비가 모자라요"
-                    : activity.Targets == "request" && S.FreeRequests(activity.Id).Count == 0 ? "맡길 의뢰가 없어요"
-                    : null;
-                list.Add(ActivityCard(activity, reason));
-            }
-            panel.Add(list);
-            return panel;
-        }
-
-        Button TabButton(string name, string category)
-        {
-            return Ui.TabButton(name, () => { tab = category; Refresh(); }, tab == category);
-        }
-
-        Button ActivityCard(ActivityDef activity, string reason)
-        {
-            var card = Ui.CardButton(() =>
-            {
-                focusActivity = activity.Id;
-                if (activity.Targets == "request")
-                {
-                    pickingActivity = activity.Id;
-                    Open(Window.Requests);
-                    return;
-                }
-                S.Place(band, activity.Id);
-                Refresh();
-            }, focusActivity == activity.Id, null, "card-act");
-            card.Add(Ui.Box("card-art").With(Ui.Text(reason ?? IdOr(activity.Card, ""))));
-            card.Add(Ui.Box("card-name").With(Ui.Text(activity.Name)));
-            card.Add(Ui.Box("ap-badge").With(Ui.Text($"{activity.Ap}")));
-            if (reason != null) card.SetEnabled(false);
-            return card;
         }
 
         string TargetName(string requestId)

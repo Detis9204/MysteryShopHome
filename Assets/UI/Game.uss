@@ -543,3 +543,41 @@
 .text-large .hud > .ribbon > .ribbon-text { font-size: 32px; }
 .text-large .card-narrow .text-head { font-size: 32px; }
 /* ── 글자 크게 끝 ── */
+
+/* ── 스케줄 개편(docs/08-ui.md 4-3, 시안 22, 2026-12-04): 원목 틀 판 두 개 + 종이 카드, 진회색 없음(5-0) ── */
+.sched-bubble { background-color: var(--panel); border-width: 2px; border-color: #C8B79A; border-radius: 14px; padding: 6px 12px; }
+.sched-rule { background-color: #D9C7A6; }
+.sched-chips { flex-wrap: wrap; }
+.sched-chip { width: 149px; height: 48px; margin: 0 8px 8px 0; padding: 0 10px; align-items: center;
+              background-color: var(--panel); border-width: 2px; border-color: #C8B79A; border-radius: 12px; }
+.sched-chip .text { font-size: 20px; white-space: nowrap; }
+.sched-note { justify-content: center; padding: 0 18px; background-color: #FBF2E2; border-width: 2px; border-color: #E0A04A; border-radius: 14px; }
+.sched-note .text { font-size: 22px; }
+.band-tile { justify-content: center; align-items: center; }
+.sched-slot-card { justify-content: center; padding: 10px 12px; }
+.fill-row { align-items: center; }
+.sched-thumb { width: 88px; height: 88px; margin-right: 12px; border-radius: 10px; background-color: #F3E7D2;
+               -unity-background-scale-mode: scale-and-crop; }
+.sched-name { font-size: 26px; color: var(--ink); -unity-font-definition: url("/Assets/Fonts/UiFont_Bold.asset"); }
+.sched-line { font-size: 20px; color: var(--ink-soft); white-space: normal; }
+.sched-empty { justify-content: center; align-items: center; background-color: rgba(251, 242, 226, 0.7);
+               border-width: 2px; border-color: #C8B79A; border-radius: 14px; }
+.sched-empty-on { justify-content: center; align-items: center; }
+.sched-empty-text-on { color: #B0574A; font-size: 24px; }
+.art-button-card.sched-card { width: 202px; height: 326px; margin: 0 10px 12px 0; padding: 6px; justify-content: flex-start; }
+.sched-card-art { height: 122px; border-radius: 10px; background-color: #F3E7D2; -unity-background-scale-mode: scale-and-crop; }
+.sched-card-body { padding: 6px 4px 0 4px; }
+.cat-tag { position: absolute; left: 6px; top: 6px; padding: 1px 10px; border-radius: 12px; border-width: 1px; border-color: #8A6A4A; }
+.cat-tag .text { font-size: 20px; color: var(--ink); }
+.cat-learn { background-color: #DCE6F1; }
+.cat-shop { background-color: #F1E3D1; }
+.cat-relax { background-color: #DEEBDC; }
+.cat-outing { background-color: #F8E5CB; }
+.cat-job { background-color: #F1DDE6; }
+.cat-request { background-color: #E5DFF0; }
+.cat-parttime { background-color: #E8E4DE; }
+.ap-tag { position: absolute; right: 6px; top: 6px; padding: 1px 10px; border-radius: 12px; background-color: var(--panel);
+          border-width: 1px; border-color: #8A6A4A; }
+.ap-tag .text { font-size: 20px; color: var(--ink); }
+.sched-describe { align-items: center; padding: 10px 22px; background-color: var(--panel); border-width: 2px; border-color: #8A6A4A; border-radius: 14px; }
+.sched-describe .text { font-size: 22px; }

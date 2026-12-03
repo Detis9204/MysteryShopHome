@@ -18,6 +18,8 @@ namespace MysteryShop.Common
     {
         readonly string stat; readonly int amount;
         public ModifyStat(string stat, int amount) { this.stat = stat; this.amount = amount; }
+        public string Stat => stat;      // 스케줄 효과 미리보기가 읽음(2026-12-04)
+        public int Amount => amount;
 
         public string Describe(GameContext ctx, bool numbers) => numbers ? $"{Hangul.StatName(ctx, stat)} {NumberText.Signed(amount)}" : $"{Hangul.Subject(Hangul.StatName(ctx, stat))} {(amount >= 0 ? "올라요" : "내려가요")}";
         public void Apply(GameContext ctx)
@@ -171,6 +173,8 @@ namespace MysteryShop.Common
     {
         readonly string guest; readonly int amount;
         public AddIntimacy(string guest, int amount) { this.guest = guest; this.amount = amount; }
+        public string Guest => guest;    // 스케줄 효과 미리보기가 읽음(2026-12-04)
+        public int Amount => amount;
 
         public string Describe(GameContext ctx, bool numbers) => numbers ? $"{Hangul.GuestName(ctx, guest)} 친밀도 {NumberText.Signed(amount)}" : $"{Hangul.With(Hangul.GuestName(ctx, guest))} {(amount >= 0 ? "가까워져요" : "조금 멀어져요")}";
         public void Apply(GameContext ctx)

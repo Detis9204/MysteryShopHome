@@ -1,4 +1,13 @@
 {
+  "ui": {
+    "arrowSteps": [1, 6, 15],
+    "fatigueNotes": [
+      { "min": 0, "text": "피로는 괜찮아요. 이대로 보내도 좋아요." },
+      { "min": 40, "text": "조금 피곤해질 거예요." },
+      { "min": 60, "text": "피로가 꽤 쌓여요. 한 칸쯤 쉬게 해 주면 좋겠어요." },
+      { "min": 80, "text": "많이 지칠 것 같아요. 쉬는 칸을 넣어 주세요." }
+    ]
+  },
   "tutorial": null,
   "sound": null,
   "prototype": {

@@ -147,6 +147,7 @@ namespace MysteryShop.Presentation
 
         // 스케줄 화면(docs/08-ui.md 4-3): 예상 돈·피로와 딸의 표정, 지난 계절과 같게
         public SchedulePreview Preview() => ScheduleSystem.Preview(Ctx, Plan);
+        public ActivityEstimate Estimate(ActivityDef activity) => ScheduleSystem.Estimate(Ctx, activity);   // 카드 효과 표시(08 4-3)
 
         public string CopyLast()
         {

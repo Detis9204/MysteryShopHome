@@ -35,6 +35,20 @@ namespace MysteryShop.Definitions
         public SkipYearBalance SkipYear { get; set; }
         public SoundBalance Sound { get; set; }         // 소리 자리(08 5-3). 없으면 소리 없이
         public TutorialBalance Tutorial { get; set; }   // 튜토리얼(규칙 11). 없으면 튜토리얼 없이
+        public UiBalance Ui { get; set; }               // 화면 표시 수치(스케줄 효과 화살표 등, 08 4-3). 없으면 화살표 한 개
+    }
+
+    // 화면 표시 수치(2026-12-04): 효과 화살표 개수 경계, 예상 피로 한마디
+    public class UiBalance
+    {
+        public List<int> ArrowSteps { get; set; }        // [조정값] 변화량이 이 값 이상이면 화살표 하나씩 더(초깃값을 두지 않음: 읽을 때 뒤에 붙어 버림)
+        public List<UiNote> FatigueNotes { get; set; }   // [조정값] 예상 피로 경계 → 한마디
+    }
+
+    public class UiNote
+    {
+        public int Min { get; set; }
+        public string Text { get; set; }
     }
 
     // 튜토리얼(규칙 11, 2026-12-04): 켤 조건과, 턴마다 열리는 활동 분류(부모 대화는 talk)·안내 문구
