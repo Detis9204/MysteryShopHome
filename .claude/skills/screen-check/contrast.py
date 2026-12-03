@@ -31,11 +31,11 @@ PAIRS = [
 
 # 그림 버튼: 바탕이 그림이라 그림 가운데 색을 따서 글자색과 비교한다(Pillow 필요).
 # (글자색, 그림 파일, 쓰이는 곳, 큰 글자만인가)
-IMAGE_PAIRS = [
-    ("#FFFAF1", "Assets/Art/UI/ui_btn_tab_normal.png", "탭 / 보통", False),
-    ("#FFFAF1", "Assets/Art/UI/ui_btn_tab_hover.png", "탭 / 마우스 올림", False),
-    ("#3B302A", "Assets/Art/UI/ui_btn_tab_on.png", "탭 / 고름(주황)", False),
-    ("#2A2E30", "Assets/Art/UI/ui_btn_tab_disabled.png", "탭 / 고를 수 없음", False),
+IMAGE_PAIRS = [   # 2026-12-04 스타일 통일(08 5-0): 탭은 종이 알약 그림
+    ("#5A3E33", "Assets/Art/UI/ui_btn_pill_normal.png", "탭 / 보통", False),
+    ("#5A3E33", "Assets/Art/UI/ui_btn_pill_hover.png", "탭 / 마우스 올림", False),
+    ("#3B302A", "Assets/Art/UI/ui_btn_pill_hover.png", "탭 / 고름(아래 빨강 띠)", False),
+    ("#6B5D53", "Assets/Art/UI/ui_btn_pill_disabled.png", "탭 / 고를 수 없음", False),
 ]
 
 

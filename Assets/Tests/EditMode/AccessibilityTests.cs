@@ -35,11 +35,15 @@ namespace MysteryShop.Tests
         public void 고를_수_없는_탭의_글자_대비가_4_5_이상이다()
         {
             var uss = File.ReadAllText("Assets/UI/Game.uss");
-            var m = Regex.Match(uss, @"\.art-button-tab:disabled > \.art-label \{ color: #([0-9A-Fa-f]{6});");
-            Assert.IsTrue(m.Success, "탭 고를 수 없음 글자색");
+            // 같은 규칙이 여러 번 있으면 뒤의 것이 이긴다(08 5-0 스타일 통일로 덮어씀)
+            var labels = Regex.Matches(uss, @"\.art-button-tab:disabled > \.art-label \{ color: #([0-9A-Fa-f]{6});");
+            var images = Regex.Matches(uss, @"\.art-button-tab:disabled > \.art-bg \{ background-image: url\(""/(Assets/Art/UI/[^""]+)""\)");
+            Assert.Greater(labels.Count, 0, "탭 고를 수 없음 글자색");
+            Assert.Greater(images.Count, 0, "탭 고를 수 없음 그림");
+            var m = labels[labels.Count - 1];
             ColorUtility.TryParseHtmlString("#" + m.Groups[1].Value, out var text);
             var image = new Texture2D(2, 2);
-            Assert.IsTrue(image.LoadImage(File.ReadAllBytes("Assets/Art/UI/ui_btn_tab_disabled.png")));
+            Assert.IsTrue(image.LoadImage(File.ReadAllBytes(images[images.Count - 1].Groups[1].Value)));
             var back = image.GetPixel(image.width / 2, image.height / 2);
             Assert.GreaterOrEqual(Contrast(text, back), 4.5f, $"글자 {m.Groups[1].Value} · 바탕 {ColorUtility.ToHtmlStringRGB(back)}");
             Object.DestroyImmediate(image);

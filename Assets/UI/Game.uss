@@ -548,7 +548,7 @@
 .sched-bubble { background-color: var(--panel); border-width: 2px; border-color: #C8B79A; border-radius: 14px; padding: 6px 12px; }
 .sched-rule { background-color: #D9C7A6; }
 .sched-chips { flex-wrap: wrap; }
-.sched-chip { width: 149px; height: 48px; margin: 0 8px 8px 0; padding: 0 10px; align-items: center;
+.sched-chip { width: 146px; height: 48px; margin: 0 6px 8px 0; padding: 0 8px; align-items: center;
               background-color: var(--panel); border-width: 2px; border-color: #C8B79A; border-radius: 12px; }
 .sched-chip .text { font-size: 20px; white-space: nowrap; }
 .sched-note { justify-content: center; padding: 0 18px; background-color: #FBF2E2; border-width: 2px; border-color: #E0A04A; border-radius: 14px; }
@@ -581,3 +581,27 @@
 .ap-tag .text { font-size: 20px; color: var(--ink); }
 .sched-describe { align-items: center; padding: 10px 22px; background-color: var(--panel); border-width: 2px; border-color: #8A6A4A; border-radius: 14px; }
 .sched-describe .text { font-size: 22px; }
+
+/* ── 아트 스타일 통일(docs/08-ui.md 5-0, 2026-12-04): 진회색·짙은 판 없이 종이 + 원목 ── */
+/* 탭: 진회색 알약 → 종이 알약(밤색 글자). 고른 탭은 밝은 종이 + 진한 글자 + 아래 빨강 띠 */
+.art-button-tab { height: 48px; }
+.art-button-tab > .art-bg { -unity-slice-left: 54; -unity-slice-right: 54; -unity-slice-top: 54; -unity-slice-bottom: 54;
+                            background-image: url("/Assets/Art/UI/ui_btn_pill_normal.png"); }
+.art-button-tab:hover > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_pill_hover.png"); }
+.art-button-tab:active > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_pill_pressed.png"); }
+.art-button-tab:disabled > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_pill_disabled.png"); }
+.art-button-tab.tab-on > .art-bg, .art-button-tab.tab-on:hover > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_pill_hover.png"); }
+.art-button-tab > .art-label { padding: 0 18px; color: #5A3E33; }
+.art-button-tab.tab-on > .art-label { color: #3B302A; -unity-font-definition: url("/Assets/Fonts/UiFont_Bold.asset");
+                                      border-bottom-width: 4px; border-color: #C9684C; }
+.art-button-tab:disabled > .art-label { color: #6B5D53; }   /* 종이 회색 위 4.6:1 */
+/* 카드 이름 띠: 진회색 → 종이 위 밤색 글자 */
+.card-name { background-color: rgba(255, 250, 241, 0.96); border-top-width: 2px; border-color: #C8B79A; }
+.card-name .text { color: var(--ink); }
+/* 짙은 나무판(활동 판)은 쓰지 않음 → 원목 틀 */
+.dark-panel { background-image: url("/Assets/Art/UI/ui_board.png"); }
+.dark-panel .text { color: var(--ink); }
+/* 고를 수 없는 카드: 진회색 판 → 흐린 종이 카드, 글자는 흐린 밤색(종이 위 4.5:1 이상). 카드 그림은 흐리게 */
+.art-button-card:disabled > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_card_normal.png"); opacity: 0.75; }
+.art-button-card:disabled .text { color: #6B5D53; }
+.art-button-card:disabled .sched-card-art, .art-button-card:disabled .card-art { opacity: 0.55; }
