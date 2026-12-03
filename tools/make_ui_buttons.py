@@ -54,7 +54,7 @@ TAB_STATES = {
     "normal": (0x56, 0x5E, 0x60),
     "hover": (0x4A, 0x52, 0x54),
     "pressed": (0x3D, 0x44, 0x46),
-    "disabled": (0x7A, 0x80, 0x82),
+    "disabled": (0xA4, 0xAA, 0xAC),   # 2026-12-04: 글자 #2A2E30과 대비 5.8:1(예전 #7A8082 + 흰 글자는 3.5:1)
     "on": (0xE0, 0xA0, 0x4A),
 }
 TAB_SIZE = (80, 40)                  # 양끝 반원, 9분할 여백 19px

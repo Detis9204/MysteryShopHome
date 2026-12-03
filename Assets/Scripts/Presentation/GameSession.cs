@@ -203,6 +203,15 @@ namespace MysteryShop.Presentation
             if (Ctx != null) Ctx.State.World.TutorialSeenTurn = Ctx.State.Calendar.Turn;
         }
 
+        // 움직임 줄이기(08 5-4): 계절 날리는 것·반짝임을 멈춘다. 회차가 바뀌어도 남는다
+        public bool ReduceMotion => Meta.Settings.ReduceMotion;
+
+        public void SetReduceMotion(bool on)
+        {
+            Meta.Settings.ReduceMotion = on;
+            Saves.SaveMeta(Meta);
+        }
+
         public void SetLargeText(bool on)
         {
             Meta.Settings.LargeText = on;

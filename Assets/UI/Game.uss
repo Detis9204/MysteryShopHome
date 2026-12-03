@@ -310,7 +310,7 @@
 .art-button-tab.tab-on > .art-bg, .art-button-tab.tab-on:hover > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_tab_on.png"); }
 .art-button-tab > .art-label { position: relative; flex-grow: 1; padding: 0 14px; font-size: 22px; color: #FFFAF1; }
 .art-button-tab.tab-on > .art-label { color: #3B302A; }
-.art-button-tab:disabled > .art-label { color: #EEF0EF; }
+.art-button-tab:disabled > .art-label { color: #2A2E30; }   /* 밝은 회색 판 위 진한 글자, 대비 4.5:1 이상(2026-12-04) */
 
 /* 6번 카드(card): 카드 틀 그림만 공통, 안의 내용(그림 자리·이름 띠·AP 표)은 화면 코드가 얹는다.
    고른 카드는 card-on. 저녁 일정 칸은 card-dusk, 빈 일정 칸은 card-slot. 안쪽 여백 = 테두리 굵기. */

@@ -91,6 +91,11 @@ namespace MysteryShop.Presentation.UI
                 layer.Add(dot);
                 dots.Add((dot, (float)random.NextDouble() * 6f));
             }
+            if (S != null && S.ReduceMotion)   // 움직임 줄이기(08 5-4): 깜빡이지 않고 멈춘 채로
+            {
+                foreach (var (e, _) in dots) e.style.opacity = 0.6f;
+                return layer;
+            }
             float start = Time.unscaledTime;
             layer.schedule.Execute(() =>
             {

@@ -469,6 +469,7 @@ namespace MysteryShop.Presentation.UI
         {
             var layer = Ui.Box("fill");
             layer.pickingMode = PickingMode.Ignore;
+            if (S.ReduceMotion) return layer;   // 움직임 줄이기(08 5-4): 날리는 것을 그리지 않음
             var season = S.Defs.FindSeason(S.Ctx.State.Calendar.Season);
             if (season == null || string.IsNullOrEmpty(season.Particle)) return layer;
             var color = season.Particle == "petal" ? new Color32(0xF4, 0xB6, 0xC6, 0xE0)
