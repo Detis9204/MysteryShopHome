@@ -166,6 +166,7 @@ namespace MysteryShop.Rules
         // 활동의 해금 조건을 채웠고, 장소가 있는 활동이면 그 장소가 열려 있다(규칙 8).
         public static bool IsOpen(GameContext ctx, ActivityDef activity)
         {
+            if (TutorialRules.IsLocked(ctx, activity.Category)) return false;   // 튜토리얼로 아직 닫힌 분류(규칙 11)
             if (!string.IsNullOrEmpty(activity.Location) && !ctx.State.World.UnlockedLocations.Contains(activity.Location))
                 return false;
             return ConditionParser.Parse(activity.Unlock, NameTable.From(ctx.Defs)).Root.IsMet(ctx);

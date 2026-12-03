@@ -443,6 +443,23 @@ namespace MysteryShop.Common
                 foreach (var key in sound.EventCues.Keys)
                     if (!ids["event"].Contains(key)) report.Error("balance/sound", $"없는 이벤트 '{key}'(eventCues)");
             }
+            var tutorial = defs.Balance.Tutorial;
+            if (tutorial != null)
+            {
+                CheckCondition(tutorial.When, "balance/tutorial");
+                var categories = defs.Activities.Select(a => a.Category).Distinct().ToList();
+                var seen = new HashSet<string>();
+                foreach (var step in tutorial.Steps)
+                {
+                    if (step.Turn < 1) report.Error("balance/tutorial", $"턴이 1보다 작음 '{step.Turn}'");
+                    if (string.IsNullOrWhiteSpace(step.Guide)) report.Error("balance/tutorial", $"{step.Turn}턴 안내 문구가 비어 있음");
+                    foreach (var key in step.Open)
+                    {
+                        if (key != TutorialRules.Talk && !categories.Contains(key)) report.Error("balance/tutorial", $"알 수 없는 분류 '{key}'(open)");
+                        if (!seen.Add(key)) report.Error("balance/tutorial", $"같은 분류가 두 단계에 있음 '{key}'");
+                    }
+                }
+            }
             if (defs.Balance.Stages.Count == 0) report.Error("balance/stages", "연령 단계가 비어 있음");
             foreach (var stage in defs.Balance.Stages)
             {

@@ -193,6 +193,16 @@ namespace MysteryShop.Presentation
         public string HookCue(string hook) =>
             Defs.Balance.Sound != null && Defs.Balance.Sound.Hooks.TryGetValue(hook, out var cue) ? cue : null;
 
+        // 튜토리얼 안내(규칙 11, 08 4-1): 그 턴 단계의 문구. 이미 닫았거나 튜토리얼이 아니면 null
+        public string TutorialGuide =>
+            Page == Page.Planning && Ctx != null && Ctx.State.World.TutorialSeenTurn != Ctx.State.Calendar.Turn
+                ? TutorialRules.Step(Ctx)?.Guide : null;
+
+        public void DismissTutorial()
+        {
+            if (Ctx != null) Ctx.State.World.TutorialSeenTurn = Ctx.State.Calendar.Turn;
+        }
+
         public void SetLargeText(bool on)
         {
             Meta.Settings.LargeText = on;

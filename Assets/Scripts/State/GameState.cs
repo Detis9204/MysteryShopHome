@@ -141,6 +141,8 @@ namespace MysteryShop.State
         public string TalkTopic;
         // 대화가 마지막으로 열린 턴(공백이 길면 일상 대화를 연다)
         public int TalkOfferedTurn;
+        public bool Tutorial;            // 이 회차가 튜토리얼을 하는지(새 게임 때 정함, 규칙 11). 예전 세이브는 false
+        public int TutorialSeenTurn;     // 안내 카드를 닫은 턴(그 턴에는 다시 띄우지 않음)
         // 한마디 id → 마지막으로 쓴 턴
         public Dictionary<string, int> BubbleLastTurn = new Dictionary<string, int>();
         // 이번 턴 메인 화면의 한마디(턴마다 한 번 고름)

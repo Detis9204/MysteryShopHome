@@ -20,6 +20,7 @@ namespace MysteryShop.Rules
             int turn = ctx.State.Calendar.Turn;
             if (world.TalkOfferedTurn == turn) return world.TalkTopic;   // 이번 턴에 이미 골랐음(불러오기)
             world.TalkTopic = null;
+            if (TutorialRules.IsLocked(ctx, TutorialRules.Talk)) return null;   // 튜토리얼: 대화가 열리는 턴 전(규칙 11)
 
             var talks = ctx.Defs.Events
                 .Where(e => e.Kind == TalkKind && EventRules.Ready(ctx, e))

@@ -46,6 +46,7 @@ namespace MysteryShop.Rules
         // 턴을 건너뛰었으면 true.
         bool Opening()
         {
+            if (Context.State.World.TutorialSeenTurn == 0 && !Context.State.World.Tutorial) TutorialRules.Begin(Context);   // 새 회차: 튜토리얼을 할지(규칙 11)
             ProgressionSystem.UpdateWardrobe(Context);
             EventScheduler.RunOpening(Context, Decider);
             ShopDecorSystem.Update(Context);

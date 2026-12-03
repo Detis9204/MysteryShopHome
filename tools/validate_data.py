@@ -344,6 +344,18 @@ def main(folder):
             if key not in season_ids: rep.err("balance/sound", f"없는 계절 '{key}'(ambience)")
         for key in (sound.get("eventCues") or {}):
             if key not in ids["event"]: rep.err("balance/sound", f"없는 이벤트 '{key}'(eventCues)")
+    tutorial = balance.get("tutorial")
+    if tutorial:
+        check_cond(tutorial.get("when") or "", "balance/tutorial")
+        categories = {a["category"] for a in acts}
+        seen = set()
+        for step in tutorial.get("steps") or []:
+            if step.get("turn", 0) < 1: rep.err("balance/tutorial", f"턴이 1보다 작음 '{step.get('turn')}'")
+            if not (step.get("guide") or "").strip(): rep.err("balance/tutorial", f"{step.get('turn')}턴 안내 문구가 비어 있음")
+            for key in step.get("open") or []:
+                if key != "talk" and key not in categories: rep.err("balance/tutorial", f"알 수 없는 분류 '{key}'(open)")
+                if key in seen: rep.err("balance/tutorial", f"같은 분류가 두 단계에 있음 '{key}'")
+                seen.add(key)
     if not balance.get("stages"): rep.err("balance/stages", "연령 단계가 비어 있음")
     for s in balance.get("stages", []):
         if s["id"] not in balance["schedule"]["apByStage"]:

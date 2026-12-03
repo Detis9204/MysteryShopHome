@@ -42,6 +42,8 @@ namespace MysteryShop.Rules
                 var state = ctx.State;
                 log.AppendLine();
                 log.AppendLine($"== {state.Calendar.Turn}턴 ({state.Calendar.Season}, {state.Calendar.Age}세, {AgeStageIs.NameOf(state.Calendar.AgeStage)}) ==");
+                var step = TutorialRules.Step(ctx);
+                if (step != null) log.AppendLine($"  [튜토리얼] {step.Guide}");
                 string tokens = turns[Math.Min(state.Calendar.Turn - 1, turns.Length - 1)];
                 FillPlan(controller, tokens, log);
 

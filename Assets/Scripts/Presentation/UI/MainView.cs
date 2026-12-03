@@ -151,6 +151,17 @@ namespace MysteryShop.Presentation.UI
                     return;
             }
             frame.Add(view == View.Schedule ? ScheduleScreen() : MainScreen());
+            // 튜토리얼 안내 카드(첫 회차 1~4턴, 08 4-1): 메인 화면이 처음 보일 때 한 장
+            if (view == View.Main && window == Window.None && S.TutorialGuide is string guide)
+            {
+                var dim = Ui.Box("dim");
+                var card = Place(Ui.Box("card", "col"), 1120, 280, 760, 440);   // 딸이 가려지지 않게 오른쪽(2026-12-04 화면 점검)
+                card.Add(Ui.Heading("처음 한 해"));
+                card.Add(Spaced(Ui.Text(S.Text(guide))));
+                card.Add(Place(Ui.GoButton("알겠어요", () => { S.DismissTutorial(); Refresh(); }), 520, 340, 220, 70));
+                dim.Add(card);
+                frame.Add(dim);
+            }
             switch (window)
             {
                 case Window.Talk: frame.Add(TalkWindow()); break;

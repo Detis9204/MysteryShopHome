@@ -34,6 +34,21 @@ namespace MysteryShop.Definitions
         public HintBalance Hint { get; set; }
         public SkipYearBalance SkipYear { get; set; }
         public SoundBalance Sound { get; set; }         // 소리 자리(08 5-3). 없으면 소리 없이
+        public TutorialBalance Tutorial { get; set; }   // 튜토리얼(규칙 11). 없으면 튜토리얼 없이
+    }
+
+    // 튜토리얼(규칙 11, 2026-12-04): 켤 조건과, 턴마다 열리는 활동 분류(부모 대화는 talk)·안내 문구
+    public class TutorialBalance
+    {
+        public string When { get; set; }                                         // [조정값] 켤 조건(새 게임 때 한 번)
+        public List<TutorialStep> Steps { get; set; } = new List<TutorialStep>();  // [조정값] 열리는 차례
+    }
+
+    public class TutorialStep
+    {
+        public int Turn { get; set; }
+        public List<string> Open { get; set; } = new List<string>();
+        public string Guide { get; set; }
     }
 
     // 소리 자리(2026-11-28, 08 5-3): 소리 이름 → 파일, 화면·계절·동작·이벤트 → 소리 이름. 파일이 없으면 조용히
