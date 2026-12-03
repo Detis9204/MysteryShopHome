@@ -163,10 +163,22 @@ namespace MysteryShop.Presentation.UI
             if (prompt == null) hud.Add(Ui.PillButton("결과만 보기", () => { S.ResultsOnly = true; S.ContinueStory(); Refresh(); }));
             scene.Add(hud);
 
-            // 딸은 왼쪽에 크게(대화창이 다리를 가림), 손님은 오른쪽. 선택지는 딸 얼굴을 가리지 않게 오른쪽에서 대화창 위로 쌓는다.
-            scene.Add(DaughterStage(560, null, ev.Outfit));   // 장면 옷(설빔·생일 옷 등, 이벤트표 outfit)
-            if (ev.Speaker != null) scene.Add(GuestArt(ev.Speaker, 1140, 135, 420, 660, ev.SpeakerFace));   // 장면의 손님 표정(비우면 normal)
-            if (!string.IsNullOrEmpty(ev.Cg)) scene.Add(DevNote($"[CG: {ev.Cg}]", 36, 100, 600));
+            // 장면 그림(이벤트표 cg, 08 4-6·04 202)이 들어 있으면 화면 전체 바탕으로 깔고 인물은 세우지 않는다(그림 속에 있음).
+            // 없으면 딸은 왼쪽에 크게(대화창이 다리를 가림), 손님은 오른쪽. 선택지는 딸 얼굴을 가리지 않게 오른쪽에서 대화창 위로 쌓는다.
+            var cg = Art(ev.Cg);
+            if (cg != null)
+            {
+                var picture = Place(Ui.Box(), 0, 0, 1920, 1080);
+                picture.style.backgroundImage = new StyleBackground(cg);
+                picture.pickingMode = PickingMode.Ignore;
+                scene.Insert(scene.IndexOf(hud), picture);
+            }
+            else
+            {
+                scene.Add(DaughterStage(560, null, ev.Outfit));   // 장면 옷(설빔·생일 옷 등, 이벤트표 outfit)
+                if (ev.Speaker != null) scene.Add(GuestArt(ev.Speaker, 1140, 135, 420, 660, ev.SpeakerFace));   // 장면의 손님 표정(비우면 normal)
+                if (!string.IsNullOrEmpty(ev.Cg)) scene.Add(DevNote($"[CG: {ev.Cg}]", 36, 100, 600));   // 그림이 아직 안 들어옴
+            }
 
             if (prompt != null) scene.Add(ChoicesAbove(prompt, 820, 1000, 820));
             var lines = prompt?.Lines ?? ev.Lines;
