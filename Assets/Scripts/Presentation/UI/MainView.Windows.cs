@@ -1,6 +1,7 @@
 using System.Linq;
 using MysteryShop.Common;
 using MysteryShop.Rules;
+using MysteryShop.State;
 using UnityEngine.UIElements;
 
 // 메인 위에 뜨는 창(부모와의 대화 4-2, 설정)과 계절 정산 화면(4-7).
@@ -92,6 +93,15 @@ namespace MysteryShop.Presentation.UI
             return button;
         }
 
+        // 그 계절에 가장 많이 한 활동의 실행 컷, 없으면 카드 그림(같은 횟수면 먼저 한 것)
+        UnityEngine.Texture2D MostDoneActivityArt(TurnReport report)
+        {
+            if (report == null || report.Activities.Count == 0) return null;
+            string id = report.Activities.GroupBy(a => a).OrderByDescending(g => g.Count()).First().Key;
+            var activity = S.Defs.FindActivity(id);
+            return activity == null ? null : Art(activity.Cut) ?? Art(activity.Card);
+        }
+
         // ── 계절 정산(시안 08): 마무리 그림 + 3줄(부모의 일기), 숫자는 ‘자세히 보기’ ──
 
         VisualElement SeasonScreen()
@@ -101,7 +111,10 @@ namespace MysteryShop.Presentation.UI
             var scene = Ui.Box("fill");
             scene.AddToClassList("scene-paper");   // 벽지 무늬 바탕(UI 테마 2차)
             scene.Add(Backdrop());   // 흐린 가게 위에 창(docs/08-ui.md 5-1-2)
-            scene.Add(Place(Ui.Box("art-spot").With(
+            // 계절 마무리 그림(08 4-7): 그림이 있으면 그것, 없으면 그 계절에 가장 많이 한 활동의 실행 컷(없으면 카드 그림)을 크게(04 203)
+            var wrap = Art(S.SeasonWrapImage) ?? MostDoneActivityArt(report);
+            if (wrap != null) scene.Add(Picture(Place(Ui.Box("card"), 60, 60, 1050, 960), wrap));
+            else scene.Add(Place(Ui.Box("art-spot").With(
                 Ui.Text("계절 마무리 그림", "text-head", "text-center"),
                 Ui.Text(IdOr(S.SeasonWrapImage, ""), "text-soft", "text-sub", "text-center")), 60, 60, 1050, 960));
 
