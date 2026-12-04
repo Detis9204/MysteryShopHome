@@ -22,7 +22,7 @@
 | 상태 | GameState: Calendar(턴·계절·나이·연령 단계), Child(능력치·피로·기분·유대·성향·특성·숙련도·의상), Wallet, Inventory, Shop(평판), GuestRelations, Flags, Counters, MemoryLog, World(해금 장소·예약 이벤트 큐), **TurnReport**(이번 턴 능력치·돈 변화, 만난 손님, 열린 엔딩, 한 활동. 최근 4턴 보관), **Album**(생일 사진 9장: 옷·계절·장식 id 묶음), **Diary**(계절별 일기 문장), **ShopDecor**(진열된 장식, 키 재기 표시), **Wardrobe**(가진 옷·입은 옷·작아진 옷), 한마디 최근 사용 기록, Profile(부모 생일 계절 포함) / MetaProgress: 엔딩 갤러리, **엔딩별 가장 높은 등급**, 손님 도감, 다회차 해금, **기록된 특성**(엔딩 때 딸의 특성), **추억 포인트·끝낸 회차 수**(시작 혜택), **지난 회차 기록**(회차마다 앨범·일기·요약 한 권), 설정(‘숫자 자세히’, 본 이벤트 자동 넘김) |
 | 공통 | ICondition 18종 + All/Any/Not/Chance, IEffect 14종 (`03-data-format.md`). 이벤트를 지금 재생할 수 있는지(반복 규칙·조건)는 `EventRules`가 판단해 이벤트 처리와 대화 풀이 같이 쓴다. 지금 입은 옷은 `OutfitRules`가 정해 옷장·가족 앨범·딸 그림 조합이 같이 쓴다. `Describe`는 **말로 된 설명**(‘지성이 올라요’)과 **숫자 설명**(‘지성 +3~5’) 두 가지를 낸다. 화면은 ‘숫자 자세히’ 설정에 따라 고른다 |
 | 규칙 | TurnController, 아래 시스템 14종 |
-| 표현 | 화면(`08-ui.md`), AppearanceResolver(딸 그림 조합), DialoguePlayer, SoundPlayer(소리 자리, 파일이 없으면 조용히, `08` 5-3), GameEventBus |
+| 표현 | 화면(`08-ui.md`), AppearanceResolver(딸 그림 조합), DialoguePlayer, SoundPlayer(소리 자리, 파일이 없으면 조용히, `08` 5-3), RetroLook(옛 게임 색감: 그림 층은 색감 입힌 사본, UI 층은 화면 전체 약한 색, `08` 5-0-1), GameEventBus |
 
 ## 턴 흐름 (TurnController 상태)
 
