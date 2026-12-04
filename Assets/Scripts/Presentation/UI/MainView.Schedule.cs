@@ -54,7 +54,7 @@ namespace MysteryShop.Presentation.UI
             scene.Add(Place(copy, 1232, 970, 300, 84));
             var go = Ui.GoButton("이대로 보내기", () => { S.StartTurn(); Refresh(); });   // 진행 버튼은 화면에 하나(08 5-0)
             scene.Add(Place(go, 1550, 966, 340, 88));
-            if (S.Notice != "") scene.Add(Place(Ui.Box("toast").With(Ui.Text(S.Notice)), 760, 902, 1130, 56));
+            if (S.Notice != "") scene.Add(Place(Ui.Box("toast").With(Ui.Text(S.Notice)), 780, 872, 1080, 56));   // 활동 판 안쪽 아래(테두리에 걸치지 않게)
             return scene;
         }
 
@@ -74,7 +74,9 @@ namespace MysteryShop.Presentation.UI
             float moneyRatio = Mathf.Clamp01(preview.Money / (float)System.Math.Max(1, S.Defs.Balance.Economy.StartMoney * 2));   // [조정값] 메인 게이지판과 같은 기준
             hud.Add(Gauge("coin", $"{preview.Money}", moneyRatio, new Color32(0xE8, 0xC0, 0x6A, 0xFF)));
             string tired = S.ShowNumbers ? $"피로 {preview.Fatigue}" : FatigueWord(preview.Fatigue);
-            hud.Add(Gauge("tea", tired, preview.Fatigue / (float)S.Defs.Balance.Fatigue.CollapseAt, new Color32(0x9C, 0xC4, 0xB4, 0xFF)));
+            var tea = Gauge("tea", tired, preview.Fatigue / (float)S.Defs.Balance.Fatigue.CollapseAt, new Color32(0x9C, 0xC4, 0xB4, 0xFF));
+            tea.style.width = 300;   // 피로 한마디(‘조금 피곤해요’)가 메달에 겹치지 않게 넓힘(2026-12-05 화면 점검)
+            hud.Add(tea);
             var numbers = Ui.PillButton("숫자 자세히", () => { S.SetShowNumbers(!S.ShowNumbers); Refresh(); });
             if (S.ShowNumbers) numbers.AddToClassList("pill-on");
             hud.Add(numbers);
@@ -155,7 +157,8 @@ namespace MysteryShop.Presentation.UI
                 var slot = Ui.CardButton(() => { S.Remove(index); Refresh(); }, false, dusk ? "dusk" : null, "sched-slot-card");
                 var row = Ui.Box("row", "fill-row");
                 var picture = Art(activity.Card);
-                if (picture != null && width >= 260)   // 좁은 칸(1칸짜리가 3칸 줄에 들어갈 때)은 글만
+                bool narrow = width < 260;   // 좁은 칸(1칸짜리가 3칸 줄에 들어갈 때)은 이름 옆에 작은 그림
+                if (picture != null && !narrow)
                 {
                     var art = Ui.Box("sched-thumb");
                     art.style.backgroundImage = RetroLook.Of(picture);
@@ -163,7 +166,16 @@ namespace MysteryShop.Presentation.UI
                 }
                 var words = Ui.Box("col", "grow");
                 string target2 = p.Target != null ? $" · {TargetName(p.Target)}" : "";
-                words.Add(Ui.Text(p.Locked ? "앓아눕기" : activity.Name + target2, "sched-name"));
+                var nameRow = Ui.Box("row");
+                nameRow.style.alignItems = Align.Center;
+                if (picture != null && narrow)
+                {
+                    var small = Ui.Box("sched-thumb", "sched-thumb-small");
+                    small.style.backgroundImage = RetroLook.Of(picture);
+                    nameRow.Add(small);
+                }
+                nameRow.Add(Ui.Text(p.Locked ? "앓아눕기" : activity.Name + target2, "sched-name"));
+                words.Add(nameRow);
                 if (!p.Locked) words.Add(Ui.Text(EffectLine(S.Estimate(activity)), "sched-line"));
                 row.Add(words);
                 slot.Add(row);

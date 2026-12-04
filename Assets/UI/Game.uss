@@ -614,3 +614,5 @@
 /* 아래쪽 알림·경고: 어두운 띠 → 종이 카드(A 재료: 크림 종이, 원목 선, 밤색 글자) */
 .toast { background-image: none; background-color: #FFFAF1; border-width: 2px; border-color: #8A6A4A; border-radius: 14px; }
 .toast .text { color: #3B302A; }
+/* 스케줄 좁은 칸(1칸짜리)의 이름 옆 작은 카드 그림(2026-12-05 화면 점검) */
+.sched-thumb.sched-thumb-small { width: 40px; height: 40px; margin-right: 8px; border-radius: 6px; flex-shrink: 0; }
