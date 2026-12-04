@@ -158,7 +158,7 @@ namespace MysteryShop.Presentation.UI
                 if (picture != null && width >= 260)   // 좁은 칸(1칸짜리가 3칸 줄에 들어갈 때)은 글만
                 {
                     var art = Ui.Box("sched-thumb");
-                    art.style.backgroundImage = new StyleBackground(picture);
+                    art.style.backgroundImage = RetroLook.Of(picture);
                     row.Add(art);
                 }
                 var words = Ui.Box("col", "grow");
@@ -205,7 +205,10 @@ namespace MysteryShop.Presentation.UI
                 foreach (var b in plan.Bands.Where(b => b != plan.LockedBand))
                 {
                     string target = b;
-                    row.Add(Ui.TabButton(S.BandName(b), () => { S.AssignPenalty(target); Refresh(); }));
+                    var pick = Ui.PlainButton(S.BandName(b), () => { S.AssignPenalty(target); Refresh(); });   // 08 5-0: 작은 탭 대신 일반 버튼(04 209)
+                    pick.style.width = 220;
+                    pick.style.marginRight = 16;
+                    row.Add(pick);
                 }
                 box.Add(row);
                 board.Add(box);
@@ -218,7 +221,7 @@ namespace MysteryShop.Presentation.UI
             var tabs = Place(Ui.Box("row"), 40, 52, 1060, 52);
             tabs.Add(TabButton("전체", AllTab));
             foreach (var category in categories) tabs.Add(TabButton(ActivityCategories.Name(category), category));
-            if (plan.PenaltyBands.Count > 0) tabs.Add(Ui.TabButton("쉴 칸 다시 고르기", () => { S.ClearPenalty(); Refresh(); }));
+            if (plan.PenaltyBands.Count > 0) tabs.Add(Ui.PlainButton("쉴 칸 다시 고르기", () => { S.ClearPenalty(); Refresh(); }, "btn-small"));
             board.Add(tabs);
 
             var list = new ScrollView(ScrollViewMode.Vertical);
@@ -262,7 +265,7 @@ namespace MysteryShop.Presentation.UI
             // 위: 카드 그림 + 분류 이름표 + AP
             var art = Ui.Box("sched-card-art");
             var picture = Art(activity.Card);
-            if (picture != null) art.style.backgroundImage = new StyleBackground(picture);
+            if (picture != null) art.style.backgroundImage = RetroLook.Of(picture);
             art.Add(Ui.Box("cat-tag", $"cat-{activity.Category}").With(Ui.Text(ActivityCategories.Name(activity.Category))));
             art.Add(Ui.Box("ap-tag").With(Ui.Text($"AP {activity.Ap}")));
             card.Add(art);

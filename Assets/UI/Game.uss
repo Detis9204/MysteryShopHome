@@ -605,3 +605,12 @@
 .art-button-card:disabled > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_card_normal.png"); opacity: 0.75; }
 .art-button-card:disabled .text { color: #6B5D53; }
 .art-button-card:disabled .sched-card-art, .art-button-card:disabled .card-art { opacity: 0.55; }
+
+/* ── 5-0을 17개 화면에(2026-12-05, docs/08-ui.md 5-0, 04 209) ── */
+/* 고른 일반 버튼: 진한 갈색 판 → 탭과 같이 밝은 종이 + 진한 굵은 글자 + 아래 빨강 띠 */
+.art-button-btn.btn-on > .art-bg, .art-button-btn.btn-on:hover > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_btn_hover.png"); }
+.art-button-btn.btn-on > .art-label { color: #3B302A; -unity-font-definition: url("/Assets/Fonts/UiFont_Bold.asset");
+                                      border-bottom-width: 4px; border-color: #C9684C; }
+/* 아래쪽 알림·경고: 어두운 띠 → 종이 카드(A 재료: 크림 종이, 원목 선, 밤색 글자) */
+.toast { background-image: none; background-color: #FFFAF1; border-width: 2px; border-color: #8A6A4A; border-radius: 14px; }
+.toast .text { color: #3B302A; }

@@ -60,7 +60,7 @@ namespace MysteryShop.Presentation.UI
             card.style.width = 255;
             card.style.height = 230;
             card.style.marginBottom = 16;
-            var picture = Art(art);
+            var picture = Art(art) ?? Art(CharacterArt.OutfitStandName(art));   // 복장 조각 그림이 없으면 그 옷의 스탠딩(04 209)
             var top = Ui.Box("card-art");
             if (picture != null) Picture(top, picture).style.position = Position.Relative;
             else top.Add(Ui.Text(locked ? "?" : IdOr(art, "")));
