@@ -347,6 +347,19 @@ def main(folder):
     steps = (balance.get("ui") or {}).get("arrowSteps")
     if steps is not None and (not steps or steps[0] < 1 or any(b <= a for a, b in zip(steps, steps[1:]))):
         rep.err("balance/ui", "arrowSteps가 1 이상의 오름차순이 아님")
+    grade = (balance.get("ui") or {}).get("grade")
+    if grade:
+        def out(v, top): return v is None or v < 0 or v > top
+        def not_color(c): return not isinstance(c, str) or re.fullmatch(r"#[0-9A-Fa-f]{6}", c) is None
+        if out(grade.get("saturation"), 2) or out(grade.get("contrast"), 2):
+            rep.err("balance/ui", "grade.saturation·contrast가 0~2 밖")
+        if any(out(grade.get(k), 1) for k in ("warm", "vignette", "grain", "uiWarm")):
+            rep.err("balance/ui", "grade.warm·vignette·grain·uiWarm이 0~1 밖")
+        lo, hi = grade.get("liftLow", -1), grade.get("liftHigh", -1)
+        if not (0 <= lo < hi <= 255):
+            rep.err("balance/ui", "grade.liftLow·liftHigh가 0 ≤ low < high ≤ 255가 아님")
+        if not_color(grade.get("warmColor")) or not_color(grade.get("vignetteColor")):
+            rep.err("balance/ui", "grade.warmColor·vignetteColor가 #RRGGBB가 아님")
     tutorial = balance.get("tutorial")
     if tutorial:
         check_cond(tutorial.get("when") or "", "balance/tutorial")

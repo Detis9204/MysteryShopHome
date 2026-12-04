@@ -379,7 +379,7 @@ namespace MysteryShop.Presentation.UI
             card.style.height = 110;
             var picture = slot.Exists ? Thumbnail(slot.Slot) : null;
             var thumb = Ui.Box("art-spot");
-            if (picture != null) thumb.style.backgroundImage = new StyleBackground(picture);
+            if (picture != null) thumb.style.backgroundImage = RetroLook.Of(picture);
             else thumb.Add(Ui.Text(slot.Exists ? "메인 화면 축소" : "빈칸", "text-soft", "text-small", "text-center"));
             thumb.style.position = Position.Relative;
             thumb.style.width = 180;

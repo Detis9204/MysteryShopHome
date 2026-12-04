@@ -358,7 +358,7 @@ namespace MysteryShop.Presentation.UI
             box.style.width = 220;
             box.style.height = 300;
             box.style.marginRight = 24;
-            if (picture != null) box.style.backgroundImage = new StyleBackground(picture);
+            if (picture != null) box.style.backgroundImage = RetroLook.Of(picture);
             else box.Add(Ui.Text(S.GuestName(guestId), "text-center"));
             AddGuestFace(box, guestId);
             return box;

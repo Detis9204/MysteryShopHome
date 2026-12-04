@@ -63,6 +63,7 @@ namespace MysteryShop.Presentation.UI
             dialog.Add(Spaced(Toggle("본 이벤트 자동 넘김 (다회차)", S.AutoSkipSeen, on => S.SetAutoSkipSeen(on))));
             dialog.Add(Spaced(Toggle("글자 크게 (모든 글자 1.15배)", S.LargeText, on => S.SetLargeText(on))));
             dialog.Add(Spaced(Toggle("움직임 줄이기 (날리는 것·반짝임 멈춤)", S.ReduceMotion, on => S.SetReduceMotion(on))));
+            dialog.Add(Spaced(Toggle("옛 게임 색감 (따뜻하고 살짝 바랜 색)", S.RetroColors, on => S.SetRetroColors(on))));
             dialog.Add(Spaced(VolumeRow("음악", S.MusicVolume, v => S.SetVolumes(v, S.EffectsVolume))));
             dialog.Add(Spaced(VolumeRow("효과음", S.EffectsVolume, v => S.SetVolumes(S.MusicVolume, v))));
             var row = Spaced(Ui.Box("row"));

@@ -43,13 +43,13 @@ namespace MysteryShop.Presentation.UI
             if (cutPicture != null)
             {
                 art = Place(Ui.Box(), 0, 0, 1920, 1080);
-                art.style.backgroundImage = new StyleBackground(cutPicture);
+                art.style.backgroundImage = RetroLook.Of(cutPicture);
             }
             else if (activity != null && PlaceBackdrop(activity, cut.Band) is UnityEngine.Texture2D placeArt)
             {
                 // 외출에 컷 그림이 없으면 그 장소 배경 + 딸 스탠딩 + 활동 이름 카드(08 4-4, 04 181)
                 var bg = Place(Ui.Box(), 0, 0, 1920, 1080);
-                bg.style.backgroundImage = new StyleBackground(placeArt);
+                bg.style.backgroundImage = RetroLook.Of(placeArt);
                 scene.Add(bg);
                 scene.Add(DaughterStage(960));
                 art = Place(Ui.Box("card", "col"), 1260, 120, 560, 140);
@@ -121,7 +121,7 @@ namespace MysteryShop.Presentation.UI
             if (cg != null)
             {
                 var bg = Place(Ui.Box(), 0, 0, 1920, 1080);
-                bg.style.backgroundImage = new StyleBackground(cg);
+                bg.style.backgroundImage = RetroLook.Of(cg);
                 scene.Add(bg);
             }
             // 카드는 화면 아래쪽(그림 속 인물을 가리지 않게), 트로피는 카드 안 왼쪽, 리본은 카드 위 가운데(2026-12-01 화면 점검)
@@ -146,6 +146,11 @@ namespace MysteryShop.Presentation.UI
             return decor != null ? Art(decor.Image) : null;
         }
 
+        // 장면 그림(04 204): 나이대를 뺀 이름이면 지금 나이대를 붙인 그림부터, 없으면 적힌 이름 그대로
+        UnityEngine.Texture2D SceneArt(string cg) =>
+            screen.Art == null ? null
+                : CharacterArt.SceneNames(cg, S.Ctx.State.Calendar.AgeStage).Select(Art).FirstOrDefault(t => t != null);
+
         // ── 이벤트 대화(시안 09): 인물 둘 + 대화창 + 선택지. 선택지가 없으면 ‘다음’ ──
 
         VisualElement EventScene(EventDef ev, ChoicePrompt prompt)
@@ -165,11 +170,11 @@ namespace MysteryShop.Presentation.UI
 
             // 장면 그림(이벤트표 cg, 08 4-6·04 202)이 들어 있으면 화면 전체 바탕으로 깔고 인물은 세우지 않는다(그림 속에 있음).
             // 없으면 딸은 왼쪽에 크게(대화창이 다리를 가림), 손님은 오른쪽. 선택지는 딸 얼굴을 가리지 않게 오른쪽에서 대화창 위로 쌓는다.
-            var cg = Art(ev.Cg);
+            var cg = SceneArt(ev.Cg);
             if (cg != null)
             {
                 var picture = Place(Ui.Box(), 0, 0, 1920, 1080);
-                picture.style.backgroundImage = new StyleBackground(cg);
+                picture.style.backgroundImage = RetroLook.Of(cg);
                 picture.pickingMode = PickingMode.Ignore;
                 scene.Insert(scene.IndexOf(hud), picture);
             }
@@ -298,7 +303,7 @@ namespace MysteryShop.Presentation.UI
             layer.style.top = 0;
             layer.style.right = 0;
             layer.style.bottom = 0;
-            layer.style.backgroundImage = new StyleBackground(picture);
+            layer.style.backgroundImage = RetroLook.Of(picture);
             layer.pickingMode = PickingMode.Ignore;
             box.Add(layer);
         }
@@ -307,7 +312,7 @@ namespace MysteryShop.Presentation.UI
         {
             var picture = screen.Art != null ? screen.Art.Guest(guestId) : null;
             var box = Place(Ui.Box(picture != null ? "daughter-art" : "art-spot"), left, top, width, height);
-            if (picture != null) box.style.backgroundImage = new StyleBackground(picture);
+            if (picture != null) box.style.backgroundImage = RetroLook.Of(picture);
             else box.Add(Ui.Text($"{S.GuestName(guestId)} — 크게", "text-head", "text-center"));
             AddGuestFace(box, guestId, string.IsNullOrEmpty(face) ? "normal" : face);
             return box;

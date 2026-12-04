@@ -43,6 +43,22 @@ namespace MysteryShop.Definitions
     {
         public List<int> ArrowSteps { get; set; }        // [조정값] 변화량이 이 값 이상이면 화살표 하나씩 더(초깃값을 두지 않음: 읽을 때 뒤에 붙어 버림)
         public List<UiNote> FatigueNotes { get; set; }   // [조정값] 예상 피로 경계 → 한마디
+        public GradeBalance Grade { get; set; }          // 옛 게임 색감(2026-12-05, 08 5-0-1). null이면 색감 없음
+    }
+
+    // 옛 게임 색감(08 5-0-1): 그림 층은 아래 값을 모두, UI 층은 따뜻한 색(uiWarm)만. 모두 [조정값]
+    public class GradeBalance
+    {
+        public double Saturation { get; set; }     // [조정값] 채도(1 = 그대로)
+        public string WarmColor { get; set; }      // [조정값] 곱할 따뜻한 색 #RRGGBB
+        public double Warm { get; set; }           // [조정값] 따뜻한 색 세기 0~1(그림 층)
+        public int LiftLow { get; set; }           // [조정값] 검정 들어올림: 가장 어두운 값 0~255
+        public int LiftHigh { get; set; }          // [조정값] 가장 밝은 값 0~255
+        public double Contrast { get; set; }       // [조정값] 대비(1 = 그대로)
+        public double Vignette { get; set; }       // [조정값] 가장자리 어둡게 0~1(화면 가득 그림만)
+        public string VignetteColor { get; set; }  // [조정값] 가장자리 색 #RRGGBB
+        public double Grain { get; set; }          // [조정값] 종이 결 0~1(멈춘 결)
+        public double UiWarm { get; set; }         // [조정값] UI 층(화면 전체) 따뜻한 색 세기 0~1
     }
 
     public class UiNote

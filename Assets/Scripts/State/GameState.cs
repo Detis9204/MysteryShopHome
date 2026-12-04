@@ -223,6 +223,7 @@ namespace MysteryShop.State
         public bool AutoSkipSeen;     // 본 이벤트 자동 넘김
         public bool LargeText;        // 글자 크게(모든 화면 글자 1.15배, 2026-11-14). 예전 meta.json에는 없어 false
         public bool ReduceMotion;     // 움직임 줄이기(2026-12-04, 08 5-4). 예전 meta.json에는 없어 false
+        public bool RetroColors = true;   // 옛 게임 색감(2026-12-05, 08 5-0-1). 기본 켜짐, 예전 meta.json에는 없어 켜짐
         public int? MusicVolume;      // 음악 음량 0~100(2026-11-28). 비면 balance sound.musicVolume
         public int? EffectsVolume;    // 효과음 음량 0~100. 비면 balance sound.effectsVolume
     }

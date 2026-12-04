@@ -213,6 +213,15 @@ namespace MysteryShop.Presentation
             Saves.SaveMeta(Meta);
         }
 
+        // 옛 게임 색감(08 5-0-1): 기본 켜짐, 회차가 바뀌어도 남는다
+        public bool RetroColors => Meta.Settings.RetroColors;
+
+        public void SetRetroColors(bool on)
+        {
+            Meta.Settings.RetroColors = on;
+            Saves.SaveMeta(Meta);
+        }
+
         public void SetLargeText(bool on)
         {
             Meta.Settings.LargeText = on;

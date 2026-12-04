@@ -446,6 +446,18 @@ namespace MysteryShop.Common
             var steps = defs.Balance.Ui?.ArrowSteps;
             if (steps != null && (steps.Count == 0 || steps[0] < 1 || steps.Zip(steps.Skip(1), (a, b) => b > a).Any(ok => !ok)))
                 report.Error("balance/ui", "arrowSteps가 1 이상의 오름차순이 아님");
+            var grade = defs.Balance.Ui?.Grade;
+            if (grade != null)
+            {
+                bool Out(double v, double max) => v < 0 || v > max;
+                bool NotColor(string c) => c == null || !System.Text.RegularExpressions.Regex.IsMatch(c, "^#[0-9A-Fa-f]{6}$");
+                if (Out(grade.Saturation, 2) || Out(grade.Contrast, 2)) report.Error("balance/ui", "grade.saturation·contrast가 0~2 밖");
+                if (Out(grade.Warm, 1) || Out(grade.Vignette, 1) || Out(grade.Grain, 1) || Out(grade.UiWarm, 1))
+                    report.Error("balance/ui", "grade.warm·vignette·grain·uiWarm이 0~1 밖");
+                if (grade.LiftLow < 0 || grade.LiftLow >= grade.LiftHigh || grade.LiftHigh > 255)
+                    report.Error("balance/ui", "grade.liftLow·liftHigh가 0 ≤ low < high ≤ 255가 아님");
+                if (NotColor(grade.WarmColor) || NotColor(grade.VignetteColor)) report.Error("balance/ui", "grade.warmColor·vignetteColor가 #RRGGBB가 아님");
+            }
             var tutorial = defs.Balance.Tutorial;
             if (tutorial != null)
             {

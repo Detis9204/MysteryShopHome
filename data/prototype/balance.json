@@ -1,5 +1,9 @@
 {
   "ui": {
+    "grade": {
+      "saturation": 0.82, "warmColor": "#FFE8C4", "warm": 0.55, "liftLow": 22, "liftHigh": 246,
+      "contrast": 0.95, "vignette": 0.35, "vignetteColor": "#281C14", "grain": 0.10, "uiWarm": 0.15
+    },
     "arrowSteps": [1, 6, 15],
     "fatigueNotes": [
       { "min": 0, "text": "피로는 괜찮아요. 이대로 보내도 좋아요." },

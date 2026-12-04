@@ -136,6 +136,9 @@ namespace MysteryShop.Presentation.UI
             if (S == null || !Draws(S)) return;
             // 설정 ‘글자 크게’: Game.uss 끝의 자동 생성 규칙(.text-large …)이 글자를 1.15배로
             GetComponent<UIDocument>().rootVisualElement.EnableInClassList("text-large", S.LargeText);
+            // 옛 게임 색감(08 5-0-1): 그림 층은 RetroLook.Of가 색감 입힌 사본을, UI 층은 화면 전체에 약한 따뜻한 색
+            RetroLook.Configure(S.Defs.Balance.Ui?.Grade, S.RetroColors);
+            RetroLook.ApplyUi(frame);
             frame.Clear();
             switch (S.Page)
             {
@@ -234,7 +237,7 @@ namespace MysteryShop.Presentation.UI
             var plaque = Place(Ui.Box("board", "row", "date-plaque"), 24, 18, 330, 120);
             var picture = Art("ui_obj_blossom");   // 계절별 물건 그림은 아직 봄(벚꽃 병) 하나
             var spot = Ui.Box("date-picture");
-            if (picture != null) spot.style.backgroundImage = new StyleBackground(picture);
+            if (picture != null) spot.style.backgroundImage = RetroLook.Of(picture);
             plaque.Add(spot);
             var words = Ui.Box("col", "grow");
             words.Add(Ui.Text(year, "date-year"));
@@ -272,7 +275,7 @@ namespace MysteryShop.Presentation.UI
             if (picture != null)
             {
                 var obj = Ui.Box("gauge-obj");
-                obj.style.backgroundImage = new StyleBackground(picture);
+                obj.style.backgroundImage = RetroLook.Of(picture);
                 medal.Add(obj);
             }
             gauge.Add(medal);
@@ -445,7 +448,7 @@ namespace MysteryShop.Presentation.UI
         {
             box.AddToClassList("daughter-art");   // 비율 유지(scale-to-fit), 바탕 투명
             box.style.position = Position.Absolute;
-            box.style.backgroundImage = new StyleBackground(picture);
+            box.style.backgroundImage = RetroLook.Of(picture);
             box.pickingMode = PickingMode.Ignore;
             return box;
         }
@@ -523,7 +526,7 @@ namespace MysteryShop.Presentation.UI
             {
                 var layer = Ui.Box("fill", "daughter-art");
                 layer.style.position = Position.Absolute;
-                layer.style.backgroundImage = new StyleBackground(picture);
+                layer.style.backgroundImage = RetroLook.Of(picture);
                 layer.pickingMode = PickingMode.Ignore;
                 box.Add(layer);
             }
@@ -573,7 +576,7 @@ namespace MysteryShop.Presentation.UI
             if (picture != null)
             {
                 var pic = Ui.Box("fill", "backdrop-picture");
-                pic.style.backgroundImage = new StyleBackground(picture);
+                pic.style.backgroundImage = RetroLook.Of(picture);
                 pic.pickingMode = PickingMode.Ignore;
                 back.Add(pic);
             }

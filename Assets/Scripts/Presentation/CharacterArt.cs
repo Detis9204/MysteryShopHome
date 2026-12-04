@@ -46,6 +46,20 @@ namespace MysteryShop.Presentation
             yield return baseName;
         }
 
+        // 장면 그림 이름(04 204, 2026-12-05): 나이 구분 없는 이벤트는 cg 칸에 나이대를 뺀 이름을 적는다.
+        // <cg>_<지금 나이대>를 먼저, 없으면 <cg> 그대로. 둘 다 없으면 화면이 스탠딩으로 그린다
+        public static IEnumerable<string> SceneNames(string cg, string stage)
+        {
+            if (string.IsNullOrEmpty(cg)) yield break;
+            if (!string.IsNullOrEmpty(stage)) yield return $"{cg}_{stage}";
+            yield return cg;
+        }
+
+        // 복장 카드 그림(2026-12-05, 04 209): 복장 조각 그림(daughter_<단계>_outfit_<이름>)이 없으면 그 옷을 입은 스탠딩(daughter_<단계>_stand_<이름>)
+        public static string OutfitStandName(string outfitImage) =>
+            outfitImage != null && outfitImage.StartsWith("daughter_") && outfitImage.Contains("_outfit_")
+                ? outfitImage.Replace("_outfit_", "_stand_") : null;
+
         // 손님: 한 장짜리 스탠딩(<id>_stand), 없으면 표정을 뺀 전신(<id>_base, 06 손님 레이어)
         public Texture2D Guest(string guestId) => string.IsNullOrEmpty(guestId) ? null : Find($"{guestId}_stand") ?? Find($"{guestId}_base");
 
