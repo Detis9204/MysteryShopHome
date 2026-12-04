@@ -272,7 +272,7 @@
     ],
     "effects": "flag:ev_tired_seen; memory:ev_tired",
     "memory": true,
-    "cg": null,
+    "cg": "cg_ev_tired",
     "outfit": null
   },
   {
@@ -410,7 +410,7 @@
     ],
     "effects": "flag:ev_school_advance_seen; memory:ev_school_advance",
     "memory": true,
-    "cg": null,
+    "cg": "cg_ev_advance_young",
     "outfit": null
   },
   {
@@ -494,7 +494,7 @@
     "choices": [],
     "effects": "gauge:bond+3; memory:ev_parent_birthday",
     "memory": true,
-    "cg": null,
+    "cg": "cg_ev_parentgift_child",
     "outfit": null
   },
   {
@@ -612,7 +612,7 @@
     ],
     "effects": "flag:ev_sulky_seen; memory:ev_sulky",
     "memory": true,
-    "cg": null,
+    "cg": "cg_ev_sulky_child",
     "outfit": null
   },
   {

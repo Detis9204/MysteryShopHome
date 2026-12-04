@@ -678,6 +678,7 @@ no humans, scenery, spring, cherry blossom tree, gentle green hills, clear blue 
 | --- | --- | --- | --- |
 | 버튼 바탕(상태별) | `ui_btn_<종류>_<상태>.png`, 종류 = icon(아이콘 줄)·go(큰 진행 버튼)·pill(알약 버튼)·choice(대답·선택지)·tab(탭)·card(카드 틀)·card_dusk(저녁 일정 칸)·slot(빈 일정 칸)·btn(일반 버튼), 상태 = normal·hover·pressed·disabled(알약·탭·카드·빈 칸·일반 버튼은 고른 상태 on이 하나 더) | `ui_btn_icon_normal.png`, `ui_btn_go_hover.png`, `ui_btn_pill_on.png` | **2배 크기**(게임에서 절반으로 보임, `-unity-slice-scale: 0.5`): icon·go·choice·card·card_dusk·slot은 192×192, 9분할 여백 56px. pill은 224×112(양끝 반원), 54px. tab은 160×80, 38px. btn은 192×192, 40px(높이 44px까지 줄어도 되게) |
 | 버튼 아이콘 | `ui_icon_<이름>.png`, 흰 선 그림(색은 바탕이 정함) | `ui_icon_talk.png` | 256×256, 가운데 192×192 안에 그림(게임에서 44×44로 보임) |
+| 효과 아이콘(2026-12-05) | `ui_icon_stat_<능력치 id>`, `ui_icon_gauge_<fatigue·bond·money>`, `ui_icon_time_<시간대>`, `ui_icon_cat_<활동 종류>` (+ `@2x`) | `ui_icon_stat_dexterity@2x.png` | 48px·96px(@2x). 밤색 잉크 선 + 옅은 면. 게임은 @2x를 30px로 보인다. 이름 끝은 데이터 id와 같게(손재주는 `craft`가 아니라 `dexterity`) |
 
 - **게임 바탕 그림(2026-11-14~)**: 이미지 세션이 만든 재료 기본 그림 4장(`art-source/ui/base_*.png`, 슬레이트·종이·나무 간판)에 `python tools/make_ui_states.py --apply`가 상태별 색을 입혀 넣은 것이다(41장). 색은 아래 코드 시안과 같고 질감만 더해졌다. 비교 그림: `art-source/preview/ui_buttons_compare.png`.
 - 코드 시안: `python tools/make_ui_buttons.py`가 그리는 평평한 도형(1배)은 `art-source/ui/code/`에 둔다(게임 그림을 덮어쓰지 않음). 예전 코드 아이콘도 여기 둔다.

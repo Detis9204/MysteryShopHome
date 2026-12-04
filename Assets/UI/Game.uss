@@ -616,3 +616,7 @@
 .toast .text { color: #3B302A; }
 /* 스케줄 좁은 칸(1칸짜리)의 이름 옆 작은 카드 그림(2026-12-05 화면 점검) */
 .sched-thumb.sched-thumb-small { width: 40px; height: 40px; margin-right: 8px; border-radius: 6px; flex-shrink: 0; }
+/* 효과 표시 아이콘(2026-12-05, 08 4-3): 능력치·피로·돈 아이콘 + 화살표 */
+.sched-effects { flex-wrap: wrap; align-items: center; }
+.sched-effect { align-items: center; margin-right: 10px; }
+.sched-icon { width: 30px; height: 30px; margin-right: 2px; flex-shrink: 0; -unity-background-scale-mode: scale-to-fit; }

@@ -1862,7 +1862,7 @@
     ],
     "effects": "flag:ev_tired_seen; memory:ev_tired",
     "memory": true,
-    "cg": null,
+    "cg": "cg_ev_tired",
     "outfit": null
   },
   {
@@ -2003,7 +2003,7 @@
     ],
     "effects": "flag:ev_school_advance_seen; memory:ev_school_advance",
     "memory": true,
-    "cg": null,
+    "cg": "cg_ev_advance_young",
     "outfit": "uniform"
   },
   {
@@ -2093,7 +2093,7 @@
     "choices": [],
     "effects": "gauge:bond+3; memory:ev_parent_birthday",
     "memory": true,
-    "cg": null,
+    "cg": "cg_ev_parentgift_child",
     "outfit": null
   },
   {
@@ -2211,7 +2211,7 @@
     ],
     "effects": "flag:ev_sulky_seen; memory:ev_sulky",
     "memory": true,
-    "cg": null,
+    "cg": "cg_ev_sulky_child",
     "outfit": null
   },
   {
@@ -2358,7 +2358,7 @@
     "choices": [],
     "effects": "gauge:bond+3; memory:ev_parent_birthday_teen",
     "memory": true,
-    "cg": null,
+    "cg": "cg_ev_shy_teen",
     "outfit": null
   },
   {
@@ -2380,7 +2380,7 @@
     "choices": [],
     "effects": "gauge:bond+4; memory:ev_parent_birthday_young",
     "memory": true,
-    "cg": null,
+    "cg": "cg_ev_letter_young",
     "outfit": null
   },
   {
@@ -2402,7 +2402,7 @@
     "choices": [],
     "effects": "gauge:bond+3; memory:ev_parents_day",
     "memory": true,
-    "cg": null,
+    "cg": "cg_ev_parentgift_child",
     "outfit": null
   },
   {
@@ -2424,7 +2424,7 @@
     "choices": [],
     "effects": "gauge:bond+3; memory:ev_parents_day_teen",
     "memory": true,
-    "cg": null,
+    "cg": "cg_ev_shy_teen",
     "outfit": null
   },
   {
@@ -2446,7 +2446,7 @@
     "choices": [],
     "effects": "gauge:bond+4; memory:ev_parents_day_young",
     "memory": true,
-    "cg": null,
+    "cg": "cg_ev_letter_young",
     "outfit": null
   },
   {
@@ -2481,7 +2481,7 @@
     ],
     "effects": "memory:ev_festival_teen",
     "memory": true,
-    "cg": null,
+    "cg": "cg_ev_festival_teen",
     "outfit": "event_festival"
   },
   {
@@ -2551,7 +2551,7 @@
     ],
     "effects": "memory:ev_seollal",
     "memory": true,
-    "cg": null,
+    "cg": "cg_ev_seollal_child",
     "outfit": "event_hanbok"
   },
   {
@@ -2656,7 +2656,7 @@
     ],
     "effects": "flag:ev_chuseok_seen; memory:ev_chuseok",
     "memory": true,
-    "cg": null,
+    "cg": "cg_ev_chuseok_child",
     "outfit": null
   },
   {
@@ -2726,7 +2726,7 @@
     ],
     "effects": "flag:ev_cherry_blossom_seen; memory:ev_cherry_blossom",
     "memory": true,
-    "cg": null,
+    "cg": "cg_ev_cherry_child",
     "outfit": null
   },
   {
@@ -2761,7 +2761,7 @@
     ],
     "effects": "flag:ev_rainy_season_seen; memory:ev_rainy_season",
     "memory": true,
-    "cg": null,
+    "cg": "cg_ev_rain_child",
     "outfit": null
   },
   {
@@ -2831,7 +2831,7 @@
     ],
     "effects": "flag:ev_first_snow_seen; memory:ev_first_snow",
     "memory": true,
-    "cg": null,
+    "cg": "cg_ev_snow_child",
     "outfit": null
   },
   {
@@ -2866,7 +2866,7 @@
     ],
     "effects": "flag:ev_year_end_seen; memory:ev_year_end",
     "memory": true,
-    "cg": null,
+    "cg": "cg_ev_yearend_teen",
     "outfit": null
   },
   {
@@ -3041,7 +3041,7 @@
     ],
     "effects": "flag:ev_middle_school_seen; memory:ev_middle_school",
     "memory": true,
-    "cg": null,
+    "cg": "cg_ev_middleschool_teen",
     "outfit": "uniform"
   },
   {
@@ -3147,7 +3147,7 @@
     ],
     "effects": "flag:ev_parent_sick_seen; memory:ev_parent_sick",
     "memory": true,
-    "cg": null,
+    "cg": "cg_ev_caretaker_young",
     "outfit": null
   },
   {
@@ -3794,7 +3794,7 @@
     ],
     "effects": "flag:ev_broken_vase_seen; memory:ev_broken_vase",
     "memory": true,
-    "cg": null,
+    "cg": "cg_ev_vase_child",
     "outfit": null
   },
   {
@@ -3828,7 +3828,7 @@
     ],
     "effects": "flag:ev_lost_race_seen; memory:ev_lost_race",
     "memory": true,
-    "cg": null,
+    "cg": "cg_ev_race_child",
     "outfit": null
   },
   {
@@ -3862,7 +3862,7 @@
     ],
     "effects": "flag:ev_unbelieved_seen; memory:ev_unbelieved",
     "memory": true,
-    "cg": null,
+    "cg": "cg_ev_unbelieved_child",
     "outfit": null
   },
   {
@@ -3896,7 +3896,7 @@
     ],
     "effects": "flag:ev_jealous_friend_seen; memory:ev_jealous_friend",
     "memory": true,
-    "cg": null,
+    "cg": "cg_ev_jealous_child",
     "outfit": null
   },
   {
@@ -3930,7 +3930,7 @@
     ],
     "effects": "flag:ev_closed_door_seen; memory:ev_closed_door",
     "memory": true,
-    "cg": null,
+    "cg": "cg_ev_closeddoor_teen",
     "outfit": null
   },
   {
@@ -3964,7 +3964,7 @@
     ],
     "effects": "flag:ev_old_shop_seen; memory:ev_old_shop",
     "memory": true,
-    "cg": null,
+    "cg": "cg_ev_oldshop_teen",
     "outfit": null
   },
   {
@@ -3998,7 +3998,7 @@
     ],
     "effects": "flag:ev_late_home_seen; memory:ev_late_home",
     "memory": true,
-    "cg": null,
+    "cg": "cg_ev_latehome_teen",
     "outfit": null
   },
   {
@@ -4032,7 +4032,7 @@
     ],
     "effects": "flag:ev_fading_sight_seen; memory:ev_fading_sight",
     "memory": true,
-    "cg": null,
+    "cg": "cg_ev_fadingsight_teen",
     "outfit": null
   },
   {
@@ -4066,7 +4066,7 @@
     ],
     "effects": "flag:ev_bad_test_seen; memory:ev_bad_test",
     "memory": true,
-    "cg": null,
+    "cg": "cg_ev_badtest_teen",
     "outfit": null
   },
   {
@@ -4100,7 +4100,7 @@
     ],
     "effects": "flag:ev_job_argument_seen; memory:ev_job_argument",
     "memory": true,
-    "cg": null,
+    "cg": "cg_ev_jobargue_teen",
     "outfit": null
   },
   {
@@ -4134,7 +4134,7 @@
     ],
     "effects": "flag:ev_future_fear_seen; memory:ev_future_fear",
     "memory": true,
-    "cg": null,
+    "cg": "cg_ev_futurefear_young",
     "outfit": null
   },
   {
@@ -4168,7 +4168,7 @@
     ],
     "effects": "flag:ev_far_city_seen; memory:ev_far_city",
     "memory": true,
-    "cg": null,
+    "cg": "cg_ev_farcity_young",
     "outfit": null
   },
   {
@@ -4202,7 +4202,7 @@
     ],
     "effects": "flag:ev_shop_weight_seen; memory:ev_shop_weight",
     "memory": true,
-    "cg": null,
+    "cg": "cg_ev_shopweight_young",
     "outfit": null
   },
   {

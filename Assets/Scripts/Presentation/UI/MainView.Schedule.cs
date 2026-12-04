@@ -176,7 +176,7 @@ namespace MysteryShop.Presentation.UI
                 }
                 nameRow.Add(Ui.Text(p.Locked ? "앓아눕기" : activity.Name + target2, "sched-name"));
                 words.Add(nameRow);
-                if (!p.Locked) words.Add(Ui.Text(EffectLine(S.Estimate(activity)), "sched-line"));
+                if (!p.Locked) words.Add(EffectRow(S.Estimate(activity)));
                 row.Add(words);
                 slot.Add(row);
                 if (p.Locked) slot.SetEnabled(false);
@@ -286,7 +286,7 @@ namespace MysteryShop.Presentation.UI
             var body = Ui.Box("col", "sched-card-body");
             body.Add(Ui.Text(activity.Name, "sched-name"));
             body.Add(Ui.Text(string.Join(" · ", activity.Bands.Select(S.BandName)), "sched-line"));
-            body.Add(Ui.Text(reason ?? EffectLine(S.Estimate(activity)), "sched-line"));
+            body.Add(reason != null ? (VisualElement)Ui.Text(reason, "sched-line") : EffectRow(S.Estimate(activity)));
             card.Add(body);
 
             card.RegisterCallback<PointerEnterEvent>(_ => { if (describeLine != null) describeLine.text = DescribeText(activity); });
@@ -317,16 +317,37 @@ namespace MysteryShop.Presentation.UI
         }
 
         // ── 효과 표시: 능력치 ▲▲·▲·▼, 피로(찻잔) ▲/▼, 돈 ±, 손님 ♥ (08 4-3) ──
-        string EffectLine(ActivityEstimate estimate)
+        // 능력치·피로·돈은 아이콘 그림(ui_icon_stat_<능력치 id>(막대 능력치는 ui_icon_gauge_<id>)·ui_icon_gauge_fatigue·ui_icon_gauge_money, @2x가 있으면 그것) + 화살표.
+        // 아이콘 그림이 없으면 예전처럼 이름 글자(2026-12-05 아이콘 시트)
+        VisualElement EffectRow(ActivityEstimate estimate)
         {
-            var parts = new List<string>();
+            var row = Ui.Box("row", "sched-effects");
+            void Item(string icon, string name, string tail)
+            {
+                var item = Ui.Box("row", "sched-effect");
+                var picture = Art($"ui_icon_{icon}@2x") ?? Art($"ui_icon_{icon}");
+                if (picture != null)
+                {
+                    var mark = Ui.Box("sched-icon");
+                    mark.style.backgroundImage = RetroLook.Of(picture);
+                    item.Add(mark);
+                }
+                item.Add(Ui.Text(picture != null ? tail : name + tail, "sched-line"));
+                row.Add(item);
+            }
             foreach (var stat in estimate.Stats.Where(s => s.Value != 0).OrderByDescending(s => s.Value))
-                parts.Add($"{S.StatName(stat.Key)}{Arrows(stat.Value)}");
+                Item(S.Defs.Stats.Any(d => d.Id == stat.Key && d.Group == GameDefinitions.GaugeGroup) ? $"gauge_{stat.Key}" : $"stat_{stat.Key}",   // 유대처럼 막대 능력치는 gauge_
+                     S.StatName(stat.Key), Arrows(stat.Value));
             foreach (var guest in estimate.Guests.Where(g => g.Value > 0))
-                parts.Add($"<color={UpColor}>♥</color>{S.GuestName(guest.Key)}");
-            if (estimate.Fatigue != 0) parts.Add($"피로{Arrows(estimate.Fatigue, true)}");
-            if (estimate.Money != 0) parts.Add($"돈 {(estimate.Money > 0 ? "+" : "−")}{System.Math.Abs(estimate.Money)}");
-            return parts.Count == 0 ? "변화 없음" : string.Join("  ", parts);
+            {
+                var item = Ui.Box("row", "sched-effect");
+                item.Add(Ui.Text($"<color={UpColor}>\u2665</color>{S.GuestName(guest.Key)}", "sched-line"));
+                row.Add(item);
+            }
+            if (estimate.Fatigue != 0) Item("gauge_fatigue", "피로", Arrows(estimate.Fatigue, true));
+            if (estimate.Money != 0) Item("gauge_money", "돈 ", $"{(estimate.Money > 0 ? "+" : "\u2212")}{System.Math.Abs(estimate.Money)}");
+            if (row.childCount == 0) row.Add(Ui.Text("변화 없음", "sched-line"));
+            return row;
         }
 
         // 변화량 → 화살표 개수(balance ui.arrowSteps 경계). 피로는 늘어나는 게 나쁜 쪽이라 색을 뒤집는다. 숫자 자세히면 값도
