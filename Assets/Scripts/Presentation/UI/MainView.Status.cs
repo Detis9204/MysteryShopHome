@@ -88,7 +88,7 @@ namespace MysteryShop.Presentation.UI
                 back.style.opacity = 0.45f;
                 scene.Add(back);
             }
-            if (prop != null) scene.Add(Picture(Place(Ui.Box(), 470, 640, 260, 260), prop));
+            if (room != null && prop != null) scene.Add(Picture(Place(Ui.Box(), 470, 640, 260, 260), prop));   // 소품은 방 그림 안에 놓이는 것이라 방 그림이 있을 때만(바닥 없이 뜨지 않게)
             if (room == null || prop == null)
                 scene.Add(DevNote($"[배경: 딸의 방 · {AgeStageIs.NameOf(cal.AgeStage)} · 흐리게 — 소품 칸: {TopStatName()}]", 36, 100, 900));
             scene.Add(DaughterStage(375));

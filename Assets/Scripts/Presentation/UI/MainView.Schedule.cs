@@ -47,14 +47,16 @@ namespace MysteryShop.Presentation.UI
             scene.Add(Backdrop());   // 흐린 가게 위에 판(08 5-1-2)
             scene.Add(ScheduleHud(preview));
             scene.Add(Timetable(preview));
-            scene.Add(ActivityBoard());
+            var activityBoard = ActivityBoard();
+            scene.Add(activityBoard);
             scene.Add(DescribeBar());
 
             var copy = Ui.PillButton("지난 계절과 같게", () => { S.CopyLast(); Refresh(); });
             scene.Add(Place(copy, 1232, 970, 300, 84));
             var go = Ui.GoButton("이대로 보내기", () => { S.StartTurn(); Refresh(); });   // 진행 버튼은 화면에 하나(08 5-0)
             scene.Add(Place(go, 1550, 966, 340, 88));
-            if (S.Notice != "") scene.Add(Place(Ui.Box("toast").With(Ui.Text(S.Notice)), 780, 872, 1080, 56));   // 활동 판 안쪽 아래(테두리에 걸치지 않게)
+            // 알림은 활동 판 안쪽 아래(판 아래 끝에서 80px 위). 판이 줄어도 판 안에 있게(04 214)
+            if (S.Notice != "") activityBoard.Add(Place(Ui.Box("toast").With(Ui.Text(S.Notice)), 30, activityBoard.style.height.value.value - 80, 1080, 56));
             return scene;
         }
 
@@ -244,7 +246,7 @@ namespace MysteryShop.Presentation.UI
             if (band == null)
             {
                 list.Add(Ui.Text("빈칸이 없어요 — 시간표에 넣은 카드를 누르면 빠져요", "text-soft"));
-                board.style.height = 240;   // 다 찼을 때 빈 큰 판 대신 안내만(04 214)
+                board.style.height = 260;   // 다 찼을 때 빈 큰 판 대신 안내만(04 214). 알림 한 줄이 들어갈 높이
             }
             foreach (var activity in acts.Where(a => tab == AllTab || a.Category == tab))
             {
