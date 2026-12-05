@@ -425,8 +425,9 @@ namespace MysteryShop.Presentation.UI
             foreach (int age in ctx.State.ShopDecor.HeightMarks)
             {
                 float y = 705 - (age - S.Defs.Balance.Prototype.StartAge) * 39;
-                back.Add(Place(Ui.Box("wood-dark"), 556, y, 44, 4));
-                back.Add(Place(Ui.Text($"{age}세", "mark-label"), 628, y - 12, 80, 24));
+                // 기둥 위 진한 밤색 눈금 + 그 옆에 붙인 크림색 종이 쪽지(바탕 그림의 나무 위에서도 읽히게, PM 점검 2026-12-05)
+                back.Add(Place(Ui.Box("mark-tick"), 556, y, 50, 5));
+                back.Add(Place(Ui.Box("mark-tag").With(Ui.Text($"{age}세", "mark-label")), 608, y - 15, 72, 34));
             }
             return back;
         }

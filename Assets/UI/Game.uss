@@ -190,7 +190,10 @@
 .prop { border-width: 2px; border-color: #B9A27F; border-radius: 10px; background-color: rgba(255, 250, 241, 0.8);
         align-items: center; justify-content: center; }
 .prop .text { font-size: 20px; -unity-text-align: middle-center; }
-.mark-label { font-size: 21px; color: var(--ink-soft); }
+.mark-tick { background-color: #4A3020; }
+.mark-tag { background-color: #FFFAF1; border-width: 2px; border-color: #B89A74; border-radius: 4px;
+            align-items: center; justify-content: center; }
+.mark-label { font-size: 22px; color: #5A3A22; white-space: nowrap; -unity-text-align: middle-center; }
 
 /* 위쪽 상태 알약, 아래 아이콘 줄, 큰 버튼, 말풍선 */
 .hud { flex-direction: row; align-items: center; }
