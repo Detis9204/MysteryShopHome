@@ -114,7 +114,7 @@ namespace MysteryShop.Presentation.UI
             scene.Add(Backdrop());   // 흐린 가게 위에 창(docs/08-ui.md 5-1-2)
             // 계절 마무리 그림(08 4-7): 그림이 있으면 그것, 없으면 그 계절에 가장 많이 한 활동의 실행 컷(없으면 카드 그림)을 크게(04 203)
             var wrap = Art(S.SeasonWrapImage) ?? MostDoneActivityArt(report);
-            if (wrap != null) scene.Add(Picture(Place(Ui.Box("card"), 60, 60, 1050, 960), wrap));
+            if (wrap != null) scene.Add(Picture(Place(Ui.Box(), 60, 60, 1050, 960), wrap));   // 그림만(종이 카드 테두리 없이, 08 5-0-2)
             else scene.Add(Place(Ui.Box("art-spot").With(
                 Ui.Text("계절 마무리 그림", "text-head", "text-center"),
                 Ui.Text(IdOr(S.SeasonWrapImage, ""), "text-soft", "text-sub", "text-center")), 60, 60, 1050, 960));

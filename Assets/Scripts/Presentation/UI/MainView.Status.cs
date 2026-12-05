@@ -105,7 +105,7 @@ namespace MysteryShop.Presentation.UI
 
             // 가운데: 능력치 모양
             var graphStats = S.Defs.Stats.Where(s => s.Display == "graph").OrderBy(s => s.Order).ToList();
-            var shape = Place(Ui.Box("card", "col"), 735, 114, 675, 840);
+            var shape = Place(Ui.Box("card", "col", "card-main"), 735, 114, 675, 840);   // 원목 틀은 이 판 하나(08 5-0-2)
             shape.Add(Ui.Heading($"{ctx.State.Profile.ChildName}의 모양"));
             shape.Add(Ui.Text($"{TopStatName()} 쪽으로 자라는 중이에요", "text-soft", "text-sub"));
             var values = graphStats.Select(s =>
@@ -274,6 +274,7 @@ namespace MysteryShop.Presentation.UI
 
             var left = Place(new ScrollView(ScrollViewMode.Vertical), 48, 120, 900, 920);
             left.AddToClassList("card");
+            left.AddToClassList("card-main");   // 원목 틀은 이 판 하나(08 5-0-2)
             foreach (var (group, groupName) in new[] { ("town", "마을 손님 · 낮에 와요"), ("spirit", "요괴·정령 · 저녁에 와요"), ("special", "특별") })
             {
                 if (dexTab != "all" && dexTab != group) continue;
@@ -286,7 +287,9 @@ namespace MysteryShop.Presentation.UI
                 left.Add(row);
             }
             scene.Add(left);
-            scene.Add(Place(DexDetail(), 975, 120, 897, 920));
+            var detail = Place(DexDetail(), 975, 120, 897, 920);
+            if (dexGuest == null) detail.style.height = StyleKeyword.Auto;   // 고른 손님이 없으면 내용만큼(04 214)
+            scene.Add(detail);
             return scene;
         }
 

@@ -69,7 +69,7 @@ namespace MysteryShop.Presentation.UI
             if (S.Notice != "") left.Add(Light(Ui.Text(S.Notice, "text-sub")));
             scene.Add(left);
             // 키 아트 자리: 나무 틀 액자(레퍼런스 타이틀의 장식 액자)
-            scene.Add(Place(Ui.Box("board", "col", "key-art").With(
+            scene.Add(Place(Ui.Box("board", "col", "key-art", "card-main").With(
                 Ui.Text("키 아트 — 해거름 상회 외관 · 저녁 노을", "text-head", "text-center"),
                 Ui.Text("가게 앞에 선 딸(유년기) + 등불 아래 요괴 손님 실루엣", "text-sub", "text-soft", "text-center")), 780, 90, 1050, 900));
             return scene;
@@ -161,7 +161,7 @@ namespace MysteryShop.Presentation.UI
                 steps.Add(Pill($"{n}  {label}", newGameStep == n ? "pill-on" : "pill-light"));
             scene.Add(steps);
 
-            var form = Place(Ui.Box("card", "col"), 72, 150, 840, 780);
+            var form = Place(Ui.Box("card", "col", "card-main"), 72, 150, 840, 780);   // 원목 틀은 이 판 하나(08 5-0-2)
             if (newGameStep == 1)
             {
                 form.Add(Ui.Heading("나 — 해거름 상회의 주인"));
@@ -572,6 +572,7 @@ namespace MysteryShop.Presentation.UI
                 var records = S.Meta.RunRecords;
                 var runs = Place(new ScrollView(ScrollViewMode.Vertical), 48, 120, 420, 920);
                 runs.AddToClassList("card");
+                runs.AddToClassList("card-main");
                 if (S.Ctx != null)
                 {
                     var now = Ui.PlainButton("지금 이야기", () => { archiveRun = -1; Refresh(); });
@@ -591,6 +592,7 @@ namespace MysteryShop.Presentation.UI
 
                 var book = Place(new ScrollView(ScrollViewMode.Vertical), 498, 120, 1374, 920);
                 book.AddToClassList("card");
+                book.AddToClassList("card-main");
                 RunRecord run = archiveRun >= 0 && archiveRun < records.Count ? records[archiveRun] : null;
                 if (run == null && S.Ctx == null && records.Count > 0) run = records[records.Count - 1];
                 var album = run != null ? run.Album : S.Ctx?.State.Album;
@@ -636,7 +638,7 @@ namespace MysteryShop.Presentation.UI
                 return scene;
             }
 
-            var grid = Place(Ui.Box("card", "row"), 48, 120, 1200, 920);
+            var grid = Place(Ui.Box("card", "row", "card-main"), 48, 120, 1200, 920);   // 원목 틀은 이 판 하나(08 5-0-2)
             grid.style.flexWrap = Wrap.Wrap;
             grid.style.alignContent = Align.FlexStart;
             grid.style.alignItems = Align.FlexStart;   // 카드가 칸 가운데로 내려가지 않게 위에서부터
@@ -655,7 +657,10 @@ namespace MysteryShop.Presentation.UI
             var side = Place(Ui.Box("card", "col"), 1278, 120, 594, 920);
             var picked = entries.FirstOrDefault(e => e.def.Id == archivePick);
             if (picked.def == null || !picked.seen)
+            {
                 side.Add(Ui.Text("고른 엔딩만 등록돼요. 못 본 엔딩은 어느 쪽인지 한 줄 힌트가 보여요.", "text-soft"));
+                side.style.height = StyleKeyword.Auto;   // 고른 것이 없으면 내용만큼(04 214)
+            }
             else
             {
                 var cg = Art(picked.def.Cg);   // 엔딩 그림(있으면)

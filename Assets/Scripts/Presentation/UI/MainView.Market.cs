@@ -36,6 +36,7 @@ namespace MysteryShop.Presentation.UI
 
             var left = Place(new ScrollView(ScrollViewMode.Vertical), 48, 120, 1170, 920);
             left.AddToClassList("card");
+            left.AddToClassList("card-main");   // 원목 틀은 이 판 하나(08 5-0-2)
             var right = Place(Ui.Box("card", "col"), 1242, 120, 630, 920);
             if (marketTab == "market") FillMarket(left, right);
             else if (marketTab == "wardrobe") FillWardrobe(left, right);
@@ -88,6 +89,7 @@ namespace MysteryShop.Presentation.UI
             if (picked == null)
             {
                 right.Add(Ui.Text("물건을 고르면 여기에 자세히 보여요", "text-soft"));
+                right.style.height = StyleKeyword.Auto;   // 고른 것이 없으면 내용만큼(04 214)
                 return;
             }
             var head = Ui.Box("row");

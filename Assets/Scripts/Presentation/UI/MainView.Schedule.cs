@@ -88,7 +88,7 @@ namespace MysteryShop.Presentation.UI
         VisualElement Timetable(SchedulePreview preview)
         {
             var plan = S.Plan;
-            var board = Place(Ui.Box("board"), 30, 112, 700, 840);
+            var board = Place(Ui.Box("board", "card-main"), 30, 112, 700, 840);   // 원목 틀은 이 판 하나(08 5-0-2)
             board.Add(Place(Ui.Ribbon("이번 계절 시간표"), 190, -22, 320, 56));
             if (scheduleBubble != null)
             {
@@ -241,7 +241,11 @@ namespace MysteryShop.Presentation.UI
             list.contentContainer.style.flexWrap = Wrap.Wrap;
             int room = band == null ? 0 : Room(band);
             int spare = S.Ctx.State.Wallet.Money - plan.PlannedCost(S.Defs);
-            if (band == null) list.Add(Ui.Text("빈칸이 없어요 — 시간표에 넣은 카드를 누르면 빠져요", "text-soft"));
+            if (band == null)
+            {
+                list.Add(Ui.Text("빈칸이 없어요 — 시간표에 넣은 카드를 누르면 빠져요", "text-soft"));
+                board.style.height = 240;   // 다 찼을 때 빈 큰 판 대신 안내만(04 214)
+            }
             foreach (var activity in acts.Where(a => tab == AllTab || a.Category == tab))
             {
                 string reason = activity.Ap > room ? $"{room}칸만 남았어요"

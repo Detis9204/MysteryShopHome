@@ -125,7 +125,7 @@ namespace MysteryShop.Presentation.UI
                 scene.Add(bg);
             }
             // 카드는 화면 아래쪽(그림 속 인물을 가리지 않게), 트로피는 카드 안 왼쪽, 리본은 카드 위 가운데(2026-12-01 화면 점검)
-            var card = Place(Ui.Box("card"), 460, 760, 1000, 250);
+            var card = Place(Ui.Box("card", "card-main"), 460, 760, 1000, 250);
             card.Add(Place(Ui.Ribbon("가을 축제"), 340, -34, 320, 60));
             var trophy = TrophyFor(judged.GradeId);
             if (trophy != null) card.Add(Picture(Place(Ui.Box(), 40, 40, 170, 170), trophy));

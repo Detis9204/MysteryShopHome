@@ -620,3 +620,15 @@
 .sched-effects { flex-wrap: wrap; align-items: center; }
 .sched-effect { align-items: center; margin-right: 10px; }
 .sched-icon { width: 30px; height: 30px; margin-right: 2px; flex-shrink: 0; -unity-background-scale-mode: scale-to-fit; }
+
+/* ── 틀·장식 줄이기(2026-12-05, docs/08-ui.md 5-0-2, 04 210~214) ── */
+/* 판은 기본이 종이 카드(A): 크림 종이, 2px 원목 선, 아래 선만 4px로 옅은 그림자. 놋쇠 모서리 없음 */
+.card, .board, .dark-panel, .wrap-card { background-image: none; background-color: #FFFAF1; border-radius: 16px;
+        border-width: 2px; border-bottom-width: 4px; border-color: #B89A74; border-bottom-color: #CDB48E; }
+/* 원목 틀(B) + 놋쇠 모서리는 화면마다 큰 판 하나(card-main)에만 */
+.card.card-main, .board.card-main { background-color: rgba(0, 0, 0, 0); border-width: 0; border-radius: 0;
+        background-image: url("/Assets/Art/UI/ui_board.png");
+        -unity-slice-left: 88; -unity-slice-right: 88; -unity-slice-top: 88; -unity-slice-bottom: 88; -unity-slice-scale: 0.5; }
+/* 금빛 장식 줄은 원목 틀 판의 제목 아래에만, 다른 판은 옅은 한 줄 선 */
+.divider-ornament { display: none; }
+.card-main .divider-ornament { display: flex; }
