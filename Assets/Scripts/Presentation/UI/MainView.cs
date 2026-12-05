@@ -417,8 +417,8 @@ namespace MysteryShop.Presentation.UI
             if (gifts.Count == 0 && shopPicture == null) back.Add(Place(Ui.Text("손님 선물이 여기 쌓여요", "text-soft", "text-small"), 160, 380, 300, 30));
             AddProps(back, gifts, 420);
             // 진열장 윗면: 바탕 그림(bg_shop_*)의 윗면이 y 692~705라 706에 맞춤(그림 없을 때의 계산대 상자는 690).
-            // 바탕 그림은 x 1505부터 화분·나무 상자가 그려져 있어, 그림이 있으면 간격을 105로 좁혀 세 개까지 그 앞에 놓는다.
-            AddProps(back, visible.Where(d => d.Slot == "showcase"), shopPicture != null ? 706 : 690, 1180, step: shopPicture != null ? 105 : 140);
+            // 바탕 그림의 진열장 윗면은 x 1180~1850이 비어 있어(2026-12-05 화분·상자 지움), 간격 110으로 6개까지 한 줄.
+            AddProps(back, visible.Where(d => d.Slot == "showcase"), shopPicture != null ? 706 : 690, 1180, step: shopPicture != null ? 110 : 140);
             AddProps(back, visible.Where(d => d.Slot == "wall"), 110, 1150, hanging: true);
 
             // 키 재기 표시(해마다 한 줄, 규칙 12) — 그림 없이 코드로 긋는다
