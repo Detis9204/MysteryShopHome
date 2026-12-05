@@ -413,10 +413,13 @@ namespace MysteryShop.Presentation.UI
             var visible = ctx.State.ShopDecor.Visible.Select(id => S.Defs.Decor.FirstOrDefault(d => d.Id == id)).Where(d => d != null).ToList();
             AddProps(back, visible.Where(d => d.Slot == "top"), 255);
             var gifts = visible.Where(d => d.Slot == "middle").ToList();
-            if (gifts.Count == 0) back.Add(Place(Ui.Text("손님 선물이 여기 쌓여요", "text-soft", "text-small"), 160, 380, 300, 30));
+            // 빈 선반 안내 글자는 바탕 그림이 없을 때만(그림이 있으면 벽에 쓰인 글처럼 보임, PM 점검 2026-12-05)
+            if (gifts.Count == 0 && shopPicture == null) back.Add(Place(Ui.Text("손님 선물이 여기 쌓여요", "text-soft", "text-small"), 160, 380, 300, 30));
             AddProps(back, gifts, 420);
-            AddProps(back, visible.Where(d => d.Slot == "showcase"), 690, 1180);
-            AddProps(back, visible.Where(d => d.Slot == "wall"), 110, 1150);
+            // 진열장 윗면: 바탕 그림(bg_shop_*)의 윗면이 y 692~705라 706에 맞춤(그림 없을 때의 계산대 상자는 690).
+            // 바탕 그림은 x 1505부터 화분·나무 상자가 그려져 있어, 그림이 있으면 간격을 105로 좁혀 세 개까지 그 앞에 놓는다.
+            AddProps(back, visible.Where(d => d.Slot == "showcase"), shopPicture != null ? 706 : 690, 1180, step: shopPicture != null ? 105 : 140);
+            AddProps(back, visible.Where(d => d.Slot == "wall"), 110, 1150, hanging: true);
 
             // 키 재기 표시(해마다 한 줄, 규칙 12) — 그림 없이 코드로 긋는다
             foreach (int age in ctx.State.ShopDecor.HeightMarks)
@@ -428,16 +431,18 @@ namespace MysteryShop.Presentation.UI
             return back;
         }
 
-        void AddProps(VisualElement back, System.Collections.Generic.IEnumerable<DecorDef> props, float shelfY, float startX = 95)
+        void AddProps(VisualElement back, System.Collections.Generic.IEnumerable<DecorDef> props, float shelfY, float startX = 95, bool hanging = false, float step = 140)
         {
             float x = startX;
             foreach (var prop in props)
             {
                 var picture = Art(prop.Image);
+                // 벽에 거는 장식은 화면 위 끝에서 그림 윗부분(512 그림의 위 여백 73 → 약 16px)까지 끈을 잇는다
+                if (hanging && picture != null) back.Add(Place(Ui.Box("wood-dark"), x + 59, 0, 3, shelfY - 110 + 20));
                 back.Add(picture != null
                     ? Picture(Place(Ui.Box(), x, shelfY - 110, 120, 110), picture)
                     : Place(Ui.Box("prop").With(Ui.Text(prop.Image)), x, shelfY - 100, 130, 96));
-                x += 140;
+                x += step;
             }
         }
 
