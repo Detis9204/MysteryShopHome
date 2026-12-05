@@ -59,5 +59,14 @@ namespace MysteryShop.Tests
             Assert.IsNotNull(art.Find("ui_icon_gauge_money@2x"));
             Assert.IsNotNull(art.Find("ui_icon_gauge_bond@2x"), "유대(막대 능력치)는 gauge_ 이름");
         }
+
+        // 그림 세션 2차 납품(2026-12-05): 딸의 방 배경 3장(상태 화면, AppearanceResolver.Room)
+        [Test]
+        public void 딸의_방_배경은_나이대마다_있다()
+        {
+            var art = LoadArt();
+            foreach (var stage in new[] { "child", "teen", "young" })
+                Assert.IsNotNull(art.Find($"bg_room_{stage}"), stage);
+        }
     }
 }

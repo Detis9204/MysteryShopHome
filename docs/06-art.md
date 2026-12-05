@@ -475,7 +475,7 @@ lowres, bad anatomy, bad hands, extra fingers, missing fingers, text, watermark,
 - **새 가게 장식 6장 (2026-11-27 확정, `12-content-list.md` 장식 절)** — 같은 규격(512×512 투명 + 바닥 그림자), `art-source/export/<파일>.png`: `prop_showcase_2`(조명 단 진열장 — 유리문 진열장에 작은 노란 전구 줄과 놋쇠 손잡이를 더한 것); `prop_showcase_3`(자개 진열장 — 자개 무늬 나무 틀의 큰 진열장, 유리 선반 3단); `prop_special_seollal`(설날 복주머니 — 벽에 거는 빨강·금색 복주머니 세 개와 매듭); `prop_special_festival`(가을 축제 깃발 — 골목 축제 삼각 깃발 줄(주황·노랑·초록)); `prop_custom_windchime`(처마 풍경 — 작은 놋쇠 풍경, 물고기 모양 추에 붉은 끈); `prop_custom_clock`(골동품 괘종시계 — 나무 괘종시계, 진자가 보이는 유리문). 그림이 없는 동안은 화면에 이름 상자로 보인다. 2026-11-28 6장 모두 들어옴(`Assets/Art/Screens/`).
 - **딸의 방 소품 7장** `prop_room_<능력치 id>`: intellect(책), stamina(줄넘기·운동화), social(친구 사진 액자), appraisal(돋보기). 아직 능력치표에 없는 능력치도 id가 정해졌다(2026-11-21 사용자 확정, `03` ‘능력치 id’): 감성 `sensitivity`(이젤, 그림 세션 파일 이름 `sensibility`에서 바꿔 넣음), 손재주 `dexterity`(공구함), 영감 `inspiration`(부적). 능력치 데이터는 콘텐츠 작업 때 넣는다.
 - 한 번에 잘 안 나온 것: 감정 도구는 놋쇠 원판을 먼저 놓고(prop-shelf 덩어리) 다시 그림. 이젤은 흰 캔버스가 흰 바탕과 함께 지워져 파란빛 캔버스로. 친구 사진은 뒤 판을 지우고 액자에 이어진 부분만 남김. 토끼 인형 옆 작은 토끼 지움.
-- 남은 그림: 딸의 방 배경 `bg_room_<child|teen|young>`, 진열장 2·3단계, 가게 외관, 손님 선물 7명분.
+- 남은 그림: 진열장 2·3단계, 가게 외관, 손님 선물 7명분.
 
 ### 이벤트 그림·스케줄 카드·실행 컷 (2026-11-24, 사용자 선택)
 
