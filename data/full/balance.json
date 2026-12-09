@@ -306,17 +306,20 @@
       "child": {
         "scale": 0.72,
         "centerX": 930,
-        "floorY": 1321
+        "floorY": 1321,
+        "figureTop": 0.29
       },
       "teen": {
         "scale": 0.68,
         "centerX": 930,
-        "floorY": 1413
+        "floorY": 1413,
+        "figureTop": 0.18
       },
       "young": {
         "scale": 0.64,
         "centerX": 930,
-        "floorY": 1387
+        "floorY": 1387,
+        "figureTop": 0.14
       }
     }
   },

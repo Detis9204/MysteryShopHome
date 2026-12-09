@@ -486,6 +486,13 @@
 
 /* ── 화면 바탕: 장면 위에 창(docs/08-ui.md 5-1-2) ── */
 .backdrop-picture { -unity-background-scale-mode: scale-and-crop; }
+/* 진로 상담 엔딩 카드의 작은 그림(2026-12-09): 그림은 잘라 채우고, 별은 종이 쪽지 위에 */
+.ending-thumb { -unity-background-scale-mode: scale-and-crop; border-top-left-radius: 14px; border-top-right-radius: 14px; align-items: flex-end; justify-content: flex-start; }
+.thumb-chip { background-color: rgba(255, 250, 241, 0.94); border-radius: 8px; padding: 0 8px; }
+.thumb-chip .text { color: var(--ink); }
+/* 딸의 편지 종이(2026-12-09) */
+.letter-paper { padding: 44px 56px; }
+.letter-paper .text-sub { margin-top: 4px; }
 .backdrop-warm { background-color: rgba(250, 240, 222, 0.22); }
 .backdrop-dusk { background-color: rgba(38, 46, 88, 0.62); }
 .vignette { background-image: url("/Assets/Art/UI/ui_vignette.png"); -unity-background-scale-mode: stretch-to-fill; }

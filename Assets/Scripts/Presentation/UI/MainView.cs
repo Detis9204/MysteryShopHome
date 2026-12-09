@@ -196,7 +196,9 @@ namespace MysteryShop.Presentation.UI
 
             var bubble = S.Game.MainBubble;
             // 말풍선은 얼굴 오른쪽, 창 앞까지의 벽에 좁게 둔다(창밖을 가리지 않게, 첫 원화 시험 2026-11-13)
-            if (bubble != null) scene.Add(Speech(bubble.Text, BubbleX(), 330, MainBubbleWidth));
+            // 2026-12-09: 새 가게 바탕의 창틀(x 1288)과 겹치지 않게 오른쪽 끝을 창틀 20px 앞에서 멈춘다
+            float bubbleX = BubbleX();
+            if (bubble != null) scene.Add(Speech(bubble.Text, bubbleX, 330, Mathf.Min(MainBubbleWidth, ShopWindowLeft - 20 - bubbleX)));
 
             // 시안 C(docs/08-ui.md 4-1): 날짜 판 · 게이지 판 · 메뉴판 + 리본 · 깃발 진행 버튼 + 장부 그림
             scene.Add(DatePlaque());
@@ -450,6 +452,27 @@ namespace MysteryShop.Presentation.UI
         // 그림 목록에서 이름으로 찾기(없으면 null)
         Texture2D Art(string name) => screen.Art != null && !string.IsNullOrEmpty(name) ? screen.Art.Find(name) : null;
 
+        // 스탠딩 그림을 사람 부분만 보이게 키운다(2026-12-09): 캔버스 위의 빈 곳(머리 위)을 잘라 칸 높이를 사람으로 채운다.
+        // top은 캔버스 높이 대비 머리 위 끝, 아래 끝은 바닥선(standing.canvasFloor) 조금 아래. 칸은 넘치는 부분을 숨긴다.
+        VisualElement FigurePicture(VisualElement box, Texture2D picture, string stage)
+        {
+            var standing = S.Defs.Balance.Standing;
+            float top = standing.Daughter.TryGetValue(stage ?? "", out var place) ? place.FigureTop : 0f;   // [조정값] standing.daughter.<단계>.figureTop
+            float bottom = Mathf.Min(1f, (standing.CanvasFloor + 60f) / picture.height);
+            float zoom = 1f / Mathf.Max(0.2f, bottom - top);
+            box.style.overflow = Overflow.Hidden;
+            var inner = Ui.Box("daughter-art");
+            inner.pickingMode = PickingMode.Ignore;
+            inner.style.position = Position.Absolute;
+            inner.style.width = Length.Percent(zoom * 100f);
+            inner.style.height = Length.Percent(zoom * 100f);
+            inner.style.left = Length.Percent(-(zoom - 1f) * 50f);
+            inner.style.top = Length.Percent(-top * zoom * 100f);
+            inner.style.backgroundImage = RetroLook.Of(picture);
+            box.Add(inner);
+            return box;
+        }
+
         static VisualElement Picture(VisualElement box, Texture2D picture)
         {
             box.AddToClassList("daughter-art");   // 비율 유지(scale-to-fit), 바탕 투명
@@ -639,7 +662,8 @@ namespace MysteryShop.Presentation.UI
             return holder;
         }
 
-        const float MainBubbleWidth = 250;   // 얼굴 오른쪽 끝(약 1050)부터 창틀(1310) 앞까지
+        const float MainBubbleWidth = 250;   // 얼굴 오른쪽 끝(약 1050)부터 창틀 앞까지
+        const float ShopWindowLeft = 1288;   // 가게 바탕(bg_shop_day·dusk, 2026-12-05 교체)의 창틀 왼쪽 끝
 
         VisualElement Speech(string text, float left, float top, float maxWidth = 560)
         {

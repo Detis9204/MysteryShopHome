@@ -53,6 +53,7 @@ M1~M4는 화면 없이 텍스트 실행과 테스트로 확인한다(규칙 계�
 | 성향 힌트 ‘훨씬’ 기준(2026-12-09) | `balance.json` `hint.tendencyFar` | 남은 5칸 이상 |
 | 딸의 편지 여는 말·맺음말(2026-12-09) | `balance.json` `ending.letterOpeners`·`letterClosings` | 단계마다 1줄, 유대 0·10·20 |
 | 축제 결과 그림(2026-12-09, 단계별) | `balance.json` `festival.cg` | 유년기 `cg_ev_festival_child`, 사춘기 `cg_ev_festival_teen`, 청년기 `cg_festival` |
+| 작은 칸 딸 그림의 머리 위 끝(2026-12-09) | `balance.json` `standing.daughter.<단계>.figureTop` | 유년기 0.29, 사춘기 0.18, 청년기 0.14(그림에서 잰 값) |
 | 의뢰함 최대 건수 | `balance.json` `request.maxOpen` | 3 |
 | 부모가 해결할 때 친밀도 | `request.parentIntimacy` | +1 |
 | 딸이 해결할 때 친밀도·평판 | `request.daughterIntimacy`, `daughterReputation` | +3, +1 |

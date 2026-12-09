@@ -55,15 +55,17 @@ namespace MysteryShop.Presentation.UI
             return grid;
         }
 
-        Button ItemCard(string title, string line, string art, bool locked, System.Action click, bool picked)
+        // figureStage: 옷장 카드(2026-12-09). 카드를 키우고 딸 그림의 위 빈 곳을 잘라 옷이 크게 보이게 한다
+        Button ItemCard(string title, string line, string art, bool locked, System.Action click, bool picked, string figureStage = null)
         {
             var card = Ui.CardButton(click, picked, null, "card-act");
             card.style.width = 255;
-            card.style.height = 230;
+            card.style.height = figureStage != null ? 330 : 230;
             card.style.marginBottom = 16;
             var picture = Art(art) ?? Art(CharacterArt.OutfitStandName(art));   // 복장 조각 그림이 없으면 그 옷의 스탠딩(04 209)
             var top = Ui.Box("card-art");
-            if (picture != null) Picture(top, picture).style.position = Position.Relative;
+            if (picture != null && figureStage != null) FigurePicture(top, picture, figureStage);
+            else if (picture != null) Picture(top, picture).style.position = Position.Relative;
             else top.Add(Ui.Text(locked ? "?" : IdOr(art, "")));
             card.Add(top);
             card.Add(Ui.Box("card-name", "col").With(Ui.Text(title), Ui.Text(line, "text-small")));
@@ -160,20 +162,20 @@ namespace MysteryShop.Presentation.UI
             var grid = Grid(left);
             grid.style.marginTop = 14;
             grid.Add(ItemCard("계절 평상복", ctx.State.Child.Outfit == null ? "입는 중 · 자동" : "자동", OutfitRules.CasualFor(S.Defs, stage, ctx.State.Calendar.Season)?.Image ?? "",
-                false, () => { S.Wear(null); Refresh(); }, ctx.State.Child.Outfit == null));
+                false, () => { S.Wear(null); Refresh(); }, ctx.State.Child.Outfit == null, stage));
             foreach (var outfit in S.Defs.Outfits.Where(o => o.Stage == stage && wardrobe.Owned.Contains(o.Id) && o.Kind != OutfitDef.Casual))
             {
                 bool wearing = worn?.Id == outfit.Id;
                 string id = outfit.Id;
                 grid.Add(ItemCard(OutfitName(outfit), wearing ? "입는 중" : KindName(outfit), outfit.Image, false,
-                    () => { S.Wear(id); Refresh(); }, wearing));
+                    () => { S.Wear(id); Refresh(); }, wearing, outfit.Stage));
             }
             var small = S.Defs.Outfits.Where(o => wardrobe.Outgrown.Contains(o.Id)).ToList();
             if (small.Count > 0)
             {
                 left.Add(Spaced(Ui.Text("작아진 옷", "text-sub", "text-accent")));
                 var smallGrid = Grid(left);
-                foreach (var outfit in small) smallGrid.Add(ItemCard(OutfitName(outfit), AgeStageIs.NameOf(outfit.Stage), outfit.Image, true, null, false));
+                foreach (var outfit in small) smallGrid.Add(ItemCard(OutfitName(outfit), AgeStageIs.NameOf(outfit.Stage), outfit.Image, true, null, false, outfit.Stage));
             }
 
             right.Add(InlineDaughter(null));

@@ -298,10 +298,29 @@ namespace MysteryShop.Presentation.UI
             bool met = Met(g);
             var card = Ui.CardButton(() => { dexGuest = g.Id; Refresh(); }, dexGuest == g.Id, null, "card-act");
             card.style.width = 160;
+            card.style.height = 230;
             card.style.marginBottom = 14;
             string condition = met ? $"친밀 {Progress.IntimacyLevel(S.Ctx, g.Id)}"
                 : ConditionParser.Parse(g.Visit, NameTable.From(S.Defs)).Root.Describe(S.Ctx);
-            card.Add(Ui.Box("card-art").With(Ui.Text(met ? condition : (condition == "" ? "가게 일을 해 봐요" : condition))));
+            var art = Ui.Box("card-art");
+            // 손님 전신 그림(2026-12-09): 아직 못 만난 손님은 어두운 실루엣으로. 글자 아래 칸에만 깐다
+            var picture = screen.Art != null ? screen.Art.Guest(g.Id) : null;
+            if (picture != null)
+            {
+                var figure = Ui.Box("daughter-art");
+                figure.pickingMode = PickingMode.Ignore;
+                figure.style.position = Position.Absolute;
+                figure.style.left = 0; figure.style.right = 0; figure.style.bottom = 0;
+                figure.style.top = Length.Percent(42);
+                figure.style.backgroundImage = RetroLook.Of(picture);
+                if (!met) figure.style.unityBackgroundImageTintColor = new Color(0.24f, 0.18f, 0.15f, 0.85f);
+                art.Add(figure);
+            }
+            var note = Ui.Text(met ? condition : (condition == "" ? "가게 일을 해 봐요" : condition));
+            note.style.position = Position.Absolute;
+            note.style.left = 10; note.style.right = 8; note.style.top = 6;
+            art.Add(note);
+            card.Add(art);
             card.Add(Ui.Box("card-name").With(Ui.Text(met ? g.Name : "???")));
             return card;
         }

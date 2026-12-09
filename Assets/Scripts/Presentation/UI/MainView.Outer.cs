@@ -237,12 +237,13 @@ namespace MysteryShop.Presentation.UI
             var row = Spaced(Ui.Box("row"));
             // 시작 계절의 유년기 평상복 그림이 있으면 그것을, 없으면 자리 표시(회차 전이라 AppearanceResolver 대신 이름으로 찾음)
             var startPicture = Art($"daughter_child_stand_casual_{S.Defs.Balance.Prototype.Seasons.FirstOrDefault()}") ?? Art("daughter_child_stand_casual");
+            // 2026-12-09: 판 높이에 맞게 키우고, 그림 위의 빈 곳을 잘라 사람이 칸을 채우게
             var art = startPicture != null
-                ? Picture(Ui.Box(), startPicture)
+                ? FigurePicture(Ui.Box(), startPicture, "child")
                 : Ui.Box("art-spot").With(Ui.Text("딸 스탠딩\n9세 · 평상복", "text-soft", "text-center"));
             art.style.position = Position.Relative;
-            art.style.width = 300;
-            art.style.height = 450;
+            art.style.width = 330;
+            art.style.height = 600;
             art.style.marginRight = 24;
             row.Add(art);
             string parentWord = setup.Parent == "dad" ? "아빠" : "엄마";
@@ -422,7 +423,15 @@ namespace MysteryShop.Presentation.UI
 
             var scene = Ui.Box("fill");
             scene.style.backgroundColor = new StyleColor(new Color32(0x5E, 0x4A, 0x5C, 0xFF));
-            scene.Add(Place(Ui.Box("art-spot").With(Light(Ui.Text($"고른 엔딩의 그림이 화면 전체에 미리 보임{Tail(ending?.Cg)}", "text-sub", "text-center"))), 0, 0, 1920, 1080));
+            var endingArt = Art(ending?.Cg);   // 고른 엔딩의 그림을 화면 전체에(08 4-8, 2026-12-09 그림 연결)
+            if (endingArt != null)
+            {
+                var back = Place(Ui.Box("backdrop-picture"), 0, 0, 1920, 1080);
+                back.style.backgroundImage = RetroLook.Of(endingArt);
+                back.pickingMode = PickingMode.Ignore;
+                scene.Add(back);
+            }
+            else scene.Add(Place(Ui.Box("art-spot").With(Light(Ui.Text($"고른 엔딩의 그림이 화면 전체에 미리 보임{Tail(ending?.Cg)}", "text-sub", "text-center"))), 0, 0, 1920, 1080));
             // 엔딩 그림 위의 제목·안내 글이 읽히게 위아래에 반투명 띠
             scene.Add(Place(Ui.Box("scrim"), 0, 0, 1920, 300));
             scene.Add(Place(Ui.Box("scrim"), 0, 850, 1920, 230));
@@ -457,7 +466,12 @@ namespace MysteryShop.Presentation.UI
                 var t = Ui.CardButton(() => { careerPick = o.Id; Refresh(); }, pick != null && o.Id == pick.Id, null, "card-act");
                 t.style.width = 225;
                 t.style.height = 140;
-                t.Add(Ui.Box("card-art").With(Ui.Text((o.InGallery ? "" : "처음  ") + GradeStars(o.Grade))));
+                // 엔딩 그림을 작게(2026-12-09). 별·‘처음’은 종이 쪽지에 올려 그림 위에서도 읽히게
+                var thumbArt = Ui.Box("card-art", "ending-thumb");
+                var thumbPicture = Art(S.Defs.Endings.First(e => e.Id == o.Id).Cg);
+                if (thumbPicture != null) thumbArt.style.backgroundImage = RetroLook.Of(thumbPicture);
+                thumbArt.Add(Ui.Box("thumb-chip").With(Ui.Text((o.InGallery ? "" : "처음  ") + GradeStars(o.Grade))));
+                t.Add(thumbArt);
                 t.Add(Ui.Box("card-name").With(Ui.Text(o.Name)));
                 thumbs.Add(t);
             }
@@ -496,7 +510,9 @@ namespace MysteryShop.Presentation.UI
             switch (retroStep)
             {
                 case 0:
-                    body.Add(Place(Ui.Box("art-spot").With(Light(Ui.Text($"엔딩 그림{Tail(result.Cg)}", "text-head", "text-center"))), 0, 0, 1600, 640));
+                    var resultArt = Art(result.Cg);
+                    body.Add(resultArt != null ? Picture(Place(Ui.Box(), 0, 0, 1600, 640), resultArt)
+                        : Place(Ui.Box("art-spot").With(Light(Ui.Text($"엔딩 그림{Tail(result.Cg)}", "text-head", "text-center"))), 0, 0, 1600, 640));
                     var n = Light(Ui.Text($"{result.Name}  {GradeStars(result.Grade)}", "text-big", "text-center"));
                     n.style.position = Position.Absolute;
                     n.style.top = 670;
@@ -528,13 +544,16 @@ namespace MysteryShop.Presentation.UI
                     body.Add(Spaced(Light(Ui.Text("키 재기 기둥: " + string.Join(" → ", result.HeightMarks.Select(a => $"{a}세")), "text-sub"))));
                     break;
                 case 4:
-                    // 딸의 편지(규칙 9, 2026-12-09): 머리말·여는 말·기억·맺음말을 그대로, ""는 문단 사이 빈 줄
+                    // 딸의 편지(규칙 9, 2026-12-09): 머리말·여는 말·기억·맺음말을 그대로, ""는 문단 사이 빈 줄. 종이 카드(편지지) 위에
+                    var letter = Place(Ui.Box("card", "col", "letter-paper"), 230, 0, 1140, 0);
+                    letter.style.height = StyleKeyword.Auto;
                     for (int i = 0; i < result.Letter.Count; i++)
                     {
                         string line = result.Letter[i];
-                        if (line == "") { var gap = Ui.Box(); gap.style.height = 14; body.Add(gap); continue; }
-                        body.Add(Light(Ui.Text(line, i == 0 ? "text-head" : "text-sub", "font-read")));
+                        if (line == "") { var gap = Ui.Box(); gap.style.height = 14; letter.Add(gap); continue; }
+                        letter.Add(Ui.Text(line, i == 0 ? "text-head" : "text-sub", "font-read"));
                     }
+                    body.Add(letter);
                     break;
                 default:
                     body.Add(Light(Ui.Text(result.ParentLine, "text-big")));

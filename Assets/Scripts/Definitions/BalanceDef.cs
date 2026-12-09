@@ -193,6 +193,7 @@ namespace MysteryShop.Definitions
         public float Scale { get; set; }   // [조정값] 화면 px ÷ 캔버스 px
         public float CenterX { get; set; } // [조정값] 가게 장면 안에서 몸 가운데의 가로 위치(px)
         public float FloorY { get; set; }  // [조정값] 가게 장면 위에서부터 바닥선까지(px). 장면 높이(992)보다 크면 다리가 잘림
+        public float FigureTop { get; set; } // [조정값] 캔버스 높이 대비 머리 위 끝(0~1). 작은 칸(옷장 카드·새 게임 미리 보기)에서 위 빈 곳을 잘라 크게 보일 때(2026-12-09)
     }
 
     // 규칙 5: 딸의 옷. 화면이 스탠딩 그림을 고를 때 쓴다(docs/06-art.md "게임에 넣는 스탠딩")
