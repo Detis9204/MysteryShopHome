@@ -39,9 +39,13 @@ namespace MysteryShop.Presentation.UI
             for (int i = 0; i < frames; i++) yield return null;
         }
 
+        // -uiTourEnding: 36턴을 찍지 않고 빠르게 넘긴 뒤 진로 상담·회고만 찍는다(2026-12-09, 편지·힌트 전후 비교)
+        bool quietShots;
+
         IEnumerator Shot(string name)
         {
             Refresh();
+            if (quietShots) { yield return null; yield break; }   // 찍지 않아도 화면 갱신과 한 프레임은 흘려 보낸다
             yield return Settle();
             yield return new WaitForEndOfFrame();
             var previous = RenderTexture.active;
@@ -72,10 +76,13 @@ namespace MysteryShop.Presentation.UI
             newGameStep = 3; yield return Shot("newgame_confirm");
             newGameStep = 0;
 
+            bool toEnding = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-uiTourEnding") >= 0;
             S.NewGame(new NewGameSetup(), 42);
             yield return Settle(10);
             int turn = 0;
-            while (S.Game != null && turn < 10)
+            quietShots = toEnding;
+            int idleFrames = 0;
+            while (S.Game != null && turn < (toEnding ? 60 : 10))
             {
                 turn++;
                 if (S.Page == Page.Running) yield return RunTurn(turn);
@@ -88,11 +95,17 @@ namespace MysteryShop.Presentation.UI
                     yield return Settle();
                 }
                 if (S.Page == Page.Ending) break;
-                if (S.Page != Page.Planning) continue;
+                if (toEnding && S.Page == Page.Planning) Debug.Log($"둘러보기(엔딩까지): {turn}번째 계획 화면, 단계 {S.Game.Phase}, 알림 '{S.Notice}'");
+                if (S.Page != Page.Planning)
+                {
+                    // 찍지 않고 넘길 때는 프레임이 흐르지 않으므로, 화면이 넘어올 때까지 한 프레임씩 기다린다(턴 수에 세지 않음)
+                    if (toEnding && idleFrames++ < 20000) { turn--; yield return null; S.Update(); }
+                    continue;
+                }
 
                 view = View.Main; window = Window.None;
                 yield return Shot($"t{turn}_main");
-                if (turn == 1)
+                if (turn == 1 && !toEnding)
                 {
                     foreach (var w in new[] { Window.Talk, Window.Status, Window.Album, Window.Guests, Window.Settings })
                     {
@@ -118,6 +131,9 @@ namespace MysteryShop.Presentation.UI
                 // 스케줄: 빈 화면 → 칸마다 넣을 수 있는 첫 활동을 넣은 화면
                 view = View.Schedule; window = Window.None;
                 ResetSchedule();
+                // 피로로 줄어든 AP가 있으면 시간대를 돌아가며 뺀다(사람이 고르는 단계)
+                for (int k = 0; S.Plan.PenaltyBands.Count < S.Plan.PenaltyToAssign && k < 30; k++)
+                    S.AssignPenalty(S.Plan.Bands[(S.Plan.Bands.Count - 1 - k % S.Plan.Bands.Count)]);
                 yield return Shot($"t{turn}_schedule_empty");
                 foreach (var b in S.Plan.Bands.ToList())
                     for (int k = 0; k < 4; k++)
@@ -130,10 +146,16 @@ namespace MysteryShop.Presentation.UI
                 yield return Settle();
             }
 
+            quietShots = false;
+            if (toEnding) Debug.Log($"둘러보기(엔딩까지): 멈춘 화면 {S.Page}, turn {turn}, idle {idleFrames}");
             if (S.Page == Page.Ending)
             {
                 yield return Shot("ending_career");
-                var pick = S.EndingOptions().FirstOrDefault();
+                S.SetShowNumbers(true); yield return Shot("ending_career_numbers");   // ‘숫자 자세히’를 켠 모습
+                S.SetShowNumbers(false); showClosedEndings = true; yield return Shot("ending_closed");          // 못 연 엔딩 힌트
+                S.SetShowNumbers(true); yield return Shot("ending_closed_numbers");
+                S.SetShowNumbers(false); showClosedEndings = false;
+                var pick = S.EndingOptions().FirstOrDefault(o => o.Open);   // 고를 수 있는(조건을 채운) 엔딩
                 if (pick != null)
                 {
                     retroStep = 0;

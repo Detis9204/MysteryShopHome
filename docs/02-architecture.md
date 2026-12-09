@@ -53,7 +53,7 @@
 | TendencySystem | 턴마다 활동의 성향 이동(축마다 최대 1칸), 새 게임의 시작 성향 | `balance.json` `tendency`, 활동표 `tend` | 성향 | 6·11 |
 | FestivalSystem | 매년 축제 계절의 능력치 판정: 부문 고르기, 점수와 상, 상 효과, 관객 손님, 작년과 비교 출품 준비 플래그(`festival.prepFlag`)가 있으면 점수 + `prepBonus`, 판정 뒤 플래그를 지움(2026-11-24) | `balance.json` `festival` | 축제 결과 | 7 |
 | ProgressionSystem | 연령 단계, 장소 해금, 특성, 해마다 새 역할(10·12·14·16·17세), 옷장(작아진 옷 정리, 옷 고르기·사춘기 거절·딸에게 맡기기) | `balance.json` `stages`·`wardrobe`, LocationDef, TraitDef, OutfitDef | 달력(연령 단계), 월드(해금 장소), 특성, 옷장·입은 옷 | 5·6·8·8-1 |
-| EndingSystem | 자격 판정, 열린 목록, **등급 판정(규칙 9-2: 엔딩표 `grade`로 1~3단계, 고를 때 다회차 기록에 가장 높은 등급)**, 선택, 등록, 회고 6단계(엔딩 CG → 앨범 몽타주 → 손님 후일담 → 키 재기 마지막 줄 → 딸의 편지 → 부모의 마지막 대사), ‘처음 보는 엔딩’ 표시, 고를 때 딸의 특성 기록·추억 포인트·끝낸 회차 수·그 회차의 앨범·일기·요약을 다회차 기록에 더함 | EndingDef | MetaProgress | 9 |
+| EndingSystem | 자격 판정, 열린 목록, **등급 판정(규칙 9-2: 엔딩표 `grade`로 1~3단계, 고를 때 다회차 기록에 가장 높은 등급)**, 선택, 등록, 회고 6단계(엔딩 CG → 앨범 몽타주 → 손님 후일담 → 키 재기 마지막 줄 → 딸의 편지(이벤트표 `letter` + `ending.letterOpeners`·`letterClosings`, 2026-12-09) → 부모의 마지막 대사), 못 연 엔딩의 힌트(가장 먼 조건부터 `hint.maxLines`개, 숫자 자세히면 지금 값 / 필요 값), ‘처음 보는 엔딩’ 표시, 고를 때 딸의 특성 기록·추억 포인트·끝낸 회차 수·그 회차의 앨범·일기·요약을 다회차 기록에 더함 | EndingDef | MetaProgress | 9 |
 | **PerkSystem**(새, 2026-11-20) | 시작 혜택: 열린 혜택 목록(다회차 기록으로 판정), 고른 혜택의 비용 합 검사, 새 게임 직후 시작 효과 적용, 켠 혜택 기록. 회차 내 배율은 활동 성장(ActivityResolver)과 가게 수입(EconomySystem)이 공통 보정 목록(특성 + 켠 혜택)에서 읽는다 | PerkDef, `balance.json` `perks` | GameState.Perks, 효과가 바꾸는 상태 | 11 |
 | HintSystem | 조건 Describe()로 힌트. ‘가까워진 엔딩’(열린 엔딩 + 조건 충족 비율 높은 2개)은 청년기부터 | EndingDef, GuestDef | — | 10 |
 | SaveSystem | 자동·수동 저장(10칸), 엔딩 직전 저장. 칸마다 썸네일·메모, 하루 진행 중 저장 불가 | — | 저장 파일 | 11 |

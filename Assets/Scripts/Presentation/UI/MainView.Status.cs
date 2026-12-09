@@ -149,7 +149,7 @@ namespace MysteryShop.Presentation.UI
             if (nearList == null)
                 near.Add(Spaced(Ui.Text($"{AgeStageIs.NameOf(S.Defs.Balance.Hint.NearEndingFrom)}부터 보여요. 지금은 {ctx.State.Profile.ChildName}가 무엇을 좋아하는지 지켜봐 주세요.", "text-sub")));
             else
-                foreach (var o in nearList) near.Add(Spaced(Ui.Text($"{(o.Open ? "● " : "○ ")}{o.Name}{(o.Open ? "" : $" — {o.Hint}")}", "text-sub")));
+                foreach (var o in nearList) near.Add(Spaced(Ui.Text($"{(o.Open ? "● " : "○ ")}{o.Name}{(o.Open ? "" : $" — {(S.ShowNumbers ? o.HintNumbers : o.Hint)}")}", "text-sub")));
             right.Add(near);
 
             var days = Spaced(Ui.Box("card", "col", "card-narrow"));

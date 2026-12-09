@@ -205,7 +205,7 @@ namespace MysteryShop.Tests
 
             string defaultEnding = ctx.Defs.Endings.First(e => string.IsNullOrWhiteSpace(e.Requires)).Id;
             var result = EndingSystem.Choose(ctx, defaultEnding);
-            string Line(string id) => TextVars.Apply(ctx, ctx.Defs.Events.First(e => e.Id == id).Lines[0]);
+            string Line(string id) => TextVars.Apply(ctx, ctx.Defs.Events.First(e => e.Id == id).Letter);   // 편지 문장(2026-12-09)
             CollectionAssert.AreEqual(new[] { Line("ev_festival"), Line("ev_tired"), Line("ev_age_teen") }, result.Memories);
         }
 

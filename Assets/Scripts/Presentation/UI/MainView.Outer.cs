@@ -68,10 +68,18 @@ namespace MysteryShop.Presentation.UI
             left.Add(buttons);
             if (S.Notice != "") left.Add(Light(Ui.Text(S.Notice, "text-sub")));
             scene.Add(left);
-            // 키 아트 자리: 나무 틀 액자(레퍼런스 타이틀의 장식 액자)
-            scene.Add(Place(Ui.Box("board", "col", "key-art", "card-main").With(
-                Ui.Text("키 아트 — 해거름 상회 외관 · 저녁 노을", "text-head", "text-center"),
-                Ui.Text("가게 앞에 선 딸(유년기) + 등불 아래 요괴 손님 실루엣", "text-sub", "text-soft", "text-center")), 780, 90, 1050, 900));
+            // 키 아트: 나무 틀 액자 안에 cg_title(2026-12-09). 그림이 없으면 글자 자리
+            var keyArt = Art("cg_title");
+            if (keyArt != null)
+            {
+                var frame = Place(Ui.Box("board", "key-art", "card-main"), 780, 90, 1050, 900);
+                frame.Add(Picture(Place(Ui.Box(), 22, 22, 1006, 856), keyArt));
+                scene.Add(frame);
+            }
+            else
+                scene.Add(Place(Ui.Box("board", "col", "key-art", "card-main").With(
+                    Ui.Text("키 아트 — 해거름 상회 외관 · 저녁 노을", "text-head", "text-center"),
+                    Ui.Text("가게 앞에 선 딸(유년기) + 등불 아래 요괴 손님 실루엣", "text-sub", "text-soft", "text-center")), 780, 90, 1050, 900));
             return scene;
         }
 
@@ -464,7 +472,7 @@ namespace MysteryShop.Presentation.UI
                 var dialog = Ui.Box("card", "col", "dialog");
                 dialog.Add(Ui.Box("row").With(Ui.Text("아직 열리지 않은 엔딩", "text-head", "grow"),
                     Ui.PlainButton("닫기", () => { showClosedEndings = false; Refresh(); }, "btn-small")));
-                foreach (var o in options.Where(o => !o.Open)) dialog.Add(Spaced(Ui.Text($"{o.Name} — {o.Hint}", "text-sub")));
+                foreach (var o in options.Where(o => !o.Open)) dialog.Add(Spaced(Ui.Text($"{o.Name} — {(S.ShowNumbers ? o.HintNumbers : o.Hint)}", "text-sub")));   // ‘숫자 자세히’면 지금 값 / 필요 값
                 scene.Add(Ui.Box("overlay").With(dialog));
             }
             return scene;
@@ -520,9 +528,13 @@ namespace MysteryShop.Presentation.UI
                     body.Add(Spaced(Light(Ui.Text("키 재기 기둥: " + string.Join(" → ", result.HeightMarks.Select(a => $"{a}세")), "text-sub"))));
                     break;
                 case 4:
-                    body.Add(Light(Ui.Text($"{S.Text("{parent}")}에게", "text-head")));
-                    foreach (var memory in result.Memories) body.Add(Spaced(Light(Ui.Text("· " + memory, "text-sub"))));
-                    body.Add(Spaced(Light(Ui.Text($"— {S.Ctx.State.Profile.ChildName}", "text-sub"))));
+                    // 딸의 편지(규칙 9, 2026-12-09): 머리말·여는 말·기억·맺음말을 그대로, ""는 문단 사이 빈 줄
+                    for (int i = 0; i < result.Letter.Count; i++)
+                    {
+                        string line = result.Letter[i];
+                        if (line == "") { var gap = Ui.Box(); gap.style.height = 14; body.Add(gap); continue; }
+                        body.Add(Light(Ui.Text(line, i == 0 ? "text-head" : "text-sub", "font-read")));
+                    }
                     break;
                 default:
                     body.Add(Light(Ui.Text(result.ParentLine, "text-big")));

@@ -14,7 +14,8 @@ namespace MysteryShop.Rules
         public string Group;
         public bool Open;
         public bool ChildWish;   // "아이의 바람" 표시
-        public string Hint;      // 못 연 엔딩의 한 줄 힌트
+        public string Hint;      // 못 연 엔딩의 한 줄 힌트(가장 먼 조건부터 hint.maxLines개)
+        public string HintNumbers;   // ‘숫자 자세히’용: 못 채운 조건마다 지금 값 / 필요 값(2026-12-09)
         public bool InGallery;   // 이전 회차에 이미 본 엔딩(아니면 화면에 ‘처음’ 표시)
         public int Grade;        // 지금 고르면 받을 등급 1~3(열린 엔딩만, 규칙 9-2)
         public int BestGrade;    // 이전 회차까지 본 가장 높은 등급(못 봤으면 0)
@@ -38,7 +39,8 @@ namespace MysteryShop.Rules
         public List<string> Epilogue = new List<string>();
         public List<string> Farewell = new List<string>();    // ‘떠나는 날’(키 재기 마지막 줄)
         public List<int> HeightMarks = new List<int>();
-        public List<string> Memories = new List<string>();    // 딸의 편지에 담길 기억(이벤트 첫 줄)
+        public List<string> Memories = new List<string>();    // 딸의 편지에 담긴 기억 문장(이벤트표 letter)
+        public List<string> Letter = new List<string>();      // 딸의 편지 전체(머리말·여는 말·기억·맺음말, ""는 문단 사이)
         public string ParentLine;
     }
 
@@ -65,7 +67,8 @@ namespace MysteryShop.Rules
                     Group = ending.Group,
                     Open = open,
                     ChildWish = wish,
-                    Hint = open ? "" : (string.IsNullOrWhiteSpace(ending.Hint) ? requires.Describe(ctx) : ending.Hint),
+                    Hint = open ? "" : (string.IsNullOrWhiteSpace(ending.Hint) ? HintText.Farthest(ctx, requires, ctx.Defs.Balance.Hint.MaxLines) : ending.Hint),   // [조정값] hint.maxLines
+                    HintNumbers = open ? "" : HintText.Progress(ctx, requires),
                     InGallery = ctx.Meta.EndingGallery.Contains(ending.Id),
                     Grade = open ? Grade(ctx, ending) : 0,
                     BestGrade = BestGrade(ctx.Meta, ending.Id),
@@ -187,26 +190,44 @@ namespace MysteryShop.Rules
             result.HeightMarks = ctx.State.ShopDecor.HeightMarks.ToList();
             if (!result.HeightMarks.Contains(ctx.State.Calendar.Age)) result.HeightMarks.Add(ctx.State.Calendar.Age);
 
-            // 기억 태그: 연령 단계 순서대로, 단계마다 최근 몇 개를 이벤트 첫 줄로 다시 보여 준다.
+            // 딸의 편지(규칙 9, 2026-12-09 기본안): 머리말 → 연령 단계마다 여는 말 + letter가 있는 최근 기억 → 유대에 따른 맺음말.
+            // letter가 빈 기억은 빼고, 그 단계에 쓸 문장이 없으면 여는 말도 뺀다.
             var balance = ctx.Defs.Balance.Ending;
+            if (!string.IsNullOrWhiteSpace(balance.LetterHead)) result.Letter.Add(TextVars.Apply(ctx, balance.LetterHead));   // [조정값] ending.letterHead
             foreach (var stage in ctx.Defs.Balance.Stages)
             {
-                var tags = ctx.State.MemoryLog.Where(tag => StageOf(ctx, tag) == stage.Id).ToList();
-                foreach (var tag in tags.Skip(System.Math.Max(0, tags.Count - balance.MemoryCount)))   // [조정값] 단계마다 기억 수
-                {
-                    var ev = ctx.Defs.Events.FirstOrDefault(e => e.Id == tag);
-                    if (ev != null && ev.Lines.Count > 0) result.Memories.Add(TextVars.Apply(ctx, ev.Lines[0]));
-                }
+                var letters = ctx.State.MemoryLog
+                    .Where(tag => StageOf(ctx, tag) == stage.Id)
+                    .Select(tag => ctx.Defs.Events.FirstOrDefault(e => e.Id == tag)?.Letter)
+                    .Where(text => !string.IsNullOrWhiteSpace(text))
+                    .ToList();
+                var picked = letters.Skip(System.Math.Max(0, letters.Count - balance.MemoryCount))   // [조정값] 단계마다 기억 수
+                    .Select(text => TextVars.Apply(ctx, text)).ToList();
+                if (picked.Count == 0) continue;
+                result.Letter.Add("");
+                var opener = balance.LetterOpeners?.FirstOrDefault(o => o.Stage == stage.Id);         // [조정값] ending.letterOpeners
+                if (opener != null && !string.IsNullOrWhiteSpace(opener.Text)) result.Letter.Add(TextVars.Apply(ctx, opener.Text));
+                result.Letter.AddRange(picked);
+                result.Memories.AddRange(picked);
+            }
+            var closing = ByBond(ctx, balance.LetterClosings);                                          // [조정값] ending.letterClosings
+            if (closing != null)
+            {
+                result.Letter.Add("");
+                result.Letter.Add(TextVars.Apply(ctx, closing.Text));
             }
 
             // 유대에 따른 부모의 마지막 대사: 기준을 넘은 것 중 가장 높은 줄
-            var line = balance.BondLines
+            result.ParentLine = TextVars.Apply(ctx, ByBond(ctx, balance.BondLines)?.Text ?? "");
+            return result;
+        }
+
+        // 유대가 minBond 이상인 줄 중 기준이 가장 높은 것(없으면 null)
+        static BondLine ByBond(GameContext ctx, List<BondLine> lines) =>
+            (lines ?? new List<BondLine>())
                 .Where(l => ctx.State.Child.Bond >= l.MinBond)
                 .OrderByDescending(l => l.MinBond)
                 .FirstOrDefault();
-            result.ParentLine = TextVars.Apply(ctx, line?.Text ?? "");
-            return result;
-        }
 
         // 단계가 기록되지 않은 기억(단계 기록이 생기기 전의 세이브)은 첫 단계로 본다.
         static string StageOf(GameContext ctx, string tag) =>

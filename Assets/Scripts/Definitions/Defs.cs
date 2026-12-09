@@ -119,6 +119,9 @@ namespace MysteryShop.Definitions
         public string Effects { get; set; }
         public bool Memory { get; set; }
         public string Cg { get; set; }
+        // 딸의 편지 문장(기억을 남기는 이벤트만, 2026-12-09). 다른 이벤트는 칸이 없어도 된다
+        [JsonProperty(Required = Required.Default)]
+        public string Letter { get; set; }
         public string Outfit { get; set; }   // 그 장면 동안만 보여 줄 옷(복장 id에서 단계 앞머리를 뗀 이름, 예 event_hanbok). 화면만 쓴다, null 가능(2026-11-26)
     }
 

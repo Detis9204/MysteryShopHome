@@ -210,8 +210,10 @@ namespace MysteryShop.Tests
         {
             string Hint(string text) => ConditionParser.Parse(text, TestData.Names(ctx)).Root.Describe(ctx);
 
-            Assert.AreEqual("지성이 조금 더 필요해요", Hint("stat:intellect>=200"));
-            Assert.AreEqual("사교가 조금 더 필요해요", Hint("stat:social>=200"));
+            ctx.State.Child.Stats["intellect"] = 0;
+            ctx.State.Child.Stats["social"] = 0;
+            Assert.AreEqual("지성이 아직 한참 모자라요", Hint("stat:intellect>=200"));   // 지금÷필요 단계(hint.levels)
+            Assert.AreEqual("사교가 아직 한참 모자라요", Hint("stat:social>=200"));
             Assert.AreEqual("가을에 열려요", Hint("season:autumn"));
             Assert.AreEqual("사춘기가 되면 열려요", Hint("age:teen"));
             // Not, Chance, MoneyAtLeast는 힌트에서 제외한다.
@@ -220,7 +222,7 @@ namespace MysteryShop.Tests
             Assert.AreEqual("", Hint("money>=50"));
             // 묶음은 못 채운 첫 조건의 문구를 쓴다.
             ctx.State.Child.Stats["intellect"] = 200;
-            Assert.AreEqual("사교가 조금 더 필요해요", Hint("stat:intellect>=200 & stat:social>=200"));
+            Assert.AreEqual("사교가 아직 한참 모자라요", Hint("stat:intellect>=200 & stat:social>=200"));
         }
     }
 }

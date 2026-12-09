@@ -219,6 +219,8 @@ def main(folder):
         if e["timing"] not in TIMINGS: rep.err(w, f"알 수 없는 timing '{e['timing']}'")
         if (e["kind"] == "talk") != (e["timing"] == "plan"): rep.err(w, "부모 대화(kind talk)는 timing plan으로만 씀")
         if e["timing"] in ("opening", "ending") and e["choices"]: rep.err(w, "오프닝·떠나는 날 이벤트에는 선택지를 둘 수 없음")
+        # 딸의 편지(2026-12-09): 기억을 남기는 이벤트는 편지 문장이 있어야 회고 편지에 나온다
+        if e.get("memory") and not (e.get("letter") or "").strip(): rep.warn(w, "기억을 남기는 이벤트인데 편지 문장(letter)이 비어 있음")
     for i in items:
         check_cond(i["sell"] or "", f"items/{i['id']}"); check_eff(i["use"], f"items/{i['id']}")
         for gid in i["likedBy"]:
@@ -313,6 +315,16 @@ def main(folder):
                 rep.err(w, "마지막 상(참가상)에는 기준(min)을 두지 않음")
     if balance["hint"]["nearEndingFrom"] not in stage_ids:
         rep.err("balance/hint", f"없는 나이대 '{balance['hint']['nearEndingFrom']}'")
+    for stage in (balance["festival"].get("cg") or {}):
+        if stage not in stage_ids: rep.err("balance/festival", f"없는 나이대 '{stage}'(cg)")
+    # 엔딩 힌트·딸의 편지(2026-12-09)
+    levels = balance["hint"].get("levels") or []
+    if not levels or levels[-1]["atLeast"] != 0 or any(a["atLeast"] <= b["atLeast"] for a, b in zip(levels, levels[1:])):
+        rep.err("balance/hint", "levels는 기준이 큰 것부터, 마지막 기준은 0")
+    if (balance["hint"].get("maxLines") or 0) < 1: rep.err("balance/hint", "maxLines는 1 이상")
+    for opener in balance["ending"].get("letterOpeners") or []:
+        if opener["stage"] not in stage_ids: rep.err("balance/ending", f"없는 나이대 '{opener['stage']}'(letterOpeners)")
+    if not balance["ending"].get("letterClosings"): rep.err("balance/ending", "letterClosings가 비어 있음")
     for stage in balance["bubble"]["quietStages"]:
         if stage not in stage_ids: rep.err("balance/bubble", f"없는 나이대 '{stage}'")
     for stage in balance["wardrobe"]["refuseStages"]:

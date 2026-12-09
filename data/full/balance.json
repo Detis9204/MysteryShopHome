@@ -103,8 +103,8 @@
     "min": -10,
     "max": 10,
     "axes": [
-      { "id": "extrovert", "low": "내향", "high": "외향" },
-      { "id": "dreamer", "low": "현실", "high": "몽상" }
+      { "id": "extrovert", "low": "내향", "high": "외향", "lowLike": "혼자 있는 걸 좋아하는", "highLike": "바깥을 좋아하는" },
+      { "id": "dreamer", "low": "현실", "high": "몽상", "lowLike": "현실적인", "highLike": "꿈꾸는" }
     ],
     "perTurn": 1,
     "startShift": 3
@@ -122,7 +122,7 @@
     "audienceLevel": 3,
     "prepFlag": "ev_festival_prep",
     "prepBonus": 15,
-    "cg": "cg_festival",
+    "cg": { "child": "cg_ev_festival_child", "teen": "cg_ev_festival_teen", "young": "cg_festival" },
     "entries": [
       { "id": "race", "name": "달리기", "stat": "stamina", "fromStage": "child" },
       { "id": "guessing", "name": "물건 알아맞히기", "stat": "appraisal", "fromStage": "child" },
@@ -222,7 +222,18 @@
         "text": "\"{child}, 네가 내 딸이라서 정말 좋았어. 언제든 돌아와.\""
       }
     ],
-    "afterwordLevel": 3
+    "afterwordLevel": 3,
+    "letterHead": "{parent}에게.",
+    "letterOpeners": [
+      { "stage": "child", "text": "처음 이 가게에 왔을 때 기억나?" },
+      { "stage": "teen", "text": "중학생 때는 미안한 일이 많았지." },
+      { "stage": "young", "text": "요즘은 자꾸 이 가게에서의 날들이 생각나." }
+    ],
+    "letterClosings": [
+      { "minBond": 0, "text": "말로는 잘 못 했지만, 늘 고마웠어. — {child}" },
+      { "minBond": 10, "text": "같이 보낸 계절들, 하나도 빼놓지 않고 기억할게. 늘 고마워. — {child}" },
+      { "minBond": 20, "text": "{parent}의 딸이라서 정말 좋았어. 어디에 있든 이 가게 불빛을 따라 돌아올게. — {child}" }
+    ]
   },
   "request": {
     "maxOpen": 3,
@@ -353,7 +364,14 @@
   },
   "hint": {
     "nearEndingFrom": "young",
-    "nearEndingCount": 2
+    "nearEndingCount": 2,
+    "levels": [
+      { "atLeast": 0.8, "text": "조금만 더 있으면 돼요" },
+      { "atLeast": 0.5, "text": "꽤 더 필요해요" },
+      { "atLeast": 0, "text": "아직 한참 모자라요" }
+    ],
+    "maxLines": 2,
+    "tendencyFar": 5
   },
   "skipYear": {
     "turns": 4,

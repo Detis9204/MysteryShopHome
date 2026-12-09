@@ -32,7 +32,8 @@
     "effects": "memory:ev_birthday",
     "memory": true,
     "cg": "cg_birthday",
-    "outfit": "event_birthday"
+    "outfit": "event_birthday",
+    "letter": "어릴 적 생일마다 케이크에 초를 몇 개 꽂을지 손가락으로 세던 거, {parent}도 기억나?"
   },
   {
     "id": "ev_festival",
@@ -66,8 +67,9 @@
     ],
     "effects": "memory:ev_festival",
     "memory": true,
-    "cg": "cg_festival",
-    "outfit": "event_festival"
+    "cg": "cg_ev_festival_child",
+    "outfit": "event_festival",
+    "letter": "솜사탕을 들고 축제 좌판과 무대 사이를 뛰어다니던 꼬마가 나라니, 지금 생각하면 웃겨."
   },
   {
     "id": "ev_halmeoni_1",
@@ -102,7 +104,8 @@
     "effects": "flag:ev_halmeoni_1_seen; memory:ev_halmeoni_1",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "복순 할머니가 떠 주신 목도리, 아직도 겨울마다 꺼내 둘러. 한 코 한 코가 다 칭찬 같았거든."
   },
   {
     "id": "ev_halmeoni_2",
@@ -137,7 +140,8 @@
     "effects": "flag:ev_halmeoni_2_seen; memory:ev_halmeoni_2",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "복순 할머니가 가게가 생길 때부터 다녔다고 해서, 나 그날 진열장을 한참 쓰다듬었어."
   },
   {
     "id": "ev_friend_1",
@@ -173,7 +177,8 @@
     "effects": "flag:ev_friend_1_seen; memory:ev_friend_1",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "윤서 귀를 만졌다가 혼났던 첫날, 그날이 제일 친한 친구가 생긴 날이었어."
   },
   {
     "id": "ev_friend_2",
@@ -208,7 +213,8 @@
     "effects": "flag:ev_friend_2_seen; memory:ev_friend_2",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "윤서랑 크게 싸우고 꽃 배달 길을 같이 뛰던 날, 화해는 생각보다 숨이 찼어."
   },
   {
     "id": "ev_dokkaebi_1",
@@ -243,7 +249,8 @@
     "effects": "flag:ev_dokkaebi_1_seen; memory:ev_dokkaebi_1",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "두두리가 처음 도깨비불을 건네던 밤, {parent}한테는 안 보였겠지만 손바닥이 정말 따뜻했어."
   },
   {
     "id": "ev_dokkaebi_2",
@@ -278,7 +285,8 @@
     "effects": "flag:ev_dokkaebi_2_seen; memory:ev_dokkaebi_2",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "놋그릇에 귀를 대 보던 날부터 오래된 물건이 조금 다르게 보이기 시작했어."
   },
   {
     "id": "ev_halmeoni_3",
@@ -313,7 +321,8 @@
     "effects": "flag:ev_halmeoni_3_seen; memory:ev_halmeoni_3",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "할머니가 보여 준 사진 속 두 소녀, 이제는 누군지 알 것 같아."
   },
   {
     "id": "ev_halmeoni_4",
@@ -348,7 +357,8 @@
     "effects": "flag:ev_halmeoni_4_seen; memory:ev_halmeoni_4",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "할머니 댁에 죽을 싸 들고 가던 길, {parent}랑 나란히 걸으면서 처음으로 누군가를 걱정하는 마음을 알았어."
   },
   {
     "id": "ev_halmeoni_5",
@@ -384,7 +394,8 @@
     "effects": "flag:ev_halmeoni_5_seen; memory:ev_halmeoni_5",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "할머니가 쥐여 주신 손님 장부, 지금도 내 책상 맨 위 칸에 있어."
   },
   {
     "id": "ev_friend_3",
@@ -419,7 +430,8 @@
     "effects": "flag:ev_friend_3_seen; memory:ev_friend_3",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "윤서가 전학 갈지도 모른다던 날, 가게 계단이 그렇게 넓어 보인 적이 없었어."
   },
   {
     "id": "ev_friend_4",
@@ -454,7 +466,8 @@
     "effects": "flag:ev_friend_4_seen; memory:ev_friend_4",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "꽃잎이 든 윤서 편지가 우편함에 왔을 때, 몇 번이나 다시 읽었는지 몰라."
   },
   {
     "id": "ev_friend_5",
@@ -490,7 +503,8 @@
     "effects": "flag:ev_friend_5_seen; memory:ev_friend_5",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "키가 훌쩍 큰 윤서가 진열장 앞에 쪼그려 앉아 웃던 날, 우리 하나도 안 변했다고 생각했어."
   },
   {
     "id": "ev_collector_1",
@@ -526,7 +540,8 @@
     "effects": "flag:ev_collector_1_seen; memory:ev_collector_1",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "강 선생님이 찻주전자를 오래 들여다보던 모습, 나도 모르게 따라 하게 되더라."
   },
   {
     "id": "ev_collector_2",
@@ -561,7 +576,8 @@
     "effects": "flag:ev_collector_2_seen; memory:ev_collector_2",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "똑같아 보이는 도자기 두 개를 앞에 두고 한참 고민하던 날, 그 떨림이 아직 기억나."
   },
   {
     "id": "ev_collector_3",
@@ -596,7 +612,8 @@
     "effects": "flag:ev_collector_3_seen; memory:ev_collector_3",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "강 선생님이 내 메모를 짚으면서 마음이 좋은 거라고 했을 때, 집에 오는 내내 웃었어."
   },
   {
     "id": "ev_collector_4",
@@ -631,7 +648,8 @@
     "effects": "flag:ev_collector_4_seen; memory:ev_collector_4",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "금 간 돋보기로만 보이는 것도 있다는 말, 힘든 날마다 꺼내 봐."
   },
   {
     "id": "ev_collector_5",
@@ -666,7 +684,8 @@
     "effects": "flag:ev_collector_5_seen; memory:ev_collector_5",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "강 선생님 앞에서 혼자 감정을 끝낸 날, 내 눈을 조금은 믿어도 되겠다고 생각했어."
   },
   {
     "id": "ev_woodworker_1",
@@ -702,7 +721,8 @@
     "effects": "flag:ev_woodworker_1_seen; memory:ev_woodworker_1",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "도윤이 흔들리는 의자를 들고 온 날, 나무 냄새가 그렇게 좋은 줄 처음 알았어."
   },
   {
     "id": "ev_woodworker_2",
@@ -737,7 +757,8 @@
     "effects": "flag:ev_woodworker_2_seen; memory:ev_woodworker_2",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "공방에서 처음 사포질하던 날, 손끝에 닿는 나뭇결이 신기해서 해 지는 줄도 몰랐어."
   },
   {
     "id": "ev_woodworker_3",
@@ -772,7 +793,8 @@
     "effects": "flag:ev_woodworker_3_seen; memory:ev_woodworker_3",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "처음 혼자 만든 나무 상자, 서툴렀는데도 진열해도 되겠다는 말에 하늘을 나는 기분이었어."
   },
   {
     "id": "ev_woodworker_4",
@@ -807,7 +829,8 @@
     "effects": "flag:ev_woodworker_4_seen; memory:ev_woodworker_4",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "공방이 문을 닫을지도 모른다던 때, 연장을 하나하나 닦으면서 꼭 지켜 주고 싶다고 생각했어."
   },
   {
     "id": "ev_woodworker_5",
@@ -843,7 +866,8 @@
     "effects": "flag:ev_woodworker_5_seen; memory:ev_woodworker_5",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "전시회에서 내 이름이 도윤 이름 옆에 있던 거 {parent}도 봤지? 그날 정말 자랑스러웠어."
   },
   {
     "id": "ev_dokkaebi_3",
@@ -878,7 +902,8 @@
     "effects": "flag:ev_dokkaebi_3_seen; memory:ev_dokkaebi_3",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "두두리 방울을 찾아 동네를 헤매던 날, 골목마다 소리가 숨어 있는 줄 처음 알았어."
   },
   {
     "id": "ev_dokkaebi_4",
@@ -914,7 +939,8 @@
     "effects": "flag:ev_dokkaebi_4_seen; memory:ev_dokkaebi_4",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "보름달 밤에 다녀온 도깨비 장터 이야기, 언젠가 {parent}한테 처음부터 다 들려줄게."
   },
   {
     "id": "ev_dokkaebi_5",
@@ -950,7 +976,8 @@
     "effects": "flag:ev_dokkaebi_5_seen; memory:ev_dokkaebi_5",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "두두리랑 새끼손가락 걸고 약속했어. 어른이 돼도 계속 단짝이기로."
   },
   {
     "id": "ev_sori_1",
@@ -985,7 +1012,8 @@
     "effects": "flag:ev_sori_1_seen; memory:ev_sori_1",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "솔이를 따라 처음 뒷산 숲에 들어간 날, 나뭇잎 소리가 말처럼 들렸어."
   },
   {
     "id": "ev_sori_2",
@@ -1020,7 +1048,8 @@
     "effects": "flag:ev_sori_2_seen; memory:ev_sori_2",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "숲도 계절마다 바쁘다는 솔이 말이 좋았어. 그 뒤로는 낙엽 하나도 그냥 안 보여."
   },
   {
     "id": "ev_sori_3",
@@ -1055,7 +1084,8 @@
     "effects": "flag:ev_sori_3_seen; memory:ev_sori_3",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "뒷산에 큰길이 난다던 때, 시든 새싹 앞에서 아무것도 못 할까 봐 무서웠어."
   },
   {
     "id": "ev_sori_4",
@@ -1090,7 +1120,8 @@
     "effects": "flag:ev_sori_4_seen; memory:ev_sori_4",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "숲 산책 모임을 열었던 날, 사람들이 숲길을 걸으며 웃는 걸 보고 나도 뭔가 할 수 있다는 걸 알았어."
   },
   {
     "id": "ev_sori_5",
@@ -1126,7 +1157,8 @@
     "effects": "flag:ev_sori_5_seen; memory:ev_sori_5",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "숲 전체가 반딧불처럼 빛나던 밤은 아마 평생 못 잊을 거야."
   },
   {
     "id": "ev_question_1",
@@ -1161,7 +1193,8 @@
     "effects": "flag:ev_question_1_seen; memory:ev_question_1",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "가게 구석에 웅크린 물음표를 처음 봤을 때, 그냥 지나치지 않아서 다행이야."
   },
   {
     "id": "ev_question_2",
@@ -1196,7 +1229,8 @@
     "effects": "flag:ev_question_2_seen; memory:ev_question_2",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "물음표랑 종이학을 접던 저녁들, 손끝이 아플 때까지 접어도 하나도 안 지겨웠어."
   },
   {
     "id": "ev_question_3",
@@ -1231,7 +1265,8 @@
     "effects": "flag:ev_question_3_seen; memory:ev_question_3",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "오래된 신문에서 하람이라는 이름을 찾던 순간, 가슴이 쿵 했어."
   },
   {
     "id": "ev_question_4",
@@ -1266,7 +1301,8 @@
     "effects": "flag:ev_question_4_seen; memory:ev_question_4",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "하람이 가족이 보고 싶다고 했을 때, 보고 싶은 사람이 있다는 게 얼마나 큰 건지 알았어."
   },
   {
     "id": "ev_question_5",
@@ -1302,7 +1338,8 @@
     "effects": "flag:ev_question_5_seen; memory:ev_question_5",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "종이학 천 마리가 다 접힌 날 하람이 웃으며 떠났어. 이름을 불러 주는 게 그렇게 큰 일인 줄 몰랐어."
   },
   {
     "id": "ev_yeoro_1",
@@ -1337,7 +1374,8 @@
     "effects": "flag:ev_yeoro_1_seen; memory:ev_yeoro_1",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "여로의 꼬리 아홉 개를 처음 본 날 한 약속, 지금도 잘 지키고 있어."
   },
   {
     "id": "ev_yeoro_2",
@@ -1372,7 +1410,8 @@
     "effects": "flag:ev_yeoro_2_seen; memory:ev_yeoro_2",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "여로한테 버스 타는 법을 가르쳐 주던 날, 내가 누군가를 가르칠 수 있다는 게 신기했어."
   },
   {
     "id": "ev_yeoro_3",
@@ -1407,7 +1446,8 @@
     "effects": "flag:ev_yeoro_3_seen; memory:ev_yeoro_3",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "늙지 않는 여로가 사람 친구 이야기를 하던 밤, 곁에 있는 시간이 얼마나 소중한지 배웠어."
   },
   {
     "id": "ev_yeoro_4",
@@ -1442,7 +1482,8 @@
     "effects": "flag:ev_yeoro_4_seen; memory:ev_yeoro_4",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "축제 날 여로 꼬리 소문을 같이 넘긴 거, 지금 생각하면 우리 꽤 좋은 한 팀이었어."
   },
   {
     "id": "ev_yeoro_5",
@@ -1478,7 +1519,8 @@
     "effects": "flag:ev_yeoro_5_seen; memory:ev_yeoro_5",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "여로 찻집 간판 글씨를 내가 썼다는 게 아직도 좀 뿌듯해."
   },
   {
     "id": "ev_kkamang_1",
@@ -1513,7 +1555,8 @@
     "effects": "flag:ev_kkamang_1_seen; memory:ev_kkamang_1",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "문턱에 앉아 당분간 신세 좀 지겠다던 까망이, 그날부터 우리 집 식구가 하나 늘었지."
   },
   {
     "id": "ev_kkamang_2",
@@ -1548,7 +1591,8 @@
     "effects": "flag:ev_kkamang_2_seen; memory:ev_kkamang_2",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "공원 담장 뒤 고양이 회의에 다녀온 날, 동네가 갑자기 훨씬 넓어 보였어."
   },
   {
     "id": "ev_kkamang_3",
@@ -1583,7 +1627,8 @@
     "effects": "flag:ev_kkamang_3_seen; memory:ev_kkamang_3",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "비 오는 밤 배수로에서 새끼 고양이를 꺼낸 날, 젖은 운동화가 하나도 안 아까웠어."
   },
   {
     "id": "ev_kkamang_4",
@@ -1618,7 +1663,8 @@
     "effects": "flag:ev_kkamang_4_seen; memory:ev_kkamang_4",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "까망이가 두 번째 꼬리 이야기를 해 준 밤, 떠나보내는 것도 지키는 일이라는 걸 알았어."
   },
   {
     "id": "ev_kkamang_5",
@@ -1653,7 +1699,8 @@
     "effects": "flag:ev_kkamang_5_seen; memory:ev_kkamang_5",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "이 가게는 자기가 지킨다던 까망이, 오늘도 문턱에 앉아 있을 거야."
   },
   {
     "id": "ev_firstsnow_1",
@@ -1689,7 +1736,8 @@
     "effects": "flag:ev_firstsnow_1_seen; memory:ev_firstsnow_1",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "첫눈 손님이 맡긴 상자를 제일 좋은 선반에 올려 두던 날, 우리 가게가 뭔가를 지키는 곳이라는 걸 처음 느꼈어."
   },
   {
     "id": "ev_firstsnow_2",
@@ -1724,7 +1772,8 @@
     "effects": "flag:ev_firstsnow_2_seen; memory:ev_firstsnow_2",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "해마다 첫눈이 오면 그 손님을 기다렸어. 상자가 하나씩 늘어나는 게 좋았거든."
   },
   {
     "id": "ev_firstsnow_3",
@@ -1759,7 +1808,8 @@
     "effects": "flag:ev_firstsnow_3_seen; memory:ev_firstsnow_3",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "첫눈 손님이 할머니 이름을 불렀을 때, 이 가게가 오래전부터 이어져 왔다는 게 실감 났어."
   },
   {
     "id": "ev_firstsnow_4",
@@ -1794,7 +1844,8 @@
     "effects": "flag:ev_firstsnow_4_seen; memory:ev_firstsnow_4",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "상자 속 옛 골목의 겨울을 들여다본 날, 사라지는 것들이 쉬어 가는 곳이 우리 집이라 좋았어."
   },
   {
     "id": "ev_firstsnow_5",
@@ -1829,7 +1880,8 @@
     "effects": "flag:ev_firstsnow_5_seen; memory:ev_firstsnow_5",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "첫눈 손님이 건넨 열쇠, 두 손으로 받았어. 이제 내 차례래."
   },
   {
     "id": "ev_tired",
@@ -1863,7 +1915,8 @@
     "effects": "flag:ev_tired_seen; memory:ev_tired",
     "memory": true,
     "cg": "cg_ev_tired",
-    "outfit": null
+    "outfit": null,
+    "letter": "계산대에 엎드려 잠들었던 날, 누가 나를 방까지 데려다 눕혔는지 사실 다 알아."
   },
   {
     "id": "ev_park_cat",
@@ -1933,7 +1986,8 @@
     "effects": "flag:ev_age_teen_seen; memory:ev_age_teen",
     "memory": true,
     "cg": "cg_age_teen",
-    "outfit": null
+    "outfit": null,
+    "letter": "등굣길 같이 안 가도 된다고 뛰어가 버린 날, 사실 골목 끝에서 한 번 돌아봤어."
   },
   {
     "id": "ev_age_young",
@@ -1969,7 +2023,8 @@
     "effects": "flag:ev_age_young_seen; memory:ev_age_young",
     "memory": true,
     "cg": "cg_age_young",
-    "outfit": null
+    "outfit": null,
+    "letter": "가게 문을 닫은 밤 하고 싶은 일이 생겼다고 말했을 때, 끝까지 들어 줘서 고마웠어."
   },
   {
     "id": "ev_school_advance",
@@ -2004,7 +2059,8 @@
     "effects": "flag:ev_school_advance_seen; memory:ev_school_advance",
     "memory": true,
     "cg": "cg_ev_advance_young",
-    "outfit": "uniform"
+    "outfit": "uniform",
+    "letter": "진학 안내문을 내밀던 날, 어느 쪽을 골라도 {parent}는 내 편일 거라는 걸 알고 있었어."
   },
   {
     "id": "ev_age_moving",
@@ -2072,7 +2128,8 @@
     "effects": "stat:appraisal+3; flag:ev_role_counter_seen; memory:ev_role_counter",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "처음 계산대를 맡은 날, 거스름돈을 한 번도 안 틀렸다고 얼마나 으쓱했는지 몰라."
   },
   {
     "id": "ev_parent_birthday",
@@ -2094,7 +2151,8 @@
     "effects": "gauge:bond+3; memory:ev_parent_birthday",
     "memory": true,
     "cg": "cg_ev_parentgift_child",
-    "outfit": null
+    "outfit": null,
+    "letter": "크레용으로 그린 가게 그림에서 {parent}를 일부러 제일 크게 그렸던 거, 알아?"
   },
   {
     "id": "talk_first",
@@ -2212,7 +2270,8 @@
     "effects": "flag:ev_sulky_seen; memory:ev_sulky",
     "memory": true,
     "cg": "cg_ev_sulky_child",
-    "outfit": null
+    "outfit": null,
+    "letter": "공부하기 싫다고 방문을 쾅 닫았던 날, 미안했어. 그때는 말로 할 줄을 몰랐어."
   },
   {
     "id": "talk_sulky",
@@ -2302,7 +2361,8 @@
     "effects": "memory:ev_birthday_teen",
     "memory": true,
     "cg": null,
-    "outfit": "event_birthday"
+    "outfit": "event_birthday",
+    "letter": "친구들이랑 놀다가 슬그머니 돌아온 생일, 집에서 먹는 케이크가 제일 맛있다는 건 진짜야."
   },
   {
     "id": "ev_birthday_young",
@@ -2337,7 +2397,8 @@
     "effects": "memory:ev_birthday_young",
     "memory": true,
     "cg": null,
-    "outfit": "event_birthday"
+    "outfit": "event_birthday",
+    "letter": "문틈마다 손님들 쪽지가 꽂혀 있던 생일 아침, 내가 이 동네에서 자랐다는 게 실감 났어."
   },
   {
     "id": "ev_parent_birthday_teen",
@@ -2359,7 +2420,8 @@
     "effects": "gauge:bond+3; memory:ev_parent_birthday_teen",
     "memory": true,
     "cg": "cg_ev_shy_teen",
-    "outfit": null
+    "outfit": null,
+    "letter": "처음 만든 그 짠 반찬, 다 먹어 줘서 고마웠어. 사실 몰래 연습 많이 했어."
   },
   {
     "id": "ev_parent_birthday_young",
@@ -2381,7 +2443,8 @@
     "effects": "gauge:bond+4; memory:ev_parent_birthday_young",
     "memory": true,
     "cg": "cg_ev_letter_young",
-    "outfit": null
+    "outfit": null,
+    "letter": "아르바이트로 모은 돈으로 선물을 산 날, 처음으로 {parent}한테 뭔가를 돌려준 것 같았어."
   },
   {
     "id": "ev_parents_day",
@@ -2403,7 +2466,8 @@
     "effects": "gauge:bond+3; memory:ev_parents_day",
     "memory": true,
     "cg": "cg_ev_parentgift_child",
-    "outfit": null
+    "outfit": null,
+    "letter": "맞춤법 두 군데 틀린 그 카드, 아직 가지고 있는 거 알아. 이제 그만 버려도 돼."
   },
   {
     "id": "ev_parents_day_teen",
@@ -2425,7 +2489,8 @@
     "effects": "gauge:bond+3; memory:ev_parents_day_teen",
     "memory": true,
     "cg": "cg_ev_shy_teen",
-    "outfit": null
+    "outfit": null,
+    "letter": "계산대 서랍에 넣어 둔 한 줄짜리 쪽지, 그거 쓰는 데 한 시간 걸렸어."
   },
   {
     "id": "ev_parents_day_young",
@@ -2447,7 +2512,8 @@
     "effects": "gauge:bond+4; memory:ev_parents_day_young",
     "memory": true,
     "cg": "cg_ev_letter_young",
-    "outfit": null
+    "outfit": null,
+    "letter": "어릴 때 너무 짧게 쓴 카드가 마음에 걸려서 두툼한 편지를 썼던 봄, 그래도 다 못 썼더라."
   },
   {
     "id": "ev_festival_teen",
@@ -2482,7 +2548,8 @@
     "effects": "memory:ev_festival_teen",
     "memory": true,
     "cg": "cg_ev_festival_teen",
-    "outfit": "event_festival"
+    "outfit": "event_festival",
+    "letter": "축제 무대 뒤에서 떨던 날, 앞에서 보지 말라고 했지만 사실 {parent}를 찾고 있었어."
   },
   {
     "id": "ev_festival_young",
@@ -2517,7 +2584,8 @@
     "effects": "memory:ev_festival_young",
     "memory": true,
     "cg": null,
-    "outfit": "event_festival"
+    "outfit": "event_festival",
+    "letter": "축제 좌판을 처음부터 끝까지 내가 꾸린 날, 손님으로 와 준 {parent}가 제일 반가웠어."
   },
   {
     "id": "ev_seollal",
@@ -2552,7 +2620,8 @@
     "effects": "memory:ev_seollal",
     "memory": true,
     "cg": "cg_ev_seollal_child",
-    "outfit": "event_hanbok"
+    "outfit": "event_hanbok",
+    "letter": "한복 입고 손님들께 세배 다니던 설날, 할머니가 넣어 주신 사탕 맛이 아직 기억나."
   },
   {
     "id": "ev_seollal_teen",
@@ -2587,7 +2656,8 @@
     "effects": "memory:ev_seollal_teen",
     "memory": true,
     "cg": null,
-    "outfit": "event_hanbok"
+    "outfit": "event_hanbok",
+    "letter": "한복이 작아졌던 설날, 떡국 떡은 내가 다 썰었던 거 기억해?"
   },
   {
     "id": "ev_seollal_young",
@@ -2622,7 +2692,8 @@
     "effects": "memory:ev_seollal_young",
     "memory": true,
     "cg": null,
-    "outfit": "event_hanbok"
+    "outfit": "event_hanbok",
+    "letter": "처음으로 내가 먼저 세배하고 새해 첫 장사를 맡은 날, 조금 어른이 된 기분이었어."
   },
   {
     "id": "ev_chuseok",
@@ -2657,7 +2728,8 @@
     "effects": "flag:ev_chuseok_seen; memory:ev_chuseok",
     "memory": true,
     "cg": "cg_ev_chuseok_child",
-    "outfit": null
+    "outfit": null,
+    "letter": "별 모양 송편을 빚으며 손님마다 몫을 정하던 추석, 우리 가게다운 명절이었지."
   },
   {
     "id": "ev_moon_tea",
@@ -2692,7 +2764,8 @@
     "effects": "flag:ev_moon_tea_seen; memory:ev_moon_tea",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "보름달 밤 마당에서 보이지 않는 손님들께 송편을 나르던 날, {parent} 눈엔 접시만 떠다녔을 텐데 믿어 줘서 고마워."
   },
   {
     "id": "ev_cherry_blossom",
@@ -2727,7 +2800,8 @@
     "effects": "flag:ev_cherry_blossom_seen; memory:ev_cherry_blossom",
     "memory": true,
     "cg": "cg_ev_cherry_child",
-    "outfit": null
+    "outfit": null,
+    "letter": "벚꽃잎을 받아 들고 소원 빌라고 뛰어가던 날, 그때 빈 소원은 아직 비밀이야."
   },
   {
     "id": "ev_rainy_season",
@@ -2762,7 +2836,8 @@
     "effects": "flag:ev_rainy_season_seen; memory:ev_rainy_season",
     "memory": true,
     "cg": "cg_ev_rain_child",
-    "outfit": null
+    "outfit": null,
+    "letter": "장맛비 내리던 날 창문에 김을 불어 그림을 그리던 거, 그날 가게 냄새가 아직도 좋아."
   },
   {
     "id": "ev_summer_sea",
@@ -2797,7 +2872,8 @@
     "effects": "flag:ev_summer_sea_seen; memory:ev_summer_sea",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "가게 문에 ‘여름휴가’ 팻말을 걸고 바다에 갔던 여름, 다음엔 손님들이랑 같이 가자던 말 아직 유효해."
   },
   {
     "id": "ev_first_snow",
@@ -2832,7 +2908,8 @@
     "effects": "flag:ev_first_snow_seen; memory:ev_first_snow",
     "memory": true,
     "cg": "cg_ev_snow_child",
-    "outfit": null
+    "outfit": null,
+    "letter": "가게 앞 눈사람에 목도리를 둘러 문지기로 세운 첫눈 날, 그 뒤로 첫눈이 오면 가게를 지키는 기분이 들어."
   },
   {
     "id": "ev_year_end",
@@ -2867,7 +2944,8 @@
     "effects": "flag:ev_year_end_seen; memory:ev_year_end",
     "memory": true,
     "cg": "cg_ev_yearend_teen",
-    "outfit": null
+    "outfit": null,
+    "letter": "진열장을 반짝이 전구로 꾸민 연말, 보이지 않는 손님들 카드까지 다 걸어 둔 게 좋았어."
   },
   {
     "id": "ev_spring_cleaning",
@@ -2902,7 +2980,8 @@
     "effects": "flag:ev_spring_cleaning_seen; memory:ev_spring_cleaning",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "대청소 날 다락에서 나온 상자, 우리 둘 다 먼지투성이였던 거 생각하면 아직도 웃겨."
   },
   {
     "id": "ev_kimjang",
@@ -2937,7 +3016,8 @@
     "effects": "flag:ev_kimjang_seen; memory:ev_kimjang",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "복순 할머니 손을 잡고 배춧잎마다 양념을 바르던 김장 날, 손끝이 맵고 따뜻했어."
   },
   {
     "id": "ev_new_semester",
@@ -2972,7 +3052,8 @@
     "effects": "flag:ev_new_semester_seen; memory:ev_new_semester",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "새 학년 첫날 친구 걱정을 하던 나한테 {parent}가 해 준 말 덕분에 교실 문을 열 수 있었어."
   },
   {
     "id": "ev_sports_day",
@@ -3007,7 +3088,8 @@
     "effects": "flag:ev_sports_day_seen; memory:ev_sports_day",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "운동회 날 응원석 끝에서 유난히 높이 흔들리던 토끼 귀, 지금 생각해도 힘이 나."
   },
   {
     "id": "ev_middle_school",
@@ -3042,7 +3124,8 @@
     "effects": "flag:ev_middle_school_seen; memory:ev_middle_school",
     "memory": true,
     "cg": "cg_ev_middleschool_teen",
-    "outfit": "uniform"
+    "outfit": "uniform",
+    "letter": "교복 넥타이를 몇 번이나 다시 매던 입학식 날, 한 장만 찍자던 그 사진이 지금은 제일 좋아."
   },
   {
     "id": "ev_school_trip",
@@ -3077,7 +3160,8 @@
     "effects": "flag:ev_school_trip_seen; memory:ev_school_trip",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "수학여행에서 두두리 몫 기념품까지 챙겨 온 거, 그때도 가게 손님들이 다 가족 같았나 봐."
   },
   {
     "id": "ev_high_school",
@@ -3112,7 +3196,8 @@
     "effects": "flag:ev_high_school_seen; memory:ev_high_school",
     "memory": true,
     "cg": null,
-    "outfit": "uniform"
+    "outfit": "uniform",
+    "letter": "고등학교 입학식 날 첫 손님을 {parent}한테 맡기고 나가는 게 왠지 든든했어."
   },
   {
     "id": "ev_parent_sick",
@@ -3148,7 +3233,8 @@
     "effects": "flag:ev_parent_sick_seen; memory:ev_parent_sick",
     "memory": true,
     "cg": "cg_ev_caretaker_young",
-    "outfit": null
+    "outfit": null,
+    "letter": "{parent}가 감기로 누워 있던 아침, 처음으로 혼자 가게 문을 열었지. 장부에 매상을 적을 때 손이 떨렸어."
   },
   {
     "id": "ev_park_kite",
@@ -3795,7 +3881,8 @@
     "effects": "flag:ev_broken_vase_seen; memory:ev_broken_vase",
     "memory": true,
     "cg": "cg_ev_vase_child",
-    "outfit": null
+    "outfit": null,
+    "letter": "진열장 꽃병을 깨고 조각을 숨겼던 날, 사실 {parent}가 먼저 알아봐 주길 기다리고 있었어."
   },
   {
     "id": "ev_lost_race",
@@ -3829,7 +3916,8 @@
     "effects": "flag:ev_lost_race_seen; memory:ev_lost_race",
     "memory": true,
     "cg": "cg_ev_race_child",
-    "outfit": null
+    "outfit": null,
+    "letter": "달리기에서 꼴찌하고 운동화를 던졌던 날, 다신 안 뛴다고 해 놓고 결국 또 뛰었지."
   },
   {
     "id": "ev_unbelieved",
@@ -3863,7 +3951,8 @@
     "effects": "flag:ev_unbelieved_seen; memory:ev_unbelieved",
     "memory": true,
     "cg": "cg_ev_unbelieved_child",
-    "outfit": null
+    "outfit": null,
+    "letter": "보이지 않는 손님 이야기로 놀림받던 날, 집에 오는 길 내내 {parent} 얼굴만 떠올렸어."
   },
   {
     "id": "ev_jealous_friend",
@@ -3897,7 +3986,8 @@
     "effects": "flag:ev_jealous_friend_seen; memory:ev_jealous_friend",
     "memory": true,
     "cg": "cg_ev_jealous_child",
-    "outfit": null
+    "outfit": null,
+    "letter": "윤서가 다른 친구들이랑 노는 게 서운해서 입이 삐죽 나왔던 날, 지금 생각하면 귀여운 질투였어."
   },
   {
     "id": "ev_closed_door",
@@ -3931,7 +4021,8 @@
     "effects": "flag:ev_closed_door_seen; memory:ev_closed_door",
     "memory": true,
     "cg": "cg_ev_closeddoor_teen",
-    "outfit": null
+    "outfit": null,
+    "letter": "방문을 닫고 ‘왜.’ 한마디만 하던 때에도, 문 너머에 {parent}가 있다는 건 늘 알고 있었어."
   },
   {
     "id": "ev_old_shop",
@@ -3965,7 +4056,8 @@
     "effects": "flag:ev_old_shop_seen; memory:ev_old_shop",
     "memory": true,
     "cg": "cg_ev_oldshop_teen",
-    "outfit": null
+    "outfit": null,
+    "letter": "우리 가게는 왜 이렇게 낡았냐고 툭 내뱉었던 날, 미안해. 지금은 그 낡은 게 제일 좋아."
   },
   {
     "id": "ev_late_home",
@@ -3999,7 +4091,8 @@
     "effects": "flag:ev_late_home_seen; memory:ev_late_home",
     "memory": true,
     "cg": "cg_ev_latehome_teen",
-    "outfit": null
+    "outfit": null,
+    "letter": "휴대폰을 꺼 두고 밤늦게 들어왔던 날, 걱정 많이 시켜서 미안해."
   },
   {
     "id": "ev_fading_sight",
@@ -4033,7 +4126,8 @@
     "effects": "flag:ev_fading_sight_seen; memory:ev_fading_sight",
     "memory": true,
     "cg": "cg_ev_fadingsight_teen",
-    "outfit": null
+    "outfit": null,
+    "letter": "어른이 되면 손님들이 안 보일까 봐 무섭다고 했던 밤, 아직은 다 보여. 걱정 마."
   },
   {
     "id": "ev_bad_test",
@@ -4067,7 +4161,8 @@
     "effects": "flag:ev_bad_test_seen; memory:ev_bad_test",
     "memory": true,
     "cg": "cg_ev_badtest_teen",
-    "outfit": null
+    "outfit": null,
+    "letter": "시험을 망치고 저녁도 안 먹고 방에 들어간 날, 다음 날 아침 {parent} 얼굴 보기가 제일 어려웠어."
   },
   {
     "id": "ev_job_argument",
@@ -4101,7 +4196,8 @@
     "effects": "flag:ev_job_argument_seen; memory:ev_job_argument",
     "memory": true,
     "cg": "cg_ev_jobargue_teen",
-    "outfit": null
+    "outfit": null,
+    "letter": "가게 일만 하는 게 지겹다고 투덜댔던 거, 이제는 그 가게 일이 제일 자랑스러워."
   },
   {
     "id": "ev_future_fear",
@@ -4135,7 +4231,8 @@
     "effects": "flag:ev_future_fear_seen; memory:ev_future_fear",
     "memory": true,
     "cg": "cg_ev_futurefear_young",
-    "outfit": null
+    "outfit": null,
+    "letter": "다들 하고 싶은 게 있는데 나만 모르겠다고 한숨 쉬던 날, 같이 고민해 줘서 고마웠어."
   },
   {
     "id": "ev_far_city",
@@ -4169,7 +4266,8 @@
     "effects": "flag:ev_far_city_seen; memory:ev_far_city",
     "memory": true,
     "cg": "cg_ev_farcity_young",
-    "outfit": null
+    "outfit": null,
+    "letter": "큰 도시에 가 보고 싶다는 말을 꺼내던 날, 그 말을 할 수 있는 집이라서 다행이었어."
   },
   {
     "id": "ev_shop_weight",
@@ -4203,7 +4301,8 @@
     "effects": "flag:ev_shop_weight_seen; memory:ev_shop_weight",
     "memory": true,
     "cg": "cg_ev_shopweight_young",
-    "outfit": null
+    "outfit": null,
+    "letter": "가게를 이어받는 게 내 꿈인지 모르겠다고 털어놓은 날, 솔직하게 대답해 줘서 좋았어."
   },
   {
     "id": "ev_role_appraise",
@@ -4238,7 +4337,8 @@
     "effects": "flag:ev_role_appraise_seen; memory:ev_role_appraise",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "손님이 맡긴 회중시계를 처음 감정해 본 날, 돋보기를 쥔 손에 땀이 흥건했어."
   },
   {
     "id": "ev_role_festival",
@@ -4273,7 +4373,8 @@
     "effects": "flag:ev_role_festival_seen; memory:ev_role_festival",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "축제에 혼자 출품하겠다고 손대지 말라던 거, 사실 그 말 하고 엄청 떨렸어."
   },
   {
     "id": "ev_role_shopday",
@@ -4295,7 +4396,8 @@
     "effects": "stat:appraisal+3; stat:social+3; rep+1; flag:ev_role_shopday_seen; memory:ev_role_shopday",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "{parent} 대신 가게를 하루 통째로 맡은 날, 보이지 않는 손님 세 분이 다 웃으며 가셨어."
   },
   {
     "id": "ev_role_career",
@@ -4330,7 +4432,8 @@
     "effects": "flag:ev_role_career_seen; memory:ev_role_career",
     "memory": true,
     "cg": null,
-    "outfit": null
+    "outfit": null,
+    "letter": "진로 체험 주간에 하루 일해 보고 알았어. 나는 그 일을 더 해 보고 싶어."
   },
   {
     "id": "ev_gift_outfit_halmeoni",

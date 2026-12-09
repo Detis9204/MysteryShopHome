@@ -445,15 +445,11 @@ namespace MysteryShop.Presentation
                 GUI.Label(new Rect(x, y, w, 50), line, wrap);
                 y += 52;
             }
-            if (result.Memories.Count > 0)
+            foreach (var line in result.Letter)   // 딸의 편지(규칙 9)
             {
-                GUI.Label(new Rect(x, y, w, 26), "기억 속 장면", header);
-                y += 28;
-                foreach (var memory in result.Memories)
-                {
-                    GUI.Label(new Rect(x + 10, y, w - 10, 44), "· " + memory, wrap);
-                    y += 44;
-                }
+                if (line == "") { y += 10; continue; }
+                GUI.Label(new Rect(x + 10, y, w - 10, 44), line, wrap);
+                y += 40;
             }
             y += 8;
             GUI.Label(new Rect(x, y, w, 50), result.ParentLine, wrap);

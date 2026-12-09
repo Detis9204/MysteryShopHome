@@ -157,6 +157,17 @@ namespace MysteryShop.Definitions
     {
         public string NearEndingFrom { get; set; }  // [조정값] 보이기 시작하는 연령 단계
         public int NearEndingCount { get; set; }    // [조정값] 못 연 엔딩 중 보여 줄 개수
+        // 엔딩 힌트(규칙 9, 2026-12-09 기본안)
+        public List<HintLevel> Levels { get; set; } // [조정값] 능력치 힌트 단계(지금÷필요 기준이 큰 것부터, 마지막은 0)
+        public int MaxLines { get; set; }           // [조정값] 닫힘 줄에 보일 조건 수(가장 먼 것부터)
+        public int TendencyFar { get; set; }        // [조정값] 성향 힌트가 ‘훨씬’이 되는 남은 칸
+    }
+
+    [JsonObject(ItemRequired = Required.AllowNull)]
+    public class HintLevel
+    {
+        public double AtLeast { get; set; }   // 지금 값 ÷ 필요 값이 이 이상이면
+        public string Text { get; set; }      // ‘○○이 ’ 뒤에 붙는 문구
     }
 
     // 규칙 11: 이사 후 1년 건너뛰기(2회차부터)
@@ -217,6 +228,17 @@ namespace MysteryShop.Definitions
         public int MemoryCount { get; set; }         // [조정값] 회고에서 연령 단계마다 다시 보여 줄 기억 수
         public List<BondLine> BondLines { get; set; } // [조정값] 유대에 따른 부모의 마지막 대사
         public int AfterwordLevel { get; set; }      // [조정값] 회고의 손님 후일담에 나오는 친밀도 단계
+        // 딸의 편지(규칙 9, 2026-12-09 기본안)
+        public string LetterHead { get; set; }                 // [조정값] 머리말(예 {parent}에게.)
+        public List<LetterOpener> LetterOpeners { get; set; }  // [조정값] 단계마다 여는 말
+        public List<BondLine> LetterClosings { get; set; }     // [조정값] 유대에 따른 맺음말(bondLines와 같은 방식)
+    }
+
+    [JsonObject(ItemRequired = Required.AllowNull)]
+    public class LetterOpener
+    {
+        public string Stage { get; set; }
+        public string Text { get; set; }
     }
 
     [JsonObject(ItemRequired = Required.AllowNull)]
@@ -348,7 +370,7 @@ namespace MysteryShop.Definitions
         public List<FestivalGrade> Grades { get; set; }    // 높은 상부터. 마지막은 기준 없는 참가상
         public string PrepFlag { get; set; }               // 출품 준비를 사면 켜지는 플래그(판정 뒤 꺼짐, 규칙 5). 비우면 준비 없음
         public int PrepBonus { get; set; }                 // [조정값] 출품 준비가 있으면 점수에 더함
-        public string Cg { get; set; }                     // 축제 결과 장면에 깔 그림 이름(비우면 그림 없이, 2026-11-28 08 4-5-1)
+        public Dictionary<string, string> Cg { get; set; } // 축제 결과 장면에 깔 그림 이름(연령 단계 → 그림, 없는 단계는 그림 없이. 2026-12-09 단계별로, 08 4-5-1)
     }
 
     [JsonObject(ItemRequired = Required.AllowNull)]
@@ -386,6 +408,8 @@ namespace MysteryShop.Definitions
         public string Id { get; set; }
         public string Low { get; set; }    // − 쪽 이름(내향, 현실)
         public string High { get; set; }   // + 쪽 이름(외향, 몽상)
+        public string LowLike { get; set; }   // 엔딩 힌트의 − 쪽 방향 말(혼자 있는 걸 좋아하는, 2026-12-09)
+        public string HighLike { get; set; }  // 엔딩 힌트의 + 쪽 방향 말(바깥을 좋아하는)
     }
 
     [JsonObject(ItemRequired = Required.AllowNull)]

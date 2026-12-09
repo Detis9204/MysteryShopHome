@@ -21,7 +21,7 @@ namespace MysteryShop.Tests
         public void 조건은_말과_숫자_두_가지로_설명한다()
         {
             var ctx = NewCtx();
-            Assert.AreEqual("지성이 조금 더 필요해요", ContentText.Condition(ctx, "stat:intellect>=200", false));
+            Assert.AreEqual("지성이 아직 한참 모자라요", ContentText.Condition(ctx, "stat:intellect>=200", false));
             Assert.AreEqual("지성 200 이상", ContentText.Condition(ctx, "stat:intellect>=200", true));
             Assert.AreEqual("할머니 친밀도 3단계 이상".Replace("할머니", ctx.Defs.FindGuest("halmeoni").Name), ContentText.Condition(ctx, "guest:halmeoni>=3", true));
             Assert.AreEqual("끝낸 이야기 2번 이상", ContentText.Condition(ctx, "runs>=2", true));

@@ -117,7 +117,8 @@ namespace MysteryShop.Presentation.UI
         VisualElement FestivalScene(FestivalJudged judged)
         {
             var scene = Ui.Box("fill", "scene-dusk");
-            var cg = Art(S.Defs.Balance.Festival.Cg);
+            var cgByStage = S.Defs.Balance.Festival.Cg;
+            var cg = cgByStage != null && cgByStage.TryGetValue(S.Ctx.State.Calendar.AgeStage, out var cgName) ? Art(cgName) : null;   // 단계에 맞는 축제 그림
             if (cg != null)
             {
                 var bg = Place(Ui.Box(), 0, 0, 1920, 1080);

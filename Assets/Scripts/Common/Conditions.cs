@@ -16,6 +16,44 @@ namespace MysteryShop.Common
         string DescribeNumbers(GameContext ctx);
     }
 
+    // 엔딩 힌트(규칙 9, 2026-12-09 기본안): 얼마나 모자란지(0~1, 클수록 멂)와 지금 값이 들어간 숫자 설명.
+    // 능력치·성향·친밀도·관리 게이지만 낸다. 나머지 조건은 멀고 가까움을 셀 수 없어 뒤로 간다.
+    public interface IHintDistance
+    {
+        float Shortfall(GameContext ctx);
+        string DescribeProgress(GameContext ctx);
+    }
+
+    public static class HintText
+    {
+        static IEnumerable<ICondition> Parts(ICondition root) =>
+            root is AllCondition all ? all.Parts : (IEnumerable<ICondition>)new[] { root };
+
+        // 못 채운 조건을 가장 먼 것부터 최대 maxLines개 말로 잇는다
+        public static string Farthest(GameContext ctx, ICondition root, int maxLines)
+        {
+            var lines = Parts(root)
+                .Where(c => !c.IsMet(ctx))
+                .Select((c, i) => (c, i, far: c is IHintDistance d ? d.Shortfall(ctx) : -1f))
+                .OrderByDescending(p => p.far).ThenBy(p => p.i)
+                .Select(p => p.c.Describe(ctx))
+                .Where(s => s != "")
+                .Distinct()
+                .Take(System.Math.Max(1, maxLines));
+            return string.Join(" · ", lines);
+        }
+
+        // ‘숫자 자세히’: 못 채운 조건마다 지금 값 / 필요 값(다 채웠으면 모두)
+        public static string Progress(GameContext ctx, ICondition root)
+        {
+            var parts = Parts(root).ToList();
+            var unmet = parts.Where(c => !c.IsMet(ctx)).ToList();
+            return string.Join(" · ", (unmet.Count > 0 ? unmet : parts)
+                .Select(c => c is IHintDistance d ? d.DescribeProgress(ctx) : c.DescribeNumbers(ctx))
+                .Where(s => s != ""));
+        }
+    }
+
     public static class Hangul
     {
         // 앞말의 받침에 맞춰 조사를 고른다. 예: Subject("지성") → "지성이", Subject("체력") → "체력이"
@@ -111,13 +149,27 @@ namespace MysteryShop.Common
         public string DescribeNumbers(GameContext ctx) => "";
     }
 
-    public class StatAtLeast : ICondition
+    public class StatAtLeast : ICondition, IHintDistance
     {
         readonly string stat; readonly int value;
         public StatAtLeast(string stat, int value) { this.stat = stat; this.value = value; }
-        public bool IsMet(GameContext ctx) { ctx.State.Child.Stats.TryGetValue(stat, out int v); return v >= value; }
-        public string Describe(GameContext ctx) => $"{Hangul.Subject(Hangul.StatName(ctx, stat))} 조금 더 필요해요";
+        int Current(GameContext ctx) { ctx.State.Child.Stats.TryGetValue(stat, out int v); return v; }
+        public bool IsMet(GameContext ctx) => Current(ctx) >= value;
+
+        // 지금 ÷ 필요로 단계를 골라 문구를 붙인다(2026-12-09 기본안)
+        public string Describe(GameContext ctx)
+        {
+            string subject = Hangul.Subject(Hangul.StatName(ctx, stat));
+            var levels = ctx.Defs.Balance.Hint?.Levels;
+            if (levels == null || levels.Count == 0 || value <= 0) return $"{subject} 조금 더 필요해요";
+            double ratio = (double)Current(ctx) / value;
+            var level = levels.FirstOrDefault(l => ratio >= l.AtLeast) ?? levels[levels.Count - 1];   // [조정값] hint.levels
+            return $"{subject} {level.Text}";
+        }
+
         public string DescribeNumbers(GameContext ctx) => $"{Hangul.StatName(ctx, stat)} {value} 이상";
+        public float Shortfall(GameContext ctx) => value <= 0 ? 0f : System.Math.Max(0f, 1f - (float)Current(ctx) / value);
+        public string DescribeProgress(GameContext ctx) => $"{Hangul.StatName(ctx, stat)} {Current(ctx)} / {value}";
     }
 
     public class StatAtMost : ICondition
@@ -148,7 +200,7 @@ namespace MysteryShop.Common
         public string DescribeNumbers(GameContext ctx) => $"{Hangul.StatName(ctx, stat)} 가장 높게";
     }
 
-    public class GaugeRange : ICondition
+    public class GaugeRange : ICondition, IHintDistance
     {
         readonly string gauge; readonly bool atLeast; readonly int value;
         public GaugeRange(string gauge, bool atLeast, int value) { this.gauge = gauge; this.atLeast = atLeast; this.value = value; }
@@ -161,9 +213,16 @@ namespace MysteryShop.Common
 
         public string Describe(GameContext ctx) => "더 많은 시간을 함께 보내요";
         public string DescribeNumbers(GameContext ctx) => $"{NumberText.Gauge(ctx, gauge)} {value} {(atLeast ? "이상" : "이하")}";
+        public float Shortfall(GameContext ctx)
+        {
+            int v = GaugeAccess.Get(ctx, gauge);
+            return atLeast && value > 0 ? System.Math.Max(0f, 1f - (float)v / value) : (v <= value ? 0f : 1f);
+        }
+        public string DescribeProgress(GameContext ctx) =>
+            $"{NumberText.Gauge(ctx, gauge)} {GaugeAccess.Get(ctx, gauge)} / {value}{(atLeast ? "" : " 이하")}";
     }
 
-    public class TendencyRange : ICondition
+    public class TendencyRange : ICondition, IHintDistance
     {
         readonly string axis; readonly bool atLeast; readonly int value;
         public TendencyRange(string axis, bool atLeast, int value) { this.axis = axis; this.atLeast = atLeast; this.value = value; }
@@ -174,8 +233,30 @@ namespace MysteryShop.Common
             return atLeast ? v >= value : v <= value;
         }
 
-        public string Describe(GameContext ctx) => "성향이 조금 더 또렷해지면 어떨까요";
+        int Current(GameContext ctx) { ctx.State.Child.Tendencies.TryGetValue(axis, out int v); return v; }
+        int Gap(GameContext ctx) => atLeast ? value - Current(ctx) : Current(ctx) - value;   // 남은 칸
+
+        // 방향과 거리를 말한다(2026-12-09 기본안): ‘지금보다 훨씬 바깥을 좋아하는 아이라면 어울려요’
+        public string Describe(GameContext ctx)
+        {
+            var axisDef = ctx.Defs.Balance.Tendency?.Axes?.FirstOrDefault(a => a.Id == axis);
+            string like = axisDef == null ? null : atLeast ? axisDef.HighLike : axisDef.LowLike;
+            if (string.IsNullOrEmpty(like)) return "성향이 조금 더 또렷해지면 어떨까요";
+            string degree = Gap(ctx) >= (ctx.Defs.Balance.Hint?.TendencyFar ?? int.MaxValue) ? "훨씬" : "조금 더";   // [조정값] hint.tendencyFar
+            return $"지금보다 {degree} {like} 아이라면 어울려요";
+        }
+
         public string DescribeNumbers(GameContext ctx) => $"성향 {NumberText.Axis(ctx, axis)} {value} {(atLeast ? "이상" : "이하")}";
+
+        public float Shortfall(GameContext ctx)
+        {
+            var t = ctx.Defs.Balance.Tendency;
+            int span = t == null ? 1 : System.Math.Max(1, t.Max - t.Min);
+            return System.Math.Max(0, Gap(ctx)) / (float)span;
+        }
+
+        public string DescribeProgress(GameContext ctx) =>
+            $"성향 {NumberText.Axis(ctx, axis)} 지금 {Current(ctx)} / {value} {(atLeast ? "이상" : "이하")}";
     }
 
     public class AgeStageIs : ICondition
@@ -258,13 +339,19 @@ namespace MysteryShop.Common
         public string DescribeNumbers(GameContext ctx) => $"{ctx.Defs.FindActivity(activity)?.Name ?? activity} 숙련 {value}단계 이상";
     }
 
-    public class IntimacyAtLeast : ICondition
+    public class IntimacyAtLeast : ICondition, IHintDistance
     {
         readonly string guest; readonly int value;
         public IntimacyAtLeast(string guest, int value) { this.guest = guest; this.value = value; }
         public bool IsMet(GameContext ctx) => Progress.IntimacyLevel(ctx, guest) >= value;
-        public string Describe(GameContext ctx) => $"{Hangul.With(Hangul.GuestName(ctx, guest))} 더 친해져요";
+        // 지금 단계를 붙인다(2026-12-09 기본안): ‘솔이와 더 친해져요 (지금 2단계 / 5단계)’
+        public string Describe(GameContext ctx) =>
+            $"{Hangul.With(Hangul.GuestName(ctx, guest))} 더 친해져요 (지금 {Progress.IntimacyLevel(ctx, guest)}단계 / {value}단계)";
         public string DescribeNumbers(GameContext ctx) => $"{Hangul.GuestName(ctx, guest)} 친밀도 {value}단계 이상";
+        public float Shortfall(GameContext ctx) =>
+            value <= 0 ? 0f : System.Math.Max(0, value - Progress.IntimacyLevel(ctx, guest)) / (float)value;
+        public string DescribeProgress(GameContext ctx) =>
+            $"{Hangul.GuestName(ctx, guest)} 친밀도 {Progress.IntimacyLevel(ctx, guest)} / {value}단계";
     }
 
     public class ReputationAtLeast : ICondition

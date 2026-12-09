@@ -207,6 +207,9 @@ namespace MysteryShop.Common
                     report.Error(where, "부모 대화(kind talk)는 timing plan으로만 씀");
                 if ((e.Timing == "opening" || e.Timing == "ending") && e.Choices.Count > 0)
                     report.Error(where, "오프닝·떠나는 날 이벤트에는 선택지를 둘 수 없음");
+                // 딸의 편지(2026-12-09): 기억을 남기는 이벤트는 편지 문장이 있어야 회고 편지에 나온다
+                if (e.Memory && string.IsNullOrWhiteSpace(e.Letter))
+                    report.Warn(where, "기억을 남기는 이벤트인데 편지 문장(letter)이 비어 있음");
             }
         }
 
@@ -408,6 +411,16 @@ namespace MysteryShop.Common
             CheckFestival(stageIds);
             if (!stageIds.Contains(defs.Balance.Hint.NearEndingFrom))
                 report.Error("balance/hint", $"없는 나이대 '{defs.Balance.Hint.NearEndingFrom}'");
+            foreach (var stage in (defs.Balance.Festival?.Cg ?? new Dictionary<string, string>()).Keys)
+                if (!stageIds.Contains(stage)) report.Error("balance/festival", $"없는 나이대 '{stage}'(cg)");
+            // 엔딩 힌트·딸의 편지(2026-12-09)
+            var levels = defs.Balance.Hint.Levels ?? new List<HintLevel>();
+            if (levels.Count == 0 || levels[levels.Count - 1].AtLeast != 0 || levels.Zip(levels.Skip(1), (a, b) => a.AtLeast > b.AtLeast).Any(ok => !ok))
+                report.Error("balance/hint", "levels는 기준이 큰 것부터, 마지막 기준은 0");
+            if (defs.Balance.Hint.MaxLines < 1) report.Error("balance/hint", "maxLines는 1 이상");
+            foreach (var opener in defs.Balance.Ending.LetterOpeners ?? new List<LetterOpener>())
+                if (!stageIds.Contains(opener.Stage)) report.Error("balance/ending", $"없는 나이대 '{opener.Stage}'(letterOpeners)");
+            if ((defs.Balance.Ending.LetterClosings?.Count ?? 0) == 0) report.Error("balance/ending", "letterClosings가 비어 있음");
             foreach (var stage in defs.Balance.Bubble.QuietStages.Keys)
                 if (!stageIds.Contains(stage)) report.Error("balance/bubble", $"없는 나이대 '{stage}'");
             foreach (var stage in defs.Balance.Wardrobe.RefuseStages.Keys)

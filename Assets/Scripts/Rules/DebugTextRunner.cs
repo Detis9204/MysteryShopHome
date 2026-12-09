@@ -89,7 +89,7 @@ namespace MysteryShop.Rules
             foreach (var line in ending.Epilogue) log.AppendLine($"  ③ {line}");
             foreach (var line in ending.Farewell) log.AppendLine($"  ④ {line}");
             log.AppendLine($"  ④ 키 재기: {string.Join(" → ", ending.HeightMarks)}세");
-            foreach (var memory in ending.Memories) log.AppendLine($"  ⑤ (편지) {memory}");
+            foreach (var line in ending.Letter.Where(l => l != "")) log.AppendLine($"  ⑤ (편지) {line}");
             log.AppendLine($"  ⑥ {ending.ParentLine}");
         }
 

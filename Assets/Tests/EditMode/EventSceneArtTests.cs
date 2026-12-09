@@ -37,7 +37,8 @@ namespace MysteryShop.Tests
             Assert.AreEqual("cg_ev_parentgift_child", Cg("ev_parents_day"));
             Assert.AreEqual("cg_ev_tired", Cg("ev_tired"), "나이 조건 없는 이벤트는 나이대를 뺀 이름(04 204)");
             Assert.AreEqual("cg_ev_advance_young", Cg("ev_school_advance"));
-            Assert.AreEqual(31, defs.Events.Count(e => e.Cg != null && e.Cg.StartsWith("cg_ev_")));
+            Assert.AreEqual("cg_ev_festival_child", Cg("ev_festival"), "유년기 축제 그림(2026-12-09)");
+            Assert.AreEqual(32, defs.Events.Count(e => e.Cg != null && e.Cg.StartsWith("cg_ev_")));   // 1차 31 + 축제 1(2026-12-09)
         }
 
         [Test]
