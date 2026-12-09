@@ -33,6 +33,8 @@ namespace MysteryShop.Rules
         public Dictionary<string, int> GuestLevel = new Dictionary<string, int>();
         public Dictionary<string, int> GuestLevel5Turn = new Dictionary<string, int>();
         public int EventsPlayed;
+        public Dictionary<string, int> Grades = new Dictionary<string, int>();   // 열린 엔딩마다 지금 고르면 받을 등급(규칙 9-2)
+        public HashSet<string> GuestsMet = new HashSet<string>();                // 한 번이라도 들른 손님(가게 방문·인사 방문·외출 만남)
     }
 
     public static class SimulationRunner
@@ -45,6 +47,7 @@ namespace MysteryShop.Rules
             ctx.Bus.Subscribe<ParentTalked>(_ => result.Talks++);
             ctx.Bus.Subscribe<ChildCollapsed>(_ => result.Collapses++);
             ctx.Bus.Subscribe<EventPlayed>(_ => result.EventsPlayed++);
+            ctx.Bus.Subscribe<GuestVisited>(v => result.GuestsMet.Add(v.GuestId));
             ctx.Bus.Subscribe<IntimacyLevelRaised>(e =>
             {
                 if (e.Level >= defs.Balance.Prototype.IntimacyMaxLevel && !result.GuestLevel5Turn.ContainsKey(e.GuestId))
@@ -63,7 +66,12 @@ namespace MysteryShop.Rules
             }
 
             result.Finished = game.Phase == TurnPhase.Ending;
-            if (result.Finished) result.OpenEndings = game.Endings().Where(o => o.Open).Select(o => o.Id).ToList();
+            if (result.Finished)
+            {
+                var open = game.Endings().Where(o => o.Open).ToList();
+                result.OpenEndings = open.Select(o => o.Id).ToList();
+                foreach (var option in open) result.Grades[option.Id] = option.Grade;
+            }
             result.MoneyEnd = ctx.State.Wallet.Money;
             foreach (var stat in defs.Stats.Where(s => s.Group != GameDefinitions.GaugeGroup))
                 result.Stats[stat.Id] = ctx.State.Child.Stats.TryGetValue(stat.Id, out int v) ? v : 0;

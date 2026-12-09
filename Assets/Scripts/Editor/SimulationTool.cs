@@ -33,7 +33,17 @@ namespace MysteryShop.EditorTools
                     new List<string> { "outing", "parttime", "shop", "relax" },
                 },
             },
+            // 몰아 하기 봇(2026-12-09, 규칙 1·9-2): 활동 하나만 넣고 남는 칸은 쉼. ‘한 활동 몰아 하기’가 최고 등급을 주지 않는지 본다.
+            new SimulationStrategy { Name = "몰아 하기: 공부만", Prefs = { "study" } },
+            new SimulationStrategy { Name = "몰아 하기: 운동만", Prefs = { "exercise" } },
+            new SimulationStrategy { Name = "몰아 하기: 그림만", Prefs = { "drawing" } },
+            new SimulationStrategy { Name = "몰아 하기: 진열만", Prefs = { "display" } },
         };
+
+        // 기본 엔딩(언제나 열림)을 뺀 열린 엔딩 중 가장 높은 등급. 열린 엔딩이 기본뿐이면 0
+        public const string DefaultEnding = "end_default";
+        public static int BestGrade(SimulationResult r) =>
+            r.Grades.Where(g => g.Key != DefaultEnding).Select(g => g.Value).DefaultIfEmpty(0).Max();
 
         [MenuItem("신비한 가게/정식 묶음 36턴 시뮬레이션")]
         static void RunFromMenu()
@@ -88,7 +98,21 @@ namespace MysteryShop.EditorTools
                 sb.AppendLine($"| {g.Key} | {list.Count(r => r.Finished)}/{list.Count} | {open.Average():0.0} ({open.Min()}~{open.Max()}) | {list.Average(r => r.TalkOffers):0.0} | {list.Average(r => r.Talks):0.0} | {list.Average(r => r.Collapses):0.0} | {list.Average(r => r.EventsPlayed):0} | {list.Average(r => r.MoneyMin):0} | {list.Average(r => r.MoneyEnd):0} | {list.Average(r => r.GuestLevel5Turn.Count):0.0} |");
             }
             sb.AppendLine();
-            sb.AppendLine("## 엔딩별로 열린 횟수");
+            sb.AppendLine("## 등급과 만난 손님 (규칙 9-2·4)");
+            sb.AppendLine();
+            sb.AppendLine("최고 등급은 기본 엔딩을 뺀 열린 엔딩 중 가장 높은 등급(0 = 기본 엔딩만 열림). 만난 손님은 한 번이라도 들른 손님 수(손님 10명, 첫눈 손님은 2회차부터).");
+            sb.AppendLine();
+            sb.AppendLine("| 전략 | 최고 등급(평균) | 최고 등급(최대) | 3단계가 나온 회차 | 만난 손님(평균·최소~최대) | 친밀도 1단계 이상 손님(평균) |");
+            sb.AppendLine("| --- | --- | --- | --- | --- | --- |");
+            foreach (var g in results.GroupBy(r => r.Strategy))
+            {
+                var list = g.ToList();
+                var best = list.Select(BestGrade).ToList();
+                var met = list.Select(r => r.GuestsMet.Count).ToList();
+                sb.AppendLine($"| {g.Key} | {best.Average():0.0} | {best.Max()} | {best.Count(b => b >= 3)}/{list.Count} | {met.Average():0.0} ({met.Min()}~{met.Max()}) | {list.Average(r => r.GuestLevel.Count(l => l.Value >= 1)):0.0} |");
+            }
+            sb.AppendLine();
+            sb.AppendLine("## 엔딩별로 열린 횟수 (괄호는 평균 등급)");
             sb.AppendLine();
             var strategies = results.Select(r => r.Strategy).Distinct().ToList();
             sb.AppendLine("| 엔딩 | " + string.Join(" | ", strategies) + " | 합계 |");
@@ -96,7 +120,12 @@ namespace MysteryShop.EditorTools
             foreach (var ending in defs.Endings)
             {
                 var counts = strategies.Select(s => results.Count(r => r.Strategy == s && r.OpenEndings.Contains(ending.Id))).ToList();
-                sb.AppendLine($"| {ending.Name} | " + string.Join(" | ", counts) + $" | {counts.Sum()} |");
+                var cells = strategies.Select((s, i) =>
+                {
+                    var grades = results.Where(r => r.Strategy == s && r.Grades.ContainsKey(ending.Id)).Select(r => r.Grades[ending.Id]).ToList();
+                    return grades.Count == 0 ? "0" : $"{counts[i]} (★{grades.Average():0.0})";
+                });
+                sb.AppendLine($"| {ending.Name} | " + string.Join(" | ", cells) + $" | {counts.Sum()} |");
             }
             sb.AppendLine();
             sb.AppendLine("## 끝났을 때 능력치 평균");

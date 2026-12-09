@@ -163,6 +163,7 @@ namespace MysteryShop.Common
                     report.Warn(where, "의뢰가 하나도 없음(친밀도를 올릴 경로 확인 필요)");
                 if (string.IsNullOrEmpty(g.Gift)) report.Warn(where, "선물 장식(gift)이 정해지지 않음");
                 else if (!ids["decor"].Contains(g.Gift)) report.Error(where, $"없는 장식 '{g.Gift}'(gift)");
+                if (!string.IsNullOrEmpty(g.MeetAt) && !ids["loc"].Contains(g.MeetAt)) report.Error(where, $"없는 장소 '{g.MeetAt}'(meetAt)");
             }
         }
 
@@ -306,7 +307,14 @@ namespace MysteryShop.Common
                 CheckCondition(e.Requires, where);
                 CheckCondition(e.ChildWish, where);
                 // 엔딩 등급(규칙 9-2)
-                if (e.Grade != null)
+                if (e.Grade?.Conditions != null)
+                {
+                    // 여러 조건 등급(2026-12-09): [2단계 조건, 3단계 조건]
+                    if (e.Grade.By != null || e.Grade.Steps != null) report.Error(where, "grade에 conditions와 by·steps를 같이 씀");
+                    if (e.Grade.Conditions.Count != EndingSystemGrades - 1) report.Error(where, $"grade.conditions는 {EndingSystemGrades - 1}개여야 함(2단계·3단계)");
+                    foreach (var condition in e.Grade.Conditions) CheckCondition(condition, where);
+                }
+                else if (e.Grade != null)
                 {
                     string by = e.Grade.By ?? "";
                     int colon = by.IndexOf(':');
@@ -356,6 +364,8 @@ namespace MysteryShop.Common
                 string where = $"bubbles/{b.Id}";
                 CheckCondition(b.Condition, where);
                 if (!BubbleDef.Screens.Contains(b.Screen)) report.Error(where, $"알 수 없는 화면 '{b.Screen}'");
+                if (!b.Once && System.Text.RegularExpressions.Regex.IsMatch(b.Condition ?? "", @"(?<!!)mem:"))
+                    report.Warn(where, "기억 조건(mem:)을 쓰는 한마디인데 once가 아님");
             }
             foreach (var season in defs.Balance.Prototype.Seasons)
                 if (!seasonIds.Contains(season)) report.Error("seasons", $"계절 '{season}'이 계절표에 없음");
@@ -455,6 +465,21 @@ namespace MysteryShop.Common
                     if (!defs.Seasons.Any(x => x.Id == key)) report.Error("balance/sound", $"없는 계절 '{key}'(ambience)");
                 foreach (var key in sound.EventCues.Keys)
                     if (!ids["event"].Contains(key)) report.Error("balance/sound", $"없는 이벤트 '{key}'(eventCues)");
+            }
+            // 반복 줄이기·손님 만남(2026-12-09)
+            var repeat = defs.Balance.Growth.RepeatInTurn;
+            if (repeat == null || repeat.Count == 0 || repeat[0] != 1.0 || repeat.Any(v => v < 0 || v > 1))
+                report.Error("balance/growth", "repeatInTurn이 비었거나 첫 값이 1이 아니거나 0~1 밖");
+            var guestBalance = defs.Balance.Guest;
+            if (guestBalance.GreetYears < 0 || guestBalance.OutingMeetChance < 0 || guestBalance.OutingMeetChance > 100)
+                report.Error("balance/guest", "greetYears·outingMeetChance가 0 미만이거나 확률이 100 초과");
+            var stageList = defs.Balance.Stages.Select(x => x.Id).ToList();
+            foreach (var key in (defs.Balance.Highlight.StatLines ?? new Dictionary<string, List<string>>()).Keys)
+            {
+                int dot = key.IndexOf('.');
+                bool ok = dot < 0 ? stageList.Contains(key)
+                    : ids["stat"].Contains(key.Substring(0, dot)) && stageList.Contains(key.Substring(dot + 1));
+                if (!ok) report.Error("balance/highlight", $"statLines의 열쇠 '{key}'가 <나이대>·<능력치 id>.<나이대>가 아님");
             }
             var steps = defs.Balance.Ui?.ArrowSteps;
             if (steps != null && (steps.Count == 0 || steps[0] < 1 || steps.Zip(steps.Skip(1), (a, b) => b > a).Any(ok => !ok)))

@@ -195,6 +195,7 @@ namespace MysteryShop.Rules
 
             // 실행: 아침 → 낮 → 저녁. 가게 일은 손님을 부르고, 장소가 있는 활동은 활동 중 이벤트를 굴린다(턴당 최대 개수까지).
             Context.State.World.LockedSlot = null;
+            Context.State.World.RunsThisTurn = new Dictionary<string, int>();   // 같은 활동 체감은 턴마다 새로 센다(규칙 1)
             bool workedShop = false;
             int duringPlayed = 0;
             foreach (var placement in ScheduleSystem.InOrder(Plan))
@@ -208,6 +209,8 @@ namespace MysteryShop.Rules
                 }
                 if (activity.Targets == "request")
                     GuestSystem.ResolveByDaughter(Context, Decider, placement.Target);
+                if (!string.IsNullOrEmpty(activity.Location))
+                    GuestSystem.MeetOnOuting(Context, activity.Location, placement.Band);   // 외출 장소에서 처음 만나기(규칙 4)
                 if (!string.IsNullOrEmpty(activity.Location) && duringPlayed < Context.Defs.Balance.Events.MaxDuring
                     && EventScheduler.TryDuring(Context, Decider, activity.Location, placement.Band))
                     duringPlayed++;
@@ -221,6 +224,7 @@ namespace MysteryShop.Rules
             EconomySystem.Settle(Context);
             bool collapsed = ConditionSystem.CheckCollapse(Context);
             if (!workedShop) GuestSystem.IdleVisit(Context, Decider);
+            GuestSystem.GreetVisit(Context);   // 처음 몇 년의 인사 방문(규칙 4, 2026-12-09)
             GuestSystem.ResolveDue(Context);   // 기한이 된 의뢰는 부모가 해결(친밀도 단계 에피소드가 아래 이벤트에서 나올 수 있게)
 
             // 축제(규칙 7): 축제 계절이면 이벤트보다 먼저 한 번 판정

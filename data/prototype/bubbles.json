@@ -21,7 +21,8 @@
     "condition": "mem:ev_park_cat",
     "priority": 20,
     "face": "smile",
-    "text": "그때 공원에서 본 꼬리 두 개 고양이, 또 볼 수 있을까?"
+    "text": "그때 공원에서 본 꼬리 두 개 고양이, 또 볼 수 있을까?",
+    "once": true
   },
   {
     "id": "bb_shop",

@@ -178,7 +178,9 @@ namespace MysteryShop.Presentation.UI
                 }
                 nameRow.Add(Ui.Text(p.Locked ? "앓아눕기" : activity.Name + target2, "sched-name"));
                 words.Add(nameRow);
-                if (!p.Locked) words.Add(EffectRow(S.Estimate(activity)));
+                int repeat = S.RepeatBefore(index);
+                if (!p.Locked) words.Add(EffectRow(S.Estimate(activity, repeat)));
+                if (!p.Locked && repeat > 0) words.Add(Ui.Text(RepeatNote(repeat, narrow), "sched-line"));
                 row.Add(words);
                 slot.Add(row);
                 if (p.Locked) slot.SetEnabled(false);
@@ -260,6 +262,10 @@ namespace MysteryShop.Presentation.UI
             return board;
         }
 
+        // 같은 활동 n번째 표시(규칙 1, 2026-12-09). repeat = 앞선 같은 활동 수
+        static string RepeatNote(int repeat, bool narrow) =>
+            narrow ? $"{repeat + 1}번째 · 줄어듦" : $"같은 활동 {repeat + 1}번째 · 효과 줄어듦";
+
         Button TabButton(string name, string category)
         {
             return Ui.TabButton(name, () => { tab = category; Refresh(); }, tab == category);
@@ -292,7 +298,9 @@ namespace MysteryShop.Presentation.UI
             var body = Ui.Box("col", "sched-card-body");
             body.Add(Ui.Text(activity.Name, "sched-name"));
             body.Add(Ui.Text(string.Join(" · ", activity.Bands.Select(S.BandName)), "sched-line"));
-            body.Add(reason != null ? (VisualElement)Ui.Text(reason, "sched-line") : EffectRow(S.Estimate(activity)));
+            int planned = S.PlannedCount(activity.Id);
+            body.Add(reason != null ? (VisualElement)Ui.Text(reason, "sched-line") : EffectRow(S.Estimate(activity, planned)));
+            if (reason == null && planned > 0) body.Add(Ui.Text(RepeatNote(planned, false), "sched-line"));
             card.Add(body);
 
             card.RegisterCallback<PointerEnterEvent>(_ => { if (describeLine != null) describeLine.text = DescribeText(activity); });

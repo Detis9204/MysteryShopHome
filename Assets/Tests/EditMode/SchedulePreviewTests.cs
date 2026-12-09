@@ -37,8 +37,11 @@ namespace MysteryShop.Tests
             Assert.IsNull(ScheduleSystem.Place(ctx, game.Plan, "morning", "study"));
             Assert.IsNull(ScheduleSystem.Place(ctx, game.Plan, "afternoon", "study"));
             var preview = ScheduleSystem.Preview(ctx, game.Plan);
-            var one = ScheduleSystem.Estimate(ctx, defs.FindActivity("study"));
-            foreach (var stat in one.Stats) Assert.AreEqual(stat.Value * 2, preview.Stats[stat.Key], stat.Key);
+            // 두 번째 공부는 같은 활동 체감(규칙 1, 2026-12-09)으로 주 능력치가 줄어든 값
+            var first = ScheduleSystem.Estimate(ctx, defs.FindActivity("study"), 0);
+            var second = ScheduleSystem.Estimate(ctx, defs.FindActivity("study"), 1);
+            foreach (var stat in first.Stats) Assert.AreEqual(stat.Value + second.Stats[stat.Key], preview.Stats[stat.Key], stat.Key);
+            Assert.Less(second.Stats["intellect"], first.Stats["intellect"]);
         }
 
         [Test]

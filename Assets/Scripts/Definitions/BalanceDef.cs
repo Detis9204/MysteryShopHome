@@ -149,6 +149,8 @@ namespace MysteryShop.Definitions
         public int Lines { get; set; }                          // [조정값] 요약 줄 수
         public int KeepReports { get; set; }                    // [조정값] 보관할 최근 턴 보고 수
         public Dictionary<string, string> Templates { get; set; } // 종류 → 일기 문장 틀
+        public Dictionary<string, List<string>> StatLines { get; set; } // [조정값] 능력치 줄 변형: "<나이대>" 또는 "<능력치 id>.<나이대>" → 문장들(2026-12-09)
+        public int MoneyUnusual { get; set; }                   // [조정값] 돈 줄을 쓰는 기준: 지난 보고 평균 변화와 이만큼 다를 때(2026-12-09)
     }
 
     // 규칙 10: 가까워진 엔딩
@@ -306,6 +308,7 @@ namespace MysteryShop.Definitions
         public double FatiguePenalty { get; set; }
         public double RandomRange { get; set; }
         public List<TalentBalance> Talent { get; set; }
+        public List<double> RepeatInTurn { get; set; }   // [조정값] 한 턴 안 같은 활동 n번째의 주 능력치 배율(2026-12-09, 규칙 1). 목록보다 많으면 마지막 값
     }
 
     [JsonObject(ItemRequired = Required.AllowNull)]
@@ -424,6 +427,8 @@ namespace MysteryShop.Definitions
         public int ScenesPerTurn { get; set; }   // [조정값] 응대 장면(새 의뢰) 턴당 최대
         public int GiftLevel { get; set; }       // [조정값] 손님이 선물을 주는 친밀도 단계
         public int GiftShelf { get; set; }       // [조정값] 가게 선반의 선물 칸 수
+        public int GreetYears { get; set; }      // [조정값] 인사 방문이 오는 햇수(처음 n년, 계절마다 못 만난 손님 1명, 2026-12-09). 0이면 없음
+        public int OutingMeetChance { get; set; } // [조정값] 손님표 meetAt 장소로 외출할 때 처음 만날 확률 %(2026-12-09)
     }
 
     [JsonObject(ItemRequired = Required.AllowNull)]

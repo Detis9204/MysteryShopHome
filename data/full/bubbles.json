@@ -157,7 +157,8 @@
     "condition": "mem:ev_tired & chance:40",
     "priority": 30,
     "face": "shy",
-    "text": "그때 계산대에서 잠들었을 때, {parent}가 담요 덮어 줬지?"
+    "text": "그때 계산대에서 잠들었을 때, {parent}가 담요 덮어 줬지?",
+    "once": true
   },
   {
     "id": "bb_mem_birthday",
@@ -165,7 +166,8 @@
     "condition": "mem:ev_birthday & (age:teen | age:young) & chance:40",
     "priority": 30,
     "face": "smile",
-    "text": "아홉 살 생일에 손님들이 준 선물, 아직 다 갖고 있어."
+    "text": "아홉 살 생일에 손님들이 준 선물, 아직 다 갖고 있어.",
+    "once": true
   },
   {
     "id": "bb_mem_festival",
@@ -173,7 +175,8 @@
     "condition": "mem:ev_festival & (age:teen | age:young) & chance:40",
     "priority": 30,
     "face": "smile",
-    "text": "어릴 때 축제 좌판에서 거스름돈 틀렸던 거 기억나?"
+    "text": "어릴 때 축제 좌판에서 거스름돈 틀렸던 거 기억나?",
+    "once": true
   },
   {
     "id": "bb_mem_counter",
@@ -181,7 +184,8 @@
     "condition": "mem:ev_role_counter & (age:teen | age:young) & chance:40",
     "priority": 30,
     "face": "shy",
-    "text": "처음 계산대 맡던 날, 손 엄청 떨렸었다."
+    "text": "처음 계산대 맡던 날, 손 엄청 떨렸었다.",
+    "once": true
   },
   {
     "id": "bb_mem_parent_bday",
@@ -189,7 +193,8 @@
     "condition": "mem:ev_parent_birthday & (age:teen | age:young) & chance:40",
     "priority": 30,
     "face": "smile",
-    "text": "어릴 때 {parent} 생일에 그린 그림, 지금 보면 웃기지?"
+    "text": "어릴 때 {parent} 생일에 그린 그림, 지금 보면 웃기지?",
+    "once": true
   },
   {
     "id": "bb_mem_seollal",
@@ -197,7 +202,8 @@
     "condition": "mem:ev_seollal & (age:teen | age:young) & chance:40",
     "priority": 30,
     "face": "smile",
-    "text": "색동 설빔 입고 세배 다니던 거, 사진 아직 있어?"
+    "text": "색동 설빔 입고 세배 다니던 거, 사진 아직 있어?",
+    "once": true
   },
   {
     "id": "bb_mem_chuseok",
@@ -205,7 +211,8 @@
     "condition": "mem:ev_chuseok & (age:teen | age:young) & season:autumn & chance:40",
     "priority": 30,
     "face": "joy",
-    "text": "송편 이상하게 빚었던 거, 올해는 잘할 수 있어."
+    "text": "송편 이상하게 빚었던 거, 올해는 잘할 수 있어.",
+    "once": true
   },
   {
     "id": "bb_mem_blossom",
@@ -213,7 +220,8 @@
     "condition": "mem:ev_cherry_blossom & (age:teen | age:young) & season:spring & chance:40",
     "priority": 30,
     "face": "smile",
-    "text": "‘잠시 꽃구경’ 팻말, 올봄에도 걸까?"
+    "text": "‘잠시 꽃구경’ 팻말, 올봄에도 걸까?",
+    "once": true
   },
   {
     "id": "bb_mem_rain",
@@ -221,7 +229,8 @@
     "condition": "mem:ev_rainy_season & (age:teen | age:young) & season:summer & chance:40",
     "priority": 30,
     "face": "smile",
-    "text": "창문에 김 불어서 그림 그렸던 거, 비 오니까 생각나."
+    "text": "창문에 김 불어서 그림 그렸던 거, 비 오니까 생각나.",
+    "once": true
   },
   {
     "id": "bb_mem_snow",
@@ -229,7 +238,8 @@
     "condition": "mem:ev_first_snow & (age:teen | age:young) & season:winter & chance:40",
     "priority": 30,
     "face": "joy",
-    "text": "첫눈 오던 날 골목에 눈사람 만들었던 거 기억나."
+    "text": "첫눈 오던 날 골목에 눈사람 만들었던 거 기억나.",
+    "once": true
   },
   {
     "id": "bb_mem_sports",
@@ -237,7 +247,8 @@
     "condition": "mem:ev_sports_day & (age:teen | age:young) & chance:40",
     "priority": 30,
     "face": "smile",
-    "text": "운동회 청팀 머리띠, 아직 서랍에 있어."
+    "text": "운동회 청팀 머리띠, 아직 서랍에 있어.",
+    "once": true
   },
   {
     "id": "bb_mem_race",
@@ -245,7 +256,8 @@
     "condition": "mem:ev_lost_race & (age:teen | age:young) & chance:40",
     "priority": 30,
     "face": "shy",
-    "text": "꼴찌 해서 운동화 던졌던 날… 다시 뛰어서 다행이야."
+    "text": "꼴찌 해서 운동화 던졌던 날… 다시 뛰어서 다행이야.",
+    "once": true
   },
   {
     "id": "bb_mem_unbelieved",
@@ -253,7 +265,8 @@
     "condition": "mem:ev_unbelieved & (age:teen | age:young) & chance:40",
     "priority": 30,
     "face": "smile",
-    "text": "거짓말쟁이라고 놀림받던 날, {parent}는 믿어 줬잖아."
+    "text": "거짓말쟁이라고 놀림받던 날, {parent}는 믿어 줬잖아.",
+    "once": true
   },
   {
     "id": "bb_mem_kimjang",
@@ -261,7 +274,8 @@
     "condition": "mem:ev_kimjang & (age:teen | age:young) & season:winter & chance:40",
     "priority": 30,
     "face": "joy",
-    "text": "할머니네 김장 김치, 올해도 얻어먹을 수 있을까?"
+    "text": "할머니네 김장 김치, 올해도 얻어먹을 수 있을까?",
+    "once": true
   },
   {
     "id": "bb_mem_bear",
@@ -269,7 +283,8 @@
     "condition": "mem:ev_age_teen & age:young & chance:40",
     "priority": 30,
     "face": "shy",
-    "text": "그 곰 인형 아직 있지? …그냥 물어본 거야."
+    "text": "그 곰 인형 아직 있지? …그냥 물어본 거야.",
+    "once": true
   },
   {
     "id": "bb_mem_sulky",
@@ -277,7 +292,8 @@
     "condition": "mem:ev_sulky & age:young & chance:40",
     "priority": 30,
     "face": "shy",
-    "text": "방문 쾅 닫던 시절도 있었지. 미안했어."
+    "text": "방문 쾅 닫던 시절도 있었지. 미안했어.",
+    "once": true
   },
   {
     "id": "bb_mem_sea",
@@ -285,7 +301,8 @@
     "condition": "mem:ev_summer_sea & age:young & chance:40",
     "priority": 30,
     "face": "joy",
-    "text": "바다에서 {parent}가 모래에 발 빠졌던 거, 아직도 웃겨."
+    "text": "바다에서 {parent}가 모래에 발 빠졌던 거, 아직도 웃겨.",
+    "once": true
   },
   {
     "id": "bb_mem_middle",
@@ -293,7 +310,8 @@
     "condition": "mem:ev_middle_school & age:young & chance:40",
     "priority": 30,
     "face": "smile",
-    "text": "중학교 교복 처음 입던 날, 넥타이 다섯 번 다시 맸어."
+    "text": "중학교 교복 처음 입던 날, 넥타이 다섯 번 다시 맸어.",
+    "once": true
   },
   {
     "id": "bb_mem_trip",
@@ -301,7 +319,8 @@
     "condition": "mem:ev_school_trip & age:young & chance:40",
     "priority": 30,
     "face": "smile",
-    "text": "수학여행 기념품 열쇠고리, {parent} 아직 쓰지?"
+    "text": "수학여행 기념품 열쇠고리, {parent} 아직 쓰지?",
+    "once": true
   },
   {
     "id": "bb_mem_shopday",
@@ -309,7 +328,8 @@
     "condition": "mem:ev_role_shopday & chance:40",
     "priority": 30,
     "face": "smile",
-    "text": "그날 장부에 쓴 ‘세 분’, 또 오셨어."
+    "text": "그날 장부에 쓴 ‘세 분’, 또 오셨어.",
+    "once": true
   },
   {
     "id": "bb_mem_halmeoni",
@@ -317,7 +337,8 @@
     "condition": "mem:ev_halmeoni_5 & chance:40",
     "priority": 30,
     "face": "worry",
-    "text": "복순 할머니한테 편지 쓸 거야. 바닷가는 춥지 않대?"
+    "text": "복순 할머니한테 편지 쓸 거야. 바닷가는 춥지 않대?",
+    "once": true
   },
   {
     "id": "bb_mem_friend",
@@ -325,7 +346,8 @@
     "condition": "mem:ev_friend_5 & chance:40",
     "priority": 30,
     "face": "smile",
-    "text": "윤서 진짜 많이 컸더라. 나도 컸지만."
+    "text": "윤서 진짜 많이 컸더라. 나도 컸지만.",
+    "once": true
   },
   {
     "id": "bb_mem_woodworker",
@@ -333,7 +355,8 @@
     "condition": "mem:ev_woodworker_5 & chance:40",
     "priority": 30,
     "face": "joy",
-    "text": "전시회에 온 사람들이 내 의자에 앉아 봤어. 신기해."
+    "text": "전시회에 온 사람들이 내 의자에 앉아 봤어. 신기해.",
+    "once": true
   },
   {
     "id": "bb_mem_question",
@@ -341,7 +364,8 @@
     "condition": "mem:ev_question_5 & chance:40",
     "priority": 30,
     "face": "smile",
-    "text": "하람이 접은 종이학, 진열장에 아직 있어."
+    "text": "하람이 접은 종이학, 진열장에 아직 있어.",
+    "once": true
   },
   {
     "id": "bb_mem_yeoro",
@@ -349,7 +373,8 @@
     "condition": "mem:ev_yeoro_5 & chance:40",
     "priority": 30,
     "face": "smile",
-    "text": "여로네 찻집 가 보자. 꼬리 숨기는 거 이제 잘한대."
+    "text": "여로네 찻집 가 보자. 꼬리 숨기는 거 이제 잘한대.",
+    "once": true
   },
   {
     "id": "bb_mem_kkamang",
@@ -357,7 +382,8 @@
     "condition": "mem:ev_kkamang_5 & chance:40",
     "priority": 30,
     "face": "smile",
-    "text": "까망이가 문턱에 앉아 있으면 손님이 더 오는 것 같아."
+    "text": "까망이가 문턱에 앉아 있으면 손님이 더 오는 것 같아.",
+    "once": true
   },
   {
     "id": "bb_g_halmeoni",

@@ -26,6 +26,44 @@ namespace MysteryShop.Rules
             return guest == null ? null : Receive(ctx, decider, guest, null);
         }
 
+        // 인사 방문(규칙 4, 2026-12-09): 처음 greetYears년 동안 정산 때 아직 못 만난 손님(친밀도 포인트 0) 한 명이 들러 친밀도 1단계가 된다.
+        // 가게 일을 하지 않은 턴에도 온다. 1단계 에피소드가 소개 이벤트로 이어진다.
+        public static GuestVisited GreetVisit(GameContext ctx)
+        {
+            var balance = ctx.Defs.Balance;
+            if (ctx.State.Calendar.Turn > balance.Guest.GreetYears * balance.Prototype.Seasons.Count) return null;   // [조정값] guest.greetYears
+            var guest = Draw(ctx, g => Unmet(ctx, g.Id) ? g.Weight : 0);
+            return guest == null ? null : Meet(ctx, guest, null, GuestVisited.Greeting);
+        }
+
+        // 외출에서 처음 만나기(규칙 4, 2026-12-09): 손님표 meetAt이 이 장소인 못 만난 손님을 정해진 확률로 만난다(외출 한 번에 한 명).
+        // 그 시간대의 손님 종류 가중치가 0이면 만나지 않는다(가게 방문과 같은 낮·저녁 구분).
+        public static GuestVisited MeetOnOuting(GameContext ctx, string location, string band)
+        {
+            if (string.IsNullOrEmpty(location)) return null;
+            var kindWeights = ctx.Defs.Balance.Schedule.Bands.TryGetValue(band, out var def)
+                ? def.GuestKindWeight : new Dictionary<string, int>();
+            if (!ctx.Defs.Guests.Any(g => g.MeetAt == location && Unmet(ctx, g.Id))) return null;
+            if (!GameRandom.Roll(ctx.State, ctx.Defs.Balance.Guest.OutingMeetChance)) return null;   // [조정값] guest.outingMeetChance
+            var guest = Draw(ctx, g => g.MeetAt == location && Unmet(ctx, g.Id) && KindWeight(kindWeights, g.Kind) > 0 ? g.Weight : 0);
+            return guest == null ? null : Meet(ctx, guest, band, GuestVisited.Outing);
+        }
+
+        static bool Unmet(GameContext ctx, string guestId) =>
+            !ctx.State.GuestRelations.TryGetValue(guestId, out int points) || points <= 0;
+
+        // 처음 만남: 알린 뒤 친밀도를 1단계 기준까지 올린다(단계 에피소드 예약은 AddIntimacy가 맡음)
+        static GuestVisited Meet(GameContext ctx, GuestDef guest, string band, string meeting)
+        {
+            var visit = new GuestVisited { GuestId = guest.Id, Band = band, Meeting = meeting };
+            ctx.Bus.Publish(visit);
+            var thresholds = ctx.Defs.Balance.Guest.IntimacyThresholds;
+            ctx.State.GuestRelations.TryGetValue(guest.Id, out int points);
+            int need = (thresholds.Count > 1 ? thresholds[1] : 1) - points;
+            if (need > 0) new AddIntimacy(guest.Id, need).Apply(ctx);
+            return visit;
+        }
+
         // 선물: 좋아하는 선물이면 친밀도 +3, 아니면 +1. 인벤토리에 없으면 이유를 돌려준다.
         public static string GiveGift(GameContext ctx, string guestId, string itemId)
         {

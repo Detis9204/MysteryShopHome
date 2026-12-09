@@ -75,6 +75,8 @@ namespace MysteryShop.Definitions
         public string Standing { get; set; }
         public string Gift { get; set; }       // 친밀도 3단계에서 주는 선물의 장식 id(decor 표)
         public string Afterword { get; set; }  // 엔딩 회고의 손님 후일담 한 줄
+        [JsonProperty(Required = Required.Default)]
+        public string MeetAt { get; set; }     // 처음 만날 수 있는 외출 장소 id(규칙 4, 2026-12-09). 없으면 외출로는 만나지 않음
     }
 
     [JsonObject(ItemRequired = Required.AllowNull)]
@@ -207,6 +209,9 @@ namespace MysteryShop.Definitions
     {
         public string By { get; set; }            // stat:<성장 능력치 id> 또는 gauge:<관리 게이지 id>
         public List<int> Steps { get; set; }      // [조정값] [2단계 기준, 3단계 기준]
+        // 여러 조건을 함께 거는 기준(2026-12-09): [2단계 조건, 3단계 조건]. 있으면 by·steps 대신 쓴다
+        [JsonProperty(Required = Required.Default)]
+        public List<string> Conditions { get; set; }   // [조정값] 조건 문자열
     }
 
     // 가게 장식(규칙 12): 계절 상품·손님 선물·진열장·특별한 날·트로피·가게 꾸미기
@@ -256,6 +261,8 @@ namespace MysteryShop.Definitions
         public int Priority { get; set; }    // 작을수록 먼저
         public string Face { get; set; }
         public string Text { get; set; }
+        [JsonProperty(Required = Required.Default)]
+        public bool Once { get; set; }       // 회차에 한 번만(기억 콜백 한마디, 2026-12-09)
     }
 
     // 계절표(규칙 12): 화면 색 보정, 날리는 것, 창밖·정산 그림, 음악

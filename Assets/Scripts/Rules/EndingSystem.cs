@@ -77,12 +77,24 @@ namespace MysteryShop.Rules
             return list;
         }
 
-        // 엔딩 등급(규칙 9-2): grade.by의 지금 값이 steps[0] 이상이면 2단계, steps[1] 이상이면 3단계. 없으면 1단계
+        // 엔딩 등급(규칙 9-2): conditions가 있으면 앞에서부터 채운 조건 수 + 1(3단계는 2단계 조건도 채워야 함, 2026-12-09).
+        // 없으면 예전 방식: grade.by의 지금 값이 steps[0] 이상이면 2단계, steps[1] 이상이면 3단계. 둘 다 없으면 1단계
         public const int MaxGrade = 3;
 
         public static int Grade(GameContext ctx, EndingDef ending)
         {
             var grade = ending.Grade;
+            if (grade?.Conditions != null && grade.Conditions.Count > 0)
+            {
+                var names = NameTable.From(ctx.Defs);
+                int level = 1;
+                foreach (var condition in grade.Conditions)   // [조정값] endings.grade.conditions
+                {
+                    if (!ConditionParser.Parse(condition, names).Root.IsMet(ctx)) break;
+                    level++;
+                }
+                return System.Math.Min(level, MaxGrade);
+            }
             if (grade == null || grade.Steps == null || string.IsNullOrWhiteSpace(grade.By)) return 1;
             int score = GradeScore(ctx, grade.By);
             return 1 + grade.Steps.Count(step => score >= step);   // [조정값] endings.grade.steps

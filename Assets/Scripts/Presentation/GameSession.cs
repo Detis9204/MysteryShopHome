@@ -147,7 +147,23 @@ namespace MysteryShop.Presentation
 
         // 스케줄 화면(docs/08-ui.md 4-3): 예상 돈·피로와 딸의 표정, 지난 계절과 같게
         public SchedulePreview Preview() => ScheduleSystem.Preview(Ctx, Plan);
-        public ActivityEstimate Estimate(ActivityDef activity) => ScheduleSystem.Estimate(Ctx, activity);   // 카드 효과 표시(08 4-3)
+        public ActivityEstimate Estimate(ActivityDef activity, int repeat = 0) => ScheduleSystem.Estimate(Ctx, activity, repeat);   // 카드 효과 표시(08 4-3), 같은 활동 체감(규칙 1)
+
+        // 일정의 index번째 칸보다 먼저 실행되는 같은 활동 수(같은 활동 체감 표시, 2026-12-09)
+        public int RepeatBefore(int index)
+        {
+            var target = Plan.Placements[index];
+            int count = 0;
+            foreach (var p in ScheduleSystem.InOrder(Plan))
+            {
+                if (ReferenceEquals(p, target)) return count;
+                if (p.ActivityId == target.ActivityId) count++;
+            }
+            return count;
+        }
+
+        // 이번 턴 일정에 이미 넣은 그 활동 수
+        public int PlannedCount(string activityId) => Plan.Placements.Count(p => p.ActivityId == activityId);
 
         public string CopyLast()
         {
@@ -409,7 +425,7 @@ namespace MysteryShop.Presentation
                 var parts = r.Changes.Where(c => c.Delta != 0).Select(c => $"{StatName(c.Stat)} {Signed(c.Delta)}").ToList();
                 if (r.FatigueDelta != 0) parts.Add($"피로 {Signed(r.FatigueDelta)}");
                 if (r.MoneyDelta != 0) parts.Add($"돈 {Signed(r.MoneyDelta)}");
-                AddLog($"[{BandName(r.Band)}] {activity.Name}{(r.Locked ? " (앓아누움)" : "")} — {string.Join(", ", parts)}");
+                AddLog($"[{BandName(r.Band)}] {activity.Name}{(r.Locked ? " (앓아누움)" : "")}{(r.RepeatIndex > 0 ? $" (같은 활동 {r.RepeatIndex + 1}번째)" : "")} — {string.Join(", ", parts)}");
             });
             bus.Subscribe<GrowingPainChanged>(p =>
             {
@@ -418,7 +434,9 @@ namespace MysteryShop.Presentation
             });
             bus.Subscribe<TendencyShifted>(t => AddLog($"    성향: {TendencySystem.Describe(Defs, t.Axis, t.Value)}"));
             bus.Subscribe<GuestVisited>(v =>
-                AddLog(v.Scene ? $"    손님: {GuestName(v.GuestId)}" : $"    단골 {Hangul.Subject(GuestName(v.GuestId))} 다녀갔어요"));
+                AddLog(v.Meeting == GuestVisited.Greeting ? $"    {Hangul.Subject(GuestName(v.GuestId))} 인사하러 들렀어요"
+                    : v.Meeting == GuestVisited.Outing ? $"    밖에서 {Hangul.With(GuestName(v.GuestId))} 처음 만났어요"
+                    : v.Scene ? $"    손님: {GuestName(v.GuestId)}" : $"    단골 {Hangul.Subject(GuestName(v.GuestId))} 다녀갔어요"));
             bus.Subscribe<RequestReceived>(r =>
             {
                 var request = Defs.Requests.First(q => q.Id == r.RequestId);

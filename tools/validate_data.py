@@ -188,6 +188,7 @@ def main(folder):
         if not any(r["guest"] == g["id"] for r in reqs): rep.warn(w, "의뢰가 하나도 없음(친밀도를 올릴 경로 확인 필요)")
         if not g["gift"]: rep.warn(w, "선물 장식(gift)이 정해지지 않음")
         elif g["gift"] not in ids["decor"]: rep.err(w, f"없는 장식 '{g['gift']}'(gift)")
+        if g.get("meetAt") and g["meetAt"] not in ids["loc"]: rep.err(w, f"없는 장소 '{g['meetAt']}'(meetAt)")
     def check_choices(choices, w):
         for i, c in enumerate(choices):
             cw = f"{w}/선택지{i+1}"
@@ -282,6 +283,8 @@ def main(folder):
         w = f"bubbles/{x['id']}"
         check_cond(x["condition"], w)
         if x["screen"] not in BUBBLE_SCREENS: rep.err(w, f"알 수 없는 화면 '{x['screen']}'")
+        if not x.get("once") and re.search(r"(?<!!)mem:", x["condition"] or ""):
+            rep.warn(w, "기억 조건(mem:)을 쓰는 한마디인데 once가 아님")
     for season in balance["prototype"]["seasons"]:
         if season not in season_ids: rep.err("seasons", f"계절 '{season}'이 계절표에 없음")
     for season in [x["id"] for x in seasons]:
@@ -356,6 +359,18 @@ def main(folder):
             if key not in season_ids: rep.err("balance/sound", f"없는 계절 '{key}'(ambience)")
         for key in (sound.get("eventCues") or {}):
             if key not in ids["event"]: rep.err("balance/sound", f"없는 이벤트 '{key}'(eventCues)")
+    # 반복 줄이기·손님 만남(2026-12-09)
+    repeat = balance["growth"].get("repeatInTurn")
+    if not repeat or repeat[0] != 1.0 or any(v < 0 or v > 1 for v in repeat):
+        rep.err("balance/growth", "repeatInTurn이 비었거나 첫 값이 1이 아니거나 0~1 밖")
+    gb = balance["guest"]
+    if gb.get("greetYears", 0) < 0 or gb.get("outingMeetChance", 0) < 0 or gb.get("outingMeetChance", 0) > 100:
+        rep.err("balance/guest", "greetYears·outingMeetChance가 0 미만이거나 확률이 100 초과")
+    stage_list = [x["id"] for x in balance["stages"]]
+    for key in (balance["highlight"].get("statLines") or {}):
+        stat, dot, stage = key.partition(".")
+        ok = (stat in stage_list) if not dot else (stat in ids["stat"] and stage in stage_list)
+        if not ok: rep.err("balance/highlight", f"statLines의 열쇠 '{key}'가 <나이대>·<능력치 id>.<나이대>가 아님")
     steps = (balance.get("ui") or {}).get("arrowSteps")
     if steps is not None and (not steps or steps[0] < 1 or any(b <= a for a, b in zip(steps, steps[1:]))):
         rep.err("balance/ui", "arrowSteps가 1 이상의 오름차순이 아님")
@@ -400,7 +415,11 @@ def main(folder):
         check_cond(e["requires"], f"endings/{e['id']}"); check_cond(e["childWish"], f"endings/{e['id']}")
         w = f"endings/{e['id']}"
         g = e.get("grade")   # 엔딩 등급(규칙 9-2)
-        if g is not None:
+        if g is not None and g.get("conditions") is not None:   # 여러 조건 등급(2026-12-09)
+            if g.get("by") is not None or g.get("steps") is not None: rep.err(w, "grade에 conditions와 by·steps를 같이 씀")
+            if len(g["conditions"]) != 2: rep.err(w, "grade.conditions는 2개여야 함(2단계·3단계)")
+            for cond in g["conditions"]: check_cond(cond, w)
+        elif g is not None:
             kind, _, sid = (g.get("by") or "").partition(":")
             if not ((kind == "stat" and sid in ids["stat"]) or (kind == "gauge" and sid in ids["gauge"])):
                 rep.err(w, f"grade.by '{g.get('by')}'가 성장 능력치도 관리 게이지도 아님")

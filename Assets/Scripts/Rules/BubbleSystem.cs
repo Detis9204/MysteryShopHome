@@ -35,7 +35,7 @@ namespace MysteryShop.Rules
             var used = ctx.State.World.BubbleLastTurn;
             var pick = ctx.Defs.Bubbles
                 .Where(b => b.Screen == screen)
-                .Where(b => !used.TryGetValue(b.Id, out int last) || turn - last >= balance.Cooldown)   // [조정값] cooldown
+                .Where(b => !used.TryGetValue(b.Id, out int last) || (!b.Once && turn - last >= balance.Cooldown))   // [조정값] cooldown, once는 회차에 한 번
                 .Where(b => EventRules.IsMet(ctx, b.Condition))
                 .OrderBy(b => b.Priority)
                 .FirstOrDefault();

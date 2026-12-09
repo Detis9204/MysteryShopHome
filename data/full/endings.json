@@ -14,10 +14,9 @@
     ],
     "dream": "",
     "grade": {
-      "by": "gauge:bond",
-      "steps": [
-        50,
-        80
+      "conditions": [
+        "gauge:bond>=50",
+        "gauge:bond>=80 & rep>=3"
       ]
     },
     "epilogueByGrade": [
@@ -47,10 +46,9 @@
     ],
     "dream": "저녁마다 오는 도깨비 손님 있잖아. 그 친구랑 오래오래 같이 지내고 싶어.",
     "grade": {
-      "by": "stat:appraisal",
-      "steps": [
-        250,
-        350
+      "conditions": [
+        "stat:appraisal>=250",
+        "stat:appraisal>=350 & stat:inspiration>=200 & gauge:bond>=60"
       ]
     },
     "epilogueByGrade": [
@@ -80,10 +78,9 @@
     ],
     "dream": "뒷산 숲이 오래오래 푸르렀으면 좋겠어. 내가 지켜 주고 싶어.",
     "grade": {
-      "by": "stat:stamina",
-      "steps": [
-        250,
-        350
+      "conditions": [
+        "stat:stamina>=250",
+        "stat:stamina>=350 & stat:sensitivity>=200 & gauge:bond>=60"
       ]
     },
     "epilogueByGrade": [
@@ -113,10 +110,9 @@
     ],
     "dream": "오래된 물건에 담긴 이야기를 읽어 주는 사람이 되고 싶어.",
     "grade": {
-      "by": "stat:appraisal",
-      "steps": [
-        400,
-        470
+      "conditions": [
+        "stat:appraisal>=380 & stat:intellect>=250",
+        "stat:appraisal>=420 & stat:intellect>=300 & stat:social>=200 & (gauge:bond>=60 | guest:collector>=4)"
       ]
     },
     "epilogueByGrade": [
@@ -146,10 +142,9 @@
     ],
     "dream": "옛날이야기 속 존재들을 더 알고 싶어. 공부해서 제대로 기록하고 싶어.",
     "grade": {
-      "by": "stat:intellect",
-      "steps": [
-        430,
-        490
+      "conditions": [
+        "stat:intellect>=430 & stat:inspiration>=200",
+        "stat:intellect>=440 & stat:inspiration>=250 & stat:social>=200 & (gauge:bond>=60 | guest:question>=4)"
       ]
     },
     "epilogueByGrade": [
@@ -179,10 +174,9 @@
     ],
     "dream": "아이들한테 뭔가를 알려 주는 일, 생각보다 재밌더라. 선생님이 되고 싶어.",
     "grade": {
-      "by": "stat:intellect",
-      "steps": [
-        350,
-        450
+      "conditions": [
+        "stat:intellect>=330 & stat:social>=300",
+        "stat:intellect>=420 & stat:social>=350 & stat:sensitivity>=150 & (gauge:bond>=60 | guest:collector>=4)"
       ]
     },
     "epilogueByGrade": [
@@ -212,10 +206,9 @@
     ],
     "dream": "끝까지 달려 보고 싶어. 얼마나 멀리 갈 수 있는지 궁금해.",
     "grade": {
-      "by": "stat:stamina",
-      "steps": [
-        430,
-        490
+      "conditions": [
+        "stat:stamina>=430 & stat:social>=150",
+        "stat:stamina>=440 & stat:social>=200 & stat:intellect>=150 & (gauge:bond>=60 | guest:friend>=4)"
       ]
     },
     "epilogueByGrade": [
@@ -245,10 +238,9 @@
     ],
     "dream": "내가 본 것들을 그림으로 남기고 싶어. 다른 사람들도 볼 수 있게.",
     "grade": {
-      "by": "stat:sensitivity",
-      "steps": [
-        400,
-        470
+      "conditions": [
+        "stat:sensitivity>=380 & stat:inspiration>=250",
+        "stat:sensitivity>=420 & stat:inspiration>=300 & stat:intellect>=150 & (gauge:bond>=60 | guest:question>=4)"
       ]
     },
     "epilogueByGrade": [
@@ -278,10 +270,9 @@
     ],
     "dream": "오래 쓰는 물건을 만들고 싶어. 손으로 하나하나.",
     "grade": {
-      "by": "stat:dexterity",
-      "steps": [
-        430,
-        490
+      "conditions": [
+        "stat:dexterity>=430 & stat:sensitivity>=150",
+        "stat:dexterity>=440 & stat:sensitivity>=200 & stat:stamina>=150 & (gauge:bond>=60 | guest:woodworker>=4)"
       ]
     },
     "epilogueByGrade": [
@@ -311,10 +302,9 @@
     ],
     "dream": "소리가 나는 물건을 만들고 싶어. 태엽을 감으면 추억이 흘러나오는 거.",
     "grade": {
-      "by": "stat:dexterity",
-      "steps": [
-        350,
-        450
+      "conditions": [
+        "stat:dexterity>=330 & stat:sensitivity>=300",
+        "stat:dexterity>=420 & stat:sensitivity>=350 & stat:inspiration>=150 & (gauge:bond>=60 | guest:woodworker>=4)"
       ]
     },
     "epilogueByGrade": [
@@ -344,10 +334,9 @@
     ],
     "dream": "더 넓은 세상을 보고 싶어. 그리고 그걸 다른 사람들한테도 보여 주고 싶어.",
     "grade": {
-      "by": "stat:social",
-      "steps": [
-        400,
-        470
+      "conditions": [
+        "stat:social>=380 & stat:stamina>=150",
+        "stat:social>=420 & stat:stamina>=200 & stat:intellect>=150 & (gauge:bond>=60 | guest:yeoro>=4)"
       ]
     },
     "epilogueByGrade": [
@@ -377,10 +366,9 @@
     ],
     "dream": "보이지 않는 손님들도, 사람들도 서로 덜 외로웠으면 좋겠어.",
     "grade": {
-      "by": "stat:inspiration",
-      "steps": [
-        430,
-        490
+      "conditions": [
+        "stat:inspiration>=430 & stat:sensitivity>=150",
+        "stat:inspiration>=440 & stat:sensitivity>=200 & stat:social>=200 & (gauge:bond>=60 | guest:dokkaebi>=4)"
       ]
     },
     "epilogueByGrade": [
@@ -410,10 +398,9 @@
     ],
     "dream": "아픈 동물들을 고쳐 주고 싶어. 말 못 하는 애들 마음도 알아주고 싶어.",
     "grade": {
-      "by": "stat:intellect",
-      "steps": [
-        400,
-        470
+      "conditions": [
+        "stat:intellect>=380 & stat:sensitivity>=250",
+        "stat:intellect>=420 & stat:sensitivity>=300 & stat:stamina>=200 & (gauge:bond>=60 | guest:kkamang>=4)"
       ]
     },
     "epilogueByGrade": [
@@ -443,10 +430,9 @@
     ],
     "dream": "우리 동네에 무슨 일이 있는지 다 알리고 싶어. 작은 일도 소중하니까.",
     "grade": {
-      "by": "stat:social",
-      "steps": [
-        350,
-        450
+      "conditions": [
+        "stat:social>=330 & stat:intellect>=250",
+        "stat:social>=420 & stat:intellect>=300 & stat:stamina>=150 & (gauge:bond>=60 | guest:halmeoni>=4)"
       ]
     },
     "epilogueByGrade": [
@@ -476,10 +462,9 @@
     ],
     "dream": "아직 잘 모르겠어. 그래도 지금처럼 하루하루 즐겁게 지내고 싶어.",
     "grade": {
-      "by": "gauge:bond",
-      "steps": [
-        50,
-        80
+      "conditions": [
+        "gauge:bond>=50",
+        "gauge:bond>=80"
       ]
     },
     "epilogueByGrade": [

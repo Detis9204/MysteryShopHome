@@ -42,6 +42,8 @@ namespace MysteryShop.State
         public List<string> NewGuests = new List<string>();
         public List<string> OpenedEndings = new List<string>();
         public List<string> Activities = new List<string>();
+        public Dictionary<string, int> MasteryUp = new Dictionary<string, int>();   // 이번 턴 숙련이 오른 활동 → 새 단계(2026-12-09)
+        public Dictionary<string, int> Milestones = new Dictionary<string, int>();  // 이번 턴 처음 넘은 능력치 100 단위(능력치 → 100·200…)
     }
 
     // 생일 사진 한 장: 그때의 옷·계절·가게 모습
@@ -157,6 +159,10 @@ namespace MysteryShop.State
         public List<string> LastSchedule = new List<string>();
         // 축제 결과(규칙 7). 나이마다 하나. 예전 세이브에는 없어 빈 목록
         public List<FestivalResult> FestivalResults = new List<FestivalResult>();
+        // 이번 턴에 활동별로 몇 번 했는지(같은 활동 체감, 규칙 1, 2026-12-09). 실행을 시작할 때 비운다. 예전 세이브에는 없어 빈 사전
+        public Dictionary<string, int> RunsThisTurn = new Dictionary<string, int>();
+        // 능력치마다 정산 줄로 알린 가장 높은 100 단위(‘처음 넘은’ 판정, 2026-12-09). 예전 세이브에는 없어 빈 사전
+        public Dictionary<string, int> StatMilestones = new Dictionary<string, int>();
     }
 
     public class FestivalResult

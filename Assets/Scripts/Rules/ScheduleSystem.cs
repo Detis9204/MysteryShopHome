@@ -84,19 +84,25 @@ namespace MysteryShop.Rules
             else if (biased) face = faces["bias"];
             else face = faces[Progress.MoodStage(ctx)];
             var preview = new SchedulePreview { Money = money, Fatigue = fatigue, Face = face };
-            foreach (var activity in placements)
+            var repeats = new Dictionary<string, int>();
+            foreach (var placement in InOrder(plan))
             {
-                var estimate = Estimate(ctx, activity);
+                repeats.TryGetValue(placement.ActivityId, out int repeat);
+                repeats[placement.ActivityId] = repeat + 1;
+                if (placement.Locked) continue;
+                var estimate = Estimate(ctx, defs.FindActivity(placement.ActivityId), repeat);
                 foreach (var s in estimate.Stats) Add(preview.Stats, s.Key, s.Value);
                 foreach (var g in estimate.Guests) Add(preview.Guests, g.Key, g.Value);
             }
             return preview;
         }
 
-        public static ActivityEstimate Estimate(GameContext ctx, ActivityDef activity)
+        // repeat: 이번 턴에 앞서 같은 활동을 넣은 횟수. 주 능력치에 같은 활동 체감을 곱한다(규칙 1, 2026-12-09)
+        public static ActivityEstimate Estimate(GameContext ctx, ActivityDef activity, int repeat = 0)
         {
             var estimate = new ActivityEstimate { Fatigue = activity.Fatigue, Money = activity.Wage - activity.Cost };
-            if (activity.Primary != null) Add(estimate.Stats, activity.Primary.Stat, activity.Primary.Amount);
+            if (activity.Primary != null)
+                Add(estimate.Stats, activity.Primary.Stat, (int)System.Math.Floor(activity.Primary.Amount * RepeatRules.Multiplier(ctx.Defs, repeat) + 0.5));   // [조정값] growth.repeatInTurn
             if (activity.Secondary != null) Add(estimate.Stats, activity.Secondary.Stat, (activity.Secondary.Min + activity.Secondary.Max) / 2);
             foreach (var down in activity.Decrease ?? new List<StatAmount>()) Add(estimate.Stats, down.Stat, -down.Amount);
             foreach (var effect in EffectParser.Parse(activity.Effects, NameTable.From(ctx.Defs)).Effects)

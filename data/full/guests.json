@@ -15,7 +15,8 @@
     },
     "standing": "st_halmeoni",
     "gift": "gift_halmeoni",
-    "afterword": "복순 할머니는 요양지에서 보낸 편지 끝에 늘 가게 안부를 묻는다."
+    "afterword": "복순 할머니는 요양지에서 보낸 편지 끝에 늘 가게 안부를 묻는다.",
+    "meetAt": "market"
   },
   {
     "id": "friend",
@@ -33,7 +34,8 @@
     },
     "standing": "st_friend",
     "gift": "gift_friend",
-    "afterword": "윤서는 멀리서도 계절마다 꽃 사진을 보내온다."
+    "afterword": "윤서는 멀리서도 계절마다 꽃 사진을 보내온다.",
+    "meetAt": "park"
   },
   {
     "id": "collector",
@@ -105,7 +107,8 @@
     },
     "standing": "st_sori",
     "gift": "gift_sori",
-    "afterword": "뒷산 숲은 해마다 조금씩 더 푸르러지고, 솔이는 봄마다 첫 꽃을 가게에 보낸다."
+    "afterword": "뒷산 숲은 해마다 조금씩 더 푸르러지고, 솔이는 봄마다 첫 꽃을 가게에 보낸다.",
+    "meetAt": "forest"
   },
   {
     "id": "question",

@@ -18,6 +18,8 @@ namespace MysteryShop.Rules
         public int FatigueDelta;
         public int MoneyDelta;
         public int MasteryLevel;
+        public int MasteryBefore;  // 활동 전 숙련 단계(정산 줄 ‘처음 오른 숙련’, 2026-12-09)
+        public int RepeatIndex;    // 이번 턴 같은 활동 몇 번째인지(0부터). 1 이상이면 주 능력치가 줄어듦(규칙 1)
     }
 
     public class UnusedApRecovered
@@ -66,6 +68,9 @@ namespace MysteryShop.Rules
         public string GuestId;
         public string Band;      // 정산 후 방문이면 null
         public bool Scene;       // 응대 장면으로 보여 줌(새 의뢰가 들어올 때). false면 ‘단골 ○○가 다녀갔어요’ 알림(규칙 4)
+        public string Meeting;   // 처음 만남(2026-12-09): Greeting 인사 방문, Outing 외출에서 만남. 가게·단골 방문은 null
+        public const string Greeting = "greet";
+        public const string Outing = "outing";
     }
 
     public class RequestReceived

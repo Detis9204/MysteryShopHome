@@ -141,7 +141,7 @@ namespace MysteryShop.Rules
                 parts.Add($"피로 {Signed(r.FatigueDelta)}");
                 if (r.MoneyDelta != 0) parts.Add($"돈 {Signed(r.MoneyDelta)}");
                 log.AppendLine($"  [{ScheduleSystem.BandName(ctx, r.Band)}] {activity.Name}{(r.Locked ? "(앓아누움)" : "")}: " +
-                               $"{string.Join(", ", parts)} (숙련 {r.MasteryLevel})");
+                               $"{string.Join(", ", parts)} (숙련 {r.MasteryLevel}{(r.RepeatIndex > 0 ? $", 같은 활동 {r.RepeatIndex + 1}번째" : "")})");
             });
             ctx.Bus.Subscribe<UnusedApRecovered>(r =>
             {
@@ -155,8 +155,10 @@ namespace MysteryShop.Rules
                 log.AppendLine($"  피로가 높은 채로 턴이 끝남 → 다음 턴 AP −{r.Amount}"));
             ctx.Bus.Subscribe<ContentWarning>(w => log.AppendLine($"  [경고] {w.Message}"));
             ctx.Bus.Subscribe<GuestVisited>(v =>
-                log.AppendLine($"    손님: {ctx.Defs.FindGuest(v.GuestId).Name}{(v.Band == null ? " (정산 후 들름)" : "")}" +
-                               (v.Scene ? " [응대 장면]" : " [알림: 다녀갔어요]")));
+                log.AppendLine(v.Meeting == GuestVisited.Greeting ? $"    손님: {ctx.Defs.FindGuest(v.GuestId).Name} (인사하러 들름, 처음 만남)"
+                    : v.Meeting == GuestVisited.Outing ? $"    손님: {ctx.Defs.FindGuest(v.GuestId).Name} (외출에서 처음 만남)"
+                    : $"    손님: {ctx.Defs.FindGuest(v.GuestId).Name}{(v.Band == null ? " (정산 후 들름)" : "")}" +
+                      (v.Scene ? " [응대 장면]" : " [알림: 다녀갔어요]")));
             ctx.Bus.Subscribe<RequestReceived>(r =>
                 log.AppendLine($"    의뢰 접수 {r.RequestId} (의뢰함 {ctx.State.World.OpenRequests.Count}건){(r.Scene ? "" : " — 장면 없이 알림")}"));
             ctx.Bus.Subscribe<RequestResolved>(r =>

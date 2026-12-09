@@ -5,6 +5,18 @@ using MysteryShop.Definitions;
 // 활동 성장(ActivityResolver)과 가게 수입(EconomySystem)이 읽는다.
 namespace MysteryShop.Common
 {
+    // 한 턴 안 같은 활동 체감(규칙 1, 2026-12-09). 성장 계산과 일정 미리보기가 같이 읽는다.
+    public static class RepeatRules
+    {
+        // index: 이번 턴에 앞서 같은 활동을 한 횟수(첫 번째면 0)
+        public static double Multiplier(GameDefinitions defs, int index)
+        {
+            var table = defs.Balance.Growth.RepeatInTurn;   // [조정값] growth.repeatInTurn
+            if (table == null || table.Count == 0) return 1.0;
+            return table[System.Math.Min(index, table.Count - 1)];
+        }
+    }
+
     public static class Modifiers
     {
         public const string ActivityBonus = "activity_bonus";

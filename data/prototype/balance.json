@@ -33,6 +33,7 @@
     "livingCost": 30
   },
   "growth": {
+    "repeatInTurn": [1.0, 0.7, 0.5],
     "masteryMultipliers": [
       1.0,
       1.2,
@@ -129,7 +130,9 @@
     "giftNormal": 1,
     "scenesPerTurn": 2,
     "giftLevel": 3,
-    "giftShelf": 5
+    "giftShelf": 5,
+    "greetYears": 0,
+    "outingMeetChance": 0
   },
   "events": {
     "maxAfterSettle": 2,
@@ -328,8 +331,31 @@
       "newGuest": "{with} 처음으로 마음을 나누었다.",
       "stat": "{child}의 {subject} 쑥 자랐다.",
       "moneyUp": "살림이 조금 넉넉해졌다. ({before} → {after})",
-      "moneyDown": "이번 계절은 지출이 많았다. ({before} → {after})"
-    }
+      "moneyDown": "이번 계절은 지출이 많았다. ({before} → {after})",
+      "masteryUp": "‘{activity}’, 이제 제법 손에 익었다.",
+      "statMilestone": "{child}의 {name}, 처음으로 {value}고개를 넘었다."
+    },
+    "statLines": {
+      "child": [
+        "{child}의 {subject} 쑥 자랐다.",
+        "작은 손으로 매일 조금씩, {child}의 {subject} 늘어 간다.",
+        "{child}의 {name}, 지난 계절보다 한 뼘은 자란 것 같다.",
+        "요즘 우리 딸에게는 {object} 키우는 일이 제일 재미있나 보다."
+      ],
+      "teen": [
+        "{child}의 {subject} 부쩍 늘었다. 본인은 모르는 척한다.",
+        "말수는 줄었어도 {subject} 착실히 자랐다.",
+        "이번 계절, 딸아이는 {object} 꽤 붙들고 있었다.",
+        "어느새 {child}의 {subject} 내 생각보다 앞서 있다."
+      ],
+      "young": [
+        "{child}의 {subject} 이제 제법 단단하다.",
+        "딸아이는 이제 스스로 {object} 다듬어 간다.",
+        "이번 계절에도 {subject} 한 걸음 더 나아갔다.",
+        "옆에서 보기만 해도 알겠다. {child}의 {subject} 무르익었다."
+      ]
+    },
+    "moneyUnusual": 30
   },
   "hint": {
     "nearEndingFrom": "young",

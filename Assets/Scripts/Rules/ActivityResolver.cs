@@ -10,11 +10,13 @@ namespace MysteryShop.Rules
 {
     public static class GrowthCalculator
     {
-        // 주 능력치 상승량 = 기본값 × 숙련 × 컨디션 × 재능 ± 무작위, 정수로 반올림(0.5는 올림)
-        public static int Primary(GameContext ctx, ActivityDef activity, int masteryLevel)
+        // 주 능력치 상승량 = 기본값 × 숙련 × 컨디션 × 재능 × 같은 활동 체감 ± 무작위, 정수로 반올림(0.5는 올림)
+        // repeatIndex: 이번 턴에 앞서 같은 활동을 한 횟수(규칙 1, 2026-12-09)
+        public static int Primary(GameContext ctx, ActivityDef activity, int masteryLevel, int repeatIndex = 0)
         {
             var growth = ctx.Defs.Balance.Growth;
             double value = activity.Primary.Amount;
+            value *= RepeatRules.Multiplier(ctx.Defs, repeatIndex);   // [조정값] growth.repeatInTurn
 
             value *= growth.MasteryMultipliers[Math.Min(masteryLevel, growth.MasteryMultipliers.Count) - 1];
             value *= growth.Mood[Progress.MoodStage(ctx)];
@@ -68,10 +70,14 @@ namespace MysteryShop.Rules
             var result = new ActivityResolved { Band = placement.Band, ActivityId = activity.Id, Locked = placement.Locked };
 
             int level = state.Child.Mastery.TryGetValue(activity.Id, out int m) ? m : 1;
+            var runs = state.World.RunsThisTurn ?? (state.World.RunsThisTurn = new Dictionary<string, int>());
+            runs.TryGetValue(activity.Id, out int repeat);
+            result.RepeatIndex = repeat;
+            result.MasteryBefore = level;
 
             // 숙련·컨디션은 활동 전의 값으로 계산한다.
             if (activity.Primary != null)   // 의뢰 맡기기처럼 주 능력치가 없는 활동도 있다
-                ChangeStat(ctx, result, activity.Primary.Stat, GrowthCalculator.Primary(ctx, activity, level));
+                ChangeStat(ctx, result, activity.Primary.Stat, GrowthCalculator.Primary(ctx, activity, level, repeat));
             if (activity.Secondary != null)
                 ChangeStat(ctx, result, activity.Secondary.Stat, GrowthCalculator.Secondary(ctx, activity.Secondary));
             foreach (var decrease in activity.Decrease)
@@ -90,6 +96,7 @@ namespace MysteryShop.Rules
             Increment(state.Counters, activity.Id);
             Increment(state.Counters, activity.Category);
             Increment(state.Child.ActivityRuns, activity.Id);
+            Increment(runs, activity.Id);
             // 한 번 오른 숙련 단계는 재능 조건을 잃어도 내려가지 않는다
             int newMastery = GrowthCalculator.MasteryLevel(activity, state.Child.ActivityRuns[activity.Id], GrowthCalculator.MasteryStep(ctx, activity));
             state.Child.Mastery[activity.Id] = Math.Max(newMastery, state.Child.Mastery.TryGetValue(activity.Id, out int had) ? had : 1);
