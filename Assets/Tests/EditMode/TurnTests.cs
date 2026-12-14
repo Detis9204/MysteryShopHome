@@ -78,6 +78,16 @@ namespace MysteryShop.Tests
             Assert.IsNotNull(ScheduleSystem.Place(game.Context, game.Plan, "dusk", "rest"));
         }
 
+        // 다 채운 시간대의 알림은 ‘AP가 모자라요’ 대신 부드러운 말(04 246)
+        [Test]
+        public void 다_채운_시간대에_넣으면_빈칸이_없다고_알린다()
+        {
+            var game = NewGame();
+            PlaceAll(game, "dusk:display", "dusk:serve");
+            string why = ScheduleSystem.Place(game.Context, game.Plan, "dusk", "rest");
+            StringAssert.EndsWith("에는 이제 빈칸이 없어요", why);
+        }
+
         [Test]
         public void 허용되지_않은_시간대_배치는_거절()
         {

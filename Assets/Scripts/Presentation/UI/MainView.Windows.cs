@@ -66,12 +66,15 @@ namespace MysteryShop.Presentation.UI
             dialog.Add(Spaced(Toggle("옛 게임 색감 (따뜻하고 살짝 바랜 색)", S.RetroColors, on => S.SetRetroColors(on))));
             dialog.Add(Spaced(VolumeRow("음악", S.MusicVolume, v => S.SetVolumes(v, S.EffectsVolume))));
             dialog.Add(Spaced(VolumeRow("효과음", S.EffectsVolume, v => S.SetVolumes(S.MusicVolume, v))));
-            var row = Spaced(Ui.Box("row"));
-            row.Add(Ui.PlainButton("불러오기", () => S.OpenSlots(false), "grow"));
-            var title = Ui.PlainButton("타이틀로", () => S.ToTitle(), "grow");
-            title.style.marginLeft = 12;
-            row.Add(title);
-            dialog.Add(row);
+            if (S.Page != Page.Title)   // 타이틀에서 연 설정에는 ‘불러오기·타이틀로’가 필요 없다(04 243)
+            {
+                var row = Spaced(Ui.Box("row"));
+                row.Add(Ui.PlainButton("불러오기", () => S.OpenSlots(false), "grow"));
+                var title = Ui.PlainButton("타이틀로", () => S.ToTitle(), "grow");
+                title.style.marginLeft = 12;
+                row.Add(title);
+                dialog.Add(row);
+            }
             return Ui.Box("overlay").With(dialog);
         }
 

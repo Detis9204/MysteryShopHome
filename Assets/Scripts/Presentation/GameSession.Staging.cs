@@ -100,8 +100,11 @@ namespace MysteryShop.Presentation
                 if (runs <= Defs.Balance.Presentation.CutTimes || masteryUp)                     // [조정값] cutTimes
                     Hold(new RunningCut { Band = r.Band, ActivityId = r.ActivityId });
             });
+            // 처음 만난 손님(인사·밖에서 만남)은 ‘단골’이라고 하지 않는다(기록 글과 같은 갈래)
             bus.Subscribe<GuestVisited>(v =>
-                Toast(v.Scene ? $"[손님] {Hangul.Subject(GuestName(v.GuestId))} 들어왔어요" : $"단골 {Hangul.Subject(GuestName(v.GuestId))} 다녀갔어요"));
+                Toast(v.Meeting == GuestVisited.Greeting ? $"{Hangul.Subject(GuestName(v.GuestId))} 인사하러 들렀어요"
+                    : v.Meeting == GuestVisited.Outing ? $"밖에서 {Hangul.With(GuestName(v.GuestId))} 처음 만났어요"
+                    : v.Scene ? $"[손님] {Hangul.Subject(GuestName(v.GuestId))} 들어왔어요" : $"단골 {Hangul.Subject(GuestName(v.GuestId))} 다녀갔어요"));
             bus.Subscribe<GiftReceived>(g => Toast($"{Hangul.Subject(GuestName(g.GuestId))} 선물을 두고 갔어요"));
             bus.Subscribe<OutfitsOutgrown>(_ => Toast("옷이 작아졌어요. 옷장에 남겨 둘게요"));   // 연령 단계가 바뀔 때(규칙 5, 2026-11-28)
             bus.Subscribe<FestivalJudged>(j =>

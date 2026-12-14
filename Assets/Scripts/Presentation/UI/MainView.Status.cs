@@ -16,6 +16,7 @@ namespace MysteryShop.Presentation.UI
         static readonly Color Line = new Color32(0xD6, 0xC6, 0xA6, 0xFF);
         static readonly Color Fill = new Color32(0xE8, 0xC2, 0x8E, 0xE6);
         static readonly Color Edge = new Color32(0xA8, 0x5C, 0x1E, 0xFF);
+        const float MinShown = 0.1f;
 
         public RadarChart(float[] values)
         {
@@ -56,7 +57,8 @@ namespace MysteryShop.Presentation.UI
             p.BeginPath();
             for (int i = 0; i < n; i++)
             {
-                var c = Corner(i, n, center, radius * Mathf.Clamp01(values[i]));
+                // 값이 낮은 1년차에도 모양이 보이게 상한의 10%보다 작게 그리지 않는다(04 247, 화면 그리기 값)
+                var c = Corner(i, n, center, radius * Mathf.Max(MinShown, Mathf.Clamp01(values[i])));
                 if (i == 0) p.MoveTo(c); else p.LineTo(c);
             }
             p.ClosePath();

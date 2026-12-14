@@ -60,9 +60,9 @@ namespace MysteryShop.Presentation.UI
             buttons.Add(TitleButton("새로 시작", "", () => { setup = new NewGameSetup(); newGameStep = 1; Refresh(); }));
             buttons.Add(TitleButton("불러오기", "", () => S.OpenSlots(false)));
             buttons.Add(TitleButton("기록실", $"엔딩 {S.Meta.EndingGallery.Count} / {S.Defs.Endings.Count}", () => { S.Page = Page.Gallery; }));
-            buttons.Add(TitleButton("본 이벤트 자동 넘김 " + (S.AutoSkipSeen ? "켜짐" : "꺼짐"), "", () => { S.SetAutoSkipSeen(!S.AutoSkipSeen); Refresh(); }));
+            // 설정 항목은 메뉴에 늘어놓지 않고 ‘설정’ 하나로(게임 안과 같은 설정 창, 04 243)
             var row = Ui.Box("row");
-            row.Add(TitleButton("글자 크게 " + (S.LargeText ? "켜짐" : "꺼짐"), "", () => { S.SetLargeText(!S.LargeText); Refresh(); }));
+            row.Add(TitleButton("설정", "", () => Open(Window.Settings)));
             row.Add(TitleButton("끝내기", "", Application.Quit));
             buttons.Add(row);
             left.Add(buttons);
@@ -84,6 +84,7 @@ namespace MysteryShop.Presentation.UI
                 scene.Add(Place(Ui.Box("board", "col", "key-art", "card-main").With(
                     Ui.Text("키 아트 — 해거름 상회 외관 · 저녁 노을", "text-head", "text-center"),
                     Ui.Text("가게 앞에 선 딸(유년기) + 등불 아래 요괴 손님 실루엣", "text-sub", "text-soft", "text-center")), 780, 90, 1050, 900));
+            if (window == Window.Settings) scene.Add(SettingsWindow());
             return scene;
         }
 
@@ -94,11 +95,16 @@ namespace MysteryShop.Presentation.UI
             layer.pickingMode = PickingMode.Ignore;
             var random = new System.Random(7);
             var dots = new System.Collections.Generic.List<(VisualElement e, float phase)>();
+            // 제목·메뉴 칸(왼쪽)과 그림 액자(오른쪽)를 피해 그 사이와 가장자리에만 놓는다(04 244)
+            var keepOut = new[] { new Rect(90, 120, 640, 940), new Rect(764, 74, 1082, 932) };
             for (int i = 0; i < 16; i++)
             {
                 float size = 6 + (float)random.NextDouble() * 8;
-                var dot = Place(Ui.Box("sparkle"), (float)random.NextDouble() * 1880, (float)random.NextDouble() * 1040, size, size);
-                dot.style.borderTopLeftRadius = dot.style.borderTopRightRadius = dot.style.borderBottomLeftRadius = dot.style.borderBottomRightRadius = size / 2;
+                Vector2 at;
+                do at = new Vector2((float)random.NextDouble() * 1880, (float)random.NextDouble() * 1040);
+                while (keepOut.Any(r => r.Overlaps(new Rect(at.x, at.y, size, size))));
+                var dot = Place(Ui.Box("sparkle"), at.x, at.y, size, size);
+                dot.Round(size / 2);
                 dot.pickingMode = PickingMode.Ignore;
                 layer.Add(dot);
                 dots.Add((dot, (float)random.NextDouble() * 6f));
@@ -126,7 +132,7 @@ namespace MysteryShop.Presentation.UI
         Button TitleButton(string label, string note, System.Action click)
         {
             var button = Ui.PillButton(label, click);
-            button.style.height = 64;          // 타이틀 줄이 6개라 72에서 줄임(2026-11-14 글자 크게 추가)
+            button.style.height = 64;          // 2026-11-14 줄이 6개일 때 72에서 줄임. 지금은 5줄(04 243)
             button.style.marginBottom = 12;
             button.style.marginLeft = 0;
             button.style.marginRight = 12;
@@ -174,6 +180,7 @@ namespace MysteryShop.Presentation.UI
             scene.Add(steps);
 
             var form = Place(Ui.Box("card", "col", "card-main"), 72, 150, 840, 780);   // 원목 틀은 이 판 하나(08 5-0-2)
+            if (newGameStep <= 2) form.style.height = StyleKeyword.Auto;   // 나·딸 단계는 내용만큼(04 251)
             if (newGameStep == 1)
             {
                 form.Add(Ui.Heading("나 — 해거름 상회의 주인"));
@@ -340,15 +347,15 @@ namespace MysteryShop.Presentation.UI
                 if (saving && manual)
                 {
                     side.Add(Spaced(Ui.Text($"{SlotName(pick.Slot)}에 메모 달기", "text-soft", "text-sub")));
-                    side.Add(Field(slotMemo, v => slotMemo = v).With());
+                    side.Add(Field(slotMemo, v => slotMemo = v));
                     var row = Spaced(Ui.Box("row"));
                     var erase = Ui.PlainButton("지우기", () => { S.DeleteSlot(pick.Slot); Refresh(); }, "grow");
                     erase.SetEnabled(pick.Exists);
                     row.Add(erase);
                     var write = Ui.GoButton(pick.Exists ? "여기에 덮어쓰기" : "여기에 저장", () =>
                     {
-                        if (S.SaveManual(int.Parse(pick.Slot.Substring("manual".Length)), slotMemo) == null) Refresh();
-                        else Refresh();
+                        S.SaveManual(int.Parse(pick.Slot.Substring("manual".Length)), slotMemo);   // 실패 이유는 S.Notice로 보인다
+                        Refresh();
                     }, "grow");
                     write.style.marginLeft = 12;
                     row.Add(write);
@@ -378,7 +385,12 @@ namespace MysteryShop.Presentation.UI
             if (thumbs.TryGetValue(path, out var cached) && cached.at == at) return cached.picture;
             if (cached.picture != null) Destroy(cached.picture);
             var picture = new Texture2D(2, 2);
-            if (!picture.LoadImage(System.IO.File.ReadAllBytes(path))) return null;
+            if (!picture.LoadImage(System.IO.File.ReadAllBytes(path)))
+            {
+                Destroy(picture);   // 깨진 그림이면 만든 것을 버린다(그릴 때마다 한 장씩 새지 않게)
+                thumbs.Remove(path);
+                return null;
+            }
             thumbs[path] = (at, picture);
             return picture;
         }
@@ -611,7 +623,7 @@ namespace MysteryShop.Presentation.UI
                 if (S.Ctx != null)
                 {
                     var now = Ui.PlainButton("지금 이야기", () => { archiveRun = -1; Refresh(); });
-                    if (archiveRun == -1) now.AddToClassList("pill-on");
+                    if (archiveRun == -1) now.AddToClassList("btn-on");
                     runs.Add(Spaced(now));
                 }
                 for (int k = records.Count - 1; k >= 0; k--)
@@ -619,7 +631,7 @@ namespace MysteryShop.Presentation.UI
                     int index = k;
                     var record = records[k];
                     var button = Ui.PlainButton($"{record.Run}회차 · {record.ChildName}\n{EndingName(record.EndingId)}", () => { archiveRun = index; Refresh(); });
-                    if (archiveRun == index) button.AddToClassList("pill-on");
+                    if (archiveRun == index) button.AddToClassList("btn-on");
                     runs.Add(Spaced(button));
                 }
                 if (S.Ctx == null && records.Count == 0) runs.Add(Ui.Text("엔딩을 고르면 그 회차의 앨범과 일기장이 여기 한 권으로 남아요.", "text-soft"));
@@ -683,8 +695,21 @@ namespace MysteryShop.Presentation.UI
                 card.style.width = 205;
                 card.style.height = 250;
                 card.style.marginBottom = 16;
-                card.Add(Ui.Box("card-art").With(Ui.Text(seen ? "엔딩 그림" : (def.Hidden ? "?" : hint))));
-                card.Add(Ui.Box("card-name").With(Ui.Text(seen ? $"{def.Name}\n{GradeStars(EndingSystem.BestGrade(S.Meta, def.Id))}" : "???")));
+                if (seen)
+                {
+                    card.Add(Ui.Box("card-art").With(Ui.Text("엔딩 그림")));
+                    card.Add(Ui.Box("card-name").With(Ui.Text($"{def.Name}\n{GradeStars(EndingSystem.BestGrade(S.Meta, def.Id))}")));
+                }
+                else
+                {
+                    // 못 본 엔딩: 어두운 실루엣 칸 + 큰 ‘?’, 이름 자리에 힌트 한 줄(04 248)
+                    // 모양은 Game.uss의 card-art-unseen(힌트 줄 수가 달라도 그림 칸 높이가 같게 고정)
+                    var mark = Ui.Text("?", "text-center");
+                    mark.style.fontSize = 72;   // 화면 코드가 정한 큰 글자(‘글자 크게’ 자동 규칙 밖)
+                    card.Add(Ui.Box("card-art", "card-art-unseen").With(mark));
+                    string line = def.Hidden ? "숨은 엔딩" : string.IsNullOrWhiteSpace(hint) ? "어떤 길로 자라도 닿아요" : hint;
+                    card.Add(Ui.Box("card-name", "card-name-hint").With(Ui.Text(line, "text-small")));
+                }
                 grid.Add(card);
             }
             scene.Add(grid);

@@ -227,6 +227,15 @@
 .card-name .text { color: #FFFAF1; font-size: 26px; }
 .card-art { flex-grow: 1; align-items: flex-end; padding: 6px 10px; }
 .card-art .text { font-size: 20px; color: var(--ink-soft); }
+/* 기록실의 못 본 엔딩: 어두운 실루엣 칸 + 큰 ‘?’(docs/04 248) */
+.card-art-unseen { flex-grow: 0; height: 100px; align-items: center; justify-content: center; border-radius: 10px; background-color: rgba(59, 48, 42, 0.38); }
+.card-art-unseen .text { color: rgba(255, 250, 241, 0.7); }
+.card-name-hint { height: 130px; }   /* 힌트 세 줄 높이로 고정: 줄 수가 달라도 그림 칸이 같은 자리에 */
+/* 하루 진행의 진행 표시 점과 아래 안내 띠(docs/04 245) */
+.pill > .step-dot { width: 18px; height: 18px; margin: 0 5px; border-radius: 9px; border-width: 2px; border-color: #5A3E33; align-self: center; }
+.pill > .step-dot-on { background-color: var(--accent); }
+.note-band { justify-content: center; border-radius: 20px; background-color: rgba(59, 48, 42, 0.72); }
+.note-band .text { color: #FFFAF1; }
 .ap-badge { position: absolute; left: 8px; top: 8px; padding: 0 10px; border-radius: 10px; background-color: #E0A04A; }
 .ap-badge .text { font-size: 20px; }
 .dark-panel { border-radius: 20px; background-color: #3D4446; padding: 14px 18px; }

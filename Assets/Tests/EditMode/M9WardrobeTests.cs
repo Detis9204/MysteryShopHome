@@ -148,8 +148,11 @@ namespace MysteryShop.Tests
             try
             {
                 var session = new GameSession(TestData.Load(), new SaveStore(folder));
-                session.KeepThumbnail(new byte[] { 1, 2, 3 });
+                session.KeepThumbnail(new byte[] { 9, 9, 9 });   // 새 게임 전에 찍힌 그림(지난 회차)은 새 저장 칸에 남지 않는다
                 session.NewGame("mom", "하루", 1);
+                Assert.IsFalse(File.Exists(session.ThumbnailPath(SaveStore.AutoSlot)), "지난 회차 그림이 자동 저장 칸에 남음");
+                session.KeepThumbnail(new byte[] { 1, 2, 3 });   // 이번 계절 메인 화면: 같은 계절 자동 저장 칸에도 남긴다(04 249)
+                CollectionAssert.AreEqual(new byte[] { 1, 2, 3 }, File.ReadAllBytes(session.ThumbnailPath(SaveStore.AutoSlot)));
                 Assert.IsNull(session.SaveManual(1));
                 CollectionAssert.AreEqual(new byte[] { 1, 2, 3 }, File.ReadAllBytes(session.ThumbnailPath("manual1")));
                 Assert.IsTrue(File.Exists(session.ThumbnailPath(SaveStore.AutoSlot)));

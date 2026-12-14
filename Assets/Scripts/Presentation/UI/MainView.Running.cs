@@ -75,7 +75,7 @@ namespace MysteryShop.Presentation.UI
             var hud = Place(Ui.Box("hud"), 30, 27, 1860, 60);
             hud.Add(Pill(activity != null ? $"{S.BandName(cut.Band)}  {activity.Name}" : "하루 진행"));
             int steps = System.Math.Max(1, S.Steps);
-            hud.Add(Pill(new string('■', System.Math.Min(S.Step, steps)) + new string('□', System.Math.Max(0, steps - S.Step))));
+            hud.Add(StepDots(System.Math.Min(S.Step, steps), steps));
             hud.Add(Ui.Box("spacer"));
             var fast = Ui.PillButton("2배속", () => { S.Speed = S.Speed > 1 ? 1 : 2; Refresh(); });
             if (S.Speed > 1) fast.AddToClassList("pill-on");
@@ -91,8 +91,20 @@ namespace MysteryShop.Presentation.UI
                 y -= 76;
                 scene.Add(Place(Ui.Box("toast").With(Ui.Text(toast)), 60, y, 900, 64));
             }
-            scene.Add(Place(Ui.Text("숫자는 2초 뒤 사라져요 · 계절 정산에서 모아서 다시 보여 줘요", "text-soft", "text-small"), 1150, 1035, 720, 30));
+            // 그림 위에서도 읽히게 어두운 띠 위에(04 245)
+            var note = Ui.Box("note-band").With(Ui.Text("숫자는 2초 뒤 사라져요 · 계절 정산에서 모아서 다시 보여 줘요", "text-small", "text-center"));
+            note.pickingMode = PickingMode.Ignore;
+            scene.Add(Place(note, 1130, 1020, 760, 44));
             return scene;
+        }
+
+        // 진행 표시: 활동 수만큼 둥근 점. 지난 활동은 채운 점, 남은 활동은 빈 점(04 245)
+        static VisualElement StepDots(int done, int steps)
+        {
+            var pill = Ui.Box("pill", "row");
+            for (int i = 0; i < steps; i++)
+                pill.Add(i < done ? Ui.Box("step-dot", "step-dot-on") : Ui.Box("step-dot"));
+            return pill;
         }
 
         // ── 손님 응대·의뢰(시안 07): 손님을 크게, 계산대 뒤의 딸, 찾는 물건, 선택지는 능력치 이름 + 충족·부족 ──
@@ -163,7 +175,7 @@ namespace MysteryShop.Presentation.UI
             var hud = Place(Ui.Box("hud"), 30, 27, 1860, 60);
             hud.Add(Pill(KindName(ev.Kind), "pill-on"));
             var title = Ui.Text(EventTitle(ev), "text-head");
-            title.style.color = new StyleColor(new UnityEngine.Color32(0xFF, 0xFA, 0xF1, 0xFF));
+            Light(title);
             hud.Add(title);
             hud.Add(Ui.Box("spacer"));
             if (prompt == null) hud.Add(Ui.PillButton("결과만 보기", () => { S.ResultsOnly = true; S.ContinueStory(); Refresh(); }));
@@ -186,7 +198,8 @@ namespace MysteryShop.Presentation.UI
                 if (!string.IsNullOrEmpty(ev.Cg)) scene.Add(DevNote($"[CG: {ev.Cg}]", 36, 100, 600));   // 그림이 아직 안 들어옴
             }
 
-            if (prompt != null) scene.Add(ChoicesAbove(prompt, 820, 1000, 820));
+            // 장면 그림이 있으면 그림 가운데(인물)를 덜 가리게 오른쪽으로 좁혀서(04 250)
+            if (prompt != null) scene.Add(cg != null ? ChoicesAbove(prompt, 1120, 760, 820) : ChoicesAbove(prompt, 820, 1000, 820));
             var lines = prompt?.Lines ?? ev.Lines;
             var box = Dialogue(ev.Speaker, lines, ev.Speaker != null ? Hearts(ev.Speaker) : null);
             if (prompt == null)

@@ -197,7 +197,12 @@ namespace MysteryShop.Rules
             if (!IsOpen(ctx, activity)) return $"{activity.Name}은(는) 아직 열리지 않았어요";
 
             if (plan.Used(ctx.Defs, band) + activity.Ap > plan.Limit(band))
-                return $"{BandName(ctx, band)}의 AP가 모자라요";
+            {
+                // 알림은 부드럽게(04 246)
+                int left = plan.Limit(band) - plan.Used(ctx.Defs, band);
+                return left <= 0 ? $"{BandName(ctx, band)}에는 이제 빈칸이 없어요"
+                    : $"{BandName(ctx, band)}에 남은 칸(AP {left})으로는 넣을 수 없어요";
+            }
 
             // 앞으로 받을 수입은 치지 않고, 이미 넣은 수업료를 뺀 보유금으로 판단한다(규칙 5).
             if (activity.Cost > 0 && ctx.State.Wallet.Money - plan.PlannedCost(ctx.Defs) < activity.Cost)

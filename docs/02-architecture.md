@@ -81,14 +81,14 @@
 | `State/` | MysteryShop.State | 상태 | 없음 |
 | `Common/` | MysteryShop.Common | 공통 | 정의, 상태 |
 | `Rules/` | MysteryShop.Rules | 규칙(TurnController, 시스템, 텍스트 실행 경로 `DebugTextRunner`) | 정의, 상태, 공통 |
-| `Presentation/` | MysteryShop.Presentation | 표현(화면 진행 `GameSession`, 임시 IMGUI 화면 `GameScreen`, UI Toolkit 화면 `UI/`) | 정의, 상태, 공통, 규칙, UnityEngine |
+| `Presentation/` | MysteryShop.Presentation | 표현(화면 진행 `GameSession`, 게임을 켜는 곳 `GameScreen`, UI Toolkit 화면 `UI/`) | 정의, 상태, 공통, 규칙, UnityEngine |
 | `Editor/` | MysteryShop.Editor | 개발 도구(메뉴, 명령줄 실행, 장면 만들기) | 전부 |
 
 테스트는 `Assets/Tests/`에 둔다.
 
 표현 계층은 두 부분으로 나눈다. `GameSession`은 Unity를 모르는 화면 진행 담당(새 게임, 배치, 턴 진행, 선택지 대기, 저장·불러오기, 엔딩)이라 EditMode 테스트로 1회차 완주를 확인한다. 화면은 `GameSession`의 상태를 그리고 버튼 입력만 넘긴다.
 
-정식 화면은 **UI Toolkit**으로 만든다(2026-11-04 결정, 화면 구성은 `08-ui.md`). 임시 IMGUI 화면(`GameScreen`)에서 한 화면씩 옮기며, 옮긴 화면은 UI Toolkit이 그리고 나머지는 IMGUI가 그대로 그린다. 두 화면이 같은 `GameSession`을 쓴다.
+정식 화면은 **UI Toolkit**으로 만든다(2026-11-04 결정, 화면 구성은 `08-ui.md`). 모든 화면은 UI Toolkit(`UI/MainView`)이 그린다. 예전 임시 IMGUI 화면은 M8에서 다 옮긴 뒤 쓰이지 않아 2026-12-14 코드 정리 때 지웠고, `GameScreen`은 데이터 묶음을 읽어 `GameSession`을 만드는 일과 데이터 읽기 실패 안내만 맡는다.
 
 | 파일 | 내용 |
 | --- | --- |

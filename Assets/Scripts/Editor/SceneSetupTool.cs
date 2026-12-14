@@ -9,7 +9,7 @@ using UnityEngine.UIElements;
 
 namespace MysteryShop.EditorTools
 {
-    // 플레이 장면(Assets/Scenes/Main.unity)을 코드로 만든다. 카메라와 GameScreen(임시 IMGUI 화면 + UI Toolkit 화면) 하나뿐이다.
+    // 플레이 장면(Assets/Scenes/Main.unity)을 코드로 만든다. 카메라와 GameScreen(게임을 켜는 곳 + UI Toolkit 화면) 하나뿐이다.
     public static class SceneSetupTool
     {
         const string ScenePath = "Assets/Scenes/Main.unity";

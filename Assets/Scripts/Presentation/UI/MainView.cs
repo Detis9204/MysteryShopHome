@@ -60,9 +60,10 @@ namespace MysteryShop.Presentation.UI
         System.Collections.IEnumerator CaptureThumbnail()
         {
             yield return new WaitForEndOfFrame();
-            var shot = ScreenCapture.CaptureScreenshotAsTexture();
+            // 화면 둘러보기는 화면이 아니라 그림판(tourTarget)에 그리므로 거기서 찍는다
+            Texture2D shot = tourTarget == null ? ScreenCapture.CaptureScreenshotAsTexture() : null;
             var target = RenderTexture.GetTemporary(ThumbWidth, ThumbHeight);
-            Graphics.Blit(shot, target);
+            if (shot != null) Graphics.Blit(shot, target); else Graphics.Blit(tourTarget, target);
             var previous = RenderTexture.active;
             RenderTexture.active = target;
             var small = new Texture2D(ThumbWidth, ThumbHeight, TextureFormat.RGB24, false);
@@ -71,7 +72,7 @@ namespace MysteryShop.Presentation.UI
             RenderTexture.active = previous;
             RenderTexture.ReleaseTemporary(target);
             S?.KeepThumbnail(small.EncodeToPNG());
-            Destroy(shot);
+            if (shot != null) Destroy(shot);
             Destroy(small);
         }
 
@@ -112,6 +113,7 @@ namespace MysteryShop.Presentation.UI
                 if (want == null) return;
                 view = View.Main;
                 window = Window.None;
+                thumbTurn = 0;   // 불러오기·새 게임 뒤에는 같은 턴 번호여도 메인 화면을 다시 찍는다
                 ResetSchedule();
                 ResetOuter();
                 Refresh();
@@ -284,32 +286,6 @@ namespace MysteryShop.Presentation.UI
             return gauge;
         }
 
-        // 예전 위쪽 띠(시안 C 전). 지금은 쓰지 않는다.
-        VisualElement TopHud()
-        {
-            var ctx = S.Ctx;
-            var cal = ctx.State.Calendar;
-            int total = S.Defs.Balance.Prototype.Turns;
-            int seasons = S.Defs.Balance.Prototype.Seasons.Count;
-            string season = GameScreen.SeasonName(cal.Season);
-            string year = cal.Turn > total - seasons ? $"마지막 {season}" : $"{(cal.Turn - 1) / seasons + 1}년차 {season}";
-            var hud = Ui.Box("hud");
-            hud.style.width = Length.Percent(100);
-            hud.Add(Pill($"{year}   {cal.Turn}/{total}"));
-            hud.Add(Pill($"{ctx.State.Profile.ChildName} · {cal.Age}세 · {AgeStageIs.NameOf(cal.AgeStage)}"));
-            hud.Add(Ui.Box("spacer"));
-            hud.Add(Pill($"돈 {ctx.State.Wallet.Money}"));
-            var fatigue = Ui.Box("pill");
-            fatigue.Add(Ui.Text("피로  "));
-            var bar = Ui.Bar(ctx.State.Child.Fatigue, S.Defs.Balance.Fatigue.CollapseAt, new Color32(0xE0, 0xA0, 0x4A, 0xFF));
-            bar.style.width = 120;
-            bar.style.flexGrow = 0;
-            bar.style.marginLeft = 10;   // ‘피로’ 글자와 막대가 붙지 않게
-            fatigue.Add(bar);
-            hud.Add(fatigue);
-            return hud;
-        }
-
         static VisualElement Pill(string text, params string[] classes) =>
             Ui.Box(new[] { "pill" }.Concat(classes).ToArray()).With(Ui.Text(text));
 
@@ -347,28 +323,6 @@ namespace MysteryShop.Presentation.UI
             holder.Add(Place(Ui.Ribbon("가게 일 · 집안일"), 260, 896, 290, 44));   // 글자 크게에서도 한 줄(2026-12-01 화면 점검)
             return holder;
         }
-
-        // 예전 아이콘 줄(시안 C 전). 지금은 쓰지 않는다.
-        VisualElement IconRow()
-        {
-            var row = Ui.Box("row");
-            bool canTalk = ConversationSystem.CanTalk(S.Ctx);
-            var talk = IconButton("이야기", "talk", () => Open(Window.Talk));
-            talk.SetEnabled(canTalk);
-            if (canTalk) talk.Add(Ui.Box("icon-dot"));
-            row.Add(talk);
-            row.Add(IconButton("상태", "status", () => Open(Window.Status)));
-            row.Add(IconButton("도감", "dex", () => Open(Window.Guests)));
-            row.Add(IconButton("시장", "market", () => Open(Window.Market)));
-            row.Add(IconButton("기록실", "archive", () => { S.Page = Page.Gallery; }));
-            row.Add(IconButton("저장", "save", () => S.OpenSlots(true)));
-            row.Add(IconButton("설정", "settings", () => Open(Window.Settings)));
-            return row;
-        }
-
-        // 1번 아이콘 버튼(docs/08-ui.md 5-1): 바탕·아이콘은 Assets/Art/UI/ 그림, 글자는 따로
-        Button IconButton(string label, string icon, System.Action click) =>
-            Ui.ArtButton("icon", label, Art($"ui_icon_{icon}"), click);
 
         // ── 가게 안 배경(그림 전 임시: 벽·바닥·창·선반·기둥·계산대·간판). 원화가 생기면 레이어 그림으로 바꾼다(06 ‘화면 원화’) ──
 
@@ -582,7 +536,7 @@ namespace MysteryShop.Presentation.UI
                 (place?.CenterX ?? 930) - 170, 250, 340, 830);
         }
 
-        // 스케줄·대화 화면: 정해진 상자 안에 전신을 맞춰 넣는다. 표정 id는 그림 대신 글로 적는다(표정 세트 전).
+        // 스케줄·대화 화면: 정해진 상자 안에 전신을 맞춰 넣는다. 표정 id를 넘기면 그림 대신 글로 적는다(지금은 넘기는 곳이 없다).
         VisualElement DaughterInBox(float left, float top, float width, float height, string face, string outfitOverride = null)
         {
             var pictures = DaughterTextures(face, outfitOverride);

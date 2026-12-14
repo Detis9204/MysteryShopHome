@@ -51,7 +51,14 @@ namespace MysteryShop.Presentation
         // ── 저장 칸 썸네일: 화면이 메인 화면을 찍어 두면, 저장할 때 그 칸 이름으로 파일을 남긴다 ──
 
         byte[] thumbnail;
-        public void KeepThumbnail(byte[] png) => thumbnail = png;
+        // 자동 저장은 계절이 시작될 때 메인 화면보다 먼저 일어나므로, 같은 계절·같은 딸의 자동 저장이면 그 칸에도 남긴다(04 249)
+        public void KeepThumbnail(byte[] png)
+        {
+            thumbnail = png;
+            var auto = Saves.Info(SaveStore.AutoSlot);
+            if (auto.Exists && Ctx != null && auto.Turn == Ctx.State.Calendar.Turn && auto.ChildName == Ctx.State.Profile.ChildName)
+                WriteThumbnail(SaveStore.AutoSlot);
+        }
 
         public string ThumbnailPath(string slot) => Path.Combine(Saves.Folder, slot + ".png");
 

@@ -24,6 +24,24 @@ namespace MysteryShop.Rules
             return shown;
         }
 
+        // 스케줄·상태 화면의 한마디도 턴마다 한 번만 고른다(화면을 다시 그려도 난수를 더 쓰지 않는다, 04 252).
+        public static BubbleShown ForScreen(GameContext ctx, string screen)
+        {
+            var world = ctx.State.World;
+            int turn = ctx.State.Calendar.Turn;
+            if (world.ScreenBubbleTurn.TryGetValue(screen, out int picked) && picked == turn)
+            {
+                world.ScreenBubbleId.TryGetValue(screen, out string id);
+                var kept = id == null ? null : ctx.Defs.Bubbles.FirstOrDefault(b => b.Id == id);
+                return kept == null ? null
+                    : new BubbleShown { Screen = kept.Screen, BubbleId = kept.Id, Face = kept.Face, Text = TextVars.Apply(ctx, kept.Text) };
+            }
+            var shown = Pick(ctx, screen);
+            world.ScreenBubbleTurn[screen] = turn;
+            world.ScreenBubbleId[screen] = shown?.BubbleId;
+            return shown;
+        }
+
         public static BubbleShown Pick(GameContext ctx, string screen)
         {
             var balance = ctx.Defs.Balance.Bubble;

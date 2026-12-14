@@ -56,7 +56,9 @@ namespace MysteryShop.Presentation.UI
             var go = Ui.GoButton("이대로 보내기", () => { S.StartTurn(); Refresh(); });   // 진행 버튼은 화면에 하나(08 5-0)
             scene.Add(Place(go, 1550, 966, 340, 88));
             // 알림은 활동 판 안쪽 아래(판 아래 끝에서 80px 위). 판이 줄어도 판 안에 있게(04 214)
-            if (S.Notice != "") activityBoard.Add(Place(Ui.Box("toast").With(Ui.Text(S.Notice)), 30, activityBoard.style.height.value.value - 80, 1080, 56));
+            // 다 채운 뒤에는 남아 있던 ‘칸이 모자라요’ 알림을 보이지 않는다(04 246)
+            bool allFull = band == null && plan.PenaltyToAssign - plan.PenaltyBands.Count <= 0;
+            if (S.Notice != "" && !allFull) activityBoard.Add(Place(Ui.Box("toast").With(Ui.Text(S.Notice)), 30, activityBoard.style.height.value.value - 80, 1080, 56));
             return scene;
         }
 
@@ -210,7 +212,7 @@ namespace MysteryShop.Presentation.UI
             var plan = S.Plan;
             var board = Place(Ui.Box("board"), 750, 112, 1140, 840);
             int penaltyLeft = plan.PenaltyToAssign - plan.PenaltyBands.Count;
-            string title = penaltyLeft > 0 ? "지쳐서 줄어드는 칸" : band == null ? "넣을 활동" : $"{S.BandName(band)} 칸에 넣을 활동";
+            string title = penaltyLeft > 0 ? "지쳐서 줄어드는 칸" : band == null ? "다 넣었어요" : $"{S.BandName(band)} 칸에 넣을 활동";
             board.Add(Place(Ui.Ribbon(title), 380, -22, 380, 56));
 
             if (penaltyLeft > 0)
@@ -238,7 +240,7 @@ namespace MysteryShop.Presentation.UI
             tabs.Add(TabButton("전체", AllTab));
             foreach (var category in categories) tabs.Add(TabButton(ActivityCategories.Name(category), category));
             if (plan.PenaltyBands.Count > 0) tabs.Add(Ui.PlainButton("쉴 칸 다시 고르기", () => { S.ClearPenalty(); Refresh(); }, "btn-small"));
-            board.Add(tabs);
+            if (band != null || plan.PenaltyBands.Count > 0) board.Add(tabs);   // 다 채웠을 때는 탭 없이 안내만(04 246). ‘쉴 칸 다시 고르기’가 있으면 남김
 
             var list = new ScrollView(ScrollViewMode.Vertical);
             list.contentContainer.style.flexDirection = FlexDirection.Row;
@@ -247,7 +249,7 @@ namespace MysteryShop.Presentation.UI
             int spare = S.Ctx.State.Wallet.Money - plan.PlannedCost(S.Defs);
             if (band == null)
             {
-                list.Add(Ui.Text("빈칸이 없어요 — 시간표에 넣은 카드를 누르면 빠져요", "text-soft"));
+                list.Add(Ui.Text("시간표를 다 채웠어요. 바꾸려면 시간표의 카드를 눌러 빼 주세요.", "text-soft"));   // 04 246
                 board.style.height = 260;   // 다 찼을 때 빈 큰 판 대신 안내만(04 214). 알림 한 줄이 들어갈 높이
             }
             foreach (var activity in acts.Where(a => tab == AllTab || a.Category == tab))

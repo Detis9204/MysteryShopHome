@@ -244,6 +244,20 @@ namespace MysteryShop.Tests
             Assert.AreEqual("bb_plan", game.Bubble("schedule").BubbleId);
         }
 
+        // 화면을 다시 그릴 때마다 다시 뽑으면 같은 저장이라도 뒤의 무작위 결과가 달라진다(04 252)
+        [Test]
+        public void 스케줄_한마디는_턴에_한_번만_고르고_난수를_더_쓰지_않는다()
+        {
+            var defs = Quiet();
+            defs.Balance.Bubble.QuietStages["child"] = 50;
+            var game = NewGame(defs);
+            var first = game.Bubble("schedule");
+            uint seed = game.Context.State.RngState;
+            for (int i = 0; i < 20; i++)
+                Assert.AreEqual(first?.BubbleId, game.Bubble("schedule")?.BubbleId, "같은 턴에는 같은 한마디");
+            Assert.AreEqual(seed, game.Context.State.RngState, "다시 물어도 난수 상태가 그대로");
+        }
+
         [Test]
         public void 말수가_줄어드는_단계는_확률로_한마디를_거른다()
         {

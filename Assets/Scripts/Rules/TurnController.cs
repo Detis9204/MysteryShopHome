@@ -139,8 +139,8 @@ namespace MysteryShop.Rules
             return null;
         }
 
-        // 스케줄·상태 화면을 열 때의 딸 한마디(규칙 12). 없으면 null.
-        public BubbleShown Bubble(string screen) => Phase == TurnPhase.Planning ? BubbleSystem.Pick(Context, screen) : null;
+        // 스케줄·상태 화면을 열 때의 딸 한마디(규칙 12). 턴마다 화면당 한 번만 고른다. 없으면 null.
+        public BubbleShown Bubble(string screen) => Phase == TurnPhase.Planning ? BubbleSystem.ForScreen(Context, screen) : null;
 
         // 상태 화면의 ‘가까워진 엔딩’(규칙 10). 아직 보일 때가 아니면 null.
         public List<EndingOption> NearEndings() => HintSystem.NearEndings(Context, EndingSystem.Evaluate(Context));

@@ -148,10 +148,18 @@ namespace MysteryShop.Presentation.UI
             var bar = Box("bar", "grow");
             var fill = Box("bar-fill");
             float ratio = max > 0 ? Mathf.Clamp01(value / (float)max) : 0;
+            if (value > 0) ratio = Mathf.Max(ratio, 0.03f);   // 0보다 크면 조금이라도 보이게(04 247, 화면 그리기 값)
             fill.style.width = Length.Percent(ratio * 100f);
             fill.style.backgroundColor = color;
             bar.Add(fill);
             return bar;
+        }
+
+        // 네 모서리를 같은 값으로 둥글게
+        public static T Round<T>(this T e, float radius) where T : VisualElement
+        {
+            e.style.borderTopLeftRadius = e.style.borderTopRightRadius = e.style.borderBottomLeftRadius = e.style.borderBottomRightRadius = radius;
+            return e;
         }
 
         public static T With<T>(this T parent, params VisualElement[] children) where T : VisualElement

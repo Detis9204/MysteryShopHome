@@ -8,7 +8,7 @@ using MysteryShop.Rules;
 using MysteryShop.State;
 
 // 표현 계층의 화면 진행 담당. Unity를 모르므로 EditMode 테스트로 1회차 완주를 확인할 수 있다.
-// 화면(GameScreen)은 이 클래스의 상태를 그리고, 버튼을 누르면 여기 메서드를 부른다.
+// 화면(UI/MainView)은 이 클래스의 상태를 그리고, 버튼을 누르면 여기 메서드를 부른다.
 namespace MysteryShop.Presentation
 {
     public enum Page { Title, Planning, Running, Report, Ending, Retrospective, Gallery, Slots }
@@ -118,9 +118,10 @@ namespace MysteryShop.Presentation
 
         public string Load(string slot)
         {
-            if (Saves.IsTooNew(slot)) return "더 새로운 버전의 게임에서 저장한 칸이라 불러올 수 없어요";
+            // 실패 이유는 Notice로도 남겨 화면에 보이게 한다
+            if (Saves.IsTooNew(slot)) return Report("더 새로운 버전의 게임에서 저장한 칸이라 불러올 수 없어요");
             var state = Saves.Load(slot);
-            if (state == null) return "빈 칸이에요";
+            if (state == null) return Report("빈 칸이에요");
             Start(state);
             return null;
         }
@@ -130,6 +131,7 @@ namespace MysteryShop.Presentation
         void Start(GameState state)
         {
             Meta = Saves.LoadMeta();
+            thumbnail = null;   // 지난 회차·다른 저장의 메인 화면 그림이 새 저장 칸에 남지 않게
             var ctx = new GameContext(Defs, state, Meta);
             Game = null;
             starting = ctx;

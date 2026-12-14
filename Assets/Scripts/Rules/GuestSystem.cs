@@ -64,7 +64,7 @@ namespace MysteryShop.Rules
             return visit;
         }
 
-        // 선물: 좋아하는 선물이면 친밀도 +3, 아니면 +1. 인벤토리에 없으면 이유를 돌려준다.
+        // 선물: 좋아하는 선물이면 친밀도가 더 많이 오른다(값은 balance.json). 인벤토리에 없으면 이유를 돌려준다.
         public static string GiveGift(GameContext ctx, string guestId, string itemId)
         {
             var guest = ctx.Defs.FindGuest(guestId);

@@ -150,6 +150,9 @@ namespace MysteryShop.State
         // 이번 턴 메인 화면의 한마디(턴마다 한 번 고름)
         public int MainBubbleTurn;
         public string MainBubbleId;
+        // 메인 밖 화면(스케줄·상태)의 이번 턴 한마디: 화면 이름 → 고른 턴 / 고른 한마디 id(안 뽑혔으면 null). 예전 세이브는 빈 표(04 252)
+        public Dictionary<string, int> ScreenBubbleTurn = new Dictionary<string, int>();
+        public Dictionary<string, string> ScreenBubbleId = new Dictionary<string, string>();
         // 위기 에피소드를 마지막으로 재생한 턴, 손님별 마지막 위기 턴
         public int CrisisLastTurn;
         public Dictionary<string, int> GuestCrisisTurn = new Dictionary<string, int>();
