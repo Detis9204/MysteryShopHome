@@ -11,13 +11,16 @@ namespace MysteryShop.EditorTools
     {
         public const string Folder = "Assets/Fonts";
 
-        // (쓰임, 영어 글꼴 파일, 한글 글꼴 파일) — 파일은 tools/make_fonts.py가 Assets/Fonts/에 둔다
+        // (쓰임, 주 글꼴 파일, 대체 글꼴 파일) — 파일은 tools/make_fonts.py가 Assets/Fonts/에 둔다
+        // 본문·강조는 영어 글꼴 + 한글 대체. 제목·읽는 글·편지는 한글 글꼴이 영어·숫자까지 그리고(04 241),
+        // 나눔스퀘어라운드는 그 글꼴에 없는 기호(★▲ 등)만 채운다(2026-12-14 글꼴 B안, 08 5-2).
         public static readonly (string role, string latin, string hangul)[] Roles =
         {
             ("Body", "Nunito-Regular", "NanumSquareRoundR"),
             ("Bold", "Nunito-Bold", "NanumSquareRoundB"),
-            ("Title", "Fredoka-SemiBold", "NanumSquareRoundEB"),
-            ("Read", "Quicksand-Regular", "NanumSquareRoundR"),
+            ("Title", "GowunBatang-Bold", "NanumSquareRoundEB"),
+            ("Read", "GowunDodum-Regular", "NanumSquareRoundR"),
+            ("Letter", "Gaegu-Regular", "NanumSquareRoundR"),
         };
 
         public static string RolePath(string role) => $"{Folder}/UiFont_{role}.asset";
@@ -42,8 +45,13 @@ namespace MysteryShop.EditorTools
         static FontAsset Load(string fontFile, string path, ref int made)
         {
             var asset = AssetDatabase.LoadAssetAtPath<FontAsset>(path);
-            if (asset != null) return asset;
             var font = AssetDatabase.LoadAssetAtPath<Font>($"{Folder}/{fontFile}.ttf");
+            if (asset != null)
+            {
+                // 쓰임의 글꼴 파일이 바뀌었으면(예: 2026-12-14 제목 Fredoka → 고운바탕) 묶음을 새로 만든다
+                if (font == null || asset.sourceFontFile == font) return asset;
+                AssetDatabase.DeleteAsset(path);
+            }
             if (font == null)
             {
                 Debug.LogWarning($"글꼴 파일이 없어요: {Folder}/{fontFile}.ttf (python -I tools/make_fonts.py)");

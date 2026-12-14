@@ -249,7 +249,7 @@ namespace MysteryShop.Presentation.UI
             // 대사는 한 자씩 나오고, 대화창을 누르면 다 보인다(DialoguePlayer, 08 대화창)
             string full = string.Join("\n", lines.Select(S.Text));
             dialogue.CharsPerSecond = S.Defs.Balance.Presentation.TextSpeed;   // [조정값] presentation.textSpeed
-            var label = Ui.Text(dialogue.Visible(full, UnityEngine.Time.realtimeSinceStartupAsDouble));
+            var label = Ui.Text(dialogue.Visible(full, UnityEngine.Time.realtimeSinceStartupAsDouble), "font-read");   // 대사는 읽는 글 글꼴(04 242)
             box.Add(label);
             if (!dialogue.IsDone(full))
                 label.schedule.Execute(() => label.text = dialogue.Visible(full, UnityEngine.Time.realtimeSinceStartupAsDouble))

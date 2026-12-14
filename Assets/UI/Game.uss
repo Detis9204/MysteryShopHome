@@ -39,6 +39,7 @@
 .font-bold { -unity-font-definition: url("/Assets/Fonts/UiFont_Bold.asset"); }
 .font-title { -unity-font-definition: url("/Assets/Fonts/UiFont_Title.asset"); }
 .font-read { -unity-font-definition: url("/Assets/Fonts/UiFont_Read.asset"); }
+.font-letter { -unity-font-definition: url("/Assets/Fonts/UiFont_Letter.asset"); }   /* 딸의 편지(2026-12-14 글꼴 B안) */
 .text-right { -unity-text-align: middle-right; }
 .text-center { -unity-text-align: middle-center; }
 

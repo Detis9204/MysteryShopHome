@@ -161,7 +161,7 @@ namespace MysteryShop.Tests
             // docs/08-ui.md 5-2. 장면 만들기 도구(신비한 가게 → 플레이 장면 다시 만들기)가 Assets/Fonts/UiFont_*.asset을 만든다.
             string uss = File.ReadAllText("Assets/UI/Game.uss");
             var paths = Regex.Matches(uss, "url\\(\"/(Assets/Fonts/[^\"]+)\"\\)").Cast<Match>().Select(m => m.Groups[1].Value).Distinct().ToList();
-            CollectionAssert.AreEquivalent(new[] { "Body", "Bold", "Title", "Read" }.Select(r => $"Assets/Fonts/UiFont_{r}.asset"), paths);
+            CollectionAssert.AreEquivalent(new[] { "Body", "Bold", "Title", "Read", "Letter" }.Select(r => $"Assets/Fonts/UiFont_{r}.asset"), paths);
             foreach (var path in paths)
             {
                 var font = AssetDatabase.LoadAssetAtPath<FontAsset>(path);
@@ -171,6 +171,9 @@ namespace MysteryShop.Tests
                 StringAssert.StartsWith("Hangul_NanumSquareRound", hangul.name, path);
                 Assert.IsTrue(font.HasCharacter('A', false, true), $"{path}: 영어");
                 Assert.IsTrue(hangul.HasCharacter('가', false, true), $"{path}: 한글");
+                // 제목·읽는 글·편지는 한글 글꼴이 주 글꼴이라 한글도 직접 그린다(2026-12-14 글꼴 B안, 04 241)
+                if (!path.EndsWith("Body.asset") && !path.EndsWith("Bold.asset"))
+                    Assert.IsTrue(font.HasCharacter('가', false, true), $"{path}: 주 글꼴 한글");
             }
         }
 

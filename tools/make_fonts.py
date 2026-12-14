@@ -2,7 +2,7 @@
 
 내려받은 원본은 art-source/fonts/download/에 둔다(출처·라이선스는 docs/08-ui.md).
 Nunito·Fredoka는 굵기가 한 파일에 다 든 형태(가변 글꼴)라, 쓸 굵기만 보통 글꼴 파일로 뽑는다(fonttools 필요).
-나눔스퀘어라운드·Quicksand는 그대로 복사한다.
+나눔스퀘어라운드·Quicksand·고운바탕·고운돋움·개구는 그대로 복사한다.
 
 사용법: python -I tools/make_fonts.py
 """
@@ -17,14 +17,15 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "art-source" / "fonts" / "download"
 OUT = ROOT / "Assets" / "Fonts"
 
-COPY = ["NanumSquareRoundR.ttf", "NanumSquareRoundB.ttf", "NanumSquareRoundEB.ttf", "Quicksand-Regular.ttf", "Quicksand-Bold.ttf"]
+COPY = ["NanumSquareRoundR.ttf", "NanumSquareRoundB.ttf", "NanumSquareRoundEB.ttf", "Quicksand-Regular.ttf", "Quicksand-Bold.ttf",
+        "GowunBatang-Bold.ttf", "GowunDodum-Regular.ttf", "Gaegu-Regular.ttf"]   # 2026-12-14 글꼴 B안(08 5-2)
 # (가변 글꼴, 축 값, 결과 파일, 글꼴 이름에 붙일 굵기)
 INSTANCES = [
     ("Nunito[wght].ttf", {"wght": 400}, "Nunito-Regular.ttf", "Regular"),
     ("Nunito[wght].ttf", {"wght": 700}, "Nunito-Bold.ttf", "Bold"),
     ("Fredoka[wdth,wght].ttf", {"wdth": 100, "wght": 600}, "Fredoka-SemiBold.ttf", "SemiBold"),
 ]
-LICENSES = ["OFL-Nunito.txt", "OFL-Quicksand.txt", "OFL-Fredoka.txt"]
+LICENSES = ["OFL-Nunito.txt", "OFL-Quicksand.txt", "OFL-Fredoka.txt", "OFL-GowunBatang.txt", "OFL-GowunDodum.txt", "OFL-Gaegu.txt"]
 
 
 def rename(font, style):

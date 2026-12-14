@@ -555,7 +555,7 @@ namespace MysteryShop.Presentation.UI
                     {
                         string line = result.Letter[i];
                         if (line == "") { var gap = Ui.Box(); gap.style.height = 14; letter.Add(gap); continue; }
-                        letter.Add(Ui.Text(line, i == 0 ? "text-head" : "text-sub", "font-read"));
+                        letter.Add(i == 0 ? Ui.Text(line, "text-head") : Ui.Text(line, "text-sub", "font-letter"));   // 본문은 손글씨 편지 글꼴(04 242)
                     }
                     body.Add(letter);
                     break;
