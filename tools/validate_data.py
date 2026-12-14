@@ -320,6 +320,11 @@ def main(folder):
         rep.err("balance/hint", f"없는 나이대 '{balance['hint']['nearEndingFrom']}'")
     for stage in (balance["festival"].get("cg") or {}):
         if stage not in stage_ids: rep.err("balance/festival", f"없는 나이대 '{stage}'(cg)")
+    # 타이틀 그림 돌려쓰기(04 236)
+    title_arts = (balance.get("title") or {}).get("arts") or []
+    if any(not (a or "").strip() for a in title_arts): rep.err("balance/title", "빈 그림 이름")
+    for a in sorted({a for a in title_arts if (a or "").strip() and title_arts.count(a) > 1}):
+        rep.err("balance/title", f"겹친 그림 '{a}'")
     # 엔딩 힌트·딸의 편지(2026-12-09)
     levels = balance["hint"].get("levels") or []
     if not levels or levels[-1]["atLeast"] != 0 or any(a["atLeast"] <= b["atLeast"] for a, b in zip(levels, levels[1:])):

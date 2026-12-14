@@ -72,6 +72,28 @@ namespace MysteryShop.Presentation
             Start(state);
         }
 
+        // 타이틀 그림(04 236): 이번에 켰을 때 처음 물을 때 한 번 고르고 meta.json에 남긴다(다음에 켜면 이 그림은 빼고 고름).
+        // 타이틀로 돌아와도 같은 그림. 목록이 없으면 null(화면은 cg_title)
+        string titleArt;
+        bool titlePicked;
+        public System.Random TitleRandom = new System.Random();
+
+        public string TitleArt
+        {
+            get
+            {
+                if (titlePicked) return titleArt;
+                titlePicked = true;
+                titleArt = TitleArtPicker.Pick(Defs.Balance.Title?.Arts, Meta.LastTitleArt, TitleRandom);   // [조정값] title.arts
+                if (titleArt != null && titleArt != Meta.LastTitleArt)
+                {
+                    Meta.LastTitleArt = titleArt;
+                    Saves.SaveMeta(Meta);
+                }
+                return titleArt;
+            }
+        }
+
         // 이사 후 1년 건너뛰기는 엔딩을 하나라도 본 뒤(2회차부터)
         public bool CanSkipYear => Meta.EndingGallery.Count > 0;
 

@@ -204,6 +204,8 @@ namespace MysteryShop.State
         public List<RunRecord> RunRecords = new List<RunRecord>();
         // 엔딩마다 본 등급 중 가장 높은 것(규칙 9-2). 예전 meta.json에는 없어 빈 목록 → 본 엔딩은 1단계로 본다
         public Dictionary<string, int> EndingGrades = new Dictionary<string, int>();
+        // 지난번 켰을 때 타이틀 그림(04 236, 같은 그림이 연달아 나오지 않게). 예전 meta.json에는 없어 null
+        public string LastTitleArt;
     }
 
     // 한 회차의 기록: 기록실 ‘키운 기록’과 엔딩 상세가 읽는다

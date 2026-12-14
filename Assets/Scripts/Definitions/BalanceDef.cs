@@ -17,6 +17,7 @@ namespace MysteryShop.Definitions
         public PerksBalance Perks { get; set; }         // 시작 혜택의 추억 포인트(규칙 11)
         public ArchiveBalance Archive { get; set; }     // 지난 회차 기록(규칙 12). 없으면 능력치 상위 3
         public FestivalBalance Festival { get; set; }   // 축제 판정(규칙 7). 없으면 축제 판정을 하지 않음
+        public TitleBalance Title { get; set; }         // 타이틀 그림 돌려쓰기(04 236). 없으면 cg_title 한 장
         public GuestBalance Guest { get; set; }
         public EventBalance Events { get; set; }
         public ConversationBalance Conversation { get; set; }
@@ -361,6 +362,12 @@ namespace MysteryShop.Definitions
         public List<TendencyAxis> Axes { get; set; } = new List<TendencyAxis>();   // 축과 양 끝 이름(규칙 6)
         public int PerTurn { get; set; } = 1;       // [조정값] 활동으로 한 턴에 움직이는 최대 칸
         public int StartShift { get; set; } = 3;    // [조정값] 새 게임 시작 성향 칸 수
+    }
+
+    // 타이틀 그림 돌려쓰기(04 236, 2026-12-10 확정): 켤 때마다 목록에서 하나, 바로 전 그림은 빼고
+    public class TitleBalance
+    {
+        public List<string> Arts { get; set; } = new List<string>();   // [조정값] 돌려쓸 그림 이름(Assets/Art/Screens)
     }
 
     // 축제 판정(규칙 7)

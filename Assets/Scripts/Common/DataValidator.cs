@@ -423,6 +423,11 @@ namespace MysteryShop.Common
                 report.Error("balance/hint", $"없는 나이대 '{defs.Balance.Hint.NearEndingFrom}'");
             foreach (var stage in (defs.Balance.Festival?.Cg ?? new Dictionary<string, string>()).Keys)
                 if (!stageIds.Contains(stage)) report.Error("balance/festival", $"없는 나이대 '{stage}'(cg)");
+            // 타이틀 그림 돌려쓰기(04 236)
+            var titleArts = defs.Balance.Title?.Arts ?? new List<string>();
+            if (titleArts.Any(string.IsNullOrWhiteSpace)) report.Error("balance/title", "빈 그림 이름");
+            foreach (var art in titleArts.Where(a => !string.IsNullOrWhiteSpace(a)).GroupBy(a => a).Where(g => g.Count() > 1))
+                report.Error("balance/title", $"겹친 그림 '{art.Key}'");
             // 엔딩 힌트·딸의 편지(2026-12-09)
             var levels = defs.Balance.Hint.Levels ?? new List<HintLevel>();
             if (levels.Count == 0 || levels[levels.Count - 1].AtLeast != 0 || levels.Zip(levels.Skip(1), (a, b) => a.AtLeast > b.AtLeast).Any(ok => !ok))

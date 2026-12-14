@@ -68,12 +68,16 @@ namespace MysteryShop.Presentation.UI
             left.Add(buttons);
             if (S.Notice != "") left.Add(Light(Ui.Text(S.Notice, "text-sub")));
             scene.Add(left);
-            // 키 아트: 나무 틀 액자 안에 cg_title(2026-12-09). 그림이 없으면 글자 자리
-            var keyArt = Art("cg_title");
+            // 키 아트: 나무 틀 액자 안에 타이틀 그림. 켤 때마다 title.arts 중 하나(04 236), 없으면 cg_title(2026-12-09), 그것도 없으면 글자 자리.
+            // 돌려쓰는 그림은 화면 전체(16:9)로 그려서, 로비 개편 전까지는 액자를 채우게 가운데를 자른다(04 238)
+            var rotating = Art(S.TitleArt);
+            var keyArt = rotating ?? Art("cg_title");
             if (keyArt != null)
             {
                 var frame = Place(Ui.Box("board", "key-art", "card-main"), 780, 90, 1050, 900);
-                frame.Add(Picture(Place(Ui.Box(), 22, 22, 1006, 856), keyArt));
+                var picture = Picture(Place(Ui.Box(), 22, 22, 1006, 856), keyArt);
+                if (rotating != null) picture.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Cover);
+                frame.Add(picture);
                 scene.Add(frame);
             }
             else

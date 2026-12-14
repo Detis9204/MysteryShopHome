@@ -85,6 +85,9 @@
     "pointsPerEnding": 3,
     "newEndingBonus": 2
   },
+  "title": {
+    "arts": ["cg_title_front", "cg_title_counter", "cg_title_night", "cg_title_snow"]
+  },
   "festival": {
     "season": "autumn",
     "luck": 10,
