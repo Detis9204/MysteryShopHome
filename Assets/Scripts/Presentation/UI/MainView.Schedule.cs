@@ -400,7 +400,7 @@ namespace MysteryShop.Presentation.UI
             var parts = new List<string>();
             if (activity.Cost > 0) parts.Add($"학비 {activity.Cost}");
             if (activity.Wage > 0) parts.Add($"수당 {activity.Wage}");
-            if (activity.Fatigue >= 15) parts.Add("많이 피곤해요");
+            if (activity.Fatigue >= S.Defs.Balance.Presentation.TiredFatigue) parts.Add("많이 피곤해요");   // [조정값] presentation.tiredFatigue
             else if (activity.Fatigue > 0) parts.Add("조금 피곤해요");
             else if (activity.Fatigue < 0) parts.Add("피로가 풀려요");
             if (parts.Count > 0) yield return string.Join(" · ", parts);

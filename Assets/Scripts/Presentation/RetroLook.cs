@@ -19,12 +19,18 @@ namespace MysteryShop.Presentation
         static bool on;
         static Material material;
         static readonly Dictionary<Texture2D, RenderTexture> cache = new Dictionary<Texture2D, RenderTexture>();
+        // 사본이 끝없이 쌓이지 않게(04 257): 화면을 다시 그릴 때마다 차례 번호를 올리고, 상한을 넘으면
+        // 직전 화면에 쓰이지 않은 사본부터 지운다. 지금 화면에 걸린 사본은 건드리지 않는다.
+        const int MaxCached = 64;
+        static readonly Dictionary<Texture2D, int> usedAt = new Dictionary<Texture2D, int>();
+        static int round;
 
         public static bool Active => on && grade != null;
 
         // 값이나 켜짐이 바뀌면 만들어 둔 사본을 버린다
         public static void Configure(GradeBalance values, bool enabled)
         {
+            Trim();
             if (values == grade && enabled == on) return;
             grade = values;
             on = enabled;
@@ -72,6 +78,7 @@ namespace MysteryShop.Presentation
             if (!Active || picture == null) return null;
             var layer = LayerOf(picture.name);
             if (layer == Layer.Ui || SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null) return null;
+            usedAt[picture] = round;
             if (cache.TryGetValue(picture, out var made) && made != null && made.IsCreated()) return made;
             if (material == null)
             {
@@ -115,6 +122,23 @@ namespace MysteryShop.Presentation
             foreach (var rt in cache.Values)
                 if (rt != null) { rt.Release(); if (Application.isPlaying) Object.Destroy(rt); else Object.DestroyImmediate(rt); }
             cache.Clear();
+            usedAt.Clear();
+        }
+
+        // 화면을 다시 그리기 직전에 부른다(Configure). 상한을 넘었으면 직전 화면에 안 쓰인 사본을 지운다.
+        static void Trim()
+        {
+            round++;
+            if (cache.Count <= MaxCached) return;
+            var stale = new List<Texture2D>();
+            foreach (var pair in usedAt)
+                if (pair.Value < round - 1) stale.Add(pair.Key);
+            foreach (var picture in stale)
+            {
+                if (cache.TryGetValue(picture, out var rt) && rt != null) { rt.Release(); if (Application.isPlaying) Object.Destroy(rt); else Object.DestroyImmediate(rt); }
+                cache.Remove(picture);
+                usedAt.Remove(picture);
+            }
         }
     }
 }

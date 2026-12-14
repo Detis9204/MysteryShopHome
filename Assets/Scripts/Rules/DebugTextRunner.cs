@@ -208,6 +208,10 @@ namespace MysteryShop.Rules
                 : p.Natural ? $"  [성장통] {PainName(ctx, p.PainId)} 저절로 풀림" : $"  [성장통] 타일러서 풀림 ({PainName(ctx, p.PainId)})"));
             ctx.Bus.Subscribe<TendencyShifted>(t => log.AppendLine($"  [성향] {TendencySystem.Describe(ctx.Defs, t.Axis, t.Value)} ({(t.Delta > 0 ? "+" : "")}{t.Delta})"));
             ctx.Bus.Subscribe<YearSkipped>(y => log.AppendLine($"  [이사 후 1년 건너뛰기] {y.Turns}턴을 자동으로 진행"));
+            ctx.Bus.Subscribe<ItemBought>(b => log.AppendLine($"  [시장] {b.ItemId} 삼 (돈 -{b.Price})"));
+            ctx.Bus.Subscribe<GiftGiven>(g => log.AppendLine($"  [선물 주기] {ctx.Defs.FindGuest(g.GuestId)?.Name ?? g.GuestId}에게 {g.ItemId} (친밀도 +{g.Intimacy})"));
+            ctx.Bus.Subscribe<TurnEnded>(t => log.AppendLine($"  [턴 끝] {t.Turn}"));
+            ctx.Bus.Subscribe<EndingReached>(_ => log.AppendLine("  [육성 끝] 진로 상담으로"));
         }
 
         static string Summary(GameContext ctx)

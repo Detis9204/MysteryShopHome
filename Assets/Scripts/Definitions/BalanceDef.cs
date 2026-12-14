@@ -112,6 +112,7 @@ namespace MysteryShop.Definitions
     {
         public int CutTimes { get; set; }      // [조정값] 활동 컷을 보여 주는 처음 횟수
         public int ToastSeconds { get; set; }  // [조정값] 결과 알림이 떠 있는 초
+        public int TiredFatigue { get; set; }  // [조정값] 스케줄 카드가 ‘많이 피곤해요’라고 적는 피로 경계(2026-12-14)
         public Dictionary<string, List<GaugeWord>> GaugeWords { get; set; }   // [조정값] 상태 화면 피로·유대의 말(낮은 값부터, 2026-12-01 04 188)
         public double TextSpeed { get; set; }  // [조정값] 대사가 한 자씩 나오는 빠르기(초당 글자 수, 0이면 한꺼번에, 2026-11-28)
         public double CutSeconds { get; set; } // [조정값] 활동 컷 하나를 보여 주는 초(2배속이면 절반)

@@ -231,6 +231,11 @@
 .card-art-unseen { flex-grow: 0; height: 100px; align-items: center; justify-content: center; border-radius: 10px; background-color: rgba(59, 48, 42, 0.38); }
 .card-art-unseen .text { color: rgba(255, 250, 241, 0.7); }
 .card-name-hint { height: 130px; }   /* 힌트 세 줄 높이로 고정: 줄 수가 달라도 그림 칸이 같은 자리에 */
+/* 설정 창의 켜고 끄는 스위치(04 255): 버튼 오른쪽 끝. 켜면 붉은 바탕 + 손잡이가 오른쪽 */
+.switch { position: absolute; right: 18px; top: 50%; translate: 0 -50%; width: 56px; height: 28px; border-radius: 14px; background-color: #C8B79A; }
+.switch-on { background-color: #B5462A; }
+.switch-knob { position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 11px; background-color: #FFFAF1; }
+.switch-on > .switch-knob { left: 31px; }
 /* 하루 진행의 진행 표시 점과 아래 안내 띠(docs/04 245) */
 .pill > .step-dot { width: 18px; height: 18px; margin: 0 5px; border-radius: 9px; border-width: 2px; border-color: #5A3E33; align-self: center; }
 .pill > .step-dot-on { background-color: var(--accent); }

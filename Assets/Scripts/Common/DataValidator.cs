@@ -450,6 +450,7 @@ namespace MysteryShop.Common
             foreach (var key in new[] { "tired", "bias", "good", "normal", "low" })
                 if (!defs.Balance.Presentation.Faces.ContainsKey(key))
                     report.Error("balance/presentation", $"표정 '{key}'가 faces에 없음");
+            if (defs.Balance.Presentation.TiredFatigue < 1) report.Error("balance/presentation", "tiredFatigue는 1 이상이어야 함");
             foreach (var slot in defs.Balance.SkipYear.Schedule)
             {
                 var pair = slot.Split(':');

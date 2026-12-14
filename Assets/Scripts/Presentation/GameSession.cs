@@ -426,6 +426,7 @@ namespace MysteryShop.Presentation
         public string Text(string raw) => Ctx == null ? raw : TextVars.Apply(Ctx, raw);
 
         public string GuestName(string id) => Defs.FindGuest(id)?.Name ?? id;
+        string ItemName(string id) => Defs.Items.FirstOrDefault(i => i.Id == id)?.Name ?? id;
 
         // 선택지 창에 세울 손님: 의뢰는 의뢰표의 guest, 이벤트는 이벤트표의 speaker(docs/08-ui.md 4-3). 없으면 null.
         public string PromptGuest(ChoicePrompt prompt)
@@ -507,6 +508,9 @@ namespace MysteryShop.Presentation
             });
             bus.Subscribe<GiftReceived>(g => AddLog($"    {Hangul.Subject(GuestName(g.GuestId))} 고맙다며 선물을 두고 갔다. 가게 선반에 올려 두었다."));
             bus.Subscribe<HeightMarked>(h => AddLog($"가게 기둥에 {h.Age}살 키를 표시했다."));
+            // 시장·선물(04 256): 기록에 한 줄
+            bus.Subscribe<ItemBought>(b => AddLog($"시장에서 산 것: {ItemName(b.ItemId)} (돈 −{b.Price})"));
+            bus.Subscribe<GiftGiven>(g => AddLog($"{GuestName(g.GuestId)}에게 준 선물: {ItemName(g.ItemId)} (친밀도 +{g.Intimacy})"));
             bus.Subscribe<SeasonSummarized>(s =>
             {
                 SeasonLines = s.Lines.ToList();

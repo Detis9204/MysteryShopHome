@@ -92,8 +92,13 @@ namespace MysteryShop.Presentation.UI
 
         VisualElement Toggle(string label, bool on, System.Action<bool> set)
         {
-            var button = Ui.PlainButton($"{label}   {(on ? "켜짐" : "꺼짐")}", () => { set(!on); Refresh(); });
-            if (on) button.AddToClassList("btn-on");
+            // 스위치 모양(04 255): 오른쪽 끝에 길쭉한 칸 + 손잡이. 켜면 손잡이가 오른쪽
+            var button = Ui.PlainButton(label, () => { set(!on); Refresh(); });
+            var track = Ui.Box("switch");
+            if (on) track.AddToClassList("switch-on");
+            track.pickingMode = PickingMode.Ignore;
+            track.Add(Ui.Box("switch-knob"));
+            button.Add(track);
             return button;
         }
 
