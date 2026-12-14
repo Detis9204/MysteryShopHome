@@ -214,6 +214,8 @@ namespace MysteryShop.Presentation.UI
                     () => { marketPick = id; Refresh(); }, marketPick == id));
             }
             var gifts = ctx.State.ShopDecor.GiftsReceived;
+            if (grid.childCount == 0 && gifts.Count == 0)
+                left.Add(Ui.Text("아직 가진 물건이 없어요. 시장에서 선물을 사면 여기에 보여요.", "text-soft"));   // 빈 화면 안내(04 254)
             if (gifts.Count > 0)
             {
                 left.Add(Spaced(Ui.Text("손님에게 받은 물건", "text-sub", "text-accent")));

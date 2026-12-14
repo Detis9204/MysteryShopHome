@@ -54,6 +54,14 @@ namespace MysteryShop.Presentation.UI
             s.Page == Page.Title || s.Page == Page.Gallery || s.Page == Page.Slots || s.Game != null;
 
         float nextLiveRefresh;
+        string liveStamp;   // 하루 진행 화면에 마지막으로 그린 내용의 표시(달라질 때만 다시 그림)
+
+        // 하루 진행 화면이 보여 주는 것(컷·진행·이벤트·축제·선택지·알림)을 한 줄로. 같으면 다시 그릴 것이 없다.
+        string LiveStamp()
+        {
+            int Id(object o) => o == null ? 0 : System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(o);
+            return $"{Id(S.Cut)}|{S.Step}/{S.Steps}|{S.StoryEvent}|{Id(S.Festival)}|{Id(S.PendingPrompt)}|{string.Join("/", S.Toasts())}";
+        }
         int thumbTurn;
         const int ThumbWidth = 320, ThumbHeight = 180;
 
@@ -125,12 +133,19 @@ namespace MysteryShop.Presentation.UI
                 thumbTurn = S.Ctx.State.Calendar.Turn;
                 StartCoroutine(CaptureThumbnail());
             }
-            // 하루 진행 중에는 작업 스레드가 바꾼 것(컷, 알림, 선택지)을 자주 다시 그린다.
+            // 하루 진행 중에는 작업 스레드가 바꾼 것(컷, 알림, 선택지)이 있을 때만 다시 그린다.
+            // 0.1초마다 살펴보되, 달라진 것이 없으면 화면을 그대로 둔다(버튼 누름이 다시 그리기에 씹히지 않게).
             if (want == Page.Running && Time.unscaledTime >= nextLiveRefresh)
             {
-                nextLiveRefresh = Time.unscaledTime + 0.2f;
-                Refresh();
+                nextLiveRefresh = Time.unscaledTime + 0.1f;
+                string stamp = LiveStamp();
+                if (stamp != liveStamp)
+                {
+                    liveStamp = stamp;
+                    Refresh();
+                }
             }
+            else if (want != Page.Running) liveStamp = null;
         }
 
         void Refresh()

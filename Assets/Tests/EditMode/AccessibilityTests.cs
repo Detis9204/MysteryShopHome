@@ -32,6 +32,30 @@ namespace MysteryShop.Tests
         }
 
         [Test]
+        public void 깨진_메타_파일은_옆에_두고_빈_기록으로_시작한다()
+        {
+            string folder = Path.Combine(Path.GetTempPath(), "mysteryshop_meta_" + System.Guid.NewGuid().ToString("N"));
+            try
+            {
+                var store = new SaveStore(folder);
+                var meta = new MetaProgress();
+                meta.Settings.ReduceMotion = true;
+                store.SaveMeta(meta);
+                store.SaveMeta(meta);   // 두 번째는 있는 파일을 바꿔 끼운다
+                Assert.IsTrue(store.LoadMeta().Settings.ReduceMotion);
+                Assert.IsFalse(File.Exists(Path.Combine(folder, "meta.json.tmp")), "임시 파일이 남음");
+                File.WriteAllText(Path.Combine(folder, "meta.json"), "{ \"Settings\": { \"Redu");
+                Assert.IsFalse(store.LoadMeta().Settings.ReduceMotion, "깨진 기록은 빈 기록으로");
+                Assert.IsTrue(File.Exists(Path.Combine(folder, "meta.json.bad")), "깨진 파일을 옆에 남김");
+                Assert.IsFalse(File.Exists(Path.Combine(folder, "meta.json")));
+            }
+            finally
+            {
+                if (Directory.Exists(folder)) Directory.Delete(folder, true);
+            }
+        }
+
+        [Test]
         public void 고를_수_없는_탭의_글자_대비가_4_5_이상이다()
         {
             var uss = File.ReadAllText("Assets/UI/Game.uss");

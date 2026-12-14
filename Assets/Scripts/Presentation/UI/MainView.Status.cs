@@ -333,7 +333,10 @@ namespace MysteryShop.Presentation.UI
             var g = S.Defs.Guests.FirstOrDefault(x => x.Id == dexGuest);
             if (g == null || !Met(g))
             {
-                card.Add(Ui.Text(g == null ? "왼쪽에서 손님을 골라요" : "아직 만나지 못한 손님이에요", "text-head"));
+                bool anyMet = S.Defs.Guests.Any(Met);
+                card.Add(Ui.Text(g != null ? "아직 만나지 못한 손님이에요" : anyMet ? "왼쪽에서 손님을 골라요" : "아직 만난 손님이 없어요", "text-head"));
+                if (!anyMet)   // 빈 화면 안내(04 254)
+                    card.Add(Spaced(Ui.Text("가게 일을 하다 보면 손님을 만나요. 만난 손님은 여기에서 이야기를 다시 볼 수 있어요.", "text-soft")));
                 return card;
             }
             var head = Ui.Box("row");

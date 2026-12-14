@@ -69,7 +69,7 @@ namespace MysteryShop.Rules
         {
             Directory.CreateDirectory(Folder);
             var file = new SaveFile { SavedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm"), Memo = memo, Stamp = NextStamp(), State = state };
-            File.WriteAllText(PathOf(slot), JsonConvert.SerializeObject(file, Settings));
+            WriteSafely(PathOf(slot), JsonConvert.SerializeObject(file, Settings));
         }
 
         // 없는 칸이거나, 깨졌거나, 이 게임보다 새 버전이 쓴 파일이면 null
@@ -138,7 +138,7 @@ namespace MysteryShop.Rules
         public void SaveMeta(MetaProgress meta)
         {
             Directory.CreateDirectory(Folder);
-            File.WriteAllText(Path.Combine(Folder, MetaFile), JsonConvert.SerializeObject(meta, Settings));
+            WriteSafely(Path.Combine(Folder, MetaFile), JsonConvert.SerializeObject(meta, Settings));
         }
 
         // 파일이 없으면 빈 기록
@@ -146,7 +146,27 @@ namespace MysteryShop.Rules
         {
             string path = Path.Combine(Folder, MetaFile);
             if (!File.Exists(path)) return new MetaProgress();
-            return JsonConvert.DeserializeObject<MetaProgress>(File.ReadAllText(path), Settings) ?? new MetaProgress();
+            try
+            {
+                return JsonConvert.DeserializeObject<MetaProgress>(File.ReadAllText(path), Settings) ?? new MetaProgress();
+            }
+            catch (JsonException)
+            {
+                // 깨진 기록은 옆에 남겨 두고 빈 기록으로 시작한다(04 253). 게임이 켜지지 않는 것보다 낫다.
+                string bad = path + ".bad";
+                if (File.Exists(bad)) File.Delete(bad);
+                File.Move(path, bad);
+                return new MetaProgress();
+            }
+        }
+
+        // 임시 파일에 다 쓴 뒤 바꿔 끼운다. 쓰는 중에 꺼져도 앞선 파일이 남는다.
+        static void WriteSafely(string path, string text)
+        {
+            string temp = path + ".tmp";
+            File.WriteAllText(temp, text);
+            if (File.Exists(path)) File.Replace(temp, path, null);
+            else File.Move(temp, path);
         }
 
         SaveFile Read(string slot)
