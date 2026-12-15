@@ -168,6 +168,24 @@
     align-items: center; justify-content: center;
 }
 .dialog { width: 760px; }
+.overlay-deep { background-color: rgba(20, 14, 10, 0.62); }   /* 어두운 화면(타이틀) 위의 창(04 261) */
+.dialog-wide { width: 1240px; }
+.closed-list { flex-wrap: wrap; }   /* 못 연 엔딩(04 260): 두 칸 */
+.closed-item { width: 50%; padding: 6px 16px 10px 0; }
+.closed-item .text-small { color: var(--off-ink); white-space: normal; }
+/* 회고(04 259): 뒤 그림 위 어두운 막, 손님 후일담 한 줄 */
+.retro-veil { background-color: rgba(47, 43, 58, 0.78); }
+.retro-guest { align-items: center; }
+.retro-guest-art { width: 150px; height: 200px; margin-right: 28px; flex-shrink: 0; -unity-background-scale-mode: scale-to-fit; }
+/* 생일 사진 칸(04 262): 틀 그림 480×600에 맞춘 비율 */
+.photo-card { position: relative; flex-shrink: 0; }
+.photo-window { position: absolute; left: 6.25%; top: 5%; width: 87.5%; height: 73.4%; overflow: hidden; background-color: #CDBFA8; }
+.photo-figure { position: absolute; left: 5%; top: 8%; width: 90%; height: 190%; }
+.photo-frame { background-image: url("/Assets/Art/UI/ui_photo_frame.png"); -unity-background-scale-mode: stretch-to-fill; }
+.photo-caption { position: absolute; left: 0; right: 0; top: 79%; bottom: 3%; align-items: center; justify-content: center; }
+.photo-caption .text { color: #5A4A3E; }
+.photo-tape { position: absolute; left: 33%; top: -5%; width: 34%; height: 10%; background-image: url("/Assets/Art/UI/ui_photo_tape.png"); -unity-background-scale-mode: stretch-to-fill; }
+.album-page { background-image: url("/Assets/Art/Screens/bg_album_page.png"); -unity-background-scale-mode: scale-and-crop; }
 
 /* 딸 스탠딩 그림(공통 캔버스 1200 × 2400을 자리 크기에 맞춤, 바닥선 기준) */
 .daughter-art {

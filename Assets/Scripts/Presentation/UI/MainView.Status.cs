@@ -227,18 +227,44 @@ namespace MysteryShop.Presentation.UI
             row.style.flexWrap = Wrap.Wrap;
             foreach (var photo in album)
             {
-                var card = Ui.Box("art-spot").With(
-                    Ui.Text($"{photo.Age}세 생일", "text-head", "text-center"),
-                    Ui.Text($"{GameScreen.SeasonName(photo.Season)} · {photo.Outfit}", "text-soft", "text-small", "text-center"));
-                card.style.position = Position.Relative;
-                card.style.width = 200;
-                card.style.height = 240;
+                var card = PhotoCard(photo, 200);
                 card.style.marginRight = 16;
                 card.style.marginBottom = 16;
                 row.Add(card);
             }
             dialog.Add(row);
             return Ui.Box("overlay").With(dialog);
+        }
+
+        // 생일 사진 칸(04 262): 그 계절의 흐린 가게 + 그날 옷의 딸(윗몸) 위에 즉석 사진 틀, 아래 여백에 나이. 틀 그림은 480×600, 사진 창은 왼 30·위 30·너비 420·높이 440
+        VisualElement PhotoCard(MysteryShop.State.AlbumPhoto photo, float width, bool tape = false)
+        {
+            var card = Ui.Box("photo-card");
+            card.style.width = width;
+            card.style.height = width * 600f / 480f;
+            var window = Ui.Box("photo-window");
+            var shop = Art($"bg_shop_blur_{photo.Season}");
+            if (shop != null)
+            {
+                var back = Ui.Box("fill", "backdrop-picture");
+                back.style.backgroundImage = RetroLook.Of(shop);
+                window.Add(back);
+            }
+            // 그날 입은 옷의 스탠딩 → 그림이 없으면 그 계절 평상복 → 계절을 뺀 평상복(AppearanceResolver와 같은 순서)
+            var worn = S.Defs.Outfits.FirstOrDefault(o => o.Id == photo.Outfit);
+            var names = new List<string>();
+            if (worn != null) names.Add(worn.Image.Replace("_outfit_", "_stand_"));
+            var casual = OutfitRules.CasualFor(S.Defs, photo.AgeStage, photo.Season);
+            if (casual != null) names.Add(casual.Image.Replace("_outfit_", "_stand_"));
+            names.AddRange(CharacterArt.DaughterNames(photo.AgeStage, OutfitDef.Casual, photo.Season, S.Defs.Balance.Wardrobe));
+            var figure = names.Select(Art).FirstOrDefault(found => found != null);
+            if (figure != null) window.Add(FigurePicture(Ui.Box("photo-figure"), figure, photo.AgeStage));
+            card.Add(window);
+            card.Add(Ui.Box("fill", "photo-frame"));
+            card.Add(Ui.Box("photo-caption").With(Ui.Text($"{photo.Age}세 생일", width >= 200 ? "text-sub" : "text-small", "text-center")));
+            if (tape) card.Add(Ui.Box("photo-tape"));
+            card.pickingMode = PickingMode.Ignore;
+            return card;
         }
 
         // ── 손님 도감(시안 11) ──

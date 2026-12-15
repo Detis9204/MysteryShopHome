@@ -499,10 +499,16 @@ namespace MysteryShop.Presentation.UI
 
             if (showClosedEndings)
             {
-                var dialog = Ui.Box("card", "col", "dialog");
+                // 못 연 엔딩(04 260): 이름은 굵게, 모자란 조건은 아래 작은 글씨로. 넓은 창에 두 칸
+                var dialog = Ui.Box("card", "col", "dialog", "dialog-wide");
                 dialog.Add(Ui.Box("row").With(Ui.Text("아직 열리지 않은 엔딩", "text-head", "grow"),
                     Ui.PlainButton("닫기", () => { showClosedEndings = false; Refresh(); }, "btn-small")));
-                foreach (var o in options.Where(o => !o.Open)) dialog.Add(Spaced(Ui.Text($"{o.Name} — {(S.ShowNumbers ? o.HintNumbers : o.Hint)}", "text-sub")));   // ‘숫자 자세히’면 지금 값 / 필요 값
+                var closedList = Spaced(Ui.Box("row", "closed-list"));
+                foreach (var o in options.Where(o => !o.Open))
+                    closedList.Add(Ui.Box("col", "closed-item").With(
+                        Ui.Text(o.Name, "text-head"),
+                        Ui.Text(S.ShowNumbers ? o.HintNumbers : o.Hint, "text-small")));
+                dialog.Add(closedList);   // ‘숫자 자세히’면 지금 값 / 필요 값
                 scene.Add(Ui.Box("overlay").With(dialog));
             }
             return scene;
@@ -518,6 +524,23 @@ namespace MysteryShop.Presentation.UI
             var scene = Ui.Box("fill");
             scene.style.backgroundColor = new StyleColor(new Color32(0x2F, 0x2B, 0x3A, 0xFF));
             if (result == null) return scene;
+            // 뒤 그림(04 259): ①은 엔딩 그림을 따로 크게 보여 주므로 깔지 않는다. ④는 낮의 가게, ⑥은 고른 엔딩 그림, 나머지는 흐린 가게
+            if (retroStep == 1) scene.Add(Ui.Box("fill", "album-page"));   // ② 앨범 속지(04 262)
+            else if (retroStep > 0)
+            {
+                var backArt = retroStep == 5 ? Art(result.Cg) : retroStep == 3 ? Art("bg_shop_day") : null;
+                if (backArt != null)
+                {
+                    var pic = Ui.Box("fill", "backdrop-picture");
+                    pic.style.backgroundImage = RetroLook.Of(backArt);
+                    pic.pickingMode = PickingMode.Ignore;
+                    scene.Add(pic);
+                }
+                else scene.Add(Backdrop("dusk"));
+                var veil = Ui.Box("fill", "retro-veil");
+                veil.pickingMode = PickingMode.Ignore;
+                scene.Add(veil);
+            }
             var hud = Place(Ui.Box("hud"), 30, 27, 1860, 60);
             for (int i = 0; i < RetroSteps.Length; i++) hud.Add(Pill($"{i + 1} {RetroSteps[i]}", i == retroStep ? "pill-on" : "pill"));
             scene.Add(hud);
@@ -538,24 +561,40 @@ namespace MysteryShop.Presentation.UI
                 case 1:
                     var row = Ui.Box("row");
                     row.style.flexWrap = Wrap.Wrap;
-                    foreach (var photo in result.Album)
+                    row.style.justifyContent = Justify.Center;
+                    body.style.justifyContent = Justify.Center;
+                    for (int i = 0; i < result.Album.Count; i++)
                     {
-                        var card = Ui.Box("art-spot").With(Light(Ui.Text($"{photo.Age}세 · {GameScreen.SeasonName(photo.Season)}", "text-center")));
-                        card.style.position = Position.Relative;
-                        card.style.width = 240;
-                        card.style.height = 300;
-                        card.style.marginRight = 20;
-                        card.style.marginBottom = 20;
+                        // 앨범 속지 위에 조금씩 기울여 테이프로 붙인 사진(04 262)
+                        var card = PhotoCard(result.Album[i], 240, true);
+                        card.style.marginLeft = 16;
+                        card.style.marginRight = 16;
+                        card.style.marginBottom = 28;
+                        card.style.rotate = new Rotate(i % 3 - 1);
                         row.Add(card);
                     }
                     if (result.Album.Count == 0) row.Add(Light(Ui.Text("앨범이 비어 있어요", "text-sub")));
                     body.Add(row);
                     break;
                 case 2:
-                    foreach (var a in result.Afterwords) body.Add(Spaced(Light(Ui.Text($"{S.GuestName(a.GuestId)} — {a.Text}", "font-read"))));
+                    body.style.justifyContent = Justify.Center;
+                    foreach (var a in result.Afterwords)
+                    {
+                        // 손님 그림 + 이름 + 후일담 한 줄(04 259)
+                        var line = Spaced(Ui.Box("row", "retro-guest"));
+                        var face = Ui.Box("retro-guest-art");
+                        var guestArt = screen.Art != null ? screen.Art.Guest(a.GuestId) : null;
+                        if (guestArt != null) face.style.backgroundImage = RetroLook.Of(guestArt);
+                        line.Add(face);
+                        line.Add(Ui.Box("col", "grow").With(
+                            Light(Ui.Text(S.GuestName(a.GuestId), "text-head")),
+                            Light(Ui.Text(a.Text, "font-read"))));
+                        body.Add(line);
+                    }
                     foreach (var line in result.Epilogue) body.Add(Spaced(Light(Ui.Text(line, "font-read"))));
                     break;
                 case 3:
+                    body.style.justifyContent = Justify.Center;
                     foreach (var line in result.Farewell) body.Add(Spaced(Light(Ui.Text(line, "text-head"))));
                     body.Add(Spaced(Light(Ui.Text("키 재기 기둥: " + string.Join(" → ", result.HeightMarks.Select(a => $"{a}세")), "text-sub"))));
                     break;
@@ -572,7 +611,8 @@ namespace MysteryShop.Presentation.UI
                     body.Add(letter);
                     break;
                 default:
-                    body.Add(Light(Ui.Text(result.ParentLine, "text-big")));
+                    body.style.justifyContent = Justify.Center;
+                    body.Add(Light(Ui.Text(result.ParentLine, "text-big", "text-center")));
                     break;
             }
             scene.Add(body);
@@ -664,10 +704,7 @@ namespace MysteryShop.Presentation.UI
                 if (album == null || album.Count == 0) photos.Add(Ui.Text("생일마다 사진이 한 장씩 늘어요.", "text-soft"));
                 else foreach (var photo in album)
                 {
-                    var frame = Ui.Box("art-spot").With(Ui.Text($"{photo.Age}세 {GameScreen.SeasonName(photo.Season)}", "text-sub", "text-center"));
-                    frame.style.position = Position.Relative;
-                    frame.style.width = 140;
-                    frame.style.height = 170;
+                    var frame = PhotoCard(photo, 176);
                     frame.style.marginRight = 12;
                     frame.style.marginBottom = 12;
                     photos.Add(frame);

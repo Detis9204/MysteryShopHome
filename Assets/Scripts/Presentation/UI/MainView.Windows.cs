@@ -75,7 +75,11 @@ namespace MysteryShop.Presentation.UI
                 row.Add(title);
                 dialog.Add(row);
             }
-            return Ui.Box("overlay").With(dialog);
+            // 창 바깥(어두운 막)을 눌러도 닫힌다. 타이틀은 바탕이 어두워 막을 더 짙게(04 261)
+            var overlay = Ui.Box("overlay").With(dialog);
+            if (S.Page == Page.Title) overlay.AddToClassList("overlay-deep");
+            overlay.RegisterCallback<ClickEvent>(e => { if (e.target == overlay) Open(Window.None); });
+            return overlay;
         }
 
         // 음량 한 줄: 이름 · 값 · −/+ (10씩, 08 5-3)
