@@ -508,6 +508,7 @@
 /* 딸의 편지 종이(2026-12-09) */
 .letter-paper { padding: 44px 56px; }
 .letter-paper .text-sub { margin-top: 4px; }
+.letter-paper .font-letter { font-size: 34px; }   /* 손글씨 글꼴은 같은 크기에서도 작게 보여 키운다(08 4-8) */
 .backdrop-warm { background-color: rgba(250, 240, 222, 0.22); }
 .backdrop-dusk { background-color: rgba(38, 46, 88, 0.62); }
 .vignette { background-image: url("/Assets/Art/UI/ui_vignette.png"); -unity-background-scale-mode: stretch-to-fill; }
@@ -540,7 +541,7 @@
 .text-large .slot { font-size: 30px; }
 .text-large .tab { font-size: 28px; }
 .text-large .prop .text { font-size: 23px; }
-.text-large .mark-label { font-size: 24px; }
+.text-large .mark-label { font-size: 25px; }
 .text-large .pill .text { font-size: 32px; }
 .text-large .icon-button { font-size: 29px; }
 .text-large .speech .text { font-size: 33px; }
@@ -566,94 +567,6 @@
 .text-large .ribbon-text { font-size: 25px; }
 .text-large .go-sub { font-size: 23px; }
 .text-large .hud > .ribbon > .ribbon-text { font-size: 32px; }
+.text-large .letter-paper .font-letter { font-size: 39px; }
 .text-large .card-narrow .text-head { font-size: 32px; }
 /* ── 글자 크게 끝 ── */
-
-/* ── 스케줄 개편(docs/08-ui.md 4-3, 시안 22, 2026-12-04): 원목 틀 판 두 개 + 종이 카드, 진회색 없음(5-0) ── */
-.sched-bubble { background-color: var(--panel); border-width: 2px; border-color: #C8B79A; border-radius: 14px; padding: 6px 12px; }
-.sched-rule { background-color: #D9C7A6; }
-.sched-chips { flex-wrap: wrap; }
-.sched-chip { width: 146px; height: 48px; margin: 0 6px 8px 0; padding: 0 8px; align-items: center;
-              background-color: var(--panel); border-width: 2px; border-color: #C8B79A; border-radius: 12px; }
-.sched-chip .text { font-size: 20px; white-space: nowrap; }
-.sched-note { justify-content: center; padding: 0 18px; background-color: #FBF2E2; border-width: 2px; border-color: #E0A04A; border-radius: 14px; }
-.sched-note .text { font-size: 22px; }
-.band-tile { justify-content: center; align-items: center; }
-.sched-slot-card { justify-content: center; padding: 10px 12px; }
-.fill-row { align-items: center; }
-.sched-thumb { width: 88px; height: 88px; margin-right: 12px; border-radius: 10px; background-color: #F3E7D2;
-               -unity-background-scale-mode: scale-and-crop; }
-.sched-name { font-size: 26px; color: var(--ink); -unity-font-definition: url("/Assets/Fonts/UiFont_Bold.asset"); }
-.sched-line { font-size: 20px; color: var(--ink-soft); white-space: normal; }
-.sched-empty { justify-content: center; align-items: center; background-color: rgba(251, 242, 226, 0.7);
-               border-width: 2px; border-color: #C8B79A; border-radius: 14px; }
-.sched-empty-on { justify-content: center; align-items: center; }
-.sched-empty-text-on { color: #B0574A; font-size: 24px; }
-.art-button-card.sched-card { width: 202px; height: 326px; margin: 0 10px 12px 0; padding: 6px; justify-content: flex-start; }
-.sched-card-art { height: 122px; border-radius: 10px; background-color: #F3E7D2; -unity-background-scale-mode: scale-and-crop; }
-.sched-card-body { padding: 6px 4px 0 4px; }
-.cat-tag { position: absolute; left: 6px; top: 6px; padding: 1px 10px; border-radius: 12px; border-width: 1px; border-color: #8A6A4A; }
-.cat-tag .text { font-size: 20px; color: var(--ink); }
-.cat-learn { background-color: #DCE6F1; }
-.cat-shop { background-color: #F1E3D1; }
-.cat-relax { background-color: #DEEBDC; }
-.cat-outing { background-color: #F8E5CB; }
-.cat-job { background-color: #F1DDE6; }
-.cat-request { background-color: #E5DFF0; }
-.cat-parttime { background-color: #E8E4DE; }
-.ap-tag { position: absolute; right: 6px; top: 6px; padding: 1px 10px; border-radius: 12px; background-color: var(--panel);
-          border-width: 1px; border-color: #8A6A4A; }
-.ap-tag .text { font-size: 20px; color: var(--ink); }
-.sched-describe { align-items: center; padding: 10px 22px; background-color: var(--panel); border-width: 2px; border-color: #8A6A4A; border-radius: 14px; }
-.sched-describe .text { font-size: 22px; }
-
-/* ── 아트 스타일 통일(docs/08-ui.md 5-0, 2026-12-04): 진회색·짙은 판 없이 종이 + 원목 ── */
-/* 탭: 진회색 알약 → 종이 알약(밤색 글자). 고른 탭은 밝은 종이 + 진한 글자 + 아래 빨강 띠 */
-.art-button-tab { height: 48px; }
-.art-button-tab > .art-bg { -unity-slice-left: 54; -unity-slice-right: 54; -unity-slice-top: 54; -unity-slice-bottom: 54;
-                            background-image: url("/Assets/Art/UI/ui_btn_pill_normal.png"); }
-.art-button-tab:hover > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_pill_hover.png"); }
-.art-button-tab:active > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_pill_pressed.png"); }
-.art-button-tab:disabled > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_pill_disabled.png"); }
-.art-button-tab.tab-on > .art-bg, .art-button-tab.tab-on:hover > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_pill_hover.png"); }
-.art-button-tab > .art-label { padding: 0 18px; color: #5A3E33; }
-.art-button-tab.tab-on > .art-label { color: #3B302A; -unity-font-definition: url("/Assets/Fonts/UiFont_Bold.asset");
-                                      border-bottom-width: 4px; border-color: #C9684C; }
-.art-button-tab:disabled > .art-label { color: #6B5D53; }   /* 종이 회색 위 4.6:1 */
-/* 카드 이름 띠: 진회색 → 종이 위 밤색 글자 */
-.card-name { background-color: rgba(255, 250, 241, 0.96); border-top-width: 2px; border-color: #C8B79A; }
-.card-name .text { color: var(--ink); }
-/* 짙은 나무판(활동 판)은 쓰지 않음 → 원목 틀 */
-.dark-panel { background-image: url("/Assets/Art/UI/ui_board.png"); }
-.dark-panel .text { color: var(--ink); }
-/* 고를 수 없는 카드: 진회색 판 → 흐린 종이 카드, 글자는 흐린 밤색(종이 위 4.5:1 이상). 카드 그림은 흐리게 */
-.art-button-card:disabled > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_card_normal.png"); opacity: 0.75; }
-.art-button-card:disabled .text { color: #6B5D53; }
-.art-button-card:disabled .sched-card-art, .art-button-card:disabled .card-art { opacity: 0.55; }
-
-/* ── 5-0을 17개 화면에(2026-12-05, docs/08-ui.md 5-0, 04 209) ── */
-/* 고른 일반 버튼: 진한 갈색 판 → 탭과 같이 밝은 종이 + 진한 굵은 글자 + 아래 빨강 띠 */
-.art-button-btn.btn-on > .art-bg, .art-button-btn.btn-on:hover > .art-bg { background-image: url("/Assets/Art/UI/ui_btn_btn_hover.png"); }
-.art-button-btn.btn-on > .art-label { color: #3B302A; -unity-font-definition: url("/Assets/Fonts/UiFont_Bold.asset");
-                                      border-bottom-width: 4px; border-color: #C9684C; }
-/* 아래쪽 알림·경고: 어두운 띠 → 종이 카드(A 재료: 크림 종이, 원목 선, 밤색 글자) */
-.toast { background-image: none; background-color: #FFFAF1; border-width: 2px; border-color: #8A6A4A; border-radius: 14px; }
-.toast .text { color: #3B302A; }
-/* 스케줄 좁은 칸(1칸짜리)의 이름 옆 작은 카드 그림(2026-12-05 화면 점검) */
-.sched-thumb.sched-thumb-small { width: 40px; height: 40px; margin-right: 8px; border-radius: 6px; flex-shrink: 0; }
-/* 효과 표시 아이콘(2026-12-05, 08 4-3): 능력치·피로·돈 아이콘 + 화살표 */
-.sched-effects { flex-wrap: wrap; align-items: center; }
-.sched-effect { align-items: center; margin-right: 10px; }
-.sched-icon { width: 30px; height: 30px; margin-right: 2px; flex-shrink: 0; -unity-background-scale-mode: scale-to-fit; }
-
-/* ── 틀·장식 줄이기(2026-12-05, docs/08-ui.md 5-0-2, 04 210~214) ── */
-/* 판은 기본이 종이 카드(A): 크림 종이, 2px 원목 선, 아래 선만 4px로 옅은 그림자. 놋쇠 모서리 없음 */
-.card, .board, .dark-panel, .wrap-card { background-image: none; background-color: #FFFAF1; border-radius: 16px;
-        border-width: 2px; border-bottom-width: 4px; border-color: #B89A74; border-bottom-color: #CDB48E; }
-/* 원목 틀(B) + 놋쇠 모서리는 화면마다 큰 판 하나(card-main)에만 */
-.card.card-main, .board.card-main { background-color: rgba(0, 0, 0, 0); border-width: 0; border-radius: 0;
-        background-image: url("/Assets/Art/UI/ui_board.png");
-        -unity-slice-left: 88; -unity-slice-right: 88; -unity-slice-top: 88; -unity-slice-bottom: 88; -unity-slice-scale: 0.5; }
-/* 금빛 장식 줄은 원목 틀 판의 제목 아래에만, 다른 판은 옅은 한 줄 선 */
-.divider-ornament { display: none; }
-.card-main .divider-ornament { display: flex; }

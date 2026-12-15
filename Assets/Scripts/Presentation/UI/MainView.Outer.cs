@@ -552,8 +552,8 @@ namespace MysteryShop.Presentation.UI
                     body.Add(row);
                     break;
                 case 2:
-                    foreach (var a in result.Afterwords) body.Add(Spaced(Light(Ui.Text($"{S.GuestName(a.GuestId)} — {a.Text}", "text-sub"))));
-                    foreach (var line in result.Epilogue) body.Add(Spaced(Light(Ui.Text(line, "text-sub", "font-read"))));
+                    foreach (var a in result.Afterwords) body.Add(Spaced(Light(Ui.Text($"{S.GuestName(a.GuestId)} — {a.Text}", "font-read"))));
+                    foreach (var line in result.Epilogue) body.Add(Spaced(Light(Ui.Text(line, "font-read"))));
                     break;
                 case 3:
                     foreach (var line in result.Farewell) body.Add(Spaced(Light(Ui.Text(line, "text-head"))));

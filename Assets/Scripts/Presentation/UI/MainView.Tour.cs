@@ -71,6 +71,8 @@ namespace MysteryShop.Presentation.UI
             if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-uiLarge") >= 0) S.SetLargeText(true);
             yield return Settle(10);
             yield return Shot("title");
+            window = Window.Settings; yield return Shot("title_settings");   // 타이틀에서 연 설정 창(04 243)
+            window = Window.None;
             newGameStep = 1; yield return Shot("newgame_parent");
             newGameStep = 2; yield return Shot("newgame_child");
             newGameStep = 3; yield return Shot("newgame_confirm");
@@ -110,6 +112,7 @@ namespace MysteryShop.Presentation.UI
                     foreach (var w in new[] { Window.Talk, Window.Status, Window.Album, Window.Guests, Window.Settings })
                     {
                         window = w;
+                        if (w == Window.Talk) yield return WaitLine();   // 대사가 다 나온 뒤에 찍는다
                         yield return Shot($"t{turn}_{w.ToString().ToLower()}");
                     }
                     window = Window.Market;
