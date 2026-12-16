@@ -107,12 +107,28 @@ namespace MysteryShop.Presentation.UI
 
                 view = View.Main; window = Window.None;
                 yield return Shot($"t{turn}_main");
+                // 안내 카드를 닫고(사람이 ‘알겠어요’를 누르는 단계) 썸네일을 찍는다(04 266)
+                if (!toEnding && S.TutorialGuide != null)
+                {
+                    S.DismissTutorial();
+                    yield return Settle();
+                    yield return CaptureThumbnail();
+                    if (turn == 1) yield return Shot("t1_main_clear");
+                }
+                // 부모와의 대화는 딸이 할 말이 있는 첫 계절에 찍는다(첫 계절에는 할 말이 없어 빈 창이었다)
+                if (!toEnding && !talkShot && S.TalkLine != "")
+                {
+                    talkShot = true;
+                    window = Window.Talk;
+                    yield return WaitLine();   // 대사가 다 나온 뒤에 찍는다
+                    yield return Shot($"t{turn}_talk");
+                    window = Window.None;
+                }
                 if (turn == 1 && !toEnding)
                 {
-                    foreach (var w in new[] { Window.Talk, Window.Status, Window.Album, Window.Guests, Window.Settings })
+                    foreach (var w in new[] { Window.Status, Window.Album, Window.Guests, Window.Settings })
                     {
                         window = w;
-                        if (w == Window.Talk) yield return WaitLine();   // 대사가 다 나온 뒤에 찍는다
                         yield return Shot($"t{turn}_{w.ToString().ToLower()}");
                     }
                     window = Window.Market;
@@ -176,6 +192,7 @@ namespace MysteryShop.Presentation.UI
         }
 
         // 대사가 한 자씩 다 나올 때까지 기다린다(DialoguePlayer, 2026-11-28). 화면은 0.2초마다 다시 그려져 이어서 나온다
+        bool talkShot;
         IEnumerator WaitLine()
         {
             float until = Time.unscaledTime + 2.5f;

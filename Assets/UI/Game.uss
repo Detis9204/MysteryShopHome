@@ -40,7 +40,6 @@
 .font-title { -unity-font-definition: url("/Assets/Fonts/UiFont_Title.asset"); }
 .font-read { -unity-font-definition: url("/Assets/Fonts/UiFont_Read.asset"); }
 .font-letter { -unity-font-definition: url("/Assets/Fonts/UiFont_Letter.asset"); }   /* 딸의 편지(2026-12-14 글꼴 B안) */
-.text-right { -unity-text-align: middle-right; }
 .text-center { -unity-text-align: middle-center; }
 
 /* 줄과 칸 */
@@ -57,29 +56,12 @@
     border-radius: 22px;
     padding: 20px 26px;
 }
-
-/* 위쪽 막대 */
-.topbar {
-    height: 88px; flex-shrink: 0;
-    flex-direction: row; align-items: center;
-    padding: 0 28px;
-    background-color: var(--panel);
-    border-bottom-width: 2px; border-color: var(--line);
-}
 .chip {
     padding: 6px 18px; margin-left: 12px;
     border-radius: 999px;
     background-color: #F3E3C7;
 }
 .chip-good { background-color: var(--good-soft); color: var(--good); }
-.menu-button {
-    width: 92px; height: 60px; margin-left: 6px;
-    border-radius: 14px; border-width: 0;
-    background-color: rgba(0, 0, 0, 0);
-    color: var(--ink); font-size: 24px;
-}
-.menu-button:hover { background-color: var(--soft); }
-.menu-button:disabled { color: var(--off-ink); opacity: 1; }
 
 /* 버튼 */
 .button {
@@ -92,11 +74,6 @@
 }
 .button:hover { border-color: #D9C3A2; }
 .button:disabled { background-color: var(--off-bg); border-color: #EDE3D3; color: var(--off-ink); opacity: 1; }
-.button-main {
-    min-height: 62px; border-width: 0;
-    background-color: var(--accent); color: var(--panel); font-size: 31px;
-}
-.button-main:hover { background-color: #B85A40; }
 
 /* 막대(능력치) */
 .bar { height: 14px; border-radius: 7px; background-color: var(--track); overflow: hidden; }
@@ -104,31 +81,15 @@
 
 /* 가게 장면 */
 .shop { width: 960px; flex-shrink: 0; background-color: var(--wall); overflow: hidden; }
-.shop-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 300px; background-color: var(--floor); }
 .art-spot {
     position: absolute;
     border-width: 3px; border-color: #B9A27F;
     background-color: rgba(255, 250, 241, 0.55);
     align-items: center; justify-content: center;
 }
-.daughter-spot {
-    left: 330px; top: 60px; width: 300px; height: 600px;
-    border-top-left-radius: 150px; border-top-right-radius: 150px;
-    border-bottom-left-radius: 24px; border-bottom-right-radius: 24px;
-}
-.status-card {
-    position: absolute; left: 32px; right: 32px; bottom: 32px;
-    flex-direction: row;
-}
 .stat-line { flex-direction: row; align-items: center; height: 34px; }
 .stat-name { width: 84px; }
 .stat-value { width: 96px; -unity-text-align: middle-right; }
-
-/* 일정 */
-.plan-side { flex-grow: 1; padding: 26px 34px 30px 34px; }
-.band-row { flex-direction: row; align-items: center; margin-top: 12px; }
-.band-name { width: 110px; font-size: 30px; }
-.band-ap { width: 100px; -unity-text-align: middle-right; }
 .slots { flex-grow: 1; flex-direction: row; }
 .slot {
     flex-basis: 0; flex-grow: 1; height: 72px; margin: 0 6px;
@@ -136,12 +97,6 @@
     align-items: center; justify-content: center;
     padding: 0; white-space: normal; font-size: 26px;
 }
-.slot-filled { border-color: #E2C9A6; background-color: #F3E3C7; color: var(--ink); }
-.slot-learn { border-color: #C7D9B8; background-color: #E3EED9; }
-.slot-locked { border-color: #E0D4C4; background-color: #EFE8DE; color: var(--off-ink); }
-.slot-empty { border-color: #D8C7AD; background-color: rgba(0, 0, 0, 0); color: var(--ink-soft); }
-.slot-picked { border-width: 3px; border-color: var(--accent); background-color: var(--accent-soft); color: var(--ink); }
-.slot-cut { border-color: #E6DCCD; background-color: #EAE3D8; color: var(--off-ink); }
 
 .tab {
     height: 44px; margin: 0 8px 0 0; padding: 0 18px;
@@ -234,25 +189,14 @@
 .pill-light { background-color: #FFFAF1; border-width: 2px; border-color: var(--line); }
 .pill-light .text { color: var(--ink); }
 .pill-on { background-color: var(--accent); }
-.icon-button { width: 108px; height: 90px; margin: 0 12px 0 0; padding: 0; border-radius: 14px; border-width: 0;
-               background-color: #3D4446; color: #FFFAF1; font-size: 25px; }
-.icon-button:hover { background-color: #2C3234; }
-.icon-button:disabled { background-color: #8C8F8E; color: #E4E0DA; opacity: 1; }
 .icon-dot { position: absolute; right: 8px; top: 8px; width: 16px; height: 16px; border-radius: 8px; background-color: #E0A04A; }
 .speech { padding: 16px 24px; border-radius: 20px; background-color: #FFFAF1; border-width: 2px; border-color: var(--line); }
 .speech .text { font-size: 29px; }
 .tint { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
 .toast { padding: 14px 24px; border-radius: 16px; background-color: rgba(59, 48, 42, 0.88); }
 .toast .text { color: #FFFAF1; font-size: 30px; }   /* 몇 초 뒤 사라지는 글은 조금 더 크게(IGDA 권장, docs/08-ui.md 9장) */
-
-/* 스케줄 편성 */
-.band-label { border-radius: 16px; background-color: #3D4446; align-items: center; justify-content: center; }
-.band-label .text { color: #FFFAF1; font-size: 32px; }
-.band-label-dusk { background-color: #4A5582; }
-.band-label-on { background-color: var(--accent); }
 .sched-slot { margin: 0; padding: 0; border-radius: 16px; border-width: 3px; border-color: #B9A27F;
               background-color: #EDE0CA; justify-content: flex-end; }
-.sched-slot-cut { background-color: #D8D0C3; justify-content: center; }
 .card-name { background-color: #3D4446; padding: 8px 14px; border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; }
 .card-name .text { color: #FFFAF1; font-size: 26px; }
 .card-art { flex-grow: 1; align-items: flex-end; padding: 6px 10px; }
@@ -271,10 +215,6 @@
 .pill > .step-dot-on { background-color: var(--accent); }
 .note-band { justify-content: center; border-radius: 20px; background-color: rgba(59, 48, 42, 0.72); }
 .note-band .text { color: #FFFAF1; }
-.ap-badge { position: absolute; left: 8px; top: 8px; padding: 0 10px; border-radius: 10px; background-color: #E0A04A; }
-.ap-badge .text { font-size: 20px; }
-.dark-panel { border-radius: 20px; background-color: #3D4446; padding: 14px 18px; }
-.dark-panel .text { color: #FFFAF1; }
 
 /* 대화창(부모와의 대화) */
 .dim { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgba(59, 56, 80, 0.92); }
@@ -427,8 +367,6 @@
 .dialog-box { background-color: rgba(0, 0, 0, 0); background-image: url("/Assets/Art/UI/ui_panel_dialog.png");
               -unity-slice-left: 56; -unity-slice-right: 56; -unity-slice-top: 56; -unity-slice-bottom: 56; -unity-slice-scale: 0.5;
               padding: 26px 36px; }
-.dark-panel { background-color: rgba(0, 0, 0, 0); background-image: url("/Assets/Art/UI/ui_panel_dark.png");
-              -unity-slice-left: 56; -unity-slice-right: 56; -unity-slice-top: 56; -unity-slice-bottom: 56; -unity-slice-scale: 0.5; }
 .name-chip { background-color: rgba(0, 0, 0, 0); background-image: url("/Assets/Art/UI/ui_tag_name.png"); border-radius: 0;
              -unity-slice-left: 56; -unity-slice-right: 28; -unity-slice-top: 28; -unity-slice-bottom: 28; -unity-slice-scale: 0.5;
              padding: 4px 16px 4px 30px; }
@@ -504,13 +442,10 @@
 .card { background-image: url("/Assets/Art/UI/ui_board.png");
         -unity-slice-left: 88; -unity-slice-right: 88; -unity-slice-top: 88; -unity-slice-bottom: 88; -unity-slice-scale: 0.5;
         padding: 30px 34px; }
-.dark-panel, .band-label, .sign { background-color: rgba(0, 0, 0, 0); border-radius: 0; background-image: url("/Assets/Art/UI/ui_board_dark.png");
+.sign { background-color: rgba(0, 0, 0, 0); border-radius: 0; background-image: url("/Assets/Art/UI/ui_board_dark.png");
         -unity-slice-left: 88; -unity-slice-right: 88; -unity-slice-top: 88; -unity-slice-bottom: 88; -unity-slice-scale: 0.5; }
-.dark-panel { padding: 24px 26px; }
-.band-label-dusk { background-color: rgba(0, 0, 0, 0); -unity-background-image-tint-color: #B8C2EE; }
-.band-label-on { background-color: rgba(0, 0, 0, 0); -unity-background-image-tint-color: #F2C8A8; }
 .sign .text { color: #F6E6C8; }
-.ribbon-title, .hud > .ribbon { height: 56px; margin-right: 24px; }
+.hud > .ribbon { height: 56px; margin-right: 24px; }
 .hud > .ribbon > .ribbon-text { font-size: 28px; }
 /* 대화창 = 크림 종이 두루마리, 글자는 진하게 */
 .dialog-box { background-image: url("/Assets/Art/UI/ui_scroll.png");
@@ -564,22 +499,16 @@
 .text-large .text-head { font-size: 37px; }
 .text-large .text-sub { font-size: 28px; }
 .text-large .text-small { font-size: 25px; }
-.text-large .menu-button { font-size: 28px; }
 .text-large .button { font-size: 29px; }
-.text-large .button-main { font-size: 36px; }
-.text-large .band-name { font-size: 34px; }
 .text-large .slot { font-size: 30px; }
 .text-large .tab { font-size: 28px; }
 .text-large .prop .text { font-size: 23px; }
 .text-large .mark-label { font-size: 25px; }
 .text-large .pill .text { font-size: 32px; }
-.text-large .icon-button { font-size: 29px; }
 .text-large .speech .text { font-size: 33px; }
 .text-large .toast .text { font-size: 34px; }
-.text-large .band-label .text { font-size: 37px; }
 .text-large .card-name .text { font-size: 30px; }
 .text-large .card-art .text { font-size: 23px; }
-.text-large .ap-badge .text { font-size: 23px; }
 .text-large .dialog-box .text { font-size: 39px; }
 .text-large .name-chip .text { font-size: 30px; }
 .text-large .art-button-icon > .art-label { font-size: 28px; }
