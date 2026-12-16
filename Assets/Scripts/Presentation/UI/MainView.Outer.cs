@@ -697,6 +697,16 @@ namespace MysteryShop.Presentation.UI
                 }
                 else book.Add(Ui.Text("지금 이야기", "text-big"));
 
+                // 사진도 일기도 없으면 안내 한 장만(04 265)
+                if ((album == null || album.Count == 0) && (diary == null || diary.Count == 0))
+                {
+                    var empty = Ui.Box("col", "empty-note");
+                    empty.Add(Ui.Text("아직 남은 기록이 없어요", "text-head", "text-center"));
+                    empty.Add(Spaced(Ui.Text("계절이 지나면 일기 세 줄이, 생일이 오면 사진 한 장이 여기에 쌓여요.", "text-soft", "text-center")));
+                    book.Add(empty);
+                    scene.Add(book);
+                    return scene;
+                }
                 // 가족 앨범: 생일 사진 칸(나이·계절)
                 book.Add(Spaced(Ui.Text("가족 앨범", "text-head")));
                 var photos = Ui.Box("row");

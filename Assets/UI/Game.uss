@@ -170,6 +170,18 @@
 .dialog { width: 760px; }
 .overlay-deep { background-color: rgba(20, 14, 10, 0.62); }   /* 어두운 화면(타이틀) 위의 창(04 261) */
 .dialog-wide { width: 1240px; }
+/* 계절 정산 자세히(04 263) */
+.detail-tags { flex-wrap: wrap; align-items: center; }
+.detail-tag { padding: 3px 14px; margin: 3px 8px 3px 0; border-radius: 999px; background-color: #F3E3C7; }
+.detail-row { align-items: center; margin-top: 10px; padding-top: 8px; border-top-width: 1px; border-top-color: #E4D4BA; }
+.detail-band { width: 84px; padding: 3px 0; margin-right: 14px; border-radius: 8px; background-color: #5A3E33; flex-shrink: 0; }
+.detail-band .text { color: #FFFAF1; }
+.detail-name { margin-right: 18px; flex-shrink: 0; }
+.detail-sub { margin: 3px 0 0 98px; }
+.detail-sub .text { color: var(--off-ink); white-space: normal; }
+.detail-story { margin-top: 8px; }
+.detail-story .text { color: #A84F36; white-space: normal; }
+.empty-note { margin-top: 220px; align-items: center; }
 .closed-list { flex-wrap: wrap; }   /* 못 연 엔딩(04 260): 두 칸 */
 .closed-item { width: 50%; padding: 6px 16px 10px 0; }
 .closed-item .text-small { color: var(--off-ink); white-space: normal; }

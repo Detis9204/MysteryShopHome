@@ -128,7 +128,7 @@ namespace MysteryShop.Presentation.UI
                 return;
             }
             // 저장 칸 썸네일: 턴마다 메인 화면이 처음 보일 때 한 번 찍어 둔다(저장할 때 그 칸 이름으로 남김).
-            if (want == Page.Planning && view == View.Main && window == Window.None && S.Ctx.State.Calendar.Turn != thumbTurn)
+            if (want == Page.Planning && view == View.Main && window == Window.None && S.TutorialGuide == null && S.Ctx.State.Calendar.Turn != thumbTurn)   // 안내 카드가 떠 있으면 닫힌 뒤에(04 266)
             {
                 thumbTurn = S.Ctx.State.Calendar.Turn;
                 StartCoroutine(CaptureThumbnail());

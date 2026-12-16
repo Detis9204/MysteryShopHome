@@ -170,15 +170,42 @@ namespace MysteryShop.Presentation.UI
             var report = S.LastReport;
             if (report != null)
             {
-                var changes = report.StatDelta.Select(p => $"{S.StatName(p.Key)} {(p.Value >= 0 ? "+" : "−")}{System.Math.Abs(p.Value)}");
-                dialog.Add(Spaced(Ui.Text($"돈 {report.MoneyBefore} → {report.MoneyAfter}   ·   {string.Join(", ", changes)}", "text-sub")));
+                // 위: 돈 변화와 능력치 변화를 이름표로(04 263)
+                var summary = Spaced(Ui.Box("row", "detail-tags"));
+                summary.Add(DetailTag($"돈 {report.MoneyBefore} → {report.MoneyAfter}"));
+                foreach (var p in report.StatDelta) summary.Add(DetailTag($"{S.StatName(p.Key)} {(p.Value >= 0 ? "+" : "−")}{System.Math.Abs(p.Value)}"));
+                dialog.Add(summary);
             }
             var list = new ScrollView(ScrollViewMode.Vertical);
             list.AddToClassList("grow");
             list.style.marginTop = 12;
-            foreach (var line in S.LogSnapshot()) list.Add(Ui.Text(S.Text(line), "text-sub"));
+            foreach (var line in S.LogSnapshot()) list.Add(DetailLine(S.Text(line)));
             dialog.Add(list);
             return Ui.Box("overlay").With(dialog);
+        }
+
+        static VisualElement DetailTag(string text) => Ui.Box("detail-tag").With(Ui.Text(text, "text-small"));
+
+        // 기록 한 줄을 모양만 나눠 보여 준다(04 263). 기록 글은 그대로 두고, 줄 머리로 종류를 가린다:
+        // "[시간대] 활동 — 변화, 변화" = 활동 줄, 들여 쓴 줄 = 딸린 줄, ◆ = 이야기 줄
+        static VisualElement DetailLine(string line)
+        {
+            string body = line.TrimStart();
+            if (body.StartsWith("◆")) return Ui.Box("row", "detail-story").With(Ui.Text(body, "text-sub"));
+            if (line.StartsWith(" ")) return Ui.Box("row", "detail-sub").With(Ui.Text(body, "text-small"));
+            int close = line.IndexOf(']');
+            int dash = line.IndexOf(" — ");
+            if (line.StartsWith("[") && close > 0 && dash > close)
+            {
+                var row = Ui.Box("row", "detail-row");
+                row.Add(Ui.Box("detail-band").With(Ui.Text(line.Substring(1, close - 1), "text-small", "text-center")));
+                row.Add(Ui.Text(line.Substring(close + 1, dash - close - 1).Trim(), "text-head", "detail-name"));
+                var tags = Ui.Box("row", "detail-tags", "grow");
+                foreach (var part in line.Substring(dash + 3).Split(new[] { ", " }, System.StringSplitOptions.RemoveEmptyEntries)) tags.Add(DetailTag(part));
+                row.Add(tags);
+                return row;
+            }
+            return Ui.Box("row", "detail-row").With(Ui.Text(line, "text-sub"));
         }
     }
 }

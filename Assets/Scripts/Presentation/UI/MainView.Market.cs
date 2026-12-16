@@ -141,7 +141,15 @@ namespace MysteryShop.Presentation.UI
 
         VisualElement InlineDaughter(string outfit)
         {
-            var box = DaughterInBox(0, 0, 380, 640, null, outfit);   // 2026-11-14: 260×440에서 키움(오른쪽 칸이 비어 보였음)
+            // 머리 위 빈 곳을 잘라 칸을 사람으로 채운다(04 264). 그림이 없으면 예전처럼 자리 표시
+            var pictures = DaughterTextures(null, outfit);
+            VisualElement box;
+            if (pictures.Count > 0)
+            {
+                box = Place(Ui.Box("abs"), 0, 0, 380, 720);
+                foreach (var picture in pictures) FigurePicture(box, picture, S.Ctx.State.Calendar.AgeStage);
+            }
+            else box = DaughterInBox(0, 0, 380, 640, null, outfit);
             box.style.position = Position.Relative;
             box.style.left = StyleKeyword.Auto;
             box.style.top = StyleKeyword.Auto;
