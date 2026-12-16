@@ -37,7 +37,7 @@ namespace MysteryShop.Rules
             var previous = results.LastOrDefault();
             var result = new FestivalResult { Age = calendar.Age, Entry = entry.Id, Grade = grade.Id, Score = score };
             results.Add(result);
-            EffectParser.Parse(grade.Effects, NameTable.From(ctx.Defs)).Apply(ctx);                     // [조정값] grades.effects
+            ContentUse.Apply(ctx, grade.Effects);                     // [조정값] grades.effects
 
             var audience = ctx.Defs.Guests
                 .Where(g => Progress.IntimacyLevel(ctx, g.Id) >= festival.AudienceLevel)                 // [조정값] festival.audienceLevel

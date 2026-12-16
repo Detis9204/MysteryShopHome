@@ -252,7 +252,7 @@ namespace MysteryShop.Presentation.UI
             int total = S.Defs.Balance.Prototype.Turns;
             int seasons = S.Defs.Balance.Prototype.Seasons.Count;
             string season = GameScreen.SeasonName(cal.Season);
-            string year = cal.Turn > total - seasons ? $"마지막 {season}" : $"{(cal.Turn - 1) / seasons + 1}년차 · {season}";
+            string year = cal.Turn > total - seasons ? $"마지막 {season}" : $"{YearOf(cal.Turn)}년차 · {season}";
             var plaque = Place(Ui.Box("board", "row", "date-plaque"), 24, 18, 330, 120);
             var picture = Art("ui_obj_blossom");   // 계절별 물건 그림은 아직 봄(벚꽃 병) 하나
             var spot = Ui.Box("date-picture");
@@ -300,6 +300,39 @@ namespace MysteryShop.Presentation.UI
             gauge.Add(medal);
             return gauge;
         }
+
+        // ── 여러 화면이 같이 쓰는 뼈대(07 코드 정리 8) ──
+
+        // 종이 바탕 화면의 시작: 벽지 무늬 바탕 + 흐린 가게(08 5-1-2)
+        VisualElement PaperScene()
+        {
+            var scene = Ui.Box("fill");
+            scene.AddToClassList("scene-paper");
+            scene.Add(Backdrop());
+            return scene;
+        }
+
+        // 화면 위쪽 띠. 제목을 주면 왼쪽에 리본으로 붙인다(화면 제목 = 리본, 시안 C)
+        VisualElement TopBar(string title = null)
+        {
+            var hud = Place(Ui.Box("hud"), 48, 33, 1824, 66);
+            if (title == null) return hud;
+            var ribbon = Ui.Ribbon(title);
+            ribbon.style.marginRight = 24;
+            hud.Add(ribbon);
+            return hud;
+        }
+
+        // 작은 창: 머리 줄(제목 + 닫는 단추)까지 만든 상자. 덮개(overlay)에 넣는 일은 부르는 쪽이 한다
+        static VisualElement Dialog(string title, string closeLabel, System.Action onClose)
+        {
+            var dialog = Ui.Box("card", "col", "dialog");
+            dialog.Add(Ui.Box("row").With(Ui.Text(title, "text-head", "grow"), Ui.PlainButton(closeLabel, onClose, "btn-small")));
+            return dialog;
+        }
+
+        // 그 턴이 몇 년차인지(1부터)
+        int YearOf(int turn) => (turn - 1) / S.Defs.Balance.Prototype.Seasons.Count + 1;
 
         static VisualElement Pill(string text, params string[] classes) =>
             Ui.Box(new[] { "pill" }.Concat(classes).ToArray()).With(Ui.Text(text));

@@ -105,12 +105,11 @@ namespace MysteryShop.Rules
         // 장소표의 해금 조건을 채운 장소를 연다. 조건이 빈 장소는 처음부터 열린다. 한 번 열린 장소는 닫지 않는다.
         public static void UnlockLocations(GameContext ctx, bool announce = true)
         {
-            var names = NameTable.From(ctx.Defs);
             var unlocked = ctx.State.World.UnlockedLocations;
             foreach (var location in ctx.Defs.Locations)
             {
                 if (unlocked.Contains(location.Id)) continue;
-                if (!ConditionParser.Parse(location.Unlock, names).Root.IsMet(ctx)) continue;
+                if (!ContentUse.IsMet(ctx, location.Unlock)) continue;
                 unlocked.Add(location.Id);
                 if (announce && !string.IsNullOrWhiteSpace(location.Unlock))
                     ctx.Bus.Publish(new LocationUnlocked { LocationId = location.Id });
@@ -120,11 +119,10 @@ namespace MysteryShop.Rules
         // 특성표의 획득 조건을 채운 특성을 붙인다. 한 번 붙은 특성은 없어지지 않는다.
         public static void GrantTraits(GameContext ctx)
         {
-            var names = NameTable.From(ctx.Defs);
             var traits = ctx.State.Child.Traits;
             foreach (var trait in ctx.Defs.Traits.Where(t => !traits.Contains(t.Id)))
             {
-                if (!ConditionParser.Parse(trait.Gain, names).Root.IsMet(ctx)) continue;
+                if (!ContentUse.IsMet(ctx, trait.Gain)) continue;
                 traits.Add(trait.Id);
                 ctx.Bus.Publish(new TraitGained { TraitId = trait.Id });
             }

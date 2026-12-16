@@ -19,10 +19,8 @@ namespace MysteryShop.Presentation.UI
         VisualElement MarketScreen()
         {
             var ctx = S.Ctx;
-            var scene = Ui.Box("fill");
-            scene.AddToClassList("scene-paper");   // 벽지 무늬 바탕(UI 테마 2차)
-            scene.Add(Backdrop());   // 흐린 가게 위에 창(docs/08-ui.md 5-1-2)
-            var hud = Place(Ui.Box("hud"), 48, 33, 1824, 66);
+            var scene = PaperScene();
+            var hud = TopBar();
             foreach (var (id, name) in MarketTabs)
             {
                 var tab = Ui.PillButton(name, () => { marketTab = id; marketPick = null; tryOn = null; Refresh(); });
@@ -133,7 +131,7 @@ namespace MysteryShop.Presentation.UI
             if (item.Outfit != null) return S.Defs.Outfits.FirstOrDefault(o => o.Id == item.Outfit)?.Image ?? item.Id;
             if (item.Category == "decor")
             {
-                var decor = S.Defs.Decor.FirstOrDefault(d => d.Condition.Contains(item.Use.Split(':').Skip(1).FirstOrDefault()?.Split('+')[0] ?? "\u0000"));
+                var decor = S.Defs.Decor.FirstOrDefault(d => ContentUse.Feeds(S.Defs, item.Use, d.Condition));   // 물건이 켜는 것을 보는 장식
                 return decor?.Image ?? item.Id;
             }
             return $"prop_item_{item.Id}";

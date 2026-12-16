@@ -37,7 +37,7 @@ namespace MysteryShop.Rules
             // 준비·서비스(service)는 사는 즉시 쓰고 소지품에 남기지 않는다(여러 번 살 수 있음, 2026-11-24)
             if (item.Category != ServiceCategory) new AddItem(itemId, 1).Apply(ctx);
             if (item.Outfit != null) ctx.State.Wardrobe.Owned.Add(item.Outfit);
-            if (item.Category == DecorCategory || item.Category == ServiceCategory) EffectParser.Parse(item.Use, NameTable.From(ctx.Defs)).Apply(ctx);
+            if (item.Category == DecorCategory || item.Category == ServiceCategory) ContentUse.Apply(ctx, item.Use);
             ctx.Bus.Publish(new ItemBought { ItemId = itemId, Price = item.Price });
             return null;
         }

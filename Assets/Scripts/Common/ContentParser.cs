@@ -40,13 +40,22 @@ namespace MysteryShop.Common
         public static readonly NameTable Empty = new NameTable(new Dictionary<string, string>());
 
         readonly Dictionary<string, string> statNames;
+        int statCount;
         NameTable(Dictionary<string, string> statNames) { this.statNames = statNames; }
+
+        // 같은 정의 묶음이면 한 번 만든 표를 다시 쓴다(능력치 수가 바뀌면 새로 만든다)
+        static readonly System.Runtime.CompilerServices.ConditionalWeakTable<GameDefinitions, NameTable> Made =
+            new System.Runtime.CompilerServices.ConditionalWeakTable<GameDefinitions, NameTable>();
 
         public static NameTable From(GameDefinitions defs)
         {
+            if (Made.TryGetValue(defs, out var made) && made.statCount == defs.Stats.Count) return made;
             var names = defs.Stats.ToDictionary(s => s.Name, s => s.Id);
             names["기분"] = GameDefinitions.MoodId;
-            return new NameTable(names);
+            var table = new NameTable(names) { statCount = defs.Stats.Count };
+            Made.Remove(defs);
+            Made.Add(defs, table);
+            return table;
         }
 
         public string Resolve(string nameOrId) => statNames.TryGetValue(nameOrId, out var id) ? id : nameOrId;

@@ -41,11 +41,10 @@ namespace MysteryShop.Rules
         {
             if (choices.Count == 0) return -1;
 
-            var names = NameTable.From(ctx.Defs);
             var prompt = new ChoicePrompt { SourceId = sourceId, Lines = lines };
             foreach (var choice in choices)
             {
-                var condition = ConditionParser.Parse(choice.Condition, names).Root;
+                var condition = ContentUse.Condition(ctx, choice.Condition);
                 bool available = condition.IsMet(ctx);
                 prompt.Options.Add(new ChoiceOption
                 {
@@ -66,7 +65,7 @@ namespace MysteryShop.Rules
             int pick = decider.Choose(prompt);
             if (pick < 0 || pick >= prompt.Options.Count || !prompt.Options[pick].Available) pick = first;
 
-            EffectParser.Parse(choices[pick].Effects, names).Apply(ctx);
+            ContentUse.Apply(ctx, choices[pick].Effects);
             return pick;
         }
     }

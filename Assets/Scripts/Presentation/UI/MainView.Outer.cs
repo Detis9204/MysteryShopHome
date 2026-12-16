@@ -166,9 +166,7 @@ namespace MysteryShop.Presentation.UI
 
         VisualElement NewGameScreen()
         {
-            var scene = Ui.Box("fill");
-            scene.AddToClassList("scene-paper");   // 벽지 무늬 바탕(UI 테마 2차)
-            scene.Add(Backdrop());   // 흐린 가게 위에 창(docs/08-ui.md 5-1-2)
+            var scene = PaperScene();
             scene.Add(Place(Ui.Ribbon("새로 시작"), 60, 46, 300, 60));   // 화면 제목 = 리본(시안 C 전 화면)
             // 2회차부터 ‘시작 혜택’ 단계가 딸 다음에 들어간다(규칙 11)
             bool perkStep = PerkSystem.HasStep(S.Meta);
@@ -311,13 +309,8 @@ namespace MysteryShop.Presentation.UI
         VisualElement SlotsScreen()
         {
             bool saving = S.SlotsForSave;
-            var scene = Ui.Box("fill");
-            scene.AddToClassList("scene-paper");   // 벽지 무늬 바탕(UI 테마 2차)
-            scene.Add(Backdrop());   // 흐린 가게 위에 창(docs/08-ui.md 5-1-2)
-            var hud = Place(Ui.Box("hud"), 48, 33, 1824, 66);
-            var title = Ui.Ribbon("저장 · 불러오기");   // 화면 제목 = 리본(시안 C 전 화면)
-            title.style.marginRight = 24;
-            hud.Add(title);
+            var scene = PaperScene();
+            var hud = TopBar("저장 · 불러오기");
             var saveTab = Ui.PillButton("저장", () => { S.SlotsForSave = true; Refresh(); });
             if (saving) saveTab.AddToClassList("pill-on");
             saveTab.SetEnabled(S.Game != null && S.Game.Phase != TurnPhase.Finished);
@@ -414,9 +407,8 @@ namespace MysteryShop.Presentation.UI
             var text = Ui.Box("col", "grow");
             if (slot.Exists)
             {
-                int seasons = S.Defs.Balance.Prototype.Seasons.Count;
                 int turn = System.Math.Min(slot.Turn, S.Defs.Balance.Prototype.Turns);
-                text.Add(Ui.Text($"{SlotName(slot.Slot)} · {(turn - 1) / seasons + 1}년차 {GameScreen.SeasonName(slot.Season)} · {turn}/{S.Defs.Balance.Prototype.Turns}", "text-head"));
+                text.Add(Ui.Text($"{SlotName(slot.Slot)} · {YearOf(turn)}년차 {GameScreen.SeasonName(slot.Season)} · {turn}/{S.Defs.Balance.Prototype.Turns}", "text-head"));
                 text.Add(Ui.Text($"{slot.ChildName} {slot.Age}세 · 돈 {slot.Money}{(string.IsNullOrEmpty(slot.Memo) ? "" : $" · 메모: {slot.Memo}")}", "text-soft", "text-sub"));
             }
             else text.Add(Ui.Text($"{SlotName(slot.Slot)} · 비어 있음", "text-head"));
@@ -500,9 +492,8 @@ namespace MysteryShop.Presentation.UI
             if (showClosedEndings)
             {
                 // 못 연 엔딩(04 260): 이름은 굵게, 모자란 조건은 아래 작은 글씨로. 넓은 창에 두 칸
-                var dialog = Ui.Box("card", "col", "dialog", "dialog-wide");
-                dialog.Add(Ui.Box("row").With(Ui.Text("아직 열리지 않은 엔딩", "text-head", "grow"),
-                    Ui.PlainButton("닫기", () => { showClosedEndings = false; Refresh(); }, "btn-small")));
+                var dialog = Dialog("아직 열리지 않은 엔딩", "닫기", () => { showClosedEndings = false; Refresh(); });
+                dialog.AddToClassList("dialog-wide");
                 var closedList = Spaced(Ui.Box("row", "closed-list"));
                 foreach (var o in options.Where(o => !o.Open))
                     closedList.Add(Ui.Box("col", "closed-item").With(
@@ -631,14 +622,9 @@ namespace MysteryShop.Presentation.UI
 
         VisualElement ArchiveScreen()
         {
-            var scene = Ui.Box("fill");
-            scene.AddToClassList("scene-paper");   // 벽지 무늬 바탕(UI 테마 2차)
-            scene.Add(Backdrop());   // 흐린 가게 위에 창(docs/08-ui.md 5-1-2)
+            var scene = PaperScene();
             var entries = S.Gallery();
-            var hud = Place(Ui.Box("hud"), 48, 33, 1824, 66);
-            var title = Ui.Ribbon("기록실");   // 화면 제목 = 리본(시안 C 전 화면)
-            title.style.marginRight = 24;
-            hud.Add(title);
+            var hud = TopBar("기록실");
             foreach (var (id, name) in new[] { ("endings", $"엔딩 {S.Meta.EndingGallery.Count}/{entries.Count}"), ("diary", "키운 기록") })
             {
                 var tab = Ui.PillButton(name, () => { archiveTab = id; Refresh(); });

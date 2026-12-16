@@ -27,7 +27,7 @@ namespace MysteryShop.Rules
             if (ctx.State.Child.Fatigue < fatigue.CollapseAt) return false;
 
             new LockSlot(fatigue.CollapseLock).Apply(ctx);
-            EffectParser.Parse(fatigue.CollapseEffects, NameTable.From(ctx.Defs)).Apply(ctx);
+            ContentUse.Apply(ctx, fatigue.CollapseEffects);
             ctx.Bus.Publish(new ChildCollapsed());
             return true;
         }
@@ -62,7 +62,7 @@ namespace MysteryShop.Rules
             if (string.IsNullOrEmpty(child.GrowingPain)) return;
             var def = ctx.Defs.Balance.GrowingPains.Find(p => p.Id == child.GrowingPain);
             if (def == null) { child.GrowingPain = null; return; }
-            EffectParser.Parse(def.PerTurn, NameTable.From(ctx.Defs)).Apply(ctx);   // [조정값] growingPains.perTurn
+            ContentUse.Apply(ctx, def.PerTurn);   // [조정값] growingPains.perTurn
             child.GrowingPainTurns++;
             if (child.GrowingPainTurns >= def.MaxTurns)   // [조정값] growingPains.maxTurns
             {

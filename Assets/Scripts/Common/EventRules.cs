@@ -16,15 +16,15 @@ namespace MysteryShop.Common
         }
 
         public static bool IsMet(GameContext ctx, EventDef ev) =>
-            ConditionParser.Parse(ev.Condition, NameTable.From(ctx.Defs)).Root.IsMet(ctx);
+            ContentUse.IsMet(ctx, ev.Condition);
 
         public static bool IsMet(GameContext ctx, string condition) =>
-            ConditionParser.Parse(condition, NameTable.From(ctx.Defs)).Root.IsMet(ctx);
+            ContentUse.IsMet(ctx, condition);
 
         // 조건 중 채운 비율(0~1). "모두(&)"로 묶인 조건은 채운 조각 수 / 전체, 그 밖에는 채웠으면 1(가까워진 엔딩, 규칙 10)
         public static double MetRatio(GameContext ctx, string condition)
         {
-            var root = ConditionParser.Parse(condition, NameTable.From(ctx.Defs)).Root;
+            var root = ContentUse.Condition(ctx, condition);
             if (root is AllCondition all)
             {
                 int total = all.Parts.Count;

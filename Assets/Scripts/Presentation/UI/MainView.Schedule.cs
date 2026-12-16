@@ -68,9 +68,8 @@ namespace MysteryShop.Presentation.UI
             var plan = S.Plan;
             var ctx = S.Ctx;
             var cal = ctx.State.Calendar;
-            int seasons = S.Defs.Balance.Prototype.Seasons.Count;
             var hud = Place(Ui.Box("hud"), 30, 22, 1860, 70);
-            hud.Add(Pill($"{(cal.Turn - 1) / seasons + 1}년차 {GameScreen.SeasonName(cal.Season)} · 스케줄"));
+            hud.Add(Pill($"{YearOf(cal.Turn)}년차 {GameScreen.SeasonName(cal.Season)} · 스케줄"));
             int used = plan.TotalUsed(S.Defs);
             int left = System.Math.Max(0, plan.TotalLimit - used);
             hud.Add(Pill($"할 수 있는 만큼  {new string('●', used)}{new string('○', left)}  {(left > 0 ? $"{left}칸 남음" : "다 찼어요")}"));
@@ -429,10 +428,7 @@ namespace MysteryShop.Presentation.UI
         // 의뢰 맡기기: 어느 의뢰인지 고르는 작은 창
         VisualElement RequestPicker()
         {
-            var dialog = Ui.Box("card", "col", "dialog");
-            dialog.Add(Ui.Box("row").With(
-                Ui.Text("어떤 의뢰를 맡길까요?", "text-head", "grow"),
-                Ui.PlainButton("취소", () => { pickingActivity = null; Open(Window.None); }, "btn-small")));
+            var dialog = Dialog("어떤 의뢰를 맡길까요?", "취소", () => { pickingActivity = null; Open(Window.None); });
             foreach (var open in S.FreeRequests(pickingActivity))
             {
                 string id = open.RequestId;

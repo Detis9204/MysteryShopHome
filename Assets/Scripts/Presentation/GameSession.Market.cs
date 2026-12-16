@@ -16,10 +16,9 @@ namespace MysteryShop.Presentation
         // 지금 시장에 나온 물건(파는 조건 sell을 채운 것). 아직 열리지 않은 것은 locked
         public List<(ItemDef item, bool locked, string hint)> MarketItems()
         {
-            var names = NameTable.From(Defs);
             return Defs.Items.Where(i => i.Sell != null).Select(i =>   // sell이 null이면 시장에 나오지 않음(손님 선물 옷, 2026-11-26)
             {
-                var sell = ConditionParser.Parse(i.Sell, names).Root;
+                var sell = ContentUse.Condition(Ctx, i.Sell);
                 bool open = sell.IsMet(Ctx);
                 return (i, !open, open ? "" : sell.Describe(Ctx));
             }).ToList();

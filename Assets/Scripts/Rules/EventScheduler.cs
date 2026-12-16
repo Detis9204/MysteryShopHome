@@ -134,7 +134,7 @@ namespace MysteryShop.Rules
         {
             bool seenBefore = ctx.Meta.SeenEvents.Contains(ev.Id);
             int choice = ChoiceRunner.Present(ctx, decider, ev.Id, ev.Lines, ev.Choices);
-            EffectParser.Parse(ev.Effects, NameTable.From(ctx.Defs)).Apply(ctx);
+            ContentUse.Apply(ctx, ev.Effects);
             int turn = ctx.State.Calendar.Turn;
             ctx.State.World.EventLastTurn[ev.Id] = turn;
             if (ev.Crisis)

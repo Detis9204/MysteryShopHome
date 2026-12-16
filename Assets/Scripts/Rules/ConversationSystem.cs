@@ -53,10 +53,9 @@ namespace MysteryShop.Rules
             if (!CanTalk(ctx)) return "이번 턴에는 이미 이야기를 나눴어요";
             if (!ctx.Defs.Balance.Conversation.Effects.TryGetValue(kind, out var effects)) return $"알 수 없는 대화 '{kind}'";
 
-            var names = NameTable.From(ctx.Defs);
-            EffectParser.Parse(effects, names).Apply(ctx);
+            ContentUse.Apply(ctx, effects);
             var topic = ctx.Defs.FindEvent(world.TalkTopic);
-            if (topic != null) EffectParser.Parse(topic.Effects, names).Apply(ctx);
+            if (topic != null) ContentUse.Apply(ctx, topic.Effects);
             world.TalkedTurn = ctx.State.Calendar.Turn;
             world.EventLastTurn[world.TalkTopic] = ctx.State.Calendar.Turn;
             string hint = kind == Listen && hintPool.Count > 0 ? hintPool[GameRandom.Range(ctx.State, hintPool.Count)] : "";

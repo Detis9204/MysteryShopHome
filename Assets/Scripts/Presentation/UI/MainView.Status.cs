@@ -216,11 +216,8 @@ namespace MysteryShop.Presentation.UI
 
         VisualElement AlbumWindow()
         {
-            var dialog = Ui.Box("card", "col", "dialog");
+            var dialog = Dialog("가족 앨범", "닫기", () => Open(Window.Status));
             dialog.style.width = 1200;
-            dialog.Add(Ui.Box("row").With(
-                Ui.Text("가족 앨범", "text-head", "grow"),
-                Ui.PlainButton("닫기", () => Open(Window.Status), "btn-small")));
             var album = S.Ctx.State.Album;
             if (album.Count == 0) dialog.Add(Spaced(Ui.Text("생일이 오면 첫 사진을 찍어요.", "text-soft")));
             var row = Spaced(Ui.Box("row"));
@@ -282,13 +279,8 @@ namespace MysteryShop.Presentation.UI
         VisualElement GuestDex()
         {
             var guests = S.Defs.Guests;
-            var scene = Ui.Box("fill");
-            scene.AddToClassList("scene-paper");   // 벽지 무늬 바탕(UI 테마 2차)
-            scene.Add(Backdrop());   // 흐린 가게 위에 창(docs/08-ui.md 5-1-2)
-            var hud = Place(Ui.Box("hud"), 48, 33, 1824, 66);
-            var title = Ui.Ribbon("손님 도감");   // 화면 제목 = 리본(시안 C 전 화면)
-            title.style.marginRight = 24;
-            hud.Add(title);
+            var scene = PaperScene();
+            var hud = TopBar("손님 도감");
             foreach (var (id, name) in DexTabs)
             {
                 string label = id == "all" ? $"{name} {guests.Count(Met)}/{guests.Count}" : name;
@@ -329,7 +321,7 @@ namespace MysteryShop.Presentation.UI
             card.style.height = 230;
             card.style.marginBottom = 14;
             string condition = met ? $"친밀 {Progress.IntimacyLevel(S.Ctx, g.Id)}"
-                : ConditionParser.Parse(g.Visit, NameTable.From(S.Defs)).Root.Describe(S.Ctx);
+                : ContentText.Condition(S.Ctx, g.Visit, false);
             var art = Ui.Box("card-art");
             // 손님 전신 그림(2026-12-09): 아직 못 만난 손님은 어두운 실루엣으로. 글자 아래 칸에만 깐다
             var picture = screen.Art != null ? screen.Art.Guest(g.Id) : null;

@@ -55,10 +55,7 @@ namespace MysteryShop.Presentation.UI
 
         VisualElement SettingsWindow()
         {
-            var dialog = Ui.Box("card", "col", "dialog");
-            dialog.Add(Ui.Box("row").With(
-                Ui.Text("설정", "text-head", "grow"),
-                Ui.PlainButton("닫기", () => Open(Window.None), "btn-small")));
+            var dialog = Dialog("설정", "닫기", () => Open(Window.None));
             dialog.Add(Spaced(Toggle("숫자 자세히 (모든 화면에서 숫자 보기)", S.ShowNumbers, on => S.SetShowNumbers(on))));
             dialog.Add(Spaced(Toggle("본 이벤트 자동 넘김 (다회차)", S.AutoSkipSeen, on => S.SetAutoSkipSeen(on))));
             dialog.Add(Spaced(Toggle("글자 크게 (모든 글자 1.15배)", S.LargeText, on => S.SetLargeText(on))));
@@ -121,9 +118,7 @@ namespace MysteryShop.Presentation.UI
         {
             var ctx = S.Ctx;
             var report = S.LastReport;
-            var scene = Ui.Box("fill");
-            scene.AddToClassList("scene-paper");   // 벽지 무늬 바탕(UI 테마 2차)
-            scene.Add(Backdrop());   // 흐린 가게 위에 창(docs/08-ui.md 5-1-2)
+            var scene = PaperScene();
             // 계절 마무리 그림(08 4-7): 그림이 있으면 그것, 없으면 그 계절에 가장 많이 한 활동의 실행 컷(없으면 카드 그림)을 크게(04 203)
             var wrap = Art(S.SeasonWrapImage) ?? MostDoneActivityArt(report);
             if (wrap != null) scene.Add(Picture(Place(Ui.Box(), 60, 60, 1050, 960), wrap));   // 그림만(종이 카드 테두리 없이, 08 5-0-2)
@@ -131,11 +126,10 @@ namespace MysteryShop.Presentation.UI
                 Ui.Text("계절 마무리 그림", "text-head", "text-center"),
                 Ui.Text(IdOr(S.SeasonWrapImage, ""), "text-soft", "text-sub", "text-center")), 60, 60, 1050, 960));
 
-            int seasons = S.Defs.Balance.Prototype.Seasons.Count;
             int turn = report?.Turn ?? ctx.State.Calendar.Turn - 1;
             string season = GameScreen.SeasonName(report?.Season ?? ctx.State.Calendar.Season);
             var side = Place(Ui.Box("col"), 1170, 90, 690, 880);
-            side.Add(Ui.Text($"{(turn - 1) / seasons + 1}년차 {season} · {turn}/{S.Defs.Balance.Prototype.Turns}", "text-sub"));
+            side.Add(Ui.Text($"{YearOf(turn)}년차 {season} · {turn}/{S.Defs.Balance.Prototype.Turns}", "text-sub"));
             var title = Ui.Text($"{Hangul.Subject(season)} 지나갔어요", "text-big");
             title.style.fontSize = 52;
             title.style.marginTop = 8;
@@ -161,12 +155,9 @@ namespace MysteryShop.Presentation.UI
         // 자세히 보기: 수입·지출과 능력치 변화(턴 기록 전체)
         VisualElement SeasonDetail()
         {
-            var dialog = Ui.Box("card", "col", "dialog");
+            var dialog = Dialog("이번 계절 자세히", "닫기", () => Open(Window.None));
             dialog.style.width = 1200;
             dialog.style.height = 860;
-            dialog.Add(Ui.Box("row").With(
-                Ui.Text("이번 계절 자세히", "text-head", "grow"),
-                Ui.PlainButton("닫기", () => Open(Window.None), "btn-small")));
             var report = S.LastReport;
             if (report != null)
             {

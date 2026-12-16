@@ -22,9 +22,8 @@ namespace MysteryShop.Rules
             value *= growth.Mood[Progress.MoodStage(ctx)];
             if (ctx.State.Child.Fatigue >= growth.FatigueThreshold) value *= growth.FatiguePenalty;
 
-            var names = NameTable.From(ctx.Defs);
             foreach (var talent in growth.Talent)
-                if (talent.Category == activity.Category && ConditionParser.Parse(talent.Condition, names).Root.IsMet(ctx))
+                if (talent.Category == activity.Category && ContentUse.IsMet(ctx, talent.Condition))
                     value *= talent.Multiplier;
 
             // 특성·시작 혜택 보정(규칙 6·11): activity_bonus의 target이 이 활동 id나 분류면 × (1 + value)
@@ -51,11 +50,10 @@ namespace MysteryShop.Rules
         // 숙련 승급 재능(규칙 1): 조건을 채운 재능 줄의 masteryStep 합(분류가 비었거나 이 활동 분류인 것)
         public static int MasteryStep(GameContext ctx, ActivityDef activity)
         {
-            var names = NameTable.From(ctx.Defs);
             int step = 0;
             foreach (var talent in ctx.Defs.Balance.Growth.Talent)
                 if (talent.MasteryStep > 0 && (talent.Category == null || talent.Category == activity.Category)
-                    && ConditionParser.Parse(talent.Condition, names).Root.IsMet(ctx))
+                    && ContentUse.IsMet(ctx, talent.Condition))
                     step += talent.MasteryStep;   // [조정값] growth.talent.masteryStep
             return step;
         }
@@ -105,7 +103,7 @@ namespace MysteryShop.Rules
             ctx.Bus.Publish(result);
 
             // 활동표의 효과 열(손님 돕기의 친밀도 등). 활동 결과를 알린 뒤에 적용해 기록 순서가 자연스럽게 한다.
-            EffectParser.Parse(activity.Effects, NameTable.From(ctx.Defs)).Apply(ctx);
+            ContentUse.Apply(ctx, activity.Effects);
             return result;
         }
 

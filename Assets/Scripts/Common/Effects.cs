@@ -121,7 +121,7 @@ namespace MysteryShop.Common
             child.GrowingPainTurns = 0;
             ctx.Bus.Publish(new GrowingPainChanged(pain, false, false));
             var def = ctx.Defs.Balance.GrowingPains.FirstOrDefault(p => p.Id == pain);
-            if (def != null) EffectParser.Parse(def.ResolveEffects, NameTable.From(ctx.Defs)).Apply(ctx);   // [조정값] growingPains.resolveEffects
+            if (def != null) ContentUse.Apply(ctx, def.ResolveEffects);   // [조정값] growingPains.resolveEffects
         }
     }
 

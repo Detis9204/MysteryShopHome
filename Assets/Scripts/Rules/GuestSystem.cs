@@ -91,9 +91,8 @@ namespace MysteryShop.Rules
             if (open.Count < ctx.Defs.Balance.Request.MaxOpen && open.All(o => o.GuestId != guest.Id))   // [조정값] maxOpen
             {
                 // 등장 조건을 채운 의뢰 중 하나(의뢰는 해결된 뒤 다시 나올 수 있다)
-                var names = NameTable.From(ctx.Defs);
                 var requests = ctx.Defs.Requests
-                    .Where(r => r.Guest == guest.Id && ConditionParser.Parse(r.Appear, names).Root.IsMet(ctx))
+                    .Where(r => r.Guest == guest.Id && ContentUse.IsMet(ctx, r.Appear))
                     .ToList();
                 if (requests.Count > 0) request = requests[GameRandom.Range(ctx.State, requests.Count)];
             }
@@ -119,11 +118,10 @@ namespace MysteryShop.Rules
             if (open == null) return null;
             var request = ctx.Defs.Requests.First(r => r.Id == requestId);
             var balance = ctx.Defs.Balance.Request;
-            var names = NameTable.From(ctx.Defs);
 
             ctx.State.World.OpenRequests.Remove(open);
             int choice = ChoiceRunner.Present(ctx, decider, request.Id, request.Lines, request.Choices);
-            EffectParser.Parse(request.Growth, names).Apply(ctx);                       // [조정값] 의뢰표 growth
+            ContentUse.Apply(ctx, request.Growth);                       // [조정값] 의뢰표 growth
             new AddMoney(request.Reward).Apply(ctx);                                     // [조정값] 의뢰표 reward
             new AddIntimacy(request.Guest, balance.DaughterIntimacy).Apply(ctx);         // [조정값] daughterIntimacy
             new AddReputation(balance.DaughterReputation).Apply(ctx);                    // [조정값] daughterReputation
@@ -161,9 +159,8 @@ namespace MysteryShop.Rules
 
         static GuestDef Draw(GameContext ctx, System.Func<GuestDef, int> weightOf)
         {
-            var names = NameTable.From(ctx.Defs);
             var pool = ctx.Defs.Guests
-                .Where(g => ConditionParser.Parse(g.Visit, names).Root.IsMet(ctx))
+                .Where(g => ContentUse.IsMet(ctx, g.Visit))
                 .Select(g => (guest: g, weight: weightOf(g)))
                 .Where(p => p.weight > 0)
                 .ToList();

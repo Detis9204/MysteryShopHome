@@ -218,7 +218,7 @@ namespace MysteryShop.Rules
             if (TutorialRules.IsLocked(ctx, activity.Category)) return false;   // 튜토리얼로 아직 닫힌 분류(규칙 11)
             if (!string.IsNullOrEmpty(activity.Location) && !ctx.State.World.UnlockedLocations.Contains(activity.Location))
                 return false;
-            return ConditionParser.Parse(activity.Unlock, NameTable.From(ctx.Defs)).Root.IsMet(ctx);
+            return ContentUse.IsMet(ctx, activity.Unlock);
         }
 
         public static string Remove(SchedulePlan plan, int index)

@@ -541,14 +541,12 @@ namespace MysteryShop.Presentation
         public List<(EndingDef def, bool seen, string hint)> Gallery()
         {
             var probe = new GameContext(Defs, TurnController.NewGameState(Defs, 1), Meta);
-            var names = NameTable.From(Defs);
             return Defs.Endings.OrderBy(e => e.Order).Select(e =>
             {
                 bool seen = Meta.EndingGallery.Contains(e.Id);
                 string hint = seen || e.Hidden ? "" :
                     !string.IsNullOrWhiteSpace(e.Hint) && !ShowNumbers ? e.Hint
-                    : ShowNumbers ? ConditionParser.Parse(e.Requires, names).Root.DescribeNumbers(probe)   // ‘숫자 자세히’면 숫자 설명
-                    : ConditionParser.Parse(e.Requires, names).Root.Describe(probe);
+                    : ContentText.Condition(probe, e.Requires, ShowNumbers);   // ‘숫자 자세히’면 숫자 설명
                 return (e, seen, hint);
             }).ToList();
         }

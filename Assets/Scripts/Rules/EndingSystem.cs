@@ -51,15 +51,14 @@ namespace MysteryShop.Rules
 
         public static List<EndingOption> Evaluate(GameContext ctx)
         {
-            var names = NameTable.From(ctx.Defs);
             var list = new List<EndingOption>();
             foreach (var ending in Ordered(ctx.Defs))
             {
-                var requires = ConditionParser.Parse(ending.Requires, names).Root;
+                var requires = ContentUse.Condition(ctx, ending.Requires);
                 bool open = requires.IsMet(ctx);
                 if (ending.Hidden && !open) continue;
                 bool wish = open && !string.IsNullOrWhiteSpace(ending.ChildWish)
-                            && ConditionParser.Parse(ending.ChildWish, names).Root.IsMet(ctx);
+                            && ContentUse.IsMet(ctx, ending.ChildWish);
                 list.Add(new EndingOption
                 {
                     Id = ending.Id,
@@ -86,11 +85,10 @@ namespace MysteryShop.Rules
             var grade = ending.Grade;
             if (grade?.Conditions != null && grade.Conditions.Count > 0)
             {
-                var names = NameTable.From(ctx.Defs);
                 int level = 1;
                 foreach (var condition in grade.Conditions)   // [조정값] endings.grade.conditions
                 {
-                    if (!ConditionParser.Parse(condition, names).Root.IsMet(ctx)) break;
+                    if (!ContentUse.IsMet(ctx, condition)) break;
                     level++;
                 }
                 return System.Math.Min(level, MaxGrade);

@@ -25,10 +25,9 @@ namespace MysteryShop.Rules
         public static List<PerkOption> Options(GameDefinitions defs, MetaProgress meta, bool numbers = false)
         {
             var probe = new GameContext(defs, new GameState(), meta ?? new MetaProgress());
-            var names = NameTable.From(defs);
             return defs.Perks.Select(perk =>
             {
-                var unlock = ConditionParser.Parse(perk.Unlock, names).Root;
+                var unlock = ContentUse.Condition(probe, perk.Unlock);
                 bool open = unlock.IsMet(probe);
                 return new PerkOption
                 {
@@ -66,11 +65,10 @@ namespace MysteryShop.Rules
         {
             var chosen = Choose(ctx.Defs, ctx.Meta, perkIds);
             if (chosen.Count == 0) return chosen;
-            var names = NameTable.From(ctx.Defs);
             foreach (var id in chosen)
             {
                 ctx.State.Perks.Add(id);
-                EffectParser.Parse(ctx.Defs.FindPerk(id).Start, names).Apply(ctx);   // [조정값] 시작 혜택표 start
+                ContentUse.Apply(ctx, ctx.Defs.FindPerk(id).Start);   // [조정값] 시작 혜택표 start
             }
             ctx.Bus.Publish(new PerksApplied { PerkIds = chosen });
             return chosen;

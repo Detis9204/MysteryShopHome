@@ -1,5 +1,4 @@
 using System.Linq;
-using System.Text.RegularExpressions;
 using MysteryShop.Common;
 using MysteryShop.Definitions;
 using MysteryShop.Rules;
@@ -154,8 +153,7 @@ namespace MysteryShop.Presentation.UI
         {
             var grade = S.Defs.Balance.Festival.Grades.FirstOrDefault(g => g.Id == gradeId);
             if (grade == null || string.IsNullOrEmpty(grade.Effects)) return null;
-            var decor = S.Defs.Decor.FirstOrDefault(d => d.Kind == "trophy" && d.Condition.StartsWith("flag:")
-                                                        && grade.Effects.Contains(d.Condition));
+            var decor = S.Defs.Decor.FirstOrDefault(d => d.Kind == "trophy" && ContentUse.Feeds(S.Defs, grade.Effects, d.Condition));
             return decor != null ? Art(decor.Image) : null;
         }
 
@@ -302,8 +300,8 @@ namespace MysteryShop.Presentation.UI
             string name = S.StatName(option.Tag);
             string state = option.Available ? "충족" : "부족";
             if (!S.ShowNumbers) return $"{name} {state}";
-            var need = Regex.Match(option.Condition ?? "", $@"stat:{option.Tag}>=(\d+)");
-            return need.Success ? $"{name} {need.Groups[1].Value} {state}" : $"{name} {state}";
+            int? need = ContentUse.StatNeed(S.Defs, option.Condition, option.Tag);
+            return need != null ? $"{name} {need} {state}" : $"{name} {state}";
         }
 
         // 손님 전신 위에 표정 조각을 같은 크기로 겹친다(장면 표정은 이벤트표 speakerFace, 그 밖은 normal)

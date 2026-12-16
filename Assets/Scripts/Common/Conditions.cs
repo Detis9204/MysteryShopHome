@@ -153,6 +153,8 @@ namespace MysteryShop.Common
     {
         readonly string stat; readonly int value;
         public StatAtLeast(string stat, int value) { this.stat = stat; this.value = value; }
+        public string Stat => stat;
+        public int Value => value;
         int Current(GameContext ctx) { ctx.State.Child.Stats.TryGetValue(stat, out int v); return v; }
         public bool IsMet(GameContext ctx) => Current(ctx) >= value;
 
