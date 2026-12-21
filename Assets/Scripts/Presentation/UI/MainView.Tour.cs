@@ -124,6 +124,7 @@ namespace MysteryShop.Presentation.UI
                     yield return Shot($"t{turn}_talk");
                     window = Window.None;
                 }
+                if (turn == 7 && !toEnding) { window = Window.Album; yield return Shot($"t{turn}_album"); window = Window.None; }   // 사진이 생긴 뒤의 앨범(04 272)
                 if (turn == 1 && !toEnding)
                 {
                     foreach (var w in new[] { Window.Status, Window.Album, Window.Guests, Window.Settings })

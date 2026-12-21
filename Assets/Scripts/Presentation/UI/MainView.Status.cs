@@ -250,6 +250,19 @@ namespace MysteryShop.Presentation.UI
                 back.style.backgroundImage = RetroLook.Of(shop);
                 window.Add(back);
             }
+            // 그날 가게에 보이던 장식(04 272): 딸 뒤 양옆 아래부터 작게. 그림이 있는 것만, 장식표 순서대로
+            var props = (photo.Decor ?? new List<string>())
+                .Select(id => S.Defs.Decor.FirstOrDefault(d => d.Id == id)).Where(d => d != null)
+                .Select(d => Art(d.Image)).Where(found => found != null)
+                .Take(S.Defs.Balance.Presentation.PhotoDecorMax).ToList();   // [조정값] presentation.photoDecorMax
+            for (int i = 0; i < props.Count; i++)
+            {
+                var prop = Ui.Box("photo-prop");
+                prop.style.left = Length.Percent(i % 2 == 0 ? 1 : 77);
+                prop.style.bottom = Length.Percent(2 + 23 * (i / 2));
+                prop.style.backgroundImage = RetroLook.Of(props[i]);
+                window.Add(prop);
+            }
             // 그날 입은 옷의 스탠딩 → 그림이 없으면 그 계절 평상복 → 계절을 뺀 평상복(AppearanceResolver와 같은 순서)
             var worn = S.Defs.Outfits.FirstOrDefault(o => o.Id == photo.Outfit);
             var names = new List<string>();

@@ -145,5 +145,12 @@ namespace MysteryShop.Tests
             ctx.Defs.Balance.Ui.ArtNames.Remove(ArtNames.Icon);
             CollectionAssert.Contains(DataValidator.Validate(ctx.Defs).Errors, "[오류] balance/ui: artNames에 'icon' 이름 틀이 없음");
         }
+
+        [Test]
+        public void 사진_장식_개수가_음수면_검사에서_걸린다()
+        {
+            ctx.Defs.Balance.Presentation.PhotoDecorMax = -1;
+            CollectionAssert.Contains(DataValidator.Validate(ctx.Defs).Errors, "[오류] balance/presentation: photoDecorMax는 0 이상이어야 함");
+        }
     }
 }
