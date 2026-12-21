@@ -53,6 +53,14 @@ namespace MysteryShop.Presentation
             return look;
         }
 
+        // 한마디가 정한 표정(04 267): 피로가 기준 이상이면 ‘지침’이 먼저, 한마디 표정이 없으면 피로 → 기분
+        public static string SpokenFace(GameContext ctx, string spoken)
+        {
+            if (string.IsNullOrEmpty(spoken)) return AutoFace(ctx);
+            return ctx.State.Child.Fatigue >= ctx.Defs.Balance.Growth.FatigueThreshold   // [조정값] growth.fatigueThreshold
+                ? ctx.Defs.Balance.Presentation.Faces["tired"] : spoken;
+        }
+
         // 표정: 피로가 기준 이상이면 ‘지침’, 아니면 기분(규칙 12, 표정 표는 balance.json presentation.faces)
         public static string AutoFace(GameContext ctx)
         {

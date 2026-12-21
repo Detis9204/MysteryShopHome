@@ -395,6 +395,7 @@
 .board { background-color: rgba(0, 0, 0, 0); background-image: url("/Assets/Art/UI/ui_board.png");
          -unity-slice-left: 88; -unity-slice-right: 88; -unity-slice-top: 88; -unity-slice-bottom: 88; -unity-slice-scale: 0.5; }
 .date-plaque { align-items: center; padding: 18px 22px 18px 20px; }
+.head-chip { overflow: hidden; border-radius: 38px; border-width: 2px; border-color: #C9A27A; background-color: #FBF3E4; }
 .date-picture { width: 72px; height: 84px; margin-right: 14px; -unity-background-scale-mode: scale-to-fit; }
 .date-year { font-size: 32px; color: #5A3E33; -unity-font-definition: url("/Assets/Fonts/UiFont_Title.asset"); -unity-text-align: middle-center; }
 .date-sub { font-size: 20px; color: #8A6A4A; -unity-text-align: middle-center; }

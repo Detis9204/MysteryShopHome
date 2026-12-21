@@ -207,7 +207,7 @@ namespace MysteryShop.Presentation.UI
             var ctx = S.Ctx;
             var scene = Ui.Box("fill", "scene-wall");
             scene.Add(ShopBackdrop());
-            scene.Add(DaughterArt());
+            scene.Add(DaughterArt(AppearanceResolver.SpokenFace(ctx, S.Game.MainBubble?.Face)));   // 한마디의 표정(04 267)
             scene.Add(SeasonTint());
             scene.Add(Particles());
 
@@ -475,6 +475,35 @@ namespace MysteryShop.Presentation.UI
             return box;
         }
 
+        // 딸의 얼굴만(04 268): 스탠딩 캔버스에서 머리 부분을 잘라 둥근 칸에 넣는다. 그림이 없으면 null
+        const float HeadShare = 0.15f;   // 캔버스 높이 대비 머리 높이(화면 그리기 값)
+        VisualElement DaughterHead(string face, float size)
+        {
+            var pictures = DaughterTextures(face);
+            var standing = S.Defs.Balance.Standing;
+            if (pictures.Count == 0 || standing?.Daughter == null) return null;
+            float top = standing.Daughter.TryGetValue(S.Ctx.State.Calendar.AgeStage, out var place) ? place.FigureTop : 0f;   // [조정값] standing.daughter.<단계>.figureTop
+            float zoom = 1f / HeadShare;
+            var box = Ui.Box("head-chip");
+            box.style.width = size;
+            box.style.height = size;
+            box.pickingMode = PickingMode.Ignore;
+            foreach (var picture in pictures)
+            {
+                float wide = zoom * picture.width / picture.height;   // 칸 너비 대비 그림 너비
+                var layer = Ui.Box("daughter-art");
+                layer.pickingMode = PickingMode.Ignore;
+                layer.style.position = Position.Absolute;
+                layer.style.width = Length.Percent(wide * 100f);
+                layer.style.height = Length.Percent(zoom * 100f);
+                layer.style.left = Length.Percent(-(wide - 1f) * 50f);
+                layer.style.top = Length.Percent(-(top + 0.015f) * zoom * 100f);   // 머리 꼭대기 조금 아래부터(얼굴이 가운데 오게)
+                layer.style.backgroundImage = RetroLook.Of(picture);
+                box.Add(layer);
+            }
+            return box;
+        }
+
         static VisualElement Picture(VisualElement box, Texture2D picture)
         {
             box.AddToClassList("daughter-art");   // 비율 유지(scale-to-fit), 바탕 투명
@@ -564,9 +593,9 @@ namespace MysteryShop.Presentation.UI
         }
 
         // 메인: 공통 캔버스를 나이대별 배율로 키우고 바닥선을 floorY에 맞춘다(balance.json standing, 화면 전체 기준). 아래로 나간 다리는 잘린다.
-        VisualElement DaughterArt()
+        VisualElement DaughterArt(string face = null)
         {
-            var pictures = DaughterTextures();
+            var pictures = DaughterTextures(face);
             var place = CurrentPlace();
             var standing = S.Defs.Balance.Standing;
             if (pictures.Count > 0 && place != null)

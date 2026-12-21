@@ -93,9 +93,13 @@ namespace MysteryShop.Presentation.UI
             var plan = S.Plan;
             var board = Place(Ui.Box("board", "card-main"), 30, 112, 700, 840);   // 원목 틀은 이 판 하나(08 5-0-2)
             board.Add(Place(Ui.Ribbon("이번 계절 시간표"), 190, -22, 320, 56));
+            // 표정 미리보기(규칙 12, 04 268): 한마디 왼쪽의 작은 얼굴. 칸을 넣고 뺄 때마다 예상 표정으로 바뀐다
+            var faceChip = DaughterHead(preview.Face, 76);
+            if (faceChip != null) board.Add(Place(faceChip, 36, 20, 76, 76));
             if (scheduleBubble != null)
             {
-                var bubble = Place(Ui.Box("sched-bubble").With(Ui.Text(scheduleBubble.Text, "text-small")), 40, 44, 620, 0);
+                float bubbleLeft = faceChip != null ? 124 : 40;
+                var bubble = Place(Ui.Box("sched-bubble").With(Ui.Text(scheduleBubble.Text, "text-small")), bubbleLeft, 44, 660 - bubbleLeft, 0);
                 bubble.style.height = StyleKeyword.Auto;
                 board.Add(bubble);
             }
