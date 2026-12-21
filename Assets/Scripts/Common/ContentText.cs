@@ -35,18 +35,11 @@ namespace MysteryShop.Common
     {
         public static string Signed(int amount) => amount >= 0 ? $"+{amount}" : $"{amount}";
 
-        public static string Gauge(GameContext ctx, string id) => id == "mood" ? "기분" : Hangul.StatName(ctx, id);
+        public static string Gauge(GameContext ctx, string id) => Words.TryOf(ctx.Defs, Words.Gauge, id, out var name) ? name : Hangul.StatName(ctx, id);
 
-        public static string GaugeWords(string id, int amount)
-        {
-            switch (id)
-            {
-                case GameDefinitions.FatigueId: return amount >= 0 ? "조금 피곤해져요" : "피로가 풀려요";
-                case GameDefinitions.MoodId: return amount >= 0 ? "기분이 좋아져요" : "기분이 처져요";
-                case GameDefinitions.BondId: return amount >= 0 ? "더 가까워져요" : "조금 서먹해져요";
-                default: return "";
-            }
-        }
+        // 게이지가 오르내릴 때의 한마디(이름표 gaugeUp·gaugeDown)
+        public static string GaugeWords(GameContext ctx, string id, int amount) =>
+            Words.OrEmpty(ctx.Defs, amount >= 0 ? Words.GaugeUp : Words.GaugeDown, id);
 
         // 성향 축의 양 끝 이름(‘내향·외향’)
         public static string Axis(GameContext ctx, string id)

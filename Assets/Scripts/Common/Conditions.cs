@@ -444,7 +444,7 @@ namespace MysteryShop.Common
                 case GameDefinitions.FatigueId: return child.Fatigue;
                 case GameDefinitions.BondId: return child.Bond;
                 case GameDefinitions.MoodId: return child.Mood;
-                default: return 0;
+                default: return child.Gauges != null && child.Gauges.TryGetValue(gauge ?? "", out int extra) ? extra : 0;   // 표에 더한 게이지(04 269)
             }
         }
 
@@ -456,6 +456,11 @@ namespace MysteryShop.Common
                 case GameDefinitions.FatigueId: child.Fatigue = value; break;
                 case GameDefinitions.BondId: child.Bond = value; break;
                 case GameDefinitions.MoodId: child.Mood = value; break;
+                default:
+                    if (gauge == null) break;
+                    if (child.Gauges == null) child.Gauges = new Dictionary<string, int>();
+                    child.Gauges[gauge] = value;
+                    break;
             }
         }
     }

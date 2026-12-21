@@ -31,18 +31,16 @@ namespace MysteryShop.Rules
             if (item.Sell == null) return "시장에서 팔지 않는 물건이에요";   // 손님 선물 옷 등(2026-11-26)
             if (!EventRules.IsMet(ctx, item.Sell)) return "지금은 팔지 않아요";
             if (item.Outfit != null && ctx.State.Wardrobe.Owned.Contains(item.Outfit)) return "이미 가진 옷이에요";
-            if (item.Category == DecorCategory && ctx.State.Inventory.TryGetValue(itemId, out int had) && had > 0) return "이미 꾸몄어요";
+            var category = ctx.Defs.ItemCategory(item.Category);   // 종류의 동작(balance types.itemCategories)
+            if (category.Once && ctx.State.Inventory.TryGetValue(itemId, out int had) && had > 0) return "이미 꾸몄어요";
             if (ctx.State.Wallet.Money < item.Price) return "돈이 모자라요";
             new AddMoney(-item.Price).Apply(ctx);
             // 준비·서비스(service)는 사는 즉시 쓰고 소지품에 남기지 않는다(여러 번 살 수 있음, 2026-11-24)
-            if (item.Category != ServiceCategory) new AddItem(itemId, 1).Apply(ctx);
+            if (category.Keep) new AddItem(itemId, 1).Apply(ctx);
             if (item.Outfit != null) ctx.State.Wardrobe.Owned.Add(item.Outfit);
-            if (item.Category == DecorCategory || item.Category == ServiceCategory) ContentUse.Apply(ctx, item.Use);
+            if (category.UseOnBuy) ContentUse.Apply(ctx, item.Use);
             ctx.Bus.Publish(new ItemBought { ItemId = itemId, Price = item.Price });
             return null;
         }
-
-        public const string DecorCategory = "decor";
-        public const string ServiceCategory = "service";
     }
 }

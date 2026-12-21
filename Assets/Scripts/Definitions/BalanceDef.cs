@@ -36,6 +36,7 @@ namespace MysteryShop.Definitions
         public SkipYearBalance SkipYear { get; set; }
         public SoundBalance Sound { get; set; }         // 소리 자리(08 5-3). 없으면 소리 없이
         public TutorialBalance Tutorial { get; set; }   // 튜토리얼(규칙 11). 없으면 튜토리얼 없이
+        public TypesBalance Types { get; set; }         // 종류의 동작 표(04 270): 물건·복장·장식 종류가 하는 일
         public UiBalance Ui { get; set; }               // 화면 표시 수치(스케줄 효과 화살표 등, 08 4-3). 없으면 화살표 한 개
     }
 
@@ -52,6 +53,8 @@ namespace MysteryShop.Definitions
         public Dictionary<string, Dictionary<string, string>> Names { get; set; }
         public List<GuestGroupDef> GuestGroups { get; set; }      // 손님 도감 묶음(탭·제목·잘 오는 때·손님 종류)
         public Dictionary<string, ParticleLook> Particles { get; set; }   // 계절표 particle 이름 → 날리는 점의 모양
+        public List<DecorSlotDef> DecorSlots { get; set; }        // 가게 장식 칸의 자리(적힌 순서 = 정렬 순서, 04 271)
+        public Dictionary<string, string> ArtNames { get; set; }  // 그림 이름 틀(열쇠 → "bg_shop_{time}" 꼴). 읽는 곳은 Common ArtNames
         public UiLines Lines { get; set; }                        // 화면 대사({parent}·{child} 사용 가능)
     }
 
@@ -68,6 +71,52 @@ namespace MysteryShop.Definitions
         public string VignetteColor { get; set; }  // [조정값] 가장자리 색 #RRGGBB
         public double Grain { get; set; }          // [조정값] 종이 결 0~1(멈춘 결)
         public double UiWarm { get; set; }         // [조정값] UI 층(화면 전체) 따뜻한 색 세기 0~1
+    }
+
+    // 종류의 동작 표(Type Object): 코드는 종류 id가 아니라 여기 적힌 표시를 본다. 새 종류는 줄을 더하고 표시를 고른다
+    public class TypesBalance
+    {
+        public List<ItemCategoryDef> ItemCategories { get; set; }
+        public List<OutfitKindDef> OutfitKinds { get; set; }
+        public List<DecorKindDef> DecorKinds { get; set; }
+    }
+
+    public class ItemCategoryDef
+    {
+        public string Id { get; set; }
+        public bool Wardrobe { get; set; }    // 사면 옷장에 들어간다(outfit 칸 필요)
+        public bool Once { get; set; }        // 한 번만 산다
+        public bool UseOnBuy { get; set; }    // 사자마자 use 효과
+        public bool Keep { get; set; }        // 소지품에 남는다
+        public bool Giftable { get; set; }    // 손님에게 줄 수 있다
+        public bool DecorArt { get; set; }    // 그림은 이 물건이 켜는 가게 장식의 그림
+    }
+
+    public class OutfitKindDef
+    {
+        public string Id { get; set; }
+        public bool Seasonal { get; set; }    // 계절마다 한 벌인 기본 옷(season 칸 필요, 옷장 목록에 안 나옴)
+        public bool Outing { get; set; }      // 외출 때 고르는 옷(modifier 가능, 딸이 다른 옷을 고집할 수 있음)
+    }
+
+    public class DecorKindDef
+    {
+        public string Id { get; set; }
+        public bool Shelf { get; set; }       // 손님 선물: 선반 칸 수만큼만 보인다
+        public bool Prize { get; set; }       // 축제 상: 시상 장면에 그림
+    }
+
+    // 가게 장식 칸 하나의 자리. 화면 그리기 값
+    public class DecorSlotDef
+    {
+        public string Id { get; set; }
+        public float Y { get; set; }           // 선반 윗면
+        public float X { get; set; }           // 첫 물건의 왼쪽
+        public float Step { get; set; }        // 물건 간격
+        public float? PlainY { get; set; }     // 바탕 그림이 없을 때(없으면 Y)
+        public float? PlainStep { get; set; }  // 바탕 그림이 없을 때(없으면 Step)
+        public bool Hanging { get; set; }      // 끈으로 매단다
+        public string EmptyNote { get; set; }  // 비었을 때 안내 글(바탕 그림이 없을 때만)
     }
 
     public class GuestGroupDef
@@ -237,6 +286,7 @@ namespace MysteryShop.Definitions
     [JsonObject(ItemRequired = Required.AllowNull)]
     public class WardrobeBalance
     {
+        public string StandName { get; set; }                         // 딸 한 장짜리 그림 이름 틀(daughter_{stage}_stand_{outfit})
         public string DefaultOutfit { get; set; }                     // [조정값] 옷장이 생기기 전 기본 의상
         public Dictionary<string, string> SeasonVariant { get; set; } // [조정값] 그 계절 평상복 그림이 없을 때 대신 찾을 계절(동복·하복 두 장 시절의 그림)
         public Dictionary<string, int> RefuseStages { get; set; }      // [조정값] 연령 단계 → 골라 준 외출복을 거절할 확률(%)

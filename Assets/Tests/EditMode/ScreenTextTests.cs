@@ -1,4 +1,7 @@
+using System.Linq;
 using MysteryShop.Common;
+using MysteryShop.Rules;
+using MysteryShop.State;
 using NUnit.Framework;
 
 namespace MysteryShop.Tests
@@ -85,6 +88,62 @@ namespace MysteryShop.Tests
             Assert.IsTrue(Words.IsDusk(ctx.Defs, "dusk"));
             Assert.IsFalse(Words.IsDusk(ctx.Defs, "morning"));
             Assert.IsFalse(Words.IsDusk(ctx.Defs, null));
+        }
+        // ── 구조 확장(04 269~271): 게이지·종류의 동작·장식 칸·그림 이름 틀 ──
+
+        [Test]
+        public void 능력치표에_더한_게이지는_조건과_효과에_쓸_수_있다()
+        {
+            var defs = TestData.LoadWith("stats", json => json.TrimEnd().TrimEnd(']') +
+                ",{\"id\":\"trust\",\"name\":\"믿음\",\"group\":\"gauge\",\"min\":0,\"max\":10,\"order\":9,\"display\":\"bar\"}]");
+            var game = new GameContext(defs, TurnController.NewGameState(defs, 1), new MetaProgress());
+            Assert.AreEqual(0, GaugeAccess.Get(game, "trust"));
+            ContentUse.Apply(game, "gauge:trust+4");
+            Assert.IsTrue(ContentUse.IsMet(game, "gauge:trust>=4"));
+            ContentUse.Apply(game, "gauge:믿음+99");
+            Assert.AreEqual(10, GaugeAccess.Get(game, "trust"), "표의 max에서 멈춘다");
+            Assert.AreEqual(0, game.State.Child.Fatigue);
+        }
+
+        [Test]
+        public void 게이지_말은_이름표에서_읽는다()
+        {
+            Assert.AreEqual("피로가 풀려요", ContentText.Effects(ctx, "gauge:fatigue-5", false));
+            Assert.AreEqual("기분 +1", ContentText.Effects(ctx, "gauge:mood+1", true));
+        }
+
+        [Test]
+        public void 종류의_동작은_types_표에서_읽는다()
+        {
+            Assert.IsTrue(ctx.Defs.ItemCategory("service").UseOnBuy);
+            Assert.IsFalse(ctx.Defs.ItemCategory("service").Keep);
+            Assert.IsTrue(ctx.Defs.ItemCategory("gift").Giftable);
+            Assert.IsTrue(ctx.Defs.ItemCategory("nowhere").Keep, "표에 없는 종류는 소지품에 남는 보통 물건");
+            Assert.IsTrue(ctx.Defs.OutfitKind("casual").Seasonal);
+            Assert.IsTrue(ctx.Defs.OutfitKind("outing").Outing);
+            Assert.IsTrue(ctx.Defs.DecorKind("gift").Shelf);
+        }
+
+        [Test]
+        public void types에_없는_종류와_없는_장식_칸은_검사에서_걸린다()
+        {
+            var item = ctx.Defs.Items[0];
+            ctx.Defs.Balance.Types.ItemCategories.RemoveAll(c => c.Id == item.Category);
+            var decor = ctx.Defs.Decor[0];
+            ctx.Defs.Balance.Ui.DecorSlots.RemoveAll(x => x.Id == decor.Slot);
+            var errors = DataValidator.Validate(ctx.Defs).Errors;
+            CollectionAssert.Contains(errors, $"[오류] items/{item.Id}: 알 수 없는 종류 '{item.Category}'");
+            CollectionAssert.Contains(errors, $"[오류] decor/{decor.Id}: 알 수 없는 칸 '{decor.Slot}'");
+        }
+
+        [Test]
+        public void 그림_이름은_이름_틀로_만든다()
+        {
+            Assert.AreEqual("bg_shop_dusk", ArtNames.Of(ctx.Defs, ArtNames.Shop, ("time", "dusk")));
+            Assert.AreEqual("bg_market_day", ArtNames.Of(ctx.Defs, ArtNames.Place, ("location", "market"), ("time", "day")));
+            Assert.AreEqual("daughter_child_stand_casual", ArtNames.Stand(ctx.Defs.Balance.Wardrobe, "child", "casual"));
+            ctx.Defs.Balance.Ui.ArtNames.Remove(ArtNames.Icon);
+            CollectionAssert.Contains(DataValidator.Validate(ctx.Defs).Errors, "[오류] balance/ui: artNames에 'icon' 이름 틀이 없음");
         }
     }
 }

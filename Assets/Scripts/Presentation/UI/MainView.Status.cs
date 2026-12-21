@@ -142,6 +142,9 @@ namespace MysteryShop.Presentation.UI
             condition.Add(Ui.Heading("컨디션"));
             condition.Add(Spaced(GaugeLine("피로", GameDefinitions.FatigueId, child.Fatigue, S.Defs.Balance.Fatigue.CollapseAt, new Color32(0xC9, 0x74, 0x3E, 0xFF), numbers)));
             condition.Add(GaugeLine("유대", GameDefinitions.BondId, child.Bond, System.Math.Max(100, child.Bond), new Color32(0x5B, 0x6F, 0xA8, 0xFF), numbers));
+            // 능력치표에 더한 그 밖의 관리 게이지(04 269)
+            foreach (var extra in S.Defs.Stats.Where(x => x.Group == GameDefinitions.GaugeGroup && x.Id != GameDefinitions.FatigueId && x.Id != GameDefinitions.BondId).OrderBy(x => x.Order))
+                condition.Add(GaugeLine(extra.Name, extra.Id, GaugeAccess.Get(ctx, extra.Id), extra.Max, new Color32(0x5B, 0x6F, 0xA8, 0xFF), numbers));
             if (numbers) condition.Add(Ui.Text($"기분 {MoodName(Progress.MoodStage(ctx))} ({child.Mood})", "text-soft", "text-sub"));
             right.Add(condition);
 
@@ -240,7 +243,7 @@ namespace MysteryShop.Presentation.UI
             card.style.width = width;
             card.style.height = width * 600f / 480f;
             var window = Ui.Box("photo-window");
-            var shop = Art($"bg_shop_blur_{photo.Season}");
+            var shop = Art(ArtName(ArtNames.ShopBlur, ("season", photo.Season)));
             if (shop != null)
             {
                 var back = Ui.Box("fill", "backdrop-picture");
@@ -253,7 +256,7 @@ namespace MysteryShop.Presentation.UI
             if (worn != null) names.Add(worn.Image.Replace("_outfit_", "_stand_"));
             var casual = OutfitRules.CasualFor(S.Defs, photo.AgeStage, photo.Season);
             if (casual != null) names.Add(casual.Image.Replace("_outfit_", "_stand_"));
-            names.AddRange(CharacterArt.DaughterNames(photo.AgeStage, OutfitDef.Casual, photo.Season, S.Defs.Balance.Wardrobe));
+            names.AddRange(CharacterArt.DaughterNames(photo.AgeStage, S.Defs.Balance.Wardrobe.DefaultOutfit, photo.Season, S.Defs.Balance.Wardrobe));
             var figure = names.Select(Art).FirstOrDefault(found => found != null);
             if (figure != null) window.Add(FigurePicture(Ui.Box("photo-figure"), figure, photo.AgeStage));
             card.Add(window);

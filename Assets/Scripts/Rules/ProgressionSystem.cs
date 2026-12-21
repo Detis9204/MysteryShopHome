@@ -67,7 +67,7 @@ namespace MysteryShop.Rules
                 }
                 var balance = ctx.Defs.Balance.Wardrobe;
                 var others = OwnedOutings(ctx).Where(id => id != outfitId).ToList();
-                if (outfit.Kind == "outing" && others.Count > 0
+                if (ctx.Defs.OutfitKind(outfit.Kind).Outing && others.Count > 0
                     && balance.RefuseStages.TryGetValue(stage, out int chance) && GameRandom.Roll(state, chance))   // [조정값] refuseStages
                 {
                     result.Worn = others[GameRandom.Range(state, others.Count)];
@@ -99,7 +99,7 @@ namespace MysteryShop.Rules
 
         static System.Collections.Generic.List<string> OwnedOutings(GameContext ctx) =>
             ctx.Defs.Outfits
-                .Where(o => o.Kind == "outing" && o.Stage == ctx.State.Calendar.AgeStage && ctx.State.Wardrobe.Owned.Contains(o.Id))
+                .Where(o => ctx.Defs.OutfitKind(o.Kind).Outing && o.Stage == ctx.State.Calendar.AgeStage && ctx.State.Wardrobe.Owned.Contains(o.Id))
                 .Select(o => o.Id).ToList();
 
         // 장소표의 해금 조건을 채운 장소를 연다. 조건이 빈 장소는 처음부터 열린다. 한 번 열린 장소는 닫지 않는다.

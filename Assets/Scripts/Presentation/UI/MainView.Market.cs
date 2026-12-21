@@ -130,12 +130,12 @@ namespace MysteryShop.Presentation.UI
         string ItemArt(ItemDef item)
         {
             if (item.Outfit != null) return S.Defs.Outfits.FirstOrDefault(o => o.Id == item.Outfit)?.Image ?? item.Id;
-            if (item.Category == "decor")
+            if (S.Defs.ItemCategory(item.Category).DecorArt)
             {
                 var decor = S.Defs.Decor.FirstOrDefault(d => ContentUse.Feeds(S.Defs, item.Use, d.Condition));   // 물건이 켜는 것을 보는 장식
                 return decor?.Image ?? item.Id;
             }
-            return $"prop_item_{item.Id}";
+            return ArtName(ArtNames.ItemProp, ("item", item.Id));
         }
 
         VisualElement InlineDaughter(string outfit)
@@ -170,7 +170,7 @@ namespace MysteryShop.Presentation.UI
             grid.style.marginTop = 14;
             grid.Add(ItemCard("계절 평상복", ctx.State.Child.Outfit == null ? "입는 중 · 자동" : "자동", OutfitRules.CasualFor(S.Defs, stage, ctx.State.Calendar.Season)?.Image ?? "",
                 false, () => { S.Wear(null); Refresh(); }, ctx.State.Child.Outfit == null, stage));
-            foreach (var outfit in S.Defs.Outfits.Where(o => o.Stage == stage && wardrobe.Owned.Contains(o.Id) && o.Kind != OutfitDef.Casual))
+            foreach (var outfit in S.Defs.Outfits.Where(o => o.Stage == stage && wardrobe.Owned.Contains(o.Id) && !S.Defs.OutfitKind(o.Kind).Seasonal))
             {
                 bool wearing = worn?.Id == outfit.Id;
                 string id = outfit.Id;
@@ -199,7 +199,7 @@ namespace MysteryShop.Presentation.UI
         {
             if (!string.IsNullOrEmpty(o.Name)) return o.Name;
             var item = S.Defs.Items.FirstOrDefault(i => i.Outfit == o.Id);
-            return item?.Name ?? (o.Kind == OutfitDef.Casual ? $"{SeasonName(o.Season)} {KindName(o)}" : KindName(o));
+            return item?.Name ?? (S.Defs.OutfitKind(o.Kind).Seasonal ? $"{SeasonName(o.Season)} {KindName(o)}" : KindName(o));
         }
 
         // ── 소지품: 선물·가게 꾸미기·손님에게 받은 물건, 선물 주기 ──
@@ -233,7 +233,7 @@ namespace MysteryShop.Presentation.UI
             }
 
             var picked = S.Defs.Items.FirstOrDefault(i => i.Id == marketPick);
-            if (picked == null || picked.Category != "gift")
+            if (picked == null || !S.Defs.ItemCategory(picked.Category).Giftable)
             {
                 right.Add(Ui.Text("선물을 고르면 손님에게 줄 수 있어요", "text-soft"));
                 return;

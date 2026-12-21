@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using MysteryShop.Common;
 using MysteryShop.Definitions;
@@ -32,9 +33,10 @@ namespace MysteryShop.Rules
                 .ToList();
 
             // 3) 지금 보이는 장식
+            var slotOrder = (ctx.Defs.Balance.Ui?.DecorSlots ?? new List<DecorSlotDef>()).Select(x => x.Id).ToList();   // 칸 순서는 ui.decorSlots에 적힌 순서
             var visible = ctx.Defs.Decor
-                .Where(d => d.Kind == DecorDef.GiftKind ? shelf.Contains(d.Id) : EventRules.IsMet(ctx, d.Condition))
-                .OrderBy(d => System.Array.IndexOf(DecorDef.Slots, d.Slot))
+                .Where(d => ctx.Defs.DecorKind(d.Kind).Shelf ? shelf.Contains(d.Id) : EventRules.IsMet(ctx, d.Condition))
+                .OrderBy(d => slotOrder.IndexOf(d.Slot))
                 .ThenBy(d => d.Order)
                 .Select(d => d.Id)
                 .ToList();

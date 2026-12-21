@@ -18,6 +18,9 @@
       "moodWhen": { "good": "좋을", "normal": "평온할", "low": "처질" },
       "stage": { "child": "유년기", "teen": "사춘기", "young": "청년기" },
       "parent": { "mom": "엄마", "dad": "아빠" },
+      "gauge": { "mood": "기분" },
+      "gaugeUp": { "fatigue": "조금 피곤해져요", "mood": "기분이 좋아져요", "bond": "더 가까워져요" },
+      "gaugeDown": { "fatigue": "피로가 풀려요", "mood": "기분이 처져요", "bond": "조금 서먹해져요" },
       "activityCategory": { "learn": "배움", "shop": "가게 일", "job": "손님 돕기", "parttime": "바깥 아르바이트", "outing": "외출", "relax": "쉼", "request": "의뢰" },
       "itemCategory": { "outfit": "외출복", "gift": "선물", "decor": "가게 꾸미기", "service": "준비" },
       "itemLead": { "decor": "가게에 걸어 두어요", "service": "사면 바로 준비해요" },
@@ -34,6 +37,25 @@
       { "id": "spirit", "tab": "요괴·정령", "name": "요괴·정령 · 저녁에 와요", "when": "저녁", "kinds": ["yokai"] },
       { "id": "special", "tab": "특별", "name": "특별", "when": "낮", "kinds": ["special"] }
     ],
+    "decorSlots": [
+      { "id": "top", "y": 255, "x": 95, "step": 140, "hanging": false },
+      { "id": "middle", "y": 420, "x": 95, "step": 140, "hanging": false, "emptyNote": "손님 선물이 여기 쌓여요" },
+      { "id": "showcase", "y": 706, "x": 1180, "step": 110, "plainY": 690, "plainStep": 140, "hanging": false },
+      { "id": "wall", "y": 110, "x": 1150, "step": 140, "hanging": true }
+    ],
+    "artNames": {
+      "daughter": "daughter_{stage}",
+      "room": "bg_room_{stage}",
+      "roomProp": "prop_room_{stat}",
+      "shop": "bg_shop_{time}",
+      "shopBlur": "bg_shop_blur_{season}",
+      "place": "bg_{location}_{time}",
+      "itemProp": "prop_item_{item}",
+      "object": "ui_obj_{name}",
+      "icon": "ui_icon_{name}",
+      "statIcon": "stat_{stat}",
+      "gaugeIcon": "gauge_{stat}"
+    },
     "particles": {
       "petal": { "color": "#F4B6C6", "alpha": 0.88, "flat": 1.0, "pointed": true },
       "light": { "color": "#FFF1B8", "alpha": 0.56, "flat": 1.0, "pointed": false },
@@ -45,6 +67,30 @@
       "consultWish": "{parent}, 나는 이 길로 가 보고 싶어.",
       "consultOther": "이 길도 좋을 것 같아. {parent} 생각은 어때?"
     }
+  },
+  "types": {
+    "itemCategories": [
+      { "id": "gift", "wardrobe": false, "once": false, "useOnBuy": false, "keep": true, "giftable": true, "decorArt": false },
+      { "id": "outfit", "wardrobe": true, "once": false, "useOnBuy": false, "keep": true, "giftable": false, "decorArt": false },
+      { "id": "decor", "wardrobe": false, "once": true, "useOnBuy": true, "keep": true, "giftable": false, "decorArt": true },
+      { "id": "service", "wardrobe": false, "once": false, "useOnBuy": true, "keep": false, "giftable": false, "decorArt": false }
+    ],
+    "outfitKinds": [
+      { "id": "casual", "seasonal": true, "outing": false },
+      { "id": "work", "seasonal": false, "outing": false },
+      { "id": "outing", "seasonal": false, "outing": true },
+      { "id": "event", "seasonal": false, "outing": false },
+      { "id": "sleep", "seasonal": false, "outing": false },
+      { "id": "uniform", "seasonal": false, "outing": false }
+    ],
+    "decorKinds": [
+      { "id": "season", "shelf": false, "prize": false },
+      { "id": "gift", "shelf": true, "prize": false },
+      { "id": "showcase", "shelf": false, "prize": false },
+      { "id": "special", "shelf": false, "prize": false },
+      { "id": "trophy", "shelf": false, "prize": true },
+      { "id": "custom", "shelf": false, "prize": false }
+    ]
   },
   "tutorial": null,
   "sound": null,
@@ -297,6 +343,7 @@
   },
   "wardrobe": {
     "defaultOutfit": "casual",
+    "standName": "daughter_{stage}_stand_{outfit}",
     "seasonVariant": {
       "spring": "winter",
       "summer": "summer",

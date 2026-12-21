@@ -42,7 +42,7 @@ namespace MysteryShop.Common
         readonly string gauge; readonly int amount;
         public ModifyGauge(string gauge, int amount) { this.gauge = gauge; this.amount = amount; }
 
-        public string Describe(GameContext ctx, bool numbers) => numbers ? $"{NumberText.Gauge(ctx, gauge)} {NumberText.Signed(amount)}" : NumberText.GaugeWords(gauge, amount);
+        public string Describe(GameContext ctx, bool numbers) => numbers ? $"{NumberText.Gauge(ctx, gauge)} {NumberText.Signed(amount)}" : NumberText.GaugeWords(ctx, gauge, amount);
         public void Apply(GameContext ctx)
         {
             int min, max;
@@ -152,7 +152,7 @@ namespace MysteryShop.Common
         public void Apply(GameContext ctx)
         {
             // 의상 아이템은 소지품 대신 옷장에 그 복장을 넣는다(손님 옷 선물, 2026-11-26)
-            var outfit = ctx.Defs.Items.FirstOrDefault(i => i.Id == item && i.Category == "outfit")?.Outfit;
+            var outfit = ctx.Defs.Items.FirstOrDefault(i => i.Id == item && ctx.Defs.ItemCategory(i.Category).Wardrobe)?.Outfit;
             if (outfit != null)
             {
                 if (amount > 0 && !ctx.State.Wardrobe.Owned.Contains(outfit)) ctx.State.Wardrobe.Owned.Add(outfit);

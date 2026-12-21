@@ -94,7 +94,10 @@ namespace MysteryShop.Rules
             state.Calendar.AgeStage = ProgressionSystem.StageForTurn(defs, 1);
             state.Wallet.Money = defs.Balance.Economy.StartMoney;
             foreach (var stat in defs.Stats)
+            {
                 if (stat.Group != GameDefinitions.GaugeGroup) state.Child.Stats[stat.Id] = stat.Min;
+                else if (stat.Id != GameDefinitions.FatigueId && stat.Id != GameDefinitions.BondId) state.Child.Gauges[stat.Id] = stat.Min;   // 표에 더한 게이지(04 269)
+            }
             return state;
         }
 

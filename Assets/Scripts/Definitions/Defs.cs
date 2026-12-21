@@ -218,10 +218,6 @@ namespace MysteryShop.Definitions
     [JsonObject(ItemRequired = Required.AllowNull)]
     public class DecorDef
     {
-        public const string GiftKind = "gift";
-        public static readonly string[] Kinds = { "season", GiftKind, "showcase", "special", "trophy", "custom" };
-        public static readonly string[] Slots = { "top", "middle", "showcase", "wall" };
-
         public string Id { get; set; }
         public string Kind { get; set; }
         public string Slot { get; set; }
@@ -234,10 +230,7 @@ namespace MysteryShop.Definitions
     [JsonObject(ItemRequired = Required.AllowNull)]
     public class OutfitDef
     {
-        public const string Casual = "casual";
-        public const string Outing = "outing";
         public const string DefaultSource = "default";
-        public static readonly string[] Kinds = { Casual, "work", "outing", "event", "sleep", "uniform" };
 
         public string Id { get; set; }
         public string Name { get; set; }    // 옷장·시장에 보일 이름(2026-11-26)

@@ -39,6 +39,14 @@ namespace MysteryShop.Definitions
         public EventDef FindEvent(string id) => Events.FirstOrDefault(e => e.Id == id);
         public SeasonDef FindSeason(string id) => Seasons.FirstOrDefault(s => s.Id == id);
 
+        // 종류의 동작(balance types). 표에 없는 종류는 아무 표시도 없는 것으로 본다(물건은 소지품에 남김)
+        static readonly ItemCategoryDef PlainItem = new ItemCategoryDef { Keep = true };
+        static readonly OutfitKindDef PlainOutfit = new OutfitKindDef();
+        static readonly DecorKindDef PlainDecor = new DecorKindDef();
+        public ItemCategoryDef ItemCategory(string id) => Balance.Types?.ItemCategories?.FirstOrDefault(c => c.Id == id) ?? PlainItem;
+        public OutfitKindDef OutfitKind(string id) => Balance.Types?.OutfitKinds?.FirstOrDefault(k => k.Id == id) ?? PlainOutfit;
+        public DecorKindDef DecorKind(string id) => Balance.Types?.DecorKinds?.FirstOrDefault(k => k.Id == id) ?? PlainDecor;
+
         static readonly JsonSerializerSettings Settings = new JsonSerializerSettings
         {
             // 표에 오타 난 열 이름이 조용히 무시되지 않게 한다.

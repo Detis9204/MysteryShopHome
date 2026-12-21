@@ -8,7 +8,7 @@ namespace MysteryShop.Common
     public static class OutfitRules
     {
         public static OutfitDef CasualFor(GameDefinitions defs, string stage, string season) =>
-            defs.Outfits.FirstOrDefault(o => o.Stage == stage && o.Kind == OutfitDef.Casual && o.Season == season);
+            defs.Outfits.FirstOrDefault(o => o.Stage == stage && defs.OutfitKind(o.Kind).Seasonal && o.Season == season);
 
         // 장면 옷(이벤트표 outfit, wardrobe.sickOutfit): 지금 단계의 <단계>_<이름> 복장. 없으면 null(입은 옷 그대로)
         public static OutfitDef ForScene(GameDefinitions defs, string stage, string name) =>

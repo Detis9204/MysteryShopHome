@@ -11,7 +11,8 @@ namespace MysteryShop.Common
         public const string Mood = "mood", MoodWhen = "moodWhen", StageGroup = "stage", ParentGroup = "parent",
             ActivityCategory = "activityCategory", ItemCategory = "itemCategory", ItemLead = "itemLead", ItemEffectLead = "itemEffectLead",
             OutfitKind = "outfitKind", EventKind = "eventKind", GuestKind = "guestKind",
-            TalkKind = "talkKind", TalkLine = "talkLine", TalkStaging = "talkStaging";
+            TalkKind = "talkKind", TalkLine = "talkLine", TalkStaging = "talkStaging",
+            Gauge = "gauge", GaugeUp = "gaugeUp", GaugeDown = "gaugeDown";
 
         public static bool TryOf(GameDefinitions defs, string group, string id, out string name)
         {
@@ -41,5 +42,27 @@ namespace MysteryShop.Common
         // 저녁 시간대인가(balance schedule.bands.<id>.dusk)
         public static bool IsDusk(GameDefinitions defs, string band) =>
             band != null && defs.Balance.Schedule.Bands.TryGetValue(band, out var def) && def.Dusk;
+    }
+
+    // 그림 이름 틀(balance ui.artNames): "bg_shop_{time}" 같은 틀의 {자리}를 채워 그림 이름을 만든다
+    public static class ArtNames
+    {
+        public const string Daughter = "daughter", Room = "room", RoomProp = "roomProp", Shop = "shop", ShopBlur = "shopBlur",
+            Place = "place", ItemProp = "itemProp", Object = "object", Icon = "icon", StatIcon = "statIcon", GaugeIcon = "gaugeIcon";
+        public static readonly string[] Keys = { Daughter, Room, RoomProp, Shop, ShopBlur, Place, ItemProp, Object, Icon, StatIcon, GaugeIcon };
+
+        public static string Fill(string pattern, params (string key, string value)[] parts)
+        {
+            string name = pattern ?? "";
+            foreach (var (key, value) in parts) name = name.Replace("{" + key + "}", value ?? "");
+            return name;
+        }
+
+        public static string Of(GameDefinitions defs, string key, params (string key, string value)[] parts) =>
+            Fill(defs.Balance.Ui?.ArtNames != null && defs.Balance.Ui.ArtNames.TryGetValue(key, out var pattern) ? pattern : "", parts);
+
+        // 딸 한 장짜리 그림(balance wardrobe.standName)
+        public static string Stand(WardrobeBalance wardrobe, string stage, string outfit) =>
+            Fill(wardrobe?.StandName, ("stage", stage), ("outfit", outfit));
     }
 }

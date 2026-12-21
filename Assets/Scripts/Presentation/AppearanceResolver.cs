@@ -30,7 +30,7 @@ namespace MysteryShop.Presentation
                   ?? OutfitRules.Worn(ctx);
             var look = new DaughterLook { OutfitId = outfit?.Id, Face = sceneFace ?? AutoFace(ctx) };
 
-            string stage = $"daughter_{cal.AgeStage}";
+            string stage = ArtNames.Of(defs, ArtNames.Daughter, ("stage", cal.AgeStage));   // 이름 틀은 balance ui.artNames
             look.Layers.Add($"{stage}_hairback");
             look.Layers.Add($"{stage}_body");
             if (outfit != null) look.Layers.Add(outfit.Image);
@@ -40,14 +40,15 @@ namespace MysteryShop.Presentation
             // 한 장짜리: 옷 그림 이름의 outfit을 stand로 바꾼 것 → (평상복) 대신 찾을 계절 → 계절을 뺀 이름
             if (outfit != null) look.Stands.Add(outfit.Image.Replace("_outfit_", "_stand_"));
             // 입혀 보기가 아니면, 아직 그림이 없는 옷은 그 계절 평상복 그림으로 대신 보여 준다(2026-11-26)
-            if (outfit == null || outfit.Kind == OutfitDef.Casual || outfitOverride == null)
+            if (outfit == null || defs.OutfitKind(outfit.Kind).Seasonal || outfitOverride == null)
             {
                 var casual = OutfitRules.CasualFor(defs, cal.AgeStage, cal.Season);
-                if (outfit != null && outfit.Kind != OutfitDef.Casual && casual != null) look.Stands.Add(casual.Image.Replace("_outfit_", "_stand_"));
+                if (outfit != null && !defs.OutfitKind(outfit.Kind).Seasonal && casual != null) look.Stands.Add(casual.Image.Replace("_outfit_", "_stand_"));
+                string plain = ArtNames.Stand(defs.Balance.Wardrobe, cal.AgeStage, defs.Balance.Wardrobe.DefaultOutfit);
                 var variant = defs.Balance.Wardrobe.SeasonVariant;
                 if (variant != null && variant.TryGetValue(cal.Season, out var other))
-                    look.Stands.Add($"{stage}_stand_{OutfitDef.Casual}_{other}");                  // [조정값] wardrobe.seasonVariant
-                look.Stands.Add($"{stage}_stand_{OutfitDef.Casual}");
+                    look.Stands.Add($"{plain}_{other}");                  // [조정값] wardrobe.seasonVariant
+                look.Stands.Add(plain);
             }
             look.Stands = look.Stands.Distinct().ToList();
             return look;
@@ -75,9 +76,9 @@ namespace MysteryShop.Presentation
             var child = ctx.State.Child;
             var top = ctx.Defs.Stats.Where(s => s.Group != GameDefinitions.GaugeGroup)
                 .OrderByDescending(s => child.Stats.TryGetValue(s.Id, out int v) ? v : 0).ThenBy(s => s.Order).FirstOrDefault();
-            return top == null ? null : $"prop_room_{top.Id}";
+            return top == null ? null : ArtNames.Of(ctx.Defs, ArtNames.RoomProp, ("stat", top.Id));
         }
 
-        public static string Room(GameContext ctx) => $"bg_room_{ctx.State.Calendar.AgeStage}";
+        public static string Room(GameContext ctx) => ArtNames.Of(ctx.Defs, ArtNames.Room, ("stage", ctx.State.Calendar.AgeStage));
     }
 }

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using MysteryShop.Common;
 using MysteryShop.Definitions;
 using UnityEngine;
 
@@ -40,7 +41,7 @@ namespace MysteryShop.Presentation
 
         public static IEnumerable<string> DaughterNames(string stage, string outfit, string season, WardrobeBalance wardrobe)
         {
-            string baseName = $"daughter_{stage}_stand_{outfit}";
+            string baseName = ArtNames.Stand(wardrobe, stage, outfit);   // 이름 틀은 balance wardrobe.standName
             if (wardrobe?.SeasonVariant != null && season != null && wardrobe.SeasonVariant.TryGetValue(season, out var variant))
                 yield return $"{baseName}_{variant}";
             yield return baseName;

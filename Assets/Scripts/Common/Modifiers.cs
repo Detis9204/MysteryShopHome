@@ -36,7 +36,7 @@ namespace MysteryShop.Common
             }
             // 입고 있는 외출복(규칙 5, 2026-11-24): 작아진 옷이면 Worn이 평상복을 돌려주므로 걸리지 않는다
             var worn = OutfitRules.Worn(ctx);
-            if (worn != null && worn.Kind == OutfitDef.Outing && worn.Modifier != null) yield return worn.Modifier;
+            if (worn != null && ctx.Defs.OutfitKind(worn.Kind).Outing && worn.Modifier != null) yield return worn.Modifier;
         }
 
         // 같은 종류(·대상)의 값을 곱해서 돌려준다. 없으면 1

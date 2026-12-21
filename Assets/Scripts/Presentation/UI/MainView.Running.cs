@@ -29,7 +29,7 @@ namespace MysteryShop.Presentation.UI
         UnityEngine.Texture2D PlaceBackdrop(ActivityDef activity, string band)
         {
             if (string.IsNullOrEmpty(activity.Location)) return null;
-            return (IsDusk(band) ? Art($"bg_{activity.Location}_dusk") : null) ?? Art($"bg_{activity.Location}_day");
+            return (IsDusk(band) ? Art(ArtName(ArtNames.Place, ("location", activity.Location), ("time", "dusk"))) : null) ?? Art(ArtName(ArtNames.Place, ("location", activity.Location), ("time", "day")));
         }
 
         VisualElement CutScene()
@@ -153,7 +153,7 @@ namespace MysteryShop.Presentation.UI
         {
             var grade = S.Defs.Balance.Festival.Grades.FirstOrDefault(g => g.Id == gradeId);
             if (grade == null || string.IsNullOrEmpty(grade.Effects)) return null;
-            var decor = S.Defs.Decor.FirstOrDefault(d => d.Kind == "trophy" && ContentUse.Feeds(S.Defs, grade.Effects, d.Condition));
+            var decor = S.Defs.Decor.FirstOrDefault(d => S.Defs.DecorKind(d.Kind).Prize && ContentUse.Feeds(S.Defs, grade.Effects, d.Condition));
             return decor != null ? Art(decor.Image) : null;
         }
 

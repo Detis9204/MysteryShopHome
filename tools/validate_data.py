@@ -11,9 +11,7 @@ SOUND_SCREENS = ("title", "slots", "gallery", "planning", "running", "report", "
 
 FLAG_PREFIXES = ("ev_", "ch_", "trait_", "end_", "count_", "meta_")
 TIMINGS = ("during", "after", "plan", "opening", "ending")
-DECOR_KINDS = ("season", "gift", "showcase", "special", "trophy", "custom")
-DECOR_SLOTS = ("top", "middle", "showcase", "wall")
-OUTFIT_KINDS = ("casual", "work", "outing", "event", "sleep", "uniform")
+ART_NAME_KEYS = ("daughter", "room", "roomProp", "shop", "shopBlur", "place", "itemProp", "object", "icon", "statIcon", "gaugeIcon")
 BUBBLE_SCREENS = ("main", "schedule", "status")
 NUM = r"-?\d+"
 COND_PATTERNS = {
@@ -260,24 +258,31 @@ def main(folder):
             queued_events.add(ev)
     stage_ids = [s["id"] for s in balance["stages"]]
     season_ids = {x["id"] for x in seasons}
+    # 종류의 동작 표: 표가 쓰는 종류는 모두 여기 있어야 한다
+    types = balance.get("types") or {}
+    item_cats = {c["id"]: c for c in types.get("itemCategories") or []}
+    outfit_kinds = {k["id"]: k for k in types.get("outfitKinds") or []}
+    decor_kinds = {k["id"]: k for k in types.get("decorKinds") or []}
+    decor_slots = [x["id"] for x in (balance.get("ui") or {}).get("decorSlots") or []]
+    def kind_is(table, key, flag): return bool((table.get(key) or {}).get(flag))
     for x in decor:
         w = f"decor/{x['id']}"
         check_cond(x["condition"], w)
-        if x["kind"] not in DECOR_KINDS: rep.err(w, f"알 수 없는 종류 '{x['kind']}'")
-        if x["slot"] not in DECOR_SLOTS: rep.err(w, f"알 수 없는 칸 '{x['slot']}'")
+        if x["kind"] not in decor_kinds: rep.err(w, f"알 수 없는 종류 '{x['kind']}'")
+        if x["slot"] not in decor_slots: rep.err(w, f"알 수 없는 칸 '{x['slot']}'")
     for o in outfits:
         w = f"outfits/{o['id']}"
         if not o.get("name"): rep.err(w, "복장의 name이 비어 있음")
-        if o.get("modifier") and o["kind"] != "outing": rep.err(w, "외출복이 아닌 복장에 modifier가 있음")
+        if o.get("modifier") and not kind_is(outfit_kinds, o["kind"], "outing"): rep.err(w, "외출복이 아닌 복장에 modifier가 있음")
         else: check_mod(o.get("modifier"), w)
         if o["stage"] not in stage_ids: rep.err(w, f"없는 나이대 '{o['stage']}'")
-        if o["kind"] not in OUTFIT_KINDS: rep.err(w, f"알 수 없는 종류 '{o['kind']}'")
-        if o["kind"] == "casual" and (o["season"] is None or o["season"] not in season_ids):
+        if o["kind"] not in outfit_kinds: rep.err(w, f"알 수 없는 종류 '{o['kind']}'")
+        if kind_is(outfit_kinds, o["kind"], "seasonal") and (o["season"] is None or o["season"] not in season_ids):
             rep.err(w, f"평상복의 계절이 계절표에 없음 '{o['season']}'")
         if o["source"] != "default" and o["source"] not in ids["item"]:
             rep.err(w, f"얻는 방법(source)이 default도 아이템 id도 아님 '{o['source']}'")
     for stage in dict.fromkeys(o["stage"] for o in outfits):
-        casual = sum(1 for o in outfits if o["stage"] == stage and o["kind"] == "casual")
+        casual = sum(1 for o in outfits if o["stage"] == stage and kind_is(outfit_kinds, o["kind"], "seasonal"))
         if casual != len(seasons): rep.warn("outfits", f"나이대 '{stage}'의 계절 평상복이 {casual}벌(계절마다 1벌)")
     for x in bubbles:
         w = f"bubbles/{x['id']}"
@@ -342,8 +347,8 @@ def main(folder):
     sick = balance["wardrobe"].get("sickOutfit")
     if sick and not scene_outfit_exists(sick): rep.err("balance/wardrobe", f"장면 옷 '{sick}'에 맞는 복장이 어느 단계에도 없음(sickOutfit)")
     for i in items:
-        if i["category"] not in ("gift", "outfit", "decor", "service"): rep.err(f"items/{i['id']}", f"알 수 없는 종류 '{i['category']}'")
-        elif i["category"] == "outfit" and i["outfit"] is None: rep.err(f"items/{i['id']}", "의상인데 outfit이 비어 있음")
+        if i["category"] not in item_cats: rep.err(f"items/{i['id']}", f"알 수 없는 종류 '{i['category']}'")
+        elif kind_is(item_cats, i["category"], "wardrobe") and i["outfit"] is None: rep.err(f"items/{i['id']}", "의상인데 outfit이 비어 있음")
     for key in ("tired", "bias", "good", "normal", "low"):
         if key not in balance["presentation"]["faces"]: rep.err("balance/presentation", f"표정 '{key}'가 faces에 없음")
     if (balance["presentation"].get("tiredFatigue") or 0) < 1: rep.err("balance/presentation", "tiredFatigue는 1 이상이어야 함")
@@ -392,12 +397,14 @@ def main(folder):
         moods3 = ("good", "normal", "low")
         stage_ids3 = [x["id"] for x in balance["stages"]]
         talk_kinds = list(balance["conversation"]["effects"])
+        gauge_ids = [x["id"] for x in stats if x["group"] == "gauge"] + ["mood"]
         needed = [
             ("mood", moods3), ("moodWhen", moods3), ("stage", stage_ids3), ("talkStaging", stage_ids3),
             ("parent", ("mom", "dad")),
             ("activityCategory", [a["category"] for a in acts]), ("itemCategory", [i["category"] for i in items]),
             ("outfitKind", [o["kind"] for o in outfits]), ("eventKind", [e["kind"] for e in events]),
             ("guestKind", [g["kind"] for g in guests]), ("talkKind", talk_kinds), ("talkLine", talk_kinds),
+            ("gauge", ("mood",)), ("gaugeUp", gauge_ids), ("gaugeDown", gauge_ids),
         ]
         for group, used in needed:
             for key in dict.fromkeys(x for x in used if x is not None):
@@ -406,6 +413,10 @@ def main(folder):
         for kind in dict.fromkeys(g["kind"] for g in guests):
             if sum(1 for x in ui.get("guestGroups") or [] if kind in (x.get("kinds") or [])) != 1:
                 rep.err("balance/ui", f"guestGroups에 손님 종류 '{kind}'가 없거나 두 번 들어 있음")
+        for key in ART_NAME_KEYS:
+            if blank((ui.get("artNames") or {}).get(key)):
+                rep.err("balance/ui", f"artNames에 '{key}' 이름 틀이 없음")
+        if blank(balance["wardrobe"].get("standName")): rep.err("balance/wardrobe", "standName(딸 그림 이름 틀)이 비어 있음")
         looks = ui.get("particles") or {}
         for x in seasons:
             if x.get("particle") and x["particle"] not in looks:

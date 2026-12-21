@@ -290,7 +290,7 @@ namespace MysteryShop.Presentation.UI
             track.Add(Ui.Text(text, "gauge-text"));
             gauge.Add(track);
             var medal = Ui.Box("gauge-medal");
-            var picture = Art($"ui_obj_{icon}");
+            var picture = Art(ArtName(ArtNames.Object, ("name", icon)));
             if (picture != null)
             {
                 var obj = Ui.Box("gauge-obj");
@@ -337,6 +337,7 @@ namespace MysteryShop.Presentation.UI
         string MoodName(string stage) => Word(Words.Mood, stage);
         string Word(string group, string id) => Words.Of(S.Defs, group, id);   // 이름표(balance ui.names)
         bool IsDusk(string band) => Words.IsDusk(S.Defs, band);
+        string ArtName(string key, params (string key, string value)[] parts) => ArtNames.Of(S.Defs, key, parts);   // 그림 이름 틀(balance ui.artNames)
         string ShopName => S.Defs.Balance.Ui?.ShopName ?? "";
         UiLines Lines => S.Defs.Balance.Ui?.Lines;
 
@@ -367,7 +368,7 @@ namespace MysteryShop.Presentation.UI
                     "save" => () => S.OpenSlots(true),
                     _ => () => Open(Window.Settings),
                 };
-                var medal = Ui.MedalButton(label, Art($"ui_obj_{name}"), click);
+                var medal = Ui.MedalButton(label, Art(ArtName(ArtNames.Object, ("name", name))), click);
                 if (name == "talk")
                 {
                     medal.SetEnabled(canTalk);
@@ -395,7 +396,7 @@ namespace MysteryShop.Presentation.UI
             string windowArt = seasonDef != null && seasonDef.Window.TryGetValue(time, out var w) && Art(w) != null ? w
                 : seasonDef != null && seasonDef.Window.TryGetValue("day", out var day) ? day : "";
             var windowPicture = Art(windowArt);
-            var shopPicture = Art($"bg_shop_{time}") ?? Art("bg_shop_day");
+            var shopPicture = Art(ArtName(ArtNames.Shop, ("time", time))) ?? Art(ArtName(ArtNames.Shop, ("time", "day")));
             if (windowPicture != null) back.Add(Picture(Place(Ui.Box(), 1260, 70, 600, 460), windowPicture));
             if (shopPicture != null) back.Add(Picture(Ui.Box("fill"), shopPicture));
             else
@@ -423,15 +424,15 @@ namespace MysteryShop.Presentation.UI
             }
             // 선반: 위칸 = 계절 상품, 가운데칸 = 손님 선물, 아랫칸 = 배경
             var visible = ctx.State.ShopDecor.Visible.Select(id => S.Defs.Decor.FirstOrDefault(d => d.Id == id)).Where(d => d != null).ToList();
-            AddProps(back, visible.Where(d => d.Slot == "top"), 255);
-            var gifts = visible.Where(d => d.Slot == "middle").ToList();
-            // 빈 선반 안내 글자는 바탕 그림이 없을 때만(그림이 있으면 벽에 쓰인 글처럼 보임, PM 점검 2026-12-05)
-            if (gifts.Count == 0 && shopPicture == null) back.Add(Place(Ui.Text("손님 선물이 여기 쌓여요", "text-soft", "text-small"), 160, 380, 300, 30));
-            AddProps(back, gifts, 420);
-            // 진열장 윗면: 바탕 그림(bg_shop_*)의 윗면이 y 692~705라 706에 맞춤(그림 없을 때의 계산대 상자는 690).
-            // 바탕 그림의 진열장 윗면은 x 1180~1850이 비어 있어(2026-12-05 화분·상자 지움), 간격 110으로 6개까지 한 줄.
-            AddProps(back, visible.Where(d => d.Slot == "showcase"), shopPicture != null ? 706 : 690, 1180, step: shopPicture != null ? 110 : 140);
-            AddProps(back, visible.Where(d => d.Slot == "wall"), 110, 1150, hanging: true);
+            // 칸의 자리는 balance ui.decorSlots(화면 그리기 값). 바탕 그림이 없으면 plainY·plainStep, 빈 칸 안내 글도 그때만
+            foreach (var slot in S.Defs.Balance.Ui?.DecorSlots ?? new System.Collections.Generic.List<DecorSlotDef>())
+            {
+                var props = visible.Where(d => d.Slot == slot.Id).ToList();
+                float y = shopPicture == null ? slot.PlainY ?? slot.Y : slot.Y;
+                if (props.Count == 0 && shopPicture == null && !string.IsNullOrEmpty(slot.EmptyNote))
+                    back.Add(Place(Ui.Text(slot.EmptyNote, "text-soft", "text-small"), slot.X + 65, y - 40, 300, 30));
+                AddProps(back, props, y, slot.X, slot.Hanging, shopPicture == null ? slot.PlainStep ?? slot.Step : slot.Step);
+            }
 
             // 키 재기 표시(해마다 한 줄, 규칙 12) — 그림 없이 코드로 긋는다
             foreach (int age in ctx.State.ShopDecor.HeightMarks)
@@ -641,7 +642,7 @@ namespace MysteryShop.Presentation.UI
             var back = Ui.Box("fill");
             back.pickingMode = PickingMode.Ignore;
             string season = S.Game != null ? S.Ctx.State.Calendar.Season : S.Defs.Balance.Prototype.Seasons.FirstOrDefault();
-            var picture = Art($"bg_shop_blur_{season}");
+            var picture = Art(ArtName(ArtNames.ShopBlur, ("season", season)));
             if (picture != null)
             {
                 var pic = Ui.Box("fill", "backdrop-picture");

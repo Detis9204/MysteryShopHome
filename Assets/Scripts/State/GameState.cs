@@ -105,6 +105,8 @@ namespace MysteryShop.State
         public int Fatigue;
         public int Bond;
         public int Mood;
+        // 능력치표에 더한 그 밖의 관리 게이지(04 269). 예전 세이브에는 없어 빈 채로 시작
+        public Dictionary<string, int> Gauges = new Dictionary<string, int>();
         public Dictionary<string, int> Tendencies = new Dictionary<string, int>();
         public string GrowingPain;       // 지금 성장통 종류(없으면 null, 규칙 3-1). 예전 세이브에는 없어 null
         public int GrowingPainTurns;     // 그 성장통이 지난 턴 수

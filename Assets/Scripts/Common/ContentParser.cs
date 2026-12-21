@@ -51,7 +51,7 @@ namespace MysteryShop.Common
         {
             if (Made.TryGetValue(defs, out var made) && made.statCount == defs.Stats.Count) return made;
             var names = defs.Stats.ToDictionary(s => s.Name, s => s.Id);
-            names["기분"] = GameDefinitions.MoodId;
+            foreach (string id in Words.Ids(defs, Words.Gauge)) names[Words.Of(defs, Words.Gauge, id)] = id;   // 능력치표에 없는 게이지(기분)
             var table = new NameTable(names) { statCount = defs.Stats.Count };
             Made.Remove(defs);
             Made.Add(defs, table);

@@ -19,7 +19,6 @@ namespace MysteryShop.Common
     {
         static readonly string[] FlagPrefixes = { "ev_", "ch_", "trait_", "end_", "count_", "meta_" };
         static readonly string[] Timings = { "during", "after", "plan", "opening", "ending" };
-        static readonly string[] ItemCategories = { "gift", "outfit", "decor", "service" };
 
         static bool SceneOutfitExists(GameDefinitions defs, string name) =>
             defs.Balance.Stages.Any(s => defs.Outfits.Any(o => o.Id == $"{s.Id}_{name}"));
@@ -334,29 +333,30 @@ namespace MysteryShop.Common
         {
             var stages = defs.Balance.Stages.Select(x => x.Id).ToList();
             var seasonIds = Set(defs.Seasons.Select(x => x.Id));
+            var types = defs.Balance.Types ?? new TypesBalance();   // 종류의 동작 표: 표가 쓰는 종류는 모두 여기 있어야 한다
             foreach (var d in defs.Decor)
             {
                 string where = $"decor/{d.Id}";
                 CheckCondition(d.Condition, where);
-                if (!DecorDef.Kinds.Contains(d.Kind)) report.Error(where, $"알 수 없는 종류 '{d.Kind}'");
-                if (!DecorDef.Slots.Contains(d.Slot)) report.Error(where, $"알 수 없는 칸 '{d.Slot}'");
+                if (types.DecorKinds == null || types.DecorKinds.All(k => k.Id != d.Kind)) report.Error(where, $"알 수 없는 종류 '{d.Kind}'");
+                if ((defs.Balance.Ui?.DecorSlots ?? new List<DecorSlotDef>()).All(x => x.Id != d.Slot)) report.Error(where, $"알 수 없는 칸 '{d.Slot}'");
             }
             foreach (var o in defs.Outfits)
             {
                 string where = $"outfits/{o.Id}";
                 if (string.IsNullOrEmpty(o.Name)) report.Error(where, "복장의 name이 비어 있음");
-                if (o.Modifier != null && o.Kind != OutfitDef.Outing) report.Error(where, "외출복이 아닌 복장에 modifier가 있음");
+                if (o.Modifier != null && !defs.OutfitKind(o.Kind).Outing) report.Error(where, "외출복이 아닌 복장에 modifier가 있음");
                 else CheckModifier(o.Modifier, where);
                 if (!stages.Contains(o.Stage)) report.Error(where, $"없는 나이대 '{o.Stage}'");
-                if (!OutfitDef.Kinds.Contains(o.Kind)) report.Error(where, $"알 수 없는 종류 '{o.Kind}'");
-                if (o.Kind == OutfitDef.Casual && (o.Season == null || !seasonIds.Contains(o.Season)))
+                if (types.OutfitKinds == null || types.OutfitKinds.All(k => k.Id != o.Kind)) report.Error(where, $"알 수 없는 종류 '{o.Kind}'");
+                if (defs.OutfitKind(o.Kind).Seasonal && (o.Season == null || !seasonIds.Contains(o.Season)))
                     report.Error(where, $"평상복의 계절이 계절표에 없음 '{o.Season}'");
                 if (o.Source != OutfitDef.DefaultSource && !ids["item"].Contains(o.Source))
                     report.Error(where, $"얻는 방법(source)이 default도 아이템 id도 아님 '{o.Source}'");
             }
             foreach (var stage in defs.Outfits.Select(o => o.Stage).Distinct())
             {
-                int casual = defs.Outfits.Count(o => o.Stage == stage && o.Kind == OutfitDef.Casual);
+                int casual = defs.Outfits.Count(o => o.Stage == stage && defs.OutfitKind(o.Kind).Seasonal);
                 if (casual != defs.Seasons.Count) report.Warn("outfits", $"나이대 '{stage}'의 계절 평상복이 {casual}벌(계절마다 1벌)");
             }
             foreach (var b in defs.Bubbles)
@@ -445,8 +445,8 @@ namespace MysteryShop.Common
             if (!string.IsNullOrEmpty(defs.Balance.Wardrobe.SickOutfit) && !SceneOutfitExists(defs, defs.Balance.Wardrobe.SickOutfit))
                 report.Error("balance/wardrobe", $"장면 옷 '{defs.Balance.Wardrobe.SickOutfit}'에 맞는 복장이 어느 단계에도 없음(sickOutfit)");
             foreach (var item in defs.Items)
-                if (!ItemCategories.Contains(item.Category)) report.Error($"items/{item.Id}", $"알 수 없는 종류 '{item.Category}'");
-                else if (item.Category == "outfit" && item.Outfit == null) report.Error($"items/{item.Id}", "의상인데 outfit이 비어 있음");
+                if (defs.Balance.Types?.ItemCategories == null || defs.Balance.Types.ItemCategories.All(c => c.Id != item.Category)) report.Error($"items/{item.Id}", $"알 수 없는 종류 '{item.Category}'");
+                else if (defs.ItemCategory(item.Category).Wardrobe && item.Outfit == null) report.Error($"items/{item.Id}", "의상인데 outfit이 비어 있음");
             foreach (var key in new[] { "tired", "bias", "good", "normal", "low" })
                 if (!defs.Balance.Presentation.Faces.ContainsKey(key))
                     report.Error("balance/presentation", $"표정 '{key}'가 faces에 없음");
@@ -500,6 +500,7 @@ namespace MysteryShop.Common
                 // 이름표: 표가 쓰는 분류·종류 id는 모두 화면 이름이 있어야 한다(새 분류는 이름만 더하면 됨)
                 var moods = new[] { "good", "normal", "low" };
                 var talkKinds = defs.Balance.Conversation.Effects.Keys.ToList();
+                var gaugeIds = defs.Stats.Where(x => x.Group == GameDefinitions.GaugeGroup).Select(x => x.Id).Append(GameDefinitions.MoodId).ToList();
                 var needed = new (string group, IEnumerable<string> used)[]
                 {
                     (Words.Mood, moods), (Words.MoodWhen, moods), (Words.StageGroup, stageIds), (Words.TalkStaging, stageIds),
@@ -507,6 +508,7 @@ namespace MysteryShop.Common
                     (Words.ActivityCategory, defs.Activities.Select(a => a.Category)), (Words.ItemCategory, defs.Items.Select(i => i.Category)),
                     (Words.OutfitKind, defs.Outfits.Select(o => o.Kind)), (Words.EventKind, defs.Events.Select(e => e.Kind)),
                     (Words.GuestKind, defs.Guests.Select(g => g.Kind)), (Words.TalkKind, talkKinds), (Words.TalkLine, talkKinds),
+                    (Words.Gauge, new[] { GameDefinitions.MoodId }), (Words.GaugeUp, gaugeIds), (Words.GaugeDown, gaugeIds),
                 };
                 foreach (var (group, used) in needed)
                     foreach (string id in used.Where(x => x != null).Distinct())
@@ -515,6 +517,10 @@ namespace MysteryShop.Common
                 foreach (string kind in defs.Guests.Select(g => g.Kind).Distinct())
                     if ((ui.GuestGroups ?? new List<GuestGroupDef>()).Count(x => x.Kinds != null && x.Kinds.Contains(kind)) != 1)
                         report.Error("balance/ui", $"guestGroups에 손님 종류 '{kind}'가 없거나 두 번 들어 있음");
+                foreach (string key in ArtNames.Keys)
+                    if (ui.ArtNames == null || !ui.ArtNames.TryGetValue(key, out var pattern) || Blank(pattern))
+                        report.Error("balance/ui", $"artNames에 '{key}' 이름 틀이 없음");
+                if (Blank(defs.Balance.Wardrobe.StandName)) report.Error("balance/wardrobe", "standName(딸 그림 이름 틀)이 비어 있음");
                 var looks = ui.Particles ?? new Dictionary<string, ParticleLook>();
                 foreach (var season in defs.Seasons.Where(x => !string.IsNullOrEmpty(x.Particle) && !looks.ContainsKey(x.Particle)))
                     report.Error($"seasons/{season.Id}", $"ui.particles에 없는 날림 효과 '{season.Particle}'");

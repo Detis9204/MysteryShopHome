@@ -344,7 +344,7 @@ namespace MysteryShop.Presentation.UI
             void Item(string icon, string name, string tail)
             {
                 var item = Ui.Box("row", "sched-effect");
-                var picture = Art($"ui_icon_{icon}@2x") ?? Art($"ui_icon_{icon}");
+                var picture = Art(ArtName(ArtNames.Icon, ("name", icon)) + "@2x") ?? Art(ArtName(ArtNames.Icon, ("name", icon)));
                 if (picture != null)
                 {
                     var mark = Ui.Box("sched-icon");
@@ -355,7 +355,7 @@ namespace MysteryShop.Presentation.UI
                 row.Add(item);
             }
             foreach (var stat in estimate.Stats.Where(s => s.Value != 0).OrderByDescending(s => s.Value))
-                Item(S.Defs.Stats.Any(d => d.Id == stat.Key && d.Group == GameDefinitions.GaugeGroup) ? $"gauge_{stat.Key}" : $"stat_{stat.Key}",   // 유대처럼 막대 능력치는 gauge_
+                Item(ArtName(S.Defs.FindStat(stat.Key)?.Group == GameDefinitions.GaugeGroup ? ArtNames.GaugeIcon : ArtNames.StatIcon, ("stat", stat.Key)),   // 유대처럼 막대 능력치는 gauge_
                      S.StatName(stat.Key), Arrows(stat.Value));
             foreach (var guest in estimate.Guests.Where(g => g.Value > 0))
             {

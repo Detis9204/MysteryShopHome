@@ -245,10 +245,12 @@ namespace MysteryShop.Presentation.UI
             preview.Add(Ui.Heading("미리 보기"));
             var row = Spaced(Ui.Box("row"));
             // 시작 계절의 유년기 평상복 그림이 있으면 그것을, 없으면 자리 표시(회차 전이라 AppearanceResolver 대신 이름으로 찾음)
-            var startPicture = Art($"daughter_child_stand_casual_{S.Defs.Balance.Prototype.Seasons.FirstOrDefault()}") ?? Art("daughter_child_stand_casual");
+            string firstStage = S.Defs.Balance.Stages[0].Id;
+            string startStand = ArtNames.Stand(S.Defs.Balance.Wardrobe, firstStage, S.Defs.Balance.Wardrobe.DefaultOutfit);
+            var startPicture = Art($"{startStand}_{S.Defs.Balance.Prototype.Seasons.FirstOrDefault()}") ?? Art(startStand);
             // 2026-12-09: 판 높이에 맞게 키우고, 그림 위의 빈 곳을 잘라 사람이 칸을 채우게
             var art = startPicture != null
-                ? FigurePicture(Ui.Box(), startPicture, "child")
+                ? FigurePicture(Ui.Box(), startPicture, firstStage)
                 : Ui.Box("art-spot").With(Ui.Text("딸 스탠딩\n9세 · 평상복", "text-soft", "text-center"));
             art.style.position = Position.Relative;
             art.style.width = 330;
