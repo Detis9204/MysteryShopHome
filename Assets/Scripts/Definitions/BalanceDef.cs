@@ -104,6 +104,7 @@ namespace MysteryShop.Definitions
         public string Id { get; set; }
         public bool Shelf { get; set; }       // 손님 선물: 선반 칸 수만큼만 보인다
         public bool Prize { get; set; }       // 축제 상: 시상 장면에 그림
+        public bool Seasonal { get; set; }    // 철마다 바뀌는 계절 상품: 앨범 사진에서는 맨 뒤 순위(04 272)
     }
 
     // 가게 장식 칸 하나의 자리. 화면 그리기 값

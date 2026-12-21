@@ -559,7 +559,7 @@ namespace MysteryShop.Presentation.UI
                     for (int i = 0; i < result.Album.Count; i++)
                     {
                         // 앨범 속지 위에 조금씩 기울여 테이프로 붙인 사진(04 262)
-                        var card = PhotoCard(result.Album[i], 240, true);
+                        var card = PhotoCard(result.Album, result.Album[i], 240, true);
                         card.style.marginLeft = 16;
                         card.style.marginRight = 16;
                         card.style.marginBottom = 28;
@@ -702,7 +702,7 @@ namespace MysteryShop.Presentation.UI
                 if (album == null || album.Count == 0) photos.Add(Ui.Text("생일마다 사진이 한 장씩 늘어요.", "text-soft"));
                 else foreach (var photo in album)
                 {
-                    var frame = PhotoCard(photo, 176);
+                    var frame = PhotoCard(album, photo, 176);
                     frame.style.marginRight = 12;
                     frame.style.marginBottom = 12;
                     photos.Add(frame);

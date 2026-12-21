@@ -152,5 +152,18 @@ namespace MysteryShop.Tests
             ctx.Defs.Balance.Presentation.PhotoDecorMax = -1;
             CollectionAssert.Contains(DataValidator.Validate(ctx.Defs).Errors, "[오류] balance/presentation: photoDecorMax는 0 이상이어야 함");
         }
+
+        [Test]
+        public void 사진_장식은_새로_생긴_것이_먼저고_계절_상품이_맨_뒤다()
+        {
+            var seasonal = ctx.Defs.Decor.First(d => ctx.Defs.DecorKind(d.Kind).Seasonal);
+            var others = ctx.Defs.Decor.Where(d => !ctx.Defs.DecorKind(d.Kind).Seasonal).Take(2).ToList();
+            Assert.AreEqual(2, others.Count);
+            var first = new AlbumPhoto { Turn = 3, Decor = { seasonal.Id, others[0].Id } };
+            var second = new AlbumPhoto { Turn = 7, Decor = { seasonal.Id, others[0].Id, others[1].Id } };
+            var album = new System.Collections.Generic.List<AlbumPhoto> { first, second };
+            CollectionAssert.AreEqual(new[] { others[0].Id, seasonal.Id }, PhotoDecor.Pick(ctx.Defs, album, first).Select(d => d.Id).ToList());
+            CollectionAssert.AreEqual(new[] { others[1].Id, others[0].Id, seasonal.Id }, PhotoDecor.Pick(ctx.Defs, album, second).Select(d => d.Id).ToList());
+        }
     }
 }

@@ -84,7 +84,7 @@
       { "id": "uniform", "seasonal": false, "outing": false }
     ],
     "decorKinds": [
-      { "id": "season", "shelf": false, "prize": false },
+      { "id": "season", "shelf": false, "prize": false, "seasonal": true },
       { "id": "gift", "shelf": true, "prize": false },
       { "id": "showcase", "shelf": false, "prize": false },
       { "id": "special", "shelf": false, "prize": false },
@@ -417,7 +417,7 @@
     "cutTimes": 3,
     "toastSeconds": 2,
     "tiredFatigue": 15,
-    "photoDecorMax": 4,
+    "photoDecorMax": 2,
     "textSpeed": 40,
     "gaugeWords": {
       "fatigue": [ { "min": 0, "word": "개운해요" }, { "min": 30, "word": "조금 피곤해요" }, { "min": 60, "word": "지쳐 있어요" }, { "min": 80, "word": "많이 지쳤어요" } ],

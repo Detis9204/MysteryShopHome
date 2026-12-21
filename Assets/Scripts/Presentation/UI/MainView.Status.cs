@@ -227,7 +227,7 @@ namespace MysteryShop.Presentation.UI
             row.style.flexWrap = Wrap.Wrap;
             foreach (var photo in album)
             {
-                var card = PhotoCard(photo, 200);
+                var card = PhotoCard(album, photo, 200);
                 card.style.marginRight = 16;
                 card.style.marginBottom = 16;
                 row.Add(card);
@@ -237,7 +237,7 @@ namespace MysteryShop.Presentation.UI
         }
 
         // 생일 사진 칸(04 262): 그 계절의 흐린 가게 + 그날 옷의 딸(윗몸) 위에 즉석 사진 틀, 아래 여백에 나이. 틀 그림은 480×600, 사진 창은 왼 30·위 30·너비 420·높이 440
-        VisualElement PhotoCard(MysteryShop.State.AlbumPhoto photo, float width, bool tape = false)
+        VisualElement PhotoCard(IReadOnlyList<MysteryShop.State.AlbumPhoto> album, MysteryShop.State.AlbumPhoto photo, float width, bool tape = false)
         {
             var card = Ui.Box("photo-card");
             card.style.width = width;
@@ -250,9 +250,8 @@ namespace MysteryShop.Presentation.UI
                 back.style.backgroundImage = RetroLook.Of(shop);
                 window.Add(back);
             }
-            // 그날 가게에 보이던 장식(04 272): 딸 뒤 양옆 아래부터 작게. 그림이 있는 것만, 장식표 순서대로
-            var props = (photo.Decor ?? new List<string>())
-                .Select(id => S.Defs.Decor.FirstOrDefault(d => d.Id == id)).Where(d => d != null)
+            // 그날 가게에 보이던 장식(04 272): 딸 뒤 양옆 아래에 작게. 그림이 있는 것만, 새로 생긴 것 먼저(PhotoDecor.Pick)
+            var props = PhotoDecor.Pick(S.Defs, album, photo)
                 .Select(d => Art(d.Image)).Where(found => found != null)
                 .Take(S.Defs.Balance.Presentation.PhotoDecorMax).ToList();   // [조정값] presentation.photoDecorMax
             for (int i = 0; i < props.Count; i++)
