@@ -62,7 +62,7 @@ namespace MysteryShop.Presentation
             var state = TurnController.NewGameState(Defs, seed);
             var profile = state.Profile;
             profile.Parent = setup.Parent == "dad" ? "dad" : "mom";
-            profile.ChildName = string.IsNullOrWhiteSpace(setup.ChildName) ? "하루" : setup.ChildName.Trim();
+            profile.ChildName = Words.ChildName(Defs, setup.ChildName);
             profile.ParentName = (setup.ParentName ?? "").Trim();
             if (Defs.Balance.Prototype.Seasons.Contains(setup.ParentBirthSeason)) profile.ParentBirthSeason = setup.ParentBirthSeason;
             if (Defs.Balance.Prototype.Seasons.Contains(setup.ChildBirthSeason)) profile.ChildBirthSeason = setup.ChildBirthSeason;
@@ -487,12 +487,12 @@ namespace MysteryShop.Presentation
             bus.Subscribe<ApPenaltyScheduled>(r => AddLog($"많이 지친 채로 하루가 끝났다. 다음 턴 AP −{r.Amount}"));
             bus.Subscribe<IntimacyLevelRaised>(e => AddLog($"    {Hangul.With(GuestName(e.GuestId))} 더 가까워졌다 (친밀도 {e.Level}단계)"));
             bus.Subscribe<ReputationLevelRaised>(e => AddLog($"    가게 평판이 올랐다 ({e.Level}단계)"));
-            bus.Subscribe<AgeStageChanged>(e => AddLog($"{Hangul.Subject(Ctx.State.Profile.ChildName)} {e.Age}살, {AgeStageIs.NameOf(e.To)}에 들어섰다"));
+            bus.Subscribe<AgeStageChanged>(e => AddLog($"{Hangul.Subject(Ctx.State.Profile.ChildName)} {e.Age}살, {Words.Stage(Defs, e.To)}에 들어섰다"));
             bus.Subscribe<LocationUnlocked>(e => AddLog($"새로 갈 수 있는 곳: {Defs.Locations.First(l => l.Id == e.LocationId).Name}"));
             bus.Subscribe<TraitGained>(e => AddLog($"특성을 얻었다: {Defs.FindTrait(e.TraitId).Name}"));
             bus.Subscribe<ContentWarning>(w => AddLog($"[데이터 경고] {w.Message}"));
             bus.Subscribe<ParentTalked>(t =>
-                TalkResult = $"{DebugTextRunner.TalkName(t.Kind)}를 했다." + (t.Hint != "" ? $" 「{t.Hint}」" : ""));
+                TalkResult = $"{DebugTextRunner.TalkName(Defs, t.Kind)}를 했다." + (t.Hint != "" ? $" 「{t.Hint}」" : ""));
             bus.Subscribe<GameSaved>(s =>
             {
                 WriteThumbnail(s.Slot);

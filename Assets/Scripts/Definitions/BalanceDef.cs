@@ -47,7 +47,11 @@ namespace MysteryShop.Definitions
         public GradeBalance Grade { get; set; }          // 옛 게임 색감(2026-12-05, 08 5-0-1). null이면 색감 없음
         // 화면 글(2026-12-21, 코드 정리 5): 화면 코드에 적혀 있던 이름·대사
         public string ShopName { get; set; }                      // 가게 이름(간판·타이틀·새 게임)
-        public Dictionary<string, string> MoodNames { get; set; } // 기분 단계(good·normal·low) → 화면 이름
+        public string DefaultChildName { get; set; }              // 이름을 비워 두면 쓰는 딸 이름
+        // 이름표(2026-12-21, 확장 정리): 묶음(mood·stage·itemCategory…) → id → 화면 이름. 읽는 곳은 Common/Words
+        public Dictionary<string, Dictionary<string, string>> Names { get; set; }
+        public List<GuestGroupDef> GuestGroups { get; set; }      // 손님 도감 묶음(탭·제목·잘 오는 때·손님 종류)
+        public Dictionary<string, ParticleLook> Particles { get; set; }   // 계절표 particle 이름 → 날리는 점의 모양
         public UiLines Lines { get; set; }                        // 화면 대사({parent}·{child} 사용 가능)
     }
 
@@ -64,6 +68,24 @@ namespace MysteryShop.Definitions
         public string VignetteColor { get; set; }  // [조정값] 가장자리 색 #RRGGBB
         public double Grain { get; set; }          // [조정값] 종이 결 0~1(멈춘 결)
         public double UiWarm { get; set; }         // [조정값] UI 층(화면 전체) 따뜻한 색 세기 0~1
+    }
+
+    public class GuestGroupDef
+    {
+        public string Id { get; set; }
+        public string Tab { get; set; }      // 도감 탭 이름
+        public string Name { get; set; }     // 묶음 제목
+        public string When { get; set; }     // ‘잘 오는 때’
+        public List<string> Kinds { get; set; }
+    }
+
+    // 날리는 점 하나의 모양. 화면 그리기 값
+    public class ParticleLook
+    {
+        public string Color { get; set; }    // #RRGGBB
+        public double Alpha { get; set; }    // 0~1
+        public double Flat { get; set; }     // 세로 ÷ 가로(1 = 동그라미)
+        public bool Pointed { get; set; }    // 한쪽 모서리를 뾰족하게(꽃잎)
     }
 
     public class UiLines
@@ -290,6 +312,7 @@ namespace MysteryShop.Definitions
     public class BandBalance
     {
         public string Name { get; set; }
+        public bool Dusk { get; set; }   // 저녁 시간대(저녁 그림·저녁 이벤트·저녁 칸 모양)
         public Dictionary<string, int> GuestKindWeight { get; set; }
     }
 

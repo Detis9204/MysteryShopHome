@@ -183,7 +183,7 @@ namespace MysteryShop.Presentation.UI
             {
                 form.Add(Ui.Heading($"나 — {ShopName}의 주인"));
                 form.Add(Spaced(Ui.Text("성별 (딸이 부르는 호칭이 바뀝니다)", "text-soft", "text-sub")));
-                form.Add(ChoiceRow(new[] { ("mom", "엄마"), ("dad", "아빠") }, setup.Parent, v => setup.Parent = v));
+                form.Add(ChoiceRow(Words.Ids(S.Defs, Words.ParentGroup).Select(id => (id, Word(Words.ParentGroup, id))).ToArray(), setup.Parent, v => setup.Parent = v));
                 form.Add(Spaced(Ui.Text("내 이름 (손님들이 부르는 이름)", "text-soft", "text-sub")));
                 form.Add(Field(setup.ParentName, v => setup.ParentName = v));
                 form.Add(Spaced(Ui.Text("내 생일 계절 (딸이 생일을 챙겨 줘요)", "text-soft", "text-sub")));
@@ -227,8 +227,8 @@ namespace MysteryShop.Presentation.UI
             else
             {
                 form.Add(Ui.Heading("확인"));
-                form.Add(Spaced(Ui.Text($"나: {(setup.Parent == "dad" ? "아빠" : "엄마")} {setup.ParentName} · 생일 {SeasonOf(setup.ParentBirthSeason, 2)}", "text-sub")));
-                form.Add(Spaced(Ui.Text($"딸: {(string.IsNullOrWhiteSpace(setup.ChildName) ? "하루" : setup.ChildName)} · 생일 {SeasonOf(setup.ChildBirthSeason, 1)} · 시작 성향 {StartTendencies().FirstOrDefault(t => t.id == (setup.StartTendency ?? "")).label}", "text-sub")));
+                form.Add(Spaced(Ui.Text($"나: {Words.Parent(S.Defs, setup.Parent)} {setup.ParentName} · 생일 {SeasonOf(setup.ParentBirthSeason, 2)}", "text-sub")));
+                form.Add(Spaced(Ui.Text($"딸: {Words.ChildName(S.Defs, setup.ChildName)} · 생일 {SeasonOf(setup.ChildBirthSeason, 1)} · 시작 성향 {StartTendencies().FirstOrDefault(t => t.id == (setup.StartTendency ?? "")).label}", "text-sub")));
                 var skip = Ui.PlainButton($"이사 후 1년 건너뛰기   {(setup.SkipFirstYear ? "켜짐" : "꺼짐")}", () => { setup.SkipFirstYear = !setup.SkipFirstYear; Refresh(); });
                 skip.SetEnabled(S.CanSkipYear);
                 form.Add(Spaced(skip));
@@ -255,9 +255,9 @@ namespace MysteryShop.Presentation.UI
             art.style.height = 600;
             art.style.marginRight = 24;
             row.Add(art);
-            string parentWord = setup.Parent == "dad" ? "아빠" : "엄마";
+            string parentWord = Words.Parent(S.Defs, setup.Parent);
             row.Add(Ui.Box("col", "grow").With(
-                Ui.Box("speech").With(Ui.Text($"{(string.IsNullOrWhiteSpace(setup.ChildName) ? "하루" : setup.ChildName)}\n{(Lines?.NewGamePreview ?? "").Replace("{parent}", parentWord)}")),
+                Ui.Box("speech").With(Ui.Text($"{Words.ChildName(S.Defs, setup.ChildName)}\n{(Lines?.NewGamePreview ?? "").Replace("{parent}", parentWord)}")),
                 Spaced(Ui.Text($"시작 시점 · 1년차 {SeasonName(S.Defs.Balance.Prototype.Seasons.FirstOrDefault())}, 딸 {S.Defs.Balance.Prototype.StartAge}세\n게임 길이 · {S.Defs.Balance.Prototype.Turns}계절\n시작 자금 · {S.Defs.Balance.Economy.StartMoney}", "text-sub"))));
             preview.Add(row);
             scene.Add(preview);
@@ -777,9 +777,9 @@ namespace MysteryShop.Presentation.UI
         }
 
         // ‘2회차 · 하루 · 엄마(윤정)와 함께’
-        static string RunTitle(RunRecord r)
+        string RunTitle(RunRecord r)
         {
-            string parent = r.Parent == "dad" ? "아빠" : "엄마";
+            string parent = Words.Parent(S.Defs, r.Parent);
             string name = string.IsNullOrWhiteSpace(r.ParentName) ? "" : $"({r.ParentName})";
             return $"{r.Run}회차 · {r.ChildName} · {parent}{name}와 함께  {GradeStars(System.Math.Max(1, r.Grade))}";
         }

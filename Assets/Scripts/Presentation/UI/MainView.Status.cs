@@ -92,11 +92,11 @@ namespace MysteryShop.Presentation.UI
             }
             if (room != null && prop != null) scene.Add(Picture(Place(Ui.Box(), 470, 640, 260, 260), prop));   // 소품은 방 그림 안에 놓이는 것이라 방 그림이 있을 때만(바닥 없이 뜨지 않게)
             if (room == null || prop == null)
-                scene.Add(DevNote($"[배경: 딸의 방 · {AgeStageIs.NameOf(cal.AgeStage)} · 흐리게 — 소품 칸: {TopStatName()}]", 36, 100, 900));
+                scene.Add(DevNote($"[배경: 딸의 방 · {Words.Stage(S.Defs, cal.AgeStage)} · 흐리게 — 소품 칸: {TopStatName()}]", 36, 100, 900));
             scene.Add(DaughterStage(375));
 
             var hud = Place(Ui.Box("hud"), 30, 27, 1860, 60);
-            hud.Add(Pill($"{ctx.State.Profile.ChildName}  {cal.Age}세 · {AgeStageIs.NameOf(cal.AgeStage)}"));
+            hud.Add(Pill($"{ctx.State.Profile.ChildName}  {cal.Age}세 · {Words.Stage(S.Defs, cal.AgeStage)}"));
             hud.Add(Ui.Box("spacer"));
             var toggle = Ui.PillButton("숫자로 보기", () => { statusNumbers = !statusNumbers; Refresh(); });
             if (numbers) toggle.AddToClassList("pill-on");
@@ -149,7 +149,7 @@ namespace MysteryShop.Presentation.UI
             near.Add(Ui.Heading("가까워진 엔딩"));
             var nearList = S.Game.NearEndings();
             if (nearList == null)
-                near.Add(Spaced(Ui.Text($"{AgeStageIs.NameOf(S.Defs.Balance.Hint.NearEndingFrom)}부터 보여요. 지금은 {ctx.State.Profile.ChildName}가 무엇을 좋아하는지 지켜봐 주세요.", "text-sub")));
+                near.Add(Spaced(Ui.Text($"{Words.Stage(S.Defs, S.Defs.Balance.Hint.NearEndingFrom)}부터 보여요. 지금은 {ctx.State.Profile.ChildName}가 무엇을 좋아하는지 지켜봐 주세요.", "text-sub")));
             else
                 foreach (var o in nearList) near.Add(Spaced(Ui.Text($"{(o.Open ? "● " : "○ ")}{o.Name}{(o.Open ? "" : $" — {(S.ShowNumbers ? o.HintNumbers : o.Hint)}")}", "text-sub")));
             right.Add(near);
@@ -269,10 +269,10 @@ namespace MysteryShop.Presentation.UI
         string dexTab = "all";
         string dexGuest;
 
-        static readonly (string id, string name)[] DexTabs = { ("all", "전체"), ("town", "마을 손님"), ("spirit", "요괴·정령"), ("special", "특별") };
-
-        static string DexGroup(GuestDef g) =>
-            g.Kind == "yokai" ? "spirit" : g.Kind == "special" ? "special" : "town";
+        // 도감 묶음은 balance ui.guestGroups(탭·제목·잘 오는 때·손님 종류). 어느 묶음에도 없는 종류는 마지막 묶음으로
+        const string DexAll = "all";
+        System.Collections.Generic.List<GuestGroupDef> DexGroups => S.Defs.Balance.Ui?.GuestGroups ?? new System.Collections.Generic.List<GuestGroupDef>();
+        GuestGroupDef DexGroup(GuestDef g) => DexGroups.FirstOrDefault(x => x.Kinds.Contains(g.Kind)) ?? DexGroups.LastOrDefault();
 
         bool Met(GuestDef g) => S.Ctx.State.GuestRelations.TryGetValue(g.Id, out int p) && p > 0 || S.Meta.GuestDex.Contains(g.Id);
 
@@ -281,9 +281,9 @@ namespace MysteryShop.Presentation.UI
             var guests = S.Defs.Guests;
             var scene = PaperScene();
             var hud = TopBar("손님 도감");
-            foreach (var (id, name) in DexTabs)
+            foreach (var (id, name) in new[] { (DexAll, "전체") }.Concat(DexGroups.Select(x => (x.Id, x.Tab))))
             {
-                string label = id == "all" ? $"{name} {guests.Count(Met)}/{guests.Count}" : name;
+                string label = id == DexAll ? $"{name} {guests.Count(Met)}/{guests.Count}" : name;
                 var tabButton = Ui.PillButton(label, () => { dexTab = id; Refresh(); });
                 if (dexTab == id) tabButton.AddToClassList("pill-on");
                 hud.Add(tabButton);
@@ -295,10 +295,10 @@ namespace MysteryShop.Presentation.UI
             var left = Place(new ScrollView(ScrollViewMode.Vertical), 48, 120, 900, 920);
             left.AddToClassList("card");
             left.AddToClassList("card-main");   // 원목 틀은 이 판 하나(08 5-0-2)
-            foreach (var (group, groupName) in new[] { ("town", "마을 손님 · 낮에 와요"), ("spirit", "요괴·정령 · 저녁에 와요"), ("special", "특별") })
+            foreach (var (group, groupName) in DexGroups.Select(x => (x.Id, x.Name)))
             {
-                if (dexTab != "all" && dexTab != group) continue;
-                var members = guests.Where(g => DexGroup(g) == group).ToList();
+                if (dexTab != DexAll && dexTab != group) continue;
+                var members = guests.Where(g => DexGroup(g)?.Id == group).ToList();
                 if (members.Count == 0) continue;
                 left.Add(Spaced(Ui.Text(groupName, "text-sub", "text-accent")));
                 var row = Ui.Box("row");
@@ -365,7 +365,7 @@ namespace MysteryShop.Presentation.UI
             info.Add(Spaced(Ui.Text($"친밀도 {Hearts(g.Id)}", "text-sub")));
             var liked = S.Defs.Items.FirstOrDefault(i => i.Id == g.Likes);
             info.Add(Ui.Text($"좋아하는 것 · {(liked?.Name ?? "?")}", "text-sub"));
-            info.Add(Ui.Text($"잘 오는 때 · {(g.Kind == "yokai" ? "저녁" : "낮")}", "text-sub"));
+            info.Add(Ui.Text($"잘 오는 때 · {DexGroup(g)?.When}", "text-sub"));
             head.Add(info);
             card.Add(head);
 
@@ -392,8 +392,7 @@ namespace MysteryShop.Presentation.UI
 
         static string Short(string text) => text.Length > 22 ? text.Substring(0, 22) + "…" : text;
 
-        static string GuestKindName(string kind) =>
-            kind == "human" ? "마을 손님(인간)" : kind == "beastfolk" ? "마을 손님(수인)" : kind == "yokai" ? "요괴·정령 손님" : "특별한 손님";
+        string GuestKindName(string kind) => Word(Words.GuestKind, kind);
 
         VisualElement GuestArtInline(string guestId)
         {

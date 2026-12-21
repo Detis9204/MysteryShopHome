@@ -20,7 +20,7 @@ namespace MysteryShop.Common
             if (mod == null) return "";
             int percent = (int)System.Math.Round(mod.Value * 100);
             if (mod.Type == Modifiers.ShopIncome) return numbers ? $"가게 수입 {NumberText.Signed(percent)}%" : "가게 수입이 조금 늘어요";
-            string target = ActivityCategories.TryName(mod.Target, out var category) ? category : ctx.Defs.FindActivity(mod.Target)?.Name ?? mod.Target;
+            string target = Words.TryOf(ctx.Defs, Words.ActivityCategory, mod.Target, out var category) ? category : ctx.Defs.FindActivity(mod.Target)?.Name ?? mod.Target;
             return numbers ? $"{target} {NumberText.Signed(percent)}%" : $"{target}에서 조금 더 자라요";
         }
 

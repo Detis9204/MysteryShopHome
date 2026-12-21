@@ -383,10 +383,39 @@ def main(folder):
     ui = balance.get("ui")
     if ui is not None:
         def blank(v): return not isinstance(v, str) or not v.strip()
-        moods, lines = ui.get("moodNames") or {}, ui.get("lines") or {}
-        if (blank(ui.get("shopName")) or any(blank(moods.get(k)) for k in ("good", "normal", "low"))
+        lines = ui.get("lines") or {}
+        if (blank(ui.get("shopName")) or blank(ui.get("defaultChildName"))
                 or any(blank(lines.get(k)) for k in ("newGamePreview", "consultWish", "consultOther"))):
-            rep.err("balance/ui", "shopName이 비었거나 moodNames(good·normal·low)·lines(newGamePreview·consultWish·consultOther)에 빠진 칸이 있음")
+            rep.err("balance/ui", "shopName·defaultChildName이 비었거나 lines(newGamePreview·consultWish·consultOther)에 빠진 칸이 있음")
+        # 이름표: 표가 쓰는 분류·종류 id는 모두 화면 이름이 있어야 한다(새 분류는 이름만 더하면 됨)
+        names = ui.get("names") or {}
+        moods3 = ("good", "normal", "low")
+        stage_ids3 = [x["id"] for x in balance["stages"]]
+        talk_kinds = list(balance["conversation"]["effects"])
+        needed = [
+            ("mood", moods3), ("moodWhen", moods3), ("stage", stage_ids3), ("talkStaging", stage_ids3),
+            ("parent", ("mom", "dad")),
+            ("activityCategory", [a["category"] for a in acts]), ("itemCategory", [i["category"] for i in items]),
+            ("outfitKind", [o["kind"] for o in outfits]), ("eventKind", [e["kind"] for e in events]),
+            ("guestKind", [g["kind"] for g in guests]), ("talkKind", talk_kinds), ("talkLine", talk_kinds),
+        ]
+        for group, used in needed:
+            for key in dict.fromkeys(x for x in used if x is not None):
+                if blank((names.get(group) or {}).get(key)):
+                    rep.err("balance/ui", f"names.{group}에 '{key}'의 이름이 없음")
+        for kind in dict.fromkeys(g["kind"] for g in guests):
+            if sum(1 for x in ui.get("guestGroups") or [] if kind in (x.get("kinds") or [])) != 1:
+                rep.err("balance/ui", f"guestGroups에 손님 종류 '{kind}'가 없거나 두 번 들어 있음")
+        looks = ui.get("particles") or {}
+        for x in seasons:
+            if x.get("particle") and x["particle"] not in looks:
+                rep.err(f"seasons/{x['id']}", f"ui.particles에 없는 날림 효과 '{x['particle']}'")
+        for key, look in looks.items():
+            look = look or {}
+            color, alpha, flat = look.get("color"), look.get("alpha", -1), look.get("flat", -1)
+            if (not isinstance(color, str) or re.fullmatch(r"#[0-9A-Fa-f]{6}", color) is None
+                    or alpha < 0 or alpha > 1 or flat <= 0 or flat > 1):
+                rep.err("balance/ui", f"particles.{key}의 color가 #RRGGBB가 아니거나 alpha가 0~1 밖이거나 flat이 0 초과 1 이하가 아님")
     grade = (balance.get("ui") or {}).get("grade")
     if grade:
         def out(v, top): return v is None or v < 0 or v > top

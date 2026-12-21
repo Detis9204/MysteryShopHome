@@ -41,7 +41,7 @@ namespace MysteryShop.Rules
             {
                 var state = ctx.State;
                 log.AppendLine();
-                log.AppendLine($"== {state.Calendar.Turn}턴 ({state.Calendar.Season}, {state.Calendar.Age}세, {AgeStageIs.NameOf(state.Calendar.AgeStage)}) ==");
+                log.AppendLine($"== {state.Calendar.Turn}턴 ({state.Calendar.Season}, {state.Calendar.Age}세, {Words.Stage(ctx.Defs, state.Calendar.AgeStage)}) ==");
                 var step = TutorialRules.Step(ctx);
                 if (step != null) log.AppendLine($"  [튜토리얼] {step.Guide}");
                 string tokens = turns[Math.Min(state.Calendar.Turn - 1, turns.Length - 1)];
@@ -175,7 +175,7 @@ namespace MysteryShop.Rules
                 log.AppendLine($"  [이벤트{(e.Timing == "during" ? "·활동 중" : "")}] {ev.Id}: {TextVars.Apply(ctx, ev.Lines.FirstOrDefault())}{pick}");
             });
             ctx.Bus.Subscribe<AgeStageChanged>(e =>
-                log.AppendLine($"  [연령] {AgeStageIs.NameOf(e.From)} → {AgeStageIs.NameOf(e.To)} ({e.Age}세)"));
+                log.AppendLine($"  [연령] {Words.Stage(ctx.Defs, e.From)} → {Words.Stage(ctx.Defs, e.To)} ({e.Age}세)"));
             ctx.Bus.Subscribe<LocationUnlocked>(e =>
                 log.AppendLine($"  [장소 열림] {ctx.Defs.Locations.First(l => l.Id == e.LocationId).Name}"));
             ctx.Bus.Subscribe<TraitGained>(e =>
@@ -185,7 +185,7 @@ namespace MysteryShop.Rules
                 log.AppendLine($"    {ctx.Defs.FindGuest(e.GuestId).Name}와(과) 친밀도 {e.Level}단계"));
             ctx.Bus.Subscribe<ReputationLevelRaised>(e => log.AppendLine($"    평판 {e.Level}단계"));
             ctx.Bus.Subscribe<ParentTalked>(t =>
-                log.AppendLine($"  [대화] {TalkName(t.Kind)}{(t.Hint != "" ? $" → 힌트: {t.Hint}" : "")}"));
+                log.AppendLine($"  [대화] {TalkName(ctx.Defs, t.Kind)}{(t.Hint != "" ? $" → 힌트: {t.Hint}" : "")}"));
             ctx.Bus.Subscribe<EndingChosen>(e =>
                 log.AppendLine($"  갤러리 {(e.NewInGallery ? "새로 등록" : "이미 있음")}: {e.EndingId} (등급 {e.Grade})"));
             ctx.Bus.Subscribe<TalkOffered>(t => log.AppendLine($"  [딸이 할 말] {t.Line}"));
@@ -225,8 +225,7 @@ namespace MysteryShop.Rules
                    $" | 친밀도 {string.Join(", ", guests)} | 평판 {ctx.State.Shop.ReputationPoints}";
         }
 
-        public static string TalkName(string kind) =>
-            kind == "praise" ? "칭찬하기" : kind == "scold" ? "타이르기" : kind == "listen" ? "이야기 듣기" : kind;
+        public static string TalkName(GameDefinitions defs, string kind) => Words.Of(defs, Words.TalkKind, kind);
 
         static string StatName(GameContext ctx, string id) => ctx.Defs.FindStat(id)?.Name ?? id;
 

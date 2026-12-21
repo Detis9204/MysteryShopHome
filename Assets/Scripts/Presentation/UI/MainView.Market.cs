@@ -102,9 +102,11 @@ namespace MysteryShop.Presentation.UI
             string effect = ContentText.Effects(S.Ctx, picked.Use, S.ShowNumbers);
             var wornBonus = picked.Outfit != null ? S.Defs.Outfits.FirstOrDefault(o => o.Id == picked.Outfit)?.Modifier : null;
             if (wornBonus != null) effect = ContentText.Modifier(S.Ctx, wornBonus, S.ShowNumbers) + " (입고 있는 동안)";
-            string lead = picked.Category == "decor" ? "가게에 걸어 두어요" : picked.Category == "service" ? "사면 바로 준비해요" : picked.Category == "gift" ? "주면" : "";
+            // 앞말은 이름표에서: itemLead는 혼자서도 보이고, itemEffectLead는 효과가 있을 때만 붙는다
+            string lead = Words.OrEmpty(S.Defs, Words.ItemLead, picked.Category);
+            if (lead == "" && effect != "") lead = Words.OrEmpty(S.Defs, Words.ItemEffectLead, picked.Category);
             string effectLine = lead == "" ? effect : effect == "" ? lead : $"{lead} · {effect}";
-            if (effectLine != "" && effectLine != "주면") info.Add(Ui.Text(effectLine, "text-sub"));
+            if (effectLine != "") info.Add(Ui.Text(effectLine, "text-sub"));
             if (picked.LikedBy.Count > 0) info.Add(Ui.Text($"좋아하는 손님 · {string.Join(", ", picked.LikedBy.Select(S.GuestName))}", "text-sub"));
             head.Add(info);
             right.Add(head);
@@ -123,8 +125,7 @@ namespace MysteryShop.Presentation.UI
             right.Add(buttons);
         }
 
-        static string CategoryName(string category) =>
-            category == "outfit" ? "외출복" : category == "gift" ? "선물" : category == "decor" ? "가게 꾸미기" : category == "service" ? "준비" : category;
+        string CategoryName(string category) => Word(Words.ItemCategory, category);
 
         string ItemArt(ItemDef item)
         {
@@ -163,7 +164,7 @@ namespace MysteryShop.Presentation.UI
             var wardrobe = ctx.State.Wardrobe;
             string stage = ctx.State.Calendar.AgeStage;
             var worn = OutfitRules.Worn(ctx);
-            left.Add(Ui.Heading($"{ctx.State.Profile.ChildName}의 옷장 · {AgeStageIs.NameOf(stage)}"));
+            left.Add(Ui.Heading($"{ctx.State.Profile.ChildName}의 옷장 · {Words.Stage(S.Defs, stage)}"));
             left.Add(Ui.Text("계절 평상복은 계절이 바뀌면 저절로 갈아입어요", "text-soft", "text-small"));
             var grid = Grid(left);
             grid.style.marginTop = 14;
@@ -181,7 +182,7 @@ namespace MysteryShop.Presentation.UI
             {
                 left.Add(Spaced(Ui.Text("작아진 옷", "text-sub", "text-accent")));
                 var smallGrid = Grid(left);
-                foreach (var outfit in small) smallGrid.Add(ItemCard(OutfitName(outfit), AgeStageIs.NameOf(outfit.Stage), outfit.Image, true, null, false, outfit.Stage));
+                foreach (var outfit in small) smallGrid.Add(ItemCard(OutfitName(outfit), Words.Stage(S.Defs, outfit.Stage), outfit.Image, true, null, false, outfit.Stage));
             }
 
             right.Add(InlineDaughter(null));
@@ -192,15 +193,13 @@ namespace MysteryShop.Presentation.UI
                 right.Add(Spaced(Ui.GoButton("딸에게 맡기기", () => { S.LetChildChoose(); Refresh(); })));
         }
 
-        static string KindName(OutfitDef o) =>
-            o.Kind == "work" ? "가게 작업복" : o.Kind == "outing" ? "외출복" : o.Kind == "event" ? "행사복"
-            : o.Kind == "sleep" ? "잠옷" : o.Kind == "uniform" ? "교복" : "평상복";
+        string KindName(OutfitDef o) => Word(Words.OutfitKind, o.Kind);
 
         string OutfitName(OutfitDef o)
         {
             if (!string.IsNullOrEmpty(o.Name)) return o.Name;
             var item = S.Defs.Items.FirstOrDefault(i => i.Outfit == o.Id);
-            return item?.Name ?? (o.Kind == OutfitDef.Casual ? $"{SeasonName(o.Season)} 평상복" : KindName(o));
+            return item?.Name ?? (o.Kind == OutfitDef.Casual ? $"{SeasonName(o.Season)} {KindName(o)}" : KindName(o));
         }
 
         // ── 소지품: 선물·가게 꾸미기·손님에게 받은 물건, 선물 주기 ──

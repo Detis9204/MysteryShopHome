@@ -11,19 +11,12 @@ namespace MysteryShop.Presentation.UI
     {
         // ── 부모와의 대화(시안 04): 딸이 할 말이 있는 턴에만 열린다(규칙 3) ──
 
-        static readonly (string kind, string label)[] Answers =
-        {
-            ("praise", "칭찬하기 — “잘하고 있어.”"),
-            ("scold", "타이르기 — “그건 다시 생각해 보자.”"),
-            ("listen", "이야기 듣기 — “그래서 어떻게 됐어?”"),
-        };
-
         VisualElement TalkWindow()
         {
             var ctx = S.Ctx;
             var dim = Ui.Box("dim");
             dim.AddToClassList("dim-deep");   // 뒤의 메인 글자가 비쳐 어지럽지 않게 더 어둡게
-            dim.Add(DevNote(TalkStaging(ctx.State.Calendar.AgeStage), 36, 36, 900));
+            dim.Add(DevNote(Word(Words.TalkStaging, ctx.State.Calendar.AgeStage), 36, 36, 900));
             dim.Add(DaughterStage(700));
             dim.Add(Place(Ui.PillButton("이번엔 넘어가기", () => Open(Window.None)), 1640, 27, 250, 60));
 
@@ -36,20 +29,18 @@ namespace MysteryShop.Presentation.UI
             if (!talked)
             {
                 var answers = Place(Ui.Box("col"), 1230, 375, 630, 300);
-                foreach (var (kind, label) in Answers)
-                    answers.Add(Ui.ChoiceButton(label, () => { S.Talk(kind); Refresh(); }));
+                // 대답은 balance conversation.effects에 적힌 종류 그대로(이름·한마디는 이름표 talkKind·talkLine)
+                foreach (string kind in S.Defs.Balance.Conversation.Effects.Keys)
+                {
+                    string answer = kind;
+                    answers.Add(Ui.ChoiceButton($"{Word(Words.TalkKind, kind)} — {Word(Words.TalkLine, kind)}", () => { S.Talk(answer); Refresh(); }));
+                }
                 answers.Add(Ui.Text("반가운 대답은 딸의 표정으로만 드러나요", "text-small", "text-on-dark"));
                 dim.Add(answers);
             }
             else dim.Add(Place(Ui.GoButton("닫기", () => Open(Window.None)), 1605, 690, 285, 96));
             return dim;
         }
-
-        // 첫 연출은 나이마다 다르다(규칙 3). 그림이 생기기 전까지는 글로 적는다.
-        static string TalkStaging(string stage) =>
-            stage == "child" ? "[무릎에 앉아서 · 살림채 거실 · 저녁]"
-            : stage == "teen" ? "[방문 너머로 · 저녁]"
-            : "[차 한잔 · 가게 계산대 · 밤]";
 
         // ── 설정: ‘숫자 자세히’와 본 이벤트 자동 넘김은 회차가 바뀌어도 남는다(규칙 11) ──
 

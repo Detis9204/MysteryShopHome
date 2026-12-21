@@ -44,7 +44,7 @@ namespace MysteryShop.Rules
         {
             var location = ctx.Defs.Locations.FirstOrDefault(l => l.Id == locationId);
             if (location == null) return false;
-            var pool = band == "dusk" && location.DuskEvents != null && location.DuskEvents.Count > 0
+            var pool = Words.IsDusk(ctx.Defs, band) && location.DuskEvents != null && location.DuskEvents.Count > 0
                 ? location.DuskEvents : location.RandomEvents;
             foreach (var id in pool)
             {

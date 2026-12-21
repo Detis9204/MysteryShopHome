@@ -492,10 +492,37 @@ namespace MysteryShop.Common
                 report.Error("balance/ui", "arrowSteps가 1 이상의 오름차순이 아님");
             var ui = defs.Balance.Ui;
             bool Blank(string text) => string.IsNullOrWhiteSpace(text);
-            if (ui != null && (Blank(ui.ShopName)
-                || ui.MoodNames == null || new[] { "good", "normal", "low" }.Any(k => !ui.MoodNames.TryGetValue(k, out var word) || Blank(word))
+            if (ui != null && (Blank(ui.ShopName) || Blank(ui.DefaultChildName)
                 || ui.Lines == null || Blank(ui.Lines.NewGamePreview) || Blank(ui.Lines.ConsultWish) || Blank(ui.Lines.ConsultOther)))
-                report.Error("balance/ui", "shopName이 비었거나 moodNames(good·normal·low)·lines(newGamePreview·consultWish·consultOther)에 빠진 칸이 있음");
+                report.Error("balance/ui", "shopName·defaultChildName이 비었거나 lines(newGamePreview·consultWish·consultOther)에 빠진 칸이 있음");
+            if (ui != null)
+            {
+                // 이름표: 표가 쓰는 분류·종류 id는 모두 화면 이름이 있어야 한다(새 분류는 이름만 더하면 됨)
+                var moods = new[] { "good", "normal", "low" };
+                var talkKinds = defs.Balance.Conversation.Effects.Keys.ToList();
+                var needed = new (string group, IEnumerable<string> used)[]
+                {
+                    (Words.Mood, moods), (Words.MoodWhen, moods), (Words.StageGroup, stageIds), (Words.TalkStaging, stageIds),
+                    (Words.ParentGroup, new[] { "mom", "dad" }),
+                    (Words.ActivityCategory, defs.Activities.Select(a => a.Category)), (Words.ItemCategory, defs.Items.Select(i => i.Category)),
+                    (Words.OutfitKind, defs.Outfits.Select(o => o.Kind)), (Words.EventKind, defs.Events.Select(e => e.Kind)),
+                    (Words.GuestKind, defs.Guests.Select(g => g.Kind)), (Words.TalkKind, talkKinds), (Words.TalkLine, talkKinds),
+                };
+                foreach (var (group, used) in needed)
+                    foreach (string id in used.Where(x => x != null).Distinct())
+                        if (!Words.TryOf(defs, group, id, out var word) || Blank(word))
+                            report.Error("balance/ui", $"names.{group}에 '{id}'의 이름이 없음");
+                foreach (string kind in defs.Guests.Select(g => g.Kind).Distinct())
+                    if ((ui.GuestGroups ?? new List<GuestGroupDef>()).Count(x => x.Kinds != null && x.Kinds.Contains(kind)) != 1)
+                        report.Error("balance/ui", $"guestGroups에 손님 종류 '{kind}'가 없거나 두 번 들어 있음");
+                var looks = ui.Particles ?? new Dictionary<string, ParticleLook>();
+                foreach (var season in defs.Seasons.Where(x => !string.IsNullOrEmpty(x.Particle) && !looks.ContainsKey(x.Particle)))
+                    report.Error($"seasons/{season.Id}", $"ui.particles에 없는 날림 효과 '{season.Particle}'");
+                foreach (var pair in looks)
+                    if (pair.Value == null || pair.Value.Color == null || !System.Text.RegularExpressions.Regex.IsMatch(pair.Value.Color, "^#[0-9A-Fa-f]{6}$")
+                        || pair.Value.Alpha < 0 || pair.Value.Alpha > 1 || pair.Value.Flat <= 0 || pair.Value.Flat > 1)
+                        report.Error("balance/ui", $"particles.{pair.Key}의 color가 #RRGGBB가 아니거나 alpha가 0~1 밖이거나 flat이 0 초과 1 이하가 아님");
+            }
             var grade = defs.Balance.Ui?.Grade;
             if (grade != null)
             {

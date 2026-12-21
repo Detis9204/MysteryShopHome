@@ -14,9 +14,9 @@ namespace MysteryShop.Tests
         {
             var defs = TestData.Load();
             foreach (var category in defs.Activities.Select(a => a.Category).Distinct())
-                Assert.IsTrue(ActivityCategories.TryName(category, out _), $"분류 '{category}'의 화면 이름이 없음");
-            Assert.AreEqual("손님 돕기", ActivityCategories.Name("job"));
-            Assert.AreEqual("unknown", ActivityCategories.Name("unknown"));
+                Assert.IsTrue(Words.TryOf(defs, Words.ActivityCategory, category, out _), $"분류 '{category}'의 화면 이름이 없음");
+            Assert.AreEqual("손님 돕기", Words.Of(defs, Words.ActivityCategory, "job"));
+            Assert.AreEqual("unknown", Words.Of(defs, Words.ActivityCategory, "unknown"));
         }
 
         [Test]

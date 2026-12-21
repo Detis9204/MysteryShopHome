@@ -260,7 +260,7 @@ namespace MysteryShop.Presentation.UI
             plaque.Add(spot);
             var words = Ui.Box("col", "grow");
             words.Add(Ui.Text(year, "date-year"));
-            words.Add(Ui.Text($"{ctx.State.Profile.ChildName} · {cal.Age}세 · {AgeStageIs.NameOf(cal.AgeStage)} · {cal.Turn}/{total}", "date-sub"));
+            words.Add(Ui.Text($"{ctx.State.Profile.ChildName} · {cal.Age}세 · {Words.Stage(S.Defs, cal.AgeStage)} · {cal.Turn}/{total}", "date-sub"));
             plaque.Add(words);
             return plaque;
         }
@@ -334,7 +334,9 @@ namespace MysteryShop.Presentation.UI
         // 그 턴이 몇 년차인지(1부터)
         // 화면 글은 데이터에서(2026-12-21, 코드 정리 5): 계절 이름 = 계절표 name, 나머지 = balance ui
         string SeasonName(string id) => Hangul.SeasonName(S.Defs, id);
-        string MoodName(string stage) => Hangul.MoodName(S.Defs, stage);
+        string MoodName(string stage) => Word(Words.Mood, stage);
+        string Word(string group, string id) => Words.Of(S.Defs, group, id);   // 이름표(balance ui.names)
+        bool IsDusk(string band) => Words.IsDusk(S.Defs, band);
         string ShopName => S.Defs.Balance.Ui?.ShopName ?? "";
         UiLines Lines => S.Defs.Balance.Ui?.Lines;
 
@@ -541,19 +543,20 @@ namespace MysteryShop.Presentation.UI
             if (S.ReduceMotion) return layer;   // 움직임 줄이기(08 5-4): 날리는 것을 그리지 않음
             var season = S.Defs.FindSeason(S.Ctx.State.Calendar.Season);
             if (season == null || string.IsNullOrEmpty(season.Particle)) return layer;
-            var color = season.Particle == "petal" ? new Color32(0xF4, 0xB6, 0xC6, 0xE0)
-                : season.Particle == "leaf" ? new Color32(0xD9, 0x7A, 0x3A, 0xE0)
-                : season.Particle == "snow" ? new Color32(0xFF, 0xFF, 0xFF, 0xE6)
-                : new Color32(0xFF, 0xF1, 0xB8, 0x90);
+            // 점의 색·모양은 balance ui.particles(화면 그리기 값). 표에 없는 이름이면 날리지 않는다
+            ParticleLook look = null;
+            if (S.Defs.Balance.Ui?.Particles?.TryGetValue(season.Particle, out look) != true || look == null
+                || !ColorUtility.TryParseHtmlString(look.Color, out var tone)) return layer;
+            var color = new Color(tone.r, tone.g, tone.b, (float)look.Alpha);
             var random = new System.Random(S.Ctx.State.Calendar.Turn);
             var flakes = new System.Collections.Generic.List<(VisualElement e, float x, float y, float speed, float sway)>();
             for (int i = 0; i < 24; i++)
             {
                 float size = 8 + (float)random.NextDouble() * 10;
-                var flake = Place(Ui.Box(), 0, 0, size, size * (season.Particle == "leaf" ? 0.7f : 1f));
+                var flake = Place(Ui.Box(), 0, 0, size, size * (float)look.Flat);
                 flake.style.backgroundColor = new StyleColor(color);
                 flake.style.borderTopLeftRadius = flake.style.borderBottomRightRadius = size / 2;
-                flake.style.borderTopRightRadius = flake.style.borderBottomLeftRadius = season.Particle == "petal" ? 1 : size / 2;
+                flake.style.borderTopRightRadius = flake.style.borderBottomLeftRadius = look.Pointed ? 1 : size / 2;
                 flake.pickingMode = PickingMode.Ignore;
                 layer.Add(flake);
                 flakes.Add((flake, (float)random.NextDouble() * 1920, (float)random.NextDouble() * 1080, 30 + (float)random.NextDouble() * 50, (float)random.NextDouble() * 6));
@@ -615,7 +618,7 @@ namespace MysteryShop.Presentation.UI
             }
             return Place(Ui.Box("art-spot").With(
                 Ui.Text("딸 스탠딩 자리", "text-head", "text-center"),
-                Ui.Text($"{AgeStageIs.NameOf(S.Ctx.State.Calendar.AgeStage)} · 그림 없음", "text-soft", "text-sub", "text-center")),
+                Ui.Text($"{Words.Stage(S.Defs, S.Ctx.State.Calendar.AgeStage)} · 그림 없음", "text-soft", "text-sub", "text-center")),
                 (place?.CenterX ?? 930) - 170, 250, 340, 830);
         }
 

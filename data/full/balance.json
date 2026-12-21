@@ -12,7 +12,34 @@
       { "min": 80, "text": "많이 지칠 것 같아요. 쉬는 칸을 넣어 주세요." }
     ],
     "shopName": "해거름 상회",
-    "moodNames": { "good": "좋음", "normal": "보통", "low": "처짐" },
+    "defaultChildName": "하루",
+    "names": {
+      "mood": { "good": "좋음", "normal": "보통", "low": "처짐" },
+      "moodWhen": { "good": "좋을", "normal": "평온할", "low": "처질" },
+      "stage": { "child": "유년기", "teen": "사춘기", "young": "청년기" },
+      "parent": { "mom": "엄마", "dad": "아빠" },
+      "activityCategory": { "learn": "배움", "shop": "가게 일", "job": "손님 돕기", "parttime": "바깥 아르바이트", "outing": "외출", "relax": "쉼", "request": "의뢰" },
+      "itemCategory": { "outfit": "외출복", "gift": "선물", "decor": "가게 꾸미기", "service": "준비" },
+      "itemLead": { "decor": "가게에 걸어 두어요", "service": "사면 바로 준비해요" },
+      "itemEffectLead": { "gift": "주면" },
+      "outfitKind": { "casual": "평상복", "work": "가게 작업복", "outing": "외출복", "event": "행사복", "sleep": "잠옷", "uniform": "교복" },
+      "eventKind": { "guest": "손님 이야기", "seasonal": "계절 행사", "growth": "성장통", "daily": "일상", "age": "자라는 날", "role": "새 역할", "talk": "부모와의 대화" },
+      "guestKind": { "human": "마을 손님(인간)", "beastfolk": "마을 손님(수인)", "yokai": "요괴·정령 손님", "special": "특별한 손님" },
+      "talkKind": { "praise": "칭찬하기", "scold": "타이르기", "listen": "이야기 듣기" },
+      "talkLine": { "praise": "“잘하고 있어.”", "scold": "“그건 다시 생각해 보자.”", "listen": "“그래서 어떻게 됐어?”" },
+      "talkStaging": { "child": "[무릎에 앉아서 · 살림채 거실 · 저녁]", "teen": "[방문 너머로 · 저녁]", "young": "[차 한잔 · 가게 계산대 · 밤]" }
+    },
+    "guestGroups": [
+      { "id": "town", "tab": "마을 손님", "name": "마을 손님 · 낮에 와요", "when": "낮", "kinds": ["human", "beastfolk"] },
+      { "id": "spirit", "tab": "요괴·정령", "name": "요괴·정령 · 저녁에 와요", "when": "저녁", "kinds": ["yokai"] },
+      { "id": "special", "tab": "특별", "name": "특별", "when": "낮", "kinds": ["special"] }
+    ],
+    "particles": {
+      "petal": { "color": "#F4B6C6", "alpha": 0.88, "flat": 1.0, "pointed": true },
+      "light": { "color": "#FFF1B8", "alpha": 0.56, "flat": 1.0, "pointed": false },
+      "leaf": { "color": "#D97A3A", "alpha": 0.88, "flat": 0.7, "pointed": false },
+      "snow": { "color": "#FFFFFF", "alpha": 0.9, "flat": 1.0, "pointed": false }
+    },
     "lines": {
       "newGamePreview": "{parent}, 오늘부터 여기가 우리 집이야?",
       "consultWish": "{parent}, 나는 이 길로 가 보고 싶어.",
@@ -277,10 +304,12 @@
     "bands": {
       "morning": {
         "name": "아침",
+        "dusk": false,
         "guestKindWeight": {}
       },
       "afternoon": {
         "name": "낮",
+        "dusk": false,
         "guestKindWeight": {
           "human": 3,
           "beastfolk": 3,
@@ -290,6 +319,7 @@
       },
       "dusk": {
         "name": "저녁",
+        "dusk": true,
         "guestKindWeight": {
           "human": 1,
           "beastfolk": 1,

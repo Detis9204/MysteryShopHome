@@ -11,7 +11,7 @@ namespace MysteryShop.Common
             if (string.IsNullOrEmpty(text)) return text;
             var profile = ctx.State.Profile;
             text = text
-                .Replace("{parent}", profile.Parent == "dad" ? "아빠" : "엄마")
+                .Replace("{parent}", Words.Parent(ctx.Defs, profile.Parent))
                 .Replace("{child}", profile.ChildName);
             if (text.Contains("{dream}")) text = text.Replace("{dream}", Apply(ctx, DreamLine(ctx)));
             return text;

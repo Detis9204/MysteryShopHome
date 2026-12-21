@@ -147,7 +147,7 @@ namespace MysteryShop.Presentation.UI
         void AddBandRow(VisualElement board, string b, float top, float tileWidth, float rowHeight, float slotsLeft, float slotWidth, float gap)
         {
             var plan = S.Plan;
-            bool dusk = b == plan.Bands.Last();
+            bool dusk = IsDusk(b);
             string target = b;
             var tile = Ui.CardButton(() => { if (Room(target) > 0) { band = target; pickingActivity = null; Refresh(); } }, b == band, dusk ? "dusk" : null, "band-tile");
             tile.Add(Ui.Text(S.BandName(b), "text-head", "text-center"));
@@ -241,7 +241,7 @@ namespace MysteryShop.Presentation.UI
             if (tab != AllTab && !categories.Contains(tab)) tab = AllTab;
             var tabs = Place(Ui.Box("row"), 40, 52, 1060, 52);
             tabs.Add(TabButton("전체", AllTab));
-            foreach (var category in categories) tabs.Add(TabButton(ActivityCategories.Name(category), category));
+            foreach (var category in categories) tabs.Add(TabButton(Word(Words.ActivityCategory, category), category));
             if (plan.PenaltyBands.Count > 0) tabs.Add(Ui.PlainButton("쉴 칸 다시 고르기", () => { S.ClearPenalty(); Refresh(); }, "btn-small"));
             if (band != null || plan.PenaltyBands.Count > 0) board.Add(tabs);   // 다 채웠을 때는 탭 없이 안내만(04 246). ‘쉴 칸 다시 고르기’가 있으면 남김
 
@@ -289,13 +289,13 @@ namespace MysteryShop.Presentation.UI
                 }
                 S.Place(band, activity.Id);
                 Refresh();
-            }, focusActivity == activity.Id, activity.Bands.All(b => b == S.Plan.Bands.Last()) ? "dusk" : null, "sched-card");
+            }, focusActivity == activity.Id, activity.Bands.All(IsDusk) ? "dusk" : null, "sched-card");
 
             // 위: 카드 그림 + 분류 이름표 + AP
             var art = Ui.Box("sched-card-art");
             var picture = Art(activity.Card);
             if (picture != null) art.style.backgroundImage = RetroLook.Of(picture);
-            art.Add(Ui.Box("cat-tag", $"cat-{activity.Category}").With(Ui.Text(ActivityCategories.Name(activity.Category))));
+            art.Add(Ui.Box("cat-tag", $"cat-{activity.Category}").With(Ui.Text(Word(Words.ActivityCategory, activity.Category))));
             art.Add(Ui.Box("ap-tag").With(Ui.Text($"AP {activity.Ap}")));
             card.Add(art);
 
@@ -329,8 +329,8 @@ namespace MysteryShop.Presentation.UI
 
         string DescribeText(ActivityDef activity)
         {
-            string head = $"{activity.Name} · {ActivityCategories.Name(activity.Category)} · AP {activity.Ap} · {string.Join("/", activity.Bands.Select(S.BandName))}";
-            string words = string.Join(" ", Words(activity));
+            string head = $"{activity.Name} · {Word(Words.ActivityCategory, activity.Category)} · AP {activity.Ap} · {string.Join("/", activity.Bands.Select(S.BandName))}";
+            string words = string.Join(" ", EffectWords(activity));
             if (S.ShowNumbers) words += "  (" + Numbers(activity) + ")";
             return head + "\n" + words;
         }
@@ -397,7 +397,7 @@ namespace MysteryShop.Presentation.UI
         }
 
         // 말로 된 설명(활동표 summary + 돈 + 피로)
-        IEnumerable<string> Words(ActivityDef activity)
+        IEnumerable<string> EffectWords(ActivityDef activity)
         {
             yield return activity.Summary;
             var parts = new List<string>();

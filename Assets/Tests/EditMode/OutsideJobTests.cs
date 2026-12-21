@@ -24,7 +24,7 @@ namespace MysteryShop.Tests
             var ctx = NewCtx();
             var job = ctx.Defs.FindActivity("market_help");
             Assert.AreEqual("parttime", job.Category);
-            Assert.AreEqual("바깥 아르바이트", ActivityCategories.Name(job.Category));
+            Assert.AreEqual("바깥 아르바이트", Words.Of(ctx.Defs, Words.ActivityCategory, job.Category));
             Assert.IsFalse(ScheduleSystem.IsOpen(ctx, job), "유년기에는 닫힘");
             ctx.State.Calendar.AgeStage = "teen";
             Assert.IsTrue(ScheduleSystem.IsOpen(ctx, job));

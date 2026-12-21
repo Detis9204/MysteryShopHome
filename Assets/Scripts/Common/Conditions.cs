@@ -95,24 +95,8 @@ namespace MysteryShop.Common
 
         public static string StatName(GameContext ctx, string id) => ctx.Defs.FindStat(id)?.Name ?? id;
         public static string GuestName(GameContext ctx, string id) => ctx.Defs.FindGuest(id)?.Name ?? id;
-        // 계절 이름은 계절표의 name, 기분 단계 이름은 balance ui.moodNames(2026-12-21, 코드 정리 5)
+        // 계절 이름은 계절표의 name(2026-12-21, 코드 정리 5). 그 밖의 이름표는 Words
         public static string SeasonName(GameDefinitions defs, string id) => defs.FindSeason(id ?? "")?.Name ?? id;
-        public static string MoodName(GameDefinitions defs, string stage) =>
-            defs.Balance.Ui?.MoodNames != null && defs.Balance.Ui.MoodNames.TryGetValue(stage ?? "", out var name) ? name : stage;
-    }
-
-    // 활동표 category의 화면 이름. 힌트 문구와 일정 화면의 분류 탭이 같이 쓴다.
-    public static class ActivityCategories
-    {
-        static readonly Dictionary<string, string> Names = new Dictionary<string, string>
-        {
-            { "learn", "배움" }, { "shop", "가게 일" }, { "job", "손님 돕기" }, { "parttime", "바깥 아르바이트" },
-            { "outing", "외출" }, { "relax", "쉼" }, { "request", "의뢰" },
-        };
-
-        public static bool TryName(string category, out string name) => Names.TryGetValue(category ?? "", out name);
-
-        public static string Name(string category) => TryName(category, out var name) ? name : category;
     }
 
     public class AlwaysTrue : ICondition
@@ -267,19 +251,11 @@ namespace MysteryShop.Common
 
     public class AgeStageIs : ICondition
     {
-        static readonly Dictionary<string, string> Names = new Dictionary<string, string>
-        {
-            { "child", "유년기" }, { "teen", "사춘기" }, { "young", "청년기" },
-        };
-
-        // 연령 단계 id의 표시 이름(모르는 id는 그대로)
-        public static string NameOf(string stage) => stage != null && Names.TryGetValue(stage, out var name) ? name : stage;
-
         readonly string stage;
         public AgeStageIs(string stage) { this.stage = stage; }
         public bool IsMet(GameContext ctx) => ctx.State.Calendar.AgeStage == stage;
-        public string Describe(GameContext ctx) => $"{Hangul.Subject(Names[stage])} 되면 열려요";
-        public string DescribeNumbers(GameContext ctx) => NameOf(stage);
+        public string Describe(GameContext ctx) => $"{Hangul.Subject(Words.Stage(ctx.Defs, stage))} 되면 열려요";
+        public string DescribeNumbers(GameContext ctx) => Words.Stage(ctx.Defs, stage);
     }
 
     public class TurnIn : ICondition
@@ -317,12 +293,12 @@ namespace MysteryShop.Common
 
         public string Describe(GameContext ctx)
         {
-            string name = ActivityCategories.TryName(key, out var category)
+            string name = Words.TryOf(ctx.Defs, Words.ActivityCategory, key, out var category)
                 ? category
                 : ctx.Defs.FindActivity(key)?.Name;
             return name == null ? "조금 더 경험이 필요해요" : $"{Hangul.Object(name)} 더 해 봐요";
         }
-        public string DescribeNumbers(GameContext ctx) => $"{(ActivityCategories.TryName(key, out var category) ? category : ctx.Defs.FindActivity(key)?.Name ?? key)} {value}번 이상";
+        public string DescribeNumbers(GameContext ctx) => $"{(Words.TryOf(ctx.Defs, Words.ActivityCategory, key, out var category) ? category : ctx.Defs.FindActivity(key)?.Name ?? key)} {value}번 이상";
     }
 
     public class MasteryAtLeast : ICondition
@@ -375,16 +351,11 @@ namespace MysteryShop.Common
 
     public class MoodIs : ICondition
     {
-        static readonly Dictionary<string, string> Names = new Dictionary<string, string>
-        {
-            { "good", "좋을" }, { "normal", "평온할" }, { "low", "처질" },
-        };
-
         readonly string stage;
         public MoodIs(string stage) { this.stage = stage; }
         public bool IsMet(GameContext ctx) => Progress.MoodStage(ctx) == stage;
-        public string Describe(GameContext ctx) => $"기분이 {Names[stage]} 때 열려요";
-        public string DescribeNumbers(GameContext ctx) => $"기분 {Hangul.MoodName(ctx.Defs, stage)}";
+        public string Describe(GameContext ctx) => $"기분이 {Words.Of(ctx.Defs, Words.MoodWhen, stage)} 때 열려요";
+        public string DescribeNumbers(GameContext ctx) => $"기분 {Words.Of(ctx.Defs, Words.Mood, stage)}";
     }
 
     public class MoneyAtLeast : ICondition

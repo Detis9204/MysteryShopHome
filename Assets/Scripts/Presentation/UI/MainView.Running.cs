@@ -29,7 +29,7 @@ namespace MysteryShop.Presentation.UI
         UnityEngine.Texture2D PlaceBackdrop(ActivityDef activity, string band)
         {
             if (string.IsNullOrEmpty(activity.Location)) return null;
-            return (band == "dusk" ? Art($"bg_{activity.Location}_dusk") : null) ?? Art($"bg_{activity.Location}_day");
+            return (IsDusk(band) ? Art($"bg_{activity.Location}_dusk") : null) ?? Art($"bg_{activity.Location}_day");
         }
 
         VisualElement CutScene()
@@ -58,7 +58,7 @@ namespace MysteryShop.Presentation.UI
             else if (activity != null && Art("bg_shop_day") != null)
             {
                 // 컷 그림이 없으면 그 시간대의 가게(저녁이면 저녁 가게) 위에 활동 이름 카드
-                scene.Add(ShopBackdrop(cut.Band == "dusk" ? "dusk" : "day"));
+                scene.Add(ShopBackdrop(IsDusk(cut.Band) ? "dusk" : "day"));
                 art = Place(Ui.Box("card", "col"), 560, 400, 800, 200);
                 art.Add(Ui.Text(activity.Name, "text-head", "text-center"));
                 art.Add(Ui.Text(S.BandName(cut.Band), "text-sub", "text-center"));
@@ -217,9 +217,7 @@ namespace MysteryShop.Presentation.UI
             return list;
         }
 
-        static string KindName(string kind) =>
-            kind == "guest" ? "손님 이야기" : kind == "seasonal" ? "계절 행사" : kind == "growth" ? "성장통"
-            : kind == "daily" ? "일상" : kind == "age" ? "자라는 날" : kind == "role" ? "새 역할" : kind;
+        string KindName(string kind) => Word(Words.EventKind, kind);
 
         // 손님 에피소드면 ‘손님 · n화’
         string EventTitle(EventDef ev)
