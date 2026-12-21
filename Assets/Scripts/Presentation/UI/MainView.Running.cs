@@ -112,7 +112,7 @@ namespace MysteryShop.Presentation.UI
         {
             var ctx = S.Ctx;
             var scene = Ui.Box("fill", "scene-wall");
-            scene.Add(DevNote("[배경: 해거름 상회 계산대]", 36, 30, 600));
+            scene.Add(DevNote($"[배경: {ShopName} 계산대]", 36, 30, 600));
             scene.Add(GuestArt(request.Guest, 135, 75, 630, 1005));
             scene.Add(DaughterInBox(1350, 285, 420, 795, null));
             scene.Add(Place(Ui.Box("speech", "col").With(

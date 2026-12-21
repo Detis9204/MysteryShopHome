@@ -69,7 +69,7 @@ namespace MysteryShop.Presentation.UI
             var ctx = S.Ctx;
             var cal = ctx.State.Calendar;
             var hud = Place(Ui.Box("hud"), 30, 22, 1860, 70);
-            hud.Add(Pill($"{YearOf(cal.Turn)}년차 {GameScreen.SeasonName(cal.Season)} · 스케줄"));
+            hud.Add(Pill($"{YearOf(cal.Turn)}년차 {SeasonName(cal.Season)} · 스케줄"));
             int used = plan.TotalUsed(S.Defs);
             int left = System.Math.Max(0, plan.TotalLimit - used);
             hud.Add(Pill($"할 수 있는 만큼  {new string('●', used)}{new string('○', left)}  {(left > 0 ? $"{left}칸 남음" : "다 찼어요")}"));

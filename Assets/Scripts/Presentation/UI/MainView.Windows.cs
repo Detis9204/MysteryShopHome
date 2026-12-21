@@ -127,7 +127,7 @@ namespace MysteryShop.Presentation.UI
                 Ui.Text(IdOr(S.SeasonWrapImage, ""), "text-soft", "text-sub", "text-center")), 60, 60, 1050, 960));
 
             int turn = report?.Turn ?? ctx.State.Calendar.Turn - 1;
-            string season = GameScreen.SeasonName(report?.Season ?? ctx.State.Calendar.Season);
+            string season = SeasonName(report?.Season ?? ctx.State.Calendar.Season);
             var side = Place(Ui.Box("col"), 1170, 90, 690, 880);
             side.Add(Ui.Text($"{YearOf(turn)}년차 {season} · {turn}/{S.Defs.Balance.Prototype.Turns}", "text-sub"));
             var title = Ui.Text($"{Hangul.Subject(season)} 지나갔어요", "text-big");
@@ -146,7 +146,7 @@ namespace MysteryShop.Presentation.UI
             scene.Add(side);
 
             bool ending = S.Game.Phase == TurnPhase.Ending;
-            string next = ending ? "진로 상담으로" : Hangul.Toward(GameScreen.SeasonName(ctx.State.Calendar.Season));
+            string next = ending ? "진로 상담으로" : Hangul.Toward(SeasonName(ctx.State.Calendar.Season));
             scene.Add(Place(Ui.PillButton("자세히 보기", () => Open(Window.SeasonDetail)), 1330, 966, 250, 84));
             scene.Add(Place(Ui.GoButton(next, () => { S.AfterReport(); Refresh(); }), 1600, 966, 290, 84));
             return scene;

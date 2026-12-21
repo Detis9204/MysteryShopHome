@@ -64,12 +64,5 @@ namespace MysteryShop.Presentation
             GUI.matrix = Matrix4x4.TRS(Vector3.zero, Quaternion.identity, new Vector3(scale, scale, 1));
             GUI.Label(new Rect(40, 40, Width - 80, 200), loadError, errorStyle);
         }
-
-        // ── 화면 공통 낱말 ──
-
-        internal static string SeasonName(string season) =>
-            season == "spring" ? "봄" : season == "summer" ? "여름" : season == "autumn" ? "가을" : season == "winter" ? "겨울" : season;
-
-        internal static string MoodName(string stage) => stage == "good" ? "좋음" : stage == "low" ? "처짐" : "보통";
     }
 }

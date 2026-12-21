@@ -142,7 +142,7 @@ namespace MysteryShop.Presentation.UI
             condition.Add(Ui.Heading("컨디션"));
             condition.Add(Spaced(GaugeLine("피로", GameDefinitions.FatigueId, child.Fatigue, S.Defs.Balance.Fatigue.CollapseAt, new Color32(0xC9, 0x74, 0x3E, 0xFF), numbers)));
             condition.Add(GaugeLine("유대", GameDefinitions.BondId, child.Bond, System.Math.Max(100, child.Bond), new Color32(0x5B, 0x6F, 0xA8, 0xFF), numbers));
-            if (numbers) condition.Add(Ui.Text($"기분 {GameScreen.MoodName(Progress.MoodStage(ctx))} ({child.Mood})", "text-soft", "text-sub"));
+            if (numbers) condition.Add(Ui.Text($"기분 {MoodName(Progress.MoodStage(ctx))} ({child.Mood})", "text-soft", "text-sub"));
             right.Add(condition);
 
             var near = Spaced(Ui.Box("card", "col", "card-narrow"));

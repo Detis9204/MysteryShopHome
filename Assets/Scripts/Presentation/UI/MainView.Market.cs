@@ -75,7 +75,7 @@ namespace MysteryShop.Presentation.UI
 
         void FillMarket(VisualElement left, VisualElement right)
         {
-            left.Add(Ui.Heading($"마을 시장 · {GameScreen.SeasonName(S.Ctx.State.Calendar.Season)} 상품"));
+            left.Add(Ui.Heading($"마을 시장 · {SeasonName(S.Ctx.State.Calendar.Season)} 상품"));
             left.Add(Ui.Text("스케줄 짜는 중에도 열 수 있어요 · AP를 쓰지 않아요", "text-soft", "text-small"));
             var grid = Grid(left);
             grid.style.marginTop = 14;
@@ -200,7 +200,7 @@ namespace MysteryShop.Presentation.UI
         {
             if (!string.IsNullOrEmpty(o.Name)) return o.Name;
             var item = S.Defs.Items.FirstOrDefault(i => i.Outfit == o.Id);
-            return item?.Name ?? (o.Kind == OutfitDef.Casual ? $"{GameScreen.SeasonName(o.Season)} 평상복" : KindName(o));
+            return item?.Name ?? (o.Kind == OutfitDef.Casual ? $"{SeasonName(o.Season)} 평상복" : KindName(o));
         }
 
         // ── 소지품: 선물·가게 꾸미기·손님에게 받은 물건, 선물 주기 ──

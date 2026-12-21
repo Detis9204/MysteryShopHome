@@ -45,6 +45,10 @@ namespace MysteryShop.Definitions
         public List<int> ArrowSteps { get; set; }        // [조정값] 변화량이 이 값 이상이면 화살표 하나씩 더(초깃값을 두지 않음: 읽을 때 뒤에 붙어 버림)
         public List<UiNote> FatigueNotes { get; set; }   // [조정값] 예상 피로 경계 → 한마디
         public GradeBalance Grade { get; set; }          // 옛 게임 색감(2026-12-05, 08 5-0-1). null이면 색감 없음
+        // 화면 글(2026-12-21, 코드 정리 5): 화면 코드에 적혀 있던 이름·대사
+        public string ShopName { get; set; }                      // 가게 이름(간판·타이틀·새 게임)
+        public Dictionary<string, string> MoodNames { get; set; } // 기분 단계(good·normal·low) → 화면 이름
+        public UiLines Lines { get; set; }                        // 화면 대사({parent}·{child} 사용 가능)
     }
 
     // 옛 게임 색감(08 5-0-1): 그림 층은 아래 값을 모두, UI 층은 따뜻한 색(uiWarm)만. 모두 [조정값]
@@ -60,6 +64,13 @@ namespace MysteryShop.Definitions
         public string VignetteColor { get; set; }  // [조정값] 가장자리 색 #RRGGBB
         public double Grain { get; set; }          // [조정값] 종이 결 0~1(멈춘 결)
         public double UiWarm { get; set; }         // [조정값] UI 층(화면 전체) 따뜻한 색 세기 0~1
+    }
+
+    public class UiLines
+    {
+        public string NewGamePreview { get; set; }   // 새 게임 미리 보기의 딸 한마디
+        public string ConsultWish { get; set; }      // 진로 상담: 아이의 바람인 엔딩을 볼 때
+        public string ConsultOther { get; set; }     // 진로 상담: 그 밖의 엔딩
     }
 
     public class UiNote

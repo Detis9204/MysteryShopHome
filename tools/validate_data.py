@@ -380,6 +380,13 @@ def main(folder):
     steps = (balance.get("ui") or {}).get("arrowSteps")
     if steps is not None and (not steps or steps[0] < 1 or any(b <= a for a, b in zip(steps, steps[1:]))):
         rep.err("balance/ui", "arrowSteps가 1 이상의 오름차순이 아님")
+    ui = balance.get("ui")
+    if ui is not None:
+        def blank(v): return not isinstance(v, str) or not v.strip()
+        moods, lines = ui.get("moodNames") or {}, ui.get("lines") or {}
+        if (blank(ui.get("shopName")) or any(blank(moods.get(k)) for k in ("good", "normal", "low"))
+                or any(blank(lines.get(k)) for k in ("newGamePreview", "consultWish", "consultOther"))):
+            rep.err("balance/ui", "shopName이 비었거나 moodNames(good·normal·low)·lines(newGamePreview·consultWish·consultOther)에 빠진 칸이 있음")
     grade = (balance.get("ui") or {}).get("grade")
     if grade:
         def out(v, top): return v is None or v < 0 or v > top

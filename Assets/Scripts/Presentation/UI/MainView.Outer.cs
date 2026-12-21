@@ -48,7 +48,7 @@ namespace MysteryShop.Presentation.UI
             name.style.fontSize = 96;
             name.style.marginTop = 10;
             left.Add(name);
-            left.Add(Light(Ui.Text("해거름 상회에서 딸과 함께 보내는 아홉 해", "text-sub")));
+            left.Add(Light(Ui.Text($"{ShopName}에서 딸과 함께 보내는 아홉 해", "text-sub")));
 
             var latest = S.LatestSlot();
             var buttons = Ui.Box("col");
@@ -82,7 +82,7 @@ namespace MysteryShop.Presentation.UI
             }
             else
                 scene.Add(Place(Ui.Box("board", "col", "key-art", "card-main").With(
-                    Ui.Text("키 아트 — 해거름 상회 외관 · 저녁 노을", "text-head", "text-center"),
+                    Ui.Text($"키 아트 — {ShopName} 외관 · 저녁 노을", "text-head", "text-center"),
                     Ui.Text("가게 앞에 선 딸(유년기) + 등불 아래 요괴 손님 실루엣", "text-sub", "text-soft", "text-center")), 780, 90, 1050, 900));
             if (window == Window.Settings) scene.Add(SettingsWindow());
             return scene;
@@ -181,7 +181,7 @@ namespace MysteryShop.Presentation.UI
             if (newGameStep <= 2) form.style.height = StyleKeyword.Auto;   // 나·딸 단계는 내용만큼(04 251)
             if (newGameStep == 1)
             {
-                form.Add(Ui.Heading("나 — 해거름 상회의 주인"));
+                form.Add(Ui.Heading($"나 — {ShopName}의 주인"));
                 form.Add(Spaced(Ui.Text("성별 (딸이 부르는 호칭이 바뀝니다)", "text-soft", "text-sub")));
                 form.Add(ChoiceRow(new[] { ("mom", "엄마"), ("dad", "아빠") }, setup.Parent, v => setup.Parent = v));
                 form.Add(Spaced(Ui.Text("내 이름 (손님들이 부르는 이름)", "text-soft", "text-sub")));
@@ -257,8 +257,8 @@ namespace MysteryShop.Presentation.UI
             row.Add(art);
             string parentWord = setup.Parent == "dad" ? "아빠" : "엄마";
             row.Add(Ui.Box("col", "grow").With(
-                Ui.Box("speech").With(Ui.Text($"{(string.IsNullOrWhiteSpace(setup.ChildName) ? "하루" : setup.ChildName)}\n{parentWord}, 오늘부터 여기가 우리 집이야?")),
-                Spaced(Ui.Text($"시작 시점 · 1년차 봄, 딸 {S.Defs.Balance.Prototype.StartAge}세\n게임 길이 · {S.Defs.Balance.Prototype.Turns}계절\n시작 자금 · {S.Defs.Balance.Economy.StartMoney}", "text-sub"))));
+                Ui.Box("speech").With(Ui.Text($"{(string.IsNullOrWhiteSpace(setup.ChildName) ? "하루" : setup.ChildName)}\n{(Lines?.NewGamePreview ?? "").Replace("{parent}", parentWord)}")),
+                Spaced(Ui.Text($"시작 시점 · 1년차 {SeasonName(S.Defs.Balance.Prototype.Seasons.FirstOrDefault())}, 딸 {S.Defs.Balance.Prototype.StartAge}세\n게임 길이 · {S.Defs.Balance.Prototype.Turns}계절\n시작 자금 · {S.Defs.Balance.Economy.StartMoney}", "text-sub"))));
             preview.Add(row);
             scene.Add(preview);
 
@@ -276,7 +276,7 @@ namespace MysteryShop.Presentation.UI
             return scene;
         }
 
-        string SeasonOf(string season, int fallback) => GameScreen.SeasonName(season ?? S.Defs.Balance.Prototype.Seasons[fallback]);
+        string SeasonOf(string season, int fallback) => SeasonName(season ?? S.Defs.Balance.Prototype.Seasons[fallback]);
 
         VisualElement ChoiceRow((string id, string label)[] options, string current, System.Action<string> set)
         {
@@ -293,7 +293,7 @@ namespace MysteryShop.Presentation.UI
         }
 
         VisualElement SeasonRow(string current, System.Action<string> set) =>
-            ChoiceRow(SeasonIds.Select(s => (s, GameScreen.SeasonName(s))).ToArray(), current, set);
+            ChoiceRow(SeasonIds.Select(s => (s, SeasonName(s))).ToArray(), current, set);
 
         static TextField Field(string value, System.Action<string> set)
         {
@@ -408,7 +408,7 @@ namespace MysteryShop.Presentation.UI
             if (slot.Exists)
             {
                 int turn = System.Math.Min(slot.Turn, S.Defs.Balance.Prototype.Turns);
-                text.Add(Ui.Text($"{SlotName(slot.Slot)} · {YearOf(turn)}년차 {GameScreen.SeasonName(slot.Season)} · {turn}/{S.Defs.Balance.Prototype.Turns}", "text-head"));
+                text.Add(Ui.Text($"{SlotName(slot.Slot)} · {YearOf(turn)}년차 {SeasonName(slot.Season)} · {turn}/{S.Defs.Balance.Prototype.Turns}", "text-head"));
                 text.Add(Ui.Text($"{slot.ChildName} {slot.Age}세 · 돈 {slot.Money}{(string.IsNullOrEmpty(slot.Memo) ? "" : $" · 메모: {slot.Memo}")}", "text-soft", "text-sub"));
             }
             else text.Add(Ui.Text($"{SlotName(slot.Slot)} · 비어 있음", "text-head"));
@@ -445,7 +445,7 @@ namespace MysteryShop.Presentation.UI
             scene.Add(Place(Ui.Box("scrim"), 0, 850, 1920, 230));
             var hud = Place(Ui.Box("hud"), 30, 27, 1860, 60);
             var cal = ctx.State.Calendar;
-            hud.Add(Pill($"진로 상담  ·  {GameScreen.SeasonName(cal.Season)} · 마지막 계절"));
+            hud.Add(Pill($"진로 상담  ·  {SeasonName(cal.Season)} · 마지막 계절"));
             hud.Add(Ui.Box("spacer"));
             int closed = options.Count(o => !o.Open);
             hud.Add(Ui.PillButton($"못 연 엔딩 {closed}개 보기", () => { showClosedEndings = !showClosedEndings; Refresh(); }));
@@ -464,7 +464,7 @@ namespace MysteryShop.Presentation.UI
                 scene.Add(head);
                 var say = Place(Ui.Box("dialog-box", "col"), 60, 630, 1140, 130);
                 say.Add(Ui.Box("name-chip").With(Ui.Text(ctx.State.Profile.ChildName)));
-                say.Add(Ui.Text(S.Text(pick.ChildWish ? "{parent}, 나는 이 길로 가 보고 싶어." : "이 길도 좋을 것 같아. {parent} 생각은 어때?")));
+                say.Add(Ui.Text(S.Text((pick.ChildWish ? Lines?.ConsultWish : Lines?.ConsultOther) ?? "")));
                 scene.Add(say);
             }
 
@@ -711,7 +711,7 @@ namespace MysteryShop.Presentation.UI
                 if (diary == null || diary.Count == 0) book.Add(Ui.Text("회차를 진행하면 계절마다 일기 세 줄이 남아요.", "text-soft"));
                 else foreach (var entry in diary)
                 {
-                    book.Add(Spaced(Ui.Text($"{entry.Age}세 {GameScreen.SeasonName(entry.Season)}", "text-head")));
+                    book.Add(Spaced(Ui.Text($"{entry.Age}세 {SeasonName(entry.Season)}", "text-head")));
                     foreach (var line in entry.Lines) book.Add(Ui.Text("· " + line, "text-sub", "font-read"));
                 }
                 scene.Add(book);

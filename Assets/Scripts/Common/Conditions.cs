@@ -95,6 +95,10 @@ namespace MysteryShop.Common
 
         public static string StatName(GameContext ctx, string id) => ctx.Defs.FindStat(id)?.Name ?? id;
         public static string GuestName(GameContext ctx, string id) => ctx.Defs.FindGuest(id)?.Name ?? id;
+        // 계절 이름은 계절표의 name, 기분 단계 이름은 balance ui.moodNames(2026-12-21, 코드 정리 5)
+        public static string SeasonName(GameDefinitions defs, string id) => defs.FindSeason(id ?? "")?.Name ?? id;
+        public static string MoodName(GameDefinitions defs, string stage) =>
+            defs.Balance.Ui?.MoodNames != null && defs.Balance.Ui.MoodNames.TryGetValue(stage ?? "", out var name) ? name : stage;
     }
 
     // 활동표 category의 화면 이름. 힌트 문구와 일정 화면의 분류 탭이 같이 쓴다.
@@ -289,16 +293,11 @@ namespace MysteryShop.Common
 
     public class SeasonIs : ICondition
     {
-        static readonly Dictionary<string, string> Names = new Dictionary<string, string>
-        {
-            { "spring", "봄" }, { "summer", "여름" }, { "autumn", "가을" }, { "winter", "겨울" },
-        };
-
         readonly string season;
         public SeasonIs(string season) { this.season = season; }
         public bool IsMet(GameContext ctx) => ctx.State.Calendar.Season == season;
-        public string Describe(GameContext ctx) => $"{Names[season]}에 열려요";
-        public string DescribeNumbers(GameContext ctx) => Names[season];
+        public string Describe(GameContext ctx) => $"{Hangul.SeasonName(ctx.Defs, season)}에 열려요";
+        public string DescribeNumbers(GameContext ctx) => Hangul.SeasonName(ctx.Defs, season);
     }
 
     public class FlagSet : ICondition
@@ -385,7 +384,7 @@ namespace MysteryShop.Common
         public MoodIs(string stage) { this.stage = stage; }
         public bool IsMet(GameContext ctx) => Progress.MoodStage(ctx) == stage;
         public string Describe(GameContext ctx) => $"기분이 {Names[stage]} 때 열려요";
-        public string DescribeNumbers(GameContext ctx) => $"기분 {(stage == "good" ? "좋음" : stage == "low" ? "처짐" : "보통")}";
+        public string DescribeNumbers(GameContext ctx) => $"기분 {Hangul.MoodName(ctx.Defs, stage)}";
     }
 
     public class MoneyAtLeast : ICondition

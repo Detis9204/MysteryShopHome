@@ -221,7 +221,7 @@ namespace MysteryShop.Presentation.UI
             scene.Add(DatePlaque());
             scene.Add(GaugeBoard());
             scene.Add(MenuBoard());
-            var go = Ui.GoButton($"{GameScreen.SeasonName(ctx.State.Calendar.Season)} 스케줄 짜기", () =>
+            var go = Ui.GoButton($"{SeasonName(ctx.State.Calendar.Season)} 스케줄 짜기", () =>
             {
                 view = View.Schedule;
                 ResetSchedule();
@@ -251,7 +251,7 @@ namespace MysteryShop.Presentation.UI
             var cal = ctx.State.Calendar;
             int total = S.Defs.Balance.Prototype.Turns;
             int seasons = S.Defs.Balance.Prototype.Seasons.Count;
-            string season = GameScreen.SeasonName(cal.Season);
+            string season = SeasonName(cal.Season);
             string year = cal.Turn > total - seasons ? $"마지막 {season}" : $"{YearOf(cal.Turn)}년차 · {season}";
             var plaque = Place(Ui.Box("board", "row", "date-plaque"), 24, 18, 330, 120);
             var picture = Art("ui_obj_blossom");   // 계절별 물건 그림은 아직 봄(벚꽃 병) 하나
@@ -332,6 +332,12 @@ namespace MysteryShop.Presentation.UI
         }
 
         // 그 턴이 몇 년차인지(1부터)
+        // 화면 글은 데이터에서(2026-12-21, 코드 정리 5): 계절 이름 = 계절표 name, 나머지 = balance ui
+        string SeasonName(string id) => Hangul.SeasonName(S.Defs, id);
+        string MoodName(string stage) => Hangul.MoodName(S.Defs, stage);
+        string ShopName => S.Defs.Balance.Ui?.ShopName ?? "";
+        UiLines Lines => S.Defs.Balance.Ui?.Lines;
+
         int YearOf(int turn) => (turn - 1) / S.Defs.Balance.Prototype.Seasons.Count + 1;
 
         static VisualElement Pill(string text, params string[] classes) =>
@@ -396,7 +402,7 @@ namespace MysteryShop.Presentation.UI
                 back.Add(Place(Ui.Box("scene-floor-low"), 0, 840, 1920, 240));
                 var frameBox = Place(Ui.Box("window-frame"), 1310, 110, 500, 380);
                 if (windowPicture != null) frameBox.style.backgroundColor = new StyleColor(Color.clear);
-                else frameBox.With(Ui.Text($"창밖 · {GameScreen.SeasonName(cal.Season)} 풍경", "text-sub", "text-center"),
+                else frameBox.With(Ui.Text($"창밖 · {SeasonName(cal.Season)} 풍경", "text-sub", "text-center"),
                                    Ui.Text(IdOr(windowArt, ""), "text-soft", "text-small", "text-center"));
                 back.Add(frameBox);
             }
@@ -405,7 +411,7 @@ namespace MysteryShop.Presentation.UI
             int maxLevel = S.Defs.Balance.Guest.ReputationThresholds.Count - 1;
             int level = Progress.ReputationLevel(ctx);
             string stars = new string('★', level) + new string('☆', System.Math.Max(0, maxLevel - level));
-            back.Add(Place(Ui.Box("sign").With(Ui.Text($"해거름 상회   {stars}")), 1363, 505, 394, 72));
+            back.Add(Place(Ui.Box("sign").With(Ui.Text($"{ShopName}   {stars}")), 1363, 505, 394, 72));
 
             if (shopPicture == null)
             {

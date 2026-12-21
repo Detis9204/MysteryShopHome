@@ -490,6 +490,12 @@ namespace MysteryShop.Common
             var steps = defs.Balance.Ui?.ArrowSteps;
             if (steps != null && (steps.Count == 0 || steps[0] < 1 || steps.Zip(steps.Skip(1), (a, b) => b > a).Any(ok => !ok)))
                 report.Error("balance/ui", "arrowSteps가 1 이상의 오름차순이 아님");
+            var ui = defs.Balance.Ui;
+            bool Blank(string text) => string.IsNullOrWhiteSpace(text);
+            if (ui != null && (Blank(ui.ShopName)
+                || ui.MoodNames == null || new[] { "good", "normal", "low" }.Any(k => !ui.MoodNames.TryGetValue(k, out var word) || Blank(word))
+                || ui.Lines == null || Blank(ui.Lines.NewGamePreview) || Blank(ui.Lines.ConsultWish) || Blank(ui.Lines.ConsultOther)))
+                report.Error("balance/ui", "shopName이 비었거나 moodNames(good·normal·low)·lines(newGamePreview·consultWish·consultOther)에 빠진 칸이 있음");
             var grade = defs.Balance.Ui?.Grade;
             if (grade != null)
             {
