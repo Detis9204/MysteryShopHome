@@ -60,6 +60,16 @@
 
 - 연애 요소 여부(기본안: 없음, 가족·우정 중심).
 
+## 두 도구가 같이 일할 때 (Claude Code · Codex)
+
+이 프로젝트는 Claude Code와 Codex(ChatGPT)가 같이 작업한다. Claude Code는 `CLAUDE.md`와 `.claude/skills/`를, Codex는 `AGENTS.md`와 `.agents/skills/`를 읽는다.
+
+- **기준은 `CLAUDE.md`와 `.claude/skills/`다.** 규칙이나 스킬을 바꿀 때는 기준 쪽을 먼저 고치고, 같은 작업 안에서 `AGENTS.md`와 `.agents/skills/`를 같은 내용으로 맞춘다. 두 쪽이 달라도 되는 것은 스킬 폴더 경로(`.claude/skills` ↔ `.agents/skills`)와 스킬 글 속 안내 파일 이름(`CLAUDE.md` ↔ `AGENTS.md`)뿐이다.
+- **같은 파일을 동시에 고치지 않는다.** 작업을 시작할 때 `git status`로 다른 도구가 고치는 중인 파일이 있는지 보고, 있으면 그 파일은 읽기만 하고 사용자에게 알린다. 특히 `Assets/Scenes/Main.unity`, `data/` 아래의 `balance.json`, `docs/04-roadmap.md`, `docs/07-implementation.md`는 한 번에 한 도구만 고친다.
+- **Unity 검증은 한 번에 하나만 돌린다.** `tools\verify.ps1`은 에디터를 닫고 돌려야 하므로, 다른 도구가 검증 중이거나 Unity가 떠 있으면 끝날 때까지 기다린다.
+- **작업 단위마다 커밋한다.** 내가 만들지 않은 변경은 되돌리거나 내 커밋에 섞지 않는다. 커밋되지 않은 남의 변경이 보이면 그대로 두고 사용자에게 묻는다.
+- **기본안 번호가 겹치지 않게 한다.** `docs/04-roadmap.md`에 기본안을 더할 때는 파일을 다시 읽어 마지막 번호 다음부터 쓴다. 임시 수치는 번호 없이 "임시 수치" 표에 한 줄을 더한다.
+
 ## 작업 순서
 
 `docs/04-roadmap.md`의 마일스톤 순서대로 진행한다. 각 마일스톤 끝에 완료 기준을 실제로 실행해서 확인하고, 사용자에게 확인 방법을 알려준 뒤 다음으로 넘어간다. 무엇이 남았는지는 `docs/07-implementation.md`의 "남은 작업"을 본다.
