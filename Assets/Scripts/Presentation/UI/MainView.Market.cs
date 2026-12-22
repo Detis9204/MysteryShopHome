@@ -219,8 +219,13 @@ namespace MysteryShop.Presentation.UI
                     () => { marketPick = id; Refresh(); }, marketPick == id));
             }
             var gifts = ctx.State.ShopDecor.GiftsReceived;
-            if (grid.childCount == 0 && gifts.Count == 0)
+            bool empty = grid.childCount == 0 && gifts.Count == 0;
+            if (empty)
+            {
+                left.style.height = 220;
+                right.style.height = StyleKeyword.Auto;
                 left.Add(Ui.Text("아직 가진 물건이 없어요. 시장에서 선물을 사면 여기에 보여요.", "text-soft"));   // 빈 화면 안내(04 254)
+            }
             if (gifts.Count > 0)
             {
                 left.Add(Spaced(Ui.Text("손님에게 받은 물건", "text-sub", "text-accent")));
@@ -232,7 +237,7 @@ namespace MysteryShop.Presentation.UI
                 }
             }
 
-            var picked = S.Defs.Items.FirstOrDefault(i => i.Id == marketPick);
+            var picked = empty ? null : S.Defs.Items.FirstOrDefault(i => i.Id == marketPick);
             if (picked == null || !S.Defs.ItemCategory(picked.Category).Giftable)
             {
                 right.Add(Ui.Text("선물을 고르면 손님에게 줄 수 있어요", "text-soft"));

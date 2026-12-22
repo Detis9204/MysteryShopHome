@@ -244,13 +244,11 @@ namespace MysteryShop.Presentation.UI
             // 서술 안의 딸 말은 따옴표로 쓴다.
             if (speaker != null)
             {
-                var head = Ui.Box("row");
-                head.Add(Ui.Box("name-chip").With(Ui.Text(S.GuestName(speaker))));
+                var head = Ui.Box("row", "guest-heading");
+                head.Add(Ui.Text(S.GuestName(speaker), "name-chip", "guest-speaker"));
                 if (hearts != null)
                 {
-                    var h = Ui.Text("  " + hearts, "text-sub");
-                    h.style.color = new StyleColor(new UnityEngine.Color32(0xE0, 0xA0, 0x4A, 0xFF));
-                    head.Add(h);
+                    head.Add(Ui.Text(hearts, "guest-hearts"));
                 }
                 box.Add(head);
             }

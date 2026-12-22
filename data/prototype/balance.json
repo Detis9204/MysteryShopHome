@@ -37,6 +37,7 @@
       { "id": "spirit", "tab": "요괴·정령", "name": "요괴·정령 · 저녁에 와요", "when": "저녁", "kinds": ["yokai"] },
       { "id": "special", "tab": "특별", "name": "특별", "when": "낮", "kinds": ["special"] }
     ],
+    "dexFigures": { "kkamang_base": { "height": 272, "bottom": -8 } },
     "decorSlots": [
       { "id": "top", "y": 255, "x": 95, "step": 140, "hanging": false },
       { "id": "middle", "y": 420, "x": 95, "step": 140, "hanging": false, "emptyNote": "손님 선물이 여기 쌓여요" },

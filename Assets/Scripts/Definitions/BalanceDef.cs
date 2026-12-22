@@ -40,6 +40,13 @@ namespace MysteryShop.Definitions
         public UiBalance Ui { get; set; }               // 화면 표시 수치(스케줄 효과 화살표 등, 08 4-3). 없으면 화살표 한 개
     }
 
+    // 손님 도감 카드 속 그림 자리(2026-12-22). 화면 그리기 값
+    public class DexFigure
+    {
+        public float Height { get; set; }
+        public float Bottom { get; set; }
+    }
+
     // 화면 표시 수치(2026-12-04): 효과 화살표 개수 경계, 예상 피로 한마디
     public class UiBalance
     {
@@ -53,6 +60,7 @@ namespace MysteryShop.Definitions
         public Dictionary<string, Dictionary<string, string>> Names { get; set; }
         public List<GuestGroupDef> GuestGroups { get; set; }      // 손님 도감 묶음(탭·제목·잘 오는 때·손님 종류)
         public Dictionary<string, ParticleLook> Particles { get; set; }   // 계절표 particle 이름 → 날리는 점의 모양
+        public Dictionary<string, DexFigure> DexFigures { get; set; }   // 손님 도감 카드에서 따로 맞추는 그림(그림 이름 → 높이·바닥). 작은 손님의 투명 여백 덜기
         public List<DecorSlotDef> DecorSlots { get; set; }        // 가게 장식 칸의 자리(적힌 순서 = 정렬 순서, 04 271)
         public Dictionary<string, string> ArtNames { get; set; }  // 그림 이름 틀(열쇠 → "bg_shop_{time}" 꼴). 읽는 곳은 Common ArtNames
         public UiLines Lines { get; set; }                        // 화면 대사({parent}·{child} 사용 가능)

@@ -226,12 +226,15 @@ namespace MysteryShop.Presentation.UI
             }
             else
             {
+                form.style.height = StyleKeyword.Auto;
+                form.style.minHeight = 380;
                 form.Add(Ui.Heading("확인"));
                 form.Add(Spaced(Ui.Text($"나: {Words.Parent(S.Defs, setup.Parent)} {setup.ParentName} · 생일 {SeasonOf(setup.ParentBirthSeason, 2)}", "text-sub")));
                 form.Add(Spaced(Ui.Text($"딸: {Words.ChildName(S.Defs, setup.ChildName)} · 생일 {SeasonOf(setup.ChildBirthSeason, 1)} · 시작 성향 {StartTendencies().FirstOrDefault(t => t.id == (setup.StartTendency ?? "")).label}", "text-sub")));
                 var skip = Ui.PlainButton($"이사 후 1년 건너뛰기   {(setup.SkipFirstYear ? "켜짐" : "꺼짐")}", () => { setup.SkipFirstYear = !setup.SkipFirstYear; Refresh(); });
                 skip.SetEnabled(S.CanSkipYear);
-                form.Add(Spaced(skip));
+                skip.style.marginTop = 24;
+                form.Add(skip);
                 form.Add(Ui.Text(S.CanSkipYear ? "첫해 4계절을 기본 일정으로 자동 진행해요" : "엔딩을 하나 본 뒤(2회차부터) 고를 수 있어요", "text-soft", "text-small"));
                 if (perkStep)
                 {

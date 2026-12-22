@@ -181,8 +181,8 @@ namespace MysteryShop.Presentation.UI
         // 피로·유대 한 줄: 막대 + 말(기본) 또는 숫자(‘숫자로 보기’, 08 원칙·04 188)
         VisualElement GaugeLine(string name, string gauge, int value, int max, Color color, bool numbers)
         {
-            var line = Ui.Box("stat-line").With(Ui.Text(name, "stat-name"), Ui.Bar(value, max, color));
-            line.Add(numbers ? Ui.Text($"{value}", "stat-value") : Ui.Text(GaugeWord(gauge, value), "text-sub"));
+            var line = Ui.Box("stat-line", "condition-line").With(Ui.Text(name, "stat-name"), Ui.Bar(value, max, color));
+            line.Add(Ui.Text(numbers ? $"{value}" : GaugeWord(gauge, value), "condition-value"));
             return line;
         }
 
@@ -315,7 +315,7 @@ namespace MysteryShop.Presentation.UI
                 if (dexTab != DexAll && dexTab != group) continue;
                 var members = guests.Where(g => DexGroup(g)?.Id == group).ToList();
                 if (members.Count == 0) continue;
-                left.Add(Spaced(Ui.Text(groupName, "text-sub", "text-accent")));
+                left.Add(Ui.Text(groupName, "text-sub", "dex-heading"));
                 var row = Ui.Box("row");
                 row.style.flexWrap = Wrap.Wrap;
                 foreach (var g in members) row.Add(DexCard(g));
@@ -332,12 +332,14 @@ namespace MysteryShop.Presentation.UI
         {
             bool met = Met(g);
             var card = Ui.CardButton(() => { dexGuest = g.Id; Refresh(); }, dexGuest == g.Id, null, "card-act");
-            card.style.width = 160;
-            card.style.height = 230;
-            card.style.marginBottom = 14;
+            card.style.width = 154;
+            card.style.height = 226;
+            card.style.marginRight = 6;
+            card.style.marginBottom = 8;
             string condition = met ? $"친밀 {Progress.IntimacyLevel(S.Ctx, g.Id)}"
                 : ContentText.Condition(S.Ctx, g.Visit, false);
             var art = Ui.Box("card-art");
+            art.style.overflow = Overflow.Hidden;
             // 손님 전신 그림(2026-12-09): 아직 못 만난 손님은 어두운 실루엣으로. 글자 아래 칸에만 깐다
             var picture = screen.Art != null ? screen.Art.Guest(g.Id) : null;
             if (picture != null)
@@ -346,7 +348,14 @@ namespace MysteryShop.Presentation.UI
                 figure.pickingMode = PickingMode.Ignore;
                 figure.style.position = Position.Absolute;
                 figure.style.left = 0; figure.style.right = 0; figure.style.bottom = 0;
-                figure.style.top = Length.Percent(42);
+                // 몸이 작아 투명 여백이 큰 그림(까망이)은 도감에서만 따로 키운다: balance ui.dexFigures(그림 이름 → 높이·바닥)
+                var fit = S.Defs.Balance.Ui.DexFigures;
+                if (fit != null && fit.TryGetValue(picture.name, out var own))
+                {
+                    figure.style.height = own.Height;
+                    figure.style.bottom = own.Bottom;
+                }
+                else figure.style.top = Length.Percent(42);
                 figure.style.backgroundImage = RetroLook.Of(picture);
                 if (!met) figure.style.unityBackgroundImageTintColor = new Color(0.24f, 0.18f, 0.15f, 0.85f);
                 art.Add(figure);

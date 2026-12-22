@@ -585,6 +585,20 @@
 .divider-ornament { display: none; }
 .card-main .divider-ornament { display: flex; }
 
+.sched-slot-card .sched-line, .sched-empty-on .text-soft { color: var(--ink); }
+
+/* 손님 이름 자체에 나무 바탕을 붙여 이름표가 빈 너비를 차지하지 않게 한다. */
+.guest-heading { align-self: flex-start; margin-top: -46px; margin-bottom: 14px; }
+.guest-heading .guest-speaker { margin: 0; padding: 4px 22px 6px; white-space: nowrap; flex-shrink: 0;
+    color: #FFF8EE; font-size: 26px; -unity-font-definition: url("/Assets/Fonts/UiFont_Bold.asset"); }
+.guest-heading .guest-hearts { margin-left: 12px; white-space: nowrap; color: #824328; font-size: 26px;
+    background-color: #FFFAF1; border-radius: 10px; padding: 2px 8px; }
+.dex-heading { color: #81432F; margin-bottom: 12px; }
+.condition-line { height: auto; min-height: 34px; }
+.condition-line .stat-name { width: 64px; flex-shrink: 0; font-size: 24px; }
+.condition-line .bar { margin: 0 12px; }
+.condition-line .condition-value { width: 164px; flex-shrink: 0; font-size: 22px; }
+
 /* ── 글자 크게(자동 생성: tools/make_large_text_uss.py, 손으로 고치지 않음) ── */
 .text-large { font-size: 30px; }
 .text-large .text-big { font-size: 48px; }
@@ -628,4 +642,8 @@
 .text-large .cat-tag .text { font-size: 23px; }
 .text-large .ap-tag .text { font-size: 23px; }
 .text-large .sched-describe .text { font-size: 25px; }
+.text-large .guest-heading .guest-speaker { font-size: 30px; }
+.text-large .guest-heading .guest-hearts { font-size: 30px; }
+.text-large .condition-line .stat-name { font-size: 28px; }
+.text-large .condition-line .condition-value { font-size: 25px; }
 /* ── 글자 크게 끝 ── */

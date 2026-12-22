@@ -184,8 +184,16 @@ namespace MysteryShop.Presentation.UI
                 nameRow.Add(Ui.Text(p.Locked ? "앓아눕기" : activity.Name + target2, "sched-name"));
                 words.Add(nameRow);
                 int repeat = S.RepeatBefore(index);
-                if (!p.Locked) words.Add(EffectRow(S.Estimate(activity, repeat)));
-                if (!p.Locked && repeat > 0) words.Add(Ui.Text(RepeatNote(repeat, narrow), "sched-line"));
+                if (!p.Locked)
+                {
+                    var effects = EffectRow(S.Estimate(activity, repeat));
+                    words.Add(effects);
+                    if (repeat > 0)
+                    {
+                        var note = Ui.Text(RepeatNote(repeat, narrow), "sched-line");
+                        (narrow ? effects : words).Add(note);
+                    }
+                }
                 row.Add(words);
                 slot.Add(row);
                 if (p.Locked) slot.SetEnabled(false);
