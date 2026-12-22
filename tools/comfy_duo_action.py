@@ -40,8 +40,8 @@ SCENES = {
                        "(both writing in old notebooks:1.3), antique items and a magnifying glass on the desk, cozy study, warm light",
                        "(anthro:1.4), (furry:1.4), owl, eurasian eagle-owl head, feather ear tufts, large orange eyes, beak, beige plaid vest, bow tie, "
                        "writing in a notebook", "human face, human hair, human ears"),
-    "help_woodworker": ("a little girl on the left and a kind man in a work apron on the right, (both stacking wood pieces into wooden boxes:1.3) "
-                        "at a workbench in a small woodworking workshop, wood shavings, warm light",
+    "help_woodworker": ("a little girl on the left and a kind man in a work apron on the right, (standing side by side at a workbench, both sanding small wooden blocks:1.3), "
+                        "small woodworking workshop, wood shavings, tools on the wall, warm light",   # 1차 '상자에 쌓기'는 딸이 나무 더미에 엎드리거나 갇혔다
                         "(adult man in his thirties:1.3), short black hair, light stubble, grey shirt, white canvas work apron, stacking wood pieces",
                         "1girl, female, child"),
     "help_dokkaebi": ("a little girl on the left and a cheerful young man with small horns on the right, (both arranging brass bells and trinkets "
@@ -60,8 +60,8 @@ SCENES = {
                    "stirring a pot and chopping vegetables:1.3), warm evening light",
                    "adult woman, kitsune, fox ears, (nine fluffy white fox tails:1.3), long silver-white hair, golden eyes, cream knit cardigan, "
                    "light blue long skirt, apron, cooking", "child, nude, cleavage"),
-    "help_kkamang": ("(one human girl and one cat:1.3), a little girl on the left carrying a small parcel and a black cat with two tails on the right carrying a letter in its mouth, "
-                     "(walking side by side together on an errand:1.3), evening alley, street lamp",
+    "help_kkamang": ("(1girl, solo human:1.4), a little girl kneeling on the left and (a small black cat with two tails:1.3) on the right, "
+                     "(both looking at a map spread on the ground together:1.3), a small parcel beside them, evening alley, street lamp",   # 1차는 고양이 귀 아이가 둘 나왔다
                      "black cat, nekomata, (two tails:1.3), bell collar, four legs, walking, carrying a letter in its mouth",
                      "human, humanoid, girl"),
 }
