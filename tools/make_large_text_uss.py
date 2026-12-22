@@ -19,7 +19,11 @@ END = "/* ── 글자 크게 끝 ── */"
 def main():
     text = USS.read_text(encoding="utf-8")
     if BEGIN in text:
+        # 끝 표시 뒤에 손으로 쓴 규칙이 있으면 버리지 않고 자동 생성 묶음 앞으로 옮긴다(2026-12-15에 88줄이 잘려 나간 적이 있음)
+        tail = text[text.index(END) + len(END):].strip() if END in text else ""
         text = text[:text.index(BEGIN)].rstrip() + "\n"
+        if tail:
+            text += "\n" + tail + "\n"
     body = re.sub(r"/\*.*?\*/", "", text, flags=re.S)   # 주석 빼고 규칙만
     rules = []
     for selectors, block in re.findall(r"([^{}]+)\{([^{}]*)\}", body):
