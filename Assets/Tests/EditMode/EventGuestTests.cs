@@ -22,6 +22,42 @@ namespace MysteryShop.Tests
             ctx.State.World.EventQueue.Add(new ScheduledEvent { EventId = id, QueuedTurn = ctx.State.Calendar.Turn });
 
         [Test]
+        public void 손님의_마지막_단계_이야기는_이월_기한이_지나도_남는다()
+        {
+            var ctx = NewContext();
+            ctx.Defs.Balance.Events.MaxAfterSettle = 0;          // 이번 턴에는 아무것도 못 봄
+            ctx.Defs.Balance.Prototype.IntimacyMaxLevel = 2;     // 프로토타입의 가장 높은 이야기를 마지막 단계로
+            ctx.Defs.Balance.Prototype.Turns = 99;               // 마지막 턴이 아님
+            ctx.State.GuestRelations["halmeoni"] = 7;
+            Queue(ctx, "ev_halmeoni_1");
+            Queue(ctx, "ev_halmeoni_2");
+
+            ctx.State.Calendar.Turn += 5;                         // 이월 기한(2턴)을 넘김
+            EventScheduler.RunAfterSettle(ctx, First);
+
+            var left = ctx.State.World.EventQueue.Select(q => q.EventId).ToList();
+            CollectionAssert.Contains(left, "ev_halmeoni_2");
+            CollectionAssert.DoesNotContain(left, "ev_halmeoni_1");
+        }
+
+        [Test]
+        public void 마지막_턴에는_예약된_손님_에피소드를_개수와_상관없이_모두_본다()
+        {
+            var ctx = NewContext();
+            ctx.Defs.Balance.Events.MaxAfterSettle = 1;
+            ctx.State.GuestRelations["halmeoni"] = 7;
+            ctx.State.GuestRelations["friend"] = 3;
+            Queue(ctx, "ev_halmeoni_1");
+            Queue(ctx, "ev_halmeoni_2");
+            Queue(ctx, "ev_friend_1");
+
+            ctx.State.Calendar.Turn = ctx.Defs.Balance.Prototype.Turns;   // 마지막 턴
+            var played = EventScheduler.RunAfterSettle(ctx, First);
+
+            CollectionAssert.IsSubsetOf(new[] { "ev_halmeoni_1", "ev_halmeoni_2", "ev_friend_1" }, played);
+        }
+
+        [Test]
         public void 우선순위는_정기_손님에피소드_성장통_순서이고_턴당_2개까지()
         {
             var ctx = NewContext();

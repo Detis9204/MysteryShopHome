@@ -88,7 +88,9 @@ namespace MysteryShop.Rules
             // 손님 위기 에피소드 배분(규칙 7): 이번 턴에 나올 수 없는 위기 에피소드는 빼 두고 큐에 남긴다.
             var held = new HashSet<string>();
             int crisisThisTurn = 0;
-            foreach (var ev in ordered.Where(e => e.Crisis).ToList())
+            // 마지막 턴(규칙 7, 04 276): 다음 턴이 없으므로 위기 배분으로 미루지 않는다.
+            bool lastTurn = turn >= ctx.Defs.Balance.Prototype.Turns;
+            foreach (var ev in ordered.Where(e => e.Crisis && !lastTurn).ToList())
             {
                 if (CrisisAllowed(ctx, ev, crisisThisTurn)) crisisThisTurn++;
                 else held.Add(ev.Id);
@@ -99,7 +101,10 @@ namespace MysteryShop.Rules
             var played = new List<string>();
             var normal = ordered.Where(ev => !ev.Forced).ToList();
             int max = ctx.Defs.Balance.Events.MaxAfterSettle;
-            foreach (var ev in ordered.Where(ev => ev.Forced).Concat(normal.Take(max)))
+            // 마지막 턴에는 예약된 손님 에피소드를 개수에 세지 않고 모두 보여 준다(손님 엔딩이 마지막 이야기를 봐야 열리므로).
+            var farewell = lastTurn ? normal.Where(ev => ev.Kind == GuestKind).ToList() : new List<EventDef>();
+            normal = normal.Except(farewell).ToList();
+            foreach (var ev in ordered.Where(ev => ev.Forced).Concat(farewell).Concat(normal.Take(max)))
             {
                 Play(ctx, decider, ev);
                 played.Add(ev.Id);
@@ -121,7 +126,9 @@ namespace MysteryShop.Rules
                     continue;
                 }
                 int limit = System.Math.Min(ev.CarryOver, ctx.Defs.Balance.Events.GuestCarryOver);
-                if (ev.Kind == GuestKind && turn - queued.QueuedTurn < limit)
+                // 손님의 마지막 단계 이야기는 이월 기한으로 사라지지 않는다(04 277): 놓치면 그 손님 엔딩이 다시는 열리지 않으므로
+                bool finale = ev.Kind == GuestKind && EpisodeLevel(ctx, ev) >= ctx.Defs.Balance.Prototype.IntimacyMaxLevel;
+                if (finale || (ev.Kind == GuestKind && turn - queued.QueuedTurn < limit))
                     keep.Add(queued);
                 else
                     ctx.Bus.Publish(new EventDropped { EventId = ev.Id, Reason = "이월 기한이 지나 사라짐" });

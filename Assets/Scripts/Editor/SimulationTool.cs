@@ -38,6 +38,10 @@ namespace MysteryShop.EditorTools
             new SimulationStrategy { Name = "몰아 하기: 운동만", Prefs = { "exercise" } },
             new SimulationStrategy { Name = "몰아 하기: 그림만", Prefs = { "drawing" } },
             new SimulationStrategy { Name = "몰아 하기: 진열만", Prefs = { "display" } },
+            new SimulationStrategy { Name = "몰아 하기: 만들기만", Prefs = { "craft" } },
+            new SimulationStrategy { Name = "몰아 하기: 공상만", Prefs = { "daydream" } },
+            new SimulationStrategy { Name = "만들기·그림", Prefs = { "craft", "drawing", "relax" } },
+            new SimulationStrategy { Name = "공부·그림·운동", Prefs = { "study", "drawing", "exercise", "relax" } },
         };
 
         // 기본 엔딩(언제나 열림)을 뺀 열린 엔딩 중 가장 높은 등급. 열린 엔딩이 기본뿐이면 0
