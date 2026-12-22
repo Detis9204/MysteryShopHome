@@ -44,6 +44,9 @@ namespace MysteryShop.Presentation
             return result;
         }
 
+        // 이번 턴에 이 손님에게 선물을 더 줄 수 있는지(규칙 4, 턴당 개수)
+        public bool CanGift(string guestId) => GuestSystem.CanGift(Ctx, guestId);
+
         public string GiveGift(string guestId, string itemId) =>
             CanShop ? Report(GuestSystem.GiveGift(Ctx, guestId, itemId)) : Report("지금은 선물할 수 없어요");
 

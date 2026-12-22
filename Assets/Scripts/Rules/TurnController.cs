@@ -199,6 +199,7 @@ namespace MysteryShop.Rules
             // 실행: 아침 → 낮 → 저녁. 가게 일은 손님을 부르고, 장소가 있는 활동은 활동 중 이벤트를 굴린다(턴당 최대 개수까지).
             Context.State.World.LockedSlot = null;
             Context.State.World.RunsThisTurn = new Dictionary<string, int>();   // 같은 활동 체감은 턴마다 새로 센다(규칙 1)
+            Context.State.World.GiftsThisTurn = new Dictionary<string, int>();  // 선물도 턴마다 새로 센다(규칙 4)
             bool workedShop = false;
             int duringPlayed = 0;
             foreach (var placement in ScheduleSystem.InOrder(Plan))

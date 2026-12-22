@@ -289,6 +289,24 @@ namespace MysteryShop.Tests
         }
 
         [Test]
+        public void 선물은_같은_손님에게_한_턴에_정한_개수까지()
+        {
+            var ctx = NewContext();
+            ctx.State.Wallet.Money = 500;
+            for (int i = 0; i < 3; i++) Assert.IsNull(EconomySystem.Buy(ctx, "gift_tea"));
+            ctx.Defs.Balance.Guest.GiftPerTurn = 1;
+            Assert.IsNull(GuestSystem.GiveGift(ctx, "halmeoni", "gift_tea"));
+            Assert.IsFalse(GuestSystem.CanGift(ctx, "halmeoni"));
+            Assert.IsNotNull(GuestSystem.GiveGift(ctx, "halmeoni", "gift_tea"));   // 같은 손님은 거절, 물건은 그대로
+            Assert.AreEqual(2, ctx.State.Inventory["gift_tea"]);
+            Assert.IsNull(GuestSystem.GiveGift(ctx, "friend", "gift_tea"));        // 다른 손님은 됨
+            ctx.State.World.GiftsThisTurn.Clear();                                  // 하루를 시작하면 다시 센다
+            Assert.IsNull(GuestSystem.GiveGift(ctx, "halmeoni", "gift_tea"));
+            ctx.Defs.Balance.Guest.GiftPerTurn = 0;                                 // 0이면 제한 없음
+            Assert.IsTrue(GuestSystem.CanGift(ctx, "halmeoni"));
+        }
+
+        [Test]
         public void 손님_돕기는_1단계에_열리고_친밀도를_올린다()
         {
             var ctx = NewContext();

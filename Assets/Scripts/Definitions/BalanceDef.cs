@@ -211,6 +211,19 @@ namespace MysteryShop.Definitions
         public double BiasShare { get; set; }  // [조정값] 한 분류가 AP의 이 비율 이상이면 스케줄 표정이 ‘편중’
         public Dictionary<string, string> Faces { get; set; }  // 스케줄 표정: tired·bias·good·normal·low → 표정 id
         public List<string> GuestFaces { get; set; }           // 손님 표정 이름(이벤트표 speakerFace가 쓰는 것, 2026-11-20)
+        public MotionBalance Motion { get; set; }              // 메인 화면 딸의 숨쉬기·눈 깜빡임(2026-12-22 시험, 04 275). 없으면 움직이지 않음
+    }
+
+    // [조정값] 딸 스탠딩의 작은 움직임. ‘움직임 줄이기’를 켜면 모두 멈춘다.
+    public class MotionBalance
+    {
+        public double BreathAmount { get; set; }    // 숨쉴 때 키가 늘어나는 비율(0.006 = 0.6%)
+        public double BreathSeconds { get; set; }   // 숨 한 번의 길이(초)
+        public double SwayDegrees { get; set; }     // 몸이 좌우로 기우는 각도(도)
+        public double SwaySeconds { get; set; }     // 기울기 한 번의 길이(초)
+        public double BlinkMinSeconds { get; set; } // 다음 깜빡임까지 가장 짧은 간격(초)
+        public double BlinkMaxSeconds { get; set; } // 가장 긴 간격(초)
+        public double BlinkSeconds { get; set; }    // 눈을 감고 있는 시간(초)
     }
 
     public class GaugeWord
@@ -526,6 +539,7 @@ namespace MysteryShop.Definitions
         public int IdleVisitChance { get; set; }
         public int GiftLiked { get; set; }
         public int GiftNormal { get; set; }
+        public int GiftPerTurn { get; set; }     // [조정값] 같은 손님에게 한 턴에 줄 수 있는 선물 개수(2026-12-22). 0이면 제한 없음
         public int ScenesPerTurn { get; set; }   // [조정값] 응대 장면(새 의뢰) 턴당 최대
         public int GiftLevel { get; set; }       // [조정값] 손님이 선물을 주는 친밀도 단계
         public int GiftShelf { get; set; }       // [조정값] 가게 선반의 선물 칸 수

@@ -64,6 +64,15 @@ namespace MysteryShop.Rules
             return visit;
         }
 
+        // 이번 턴에 이 손님에게 선물을 더 줄 수 있는지(규칙 4). 화면도 같은 판정을 쓴다.
+        public static bool CanGift(GameContext ctx, string guestId)
+        {
+            int max = ctx.Defs.Balance.Guest.GiftPerTurn;   // [조정값] giftPerTurn, 0이면 제한 없음
+            if (max <= 0) return true;
+            var given = ctx.State.World.GiftsThisTurn;
+            return given == null || !given.TryGetValue(guestId, out int gave) || gave < max;
+        }
+
         // 선물: 좋아하는 선물이면 친밀도가 더 많이 오른다(값은 balance.json). 인벤토리에 없으면 이유를 돌려준다.
         public static string GiveGift(GameContext ctx, string guestId, string itemId)
         {
@@ -72,8 +81,13 @@ namespace MysteryShop.Rules
             if (guest == null || item == null) return "알 수 없는 손님이나 물건";
             if (!ctx.State.Inventory.TryGetValue(itemId, out int count) || count <= 0) return $"{item.Name}이(가) 없어요";
 
-            new AddItem(itemId, -1).Apply(ctx);
             var balance = ctx.Defs.Balance.Guest;
+            if (!CanGift(ctx, guestId)) return $"{guest.Name}에게는 이번 계절에 이미 선물했어요";
+            var given = ctx.State.World.GiftsThisTurn ??= new Dictionary<string, int>();
+            given.TryGetValue(guestId, out int gave);
+            given[guestId] = gave + 1;
+
+            new AddItem(itemId, -1).Apply(ctx);
             int amount = item.LikedBy.Contains(guestId) ? balance.GiftLiked : balance.GiftNormal;
             new AddIntimacy(guestId, amount).Apply(ctx);
             ctx.Bus.Publish(new GiftGiven { GuestId = guestId, ItemId = itemId, Intimacy = amount });

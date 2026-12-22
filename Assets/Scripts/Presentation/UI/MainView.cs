@@ -602,10 +602,45 @@ namespace MysteryShop.Presentation.UI
             }
         }
 
+        // 딸의 작은 움직임(08 5-5, 2026-12-22 시험): 발을 붙인 채 숨쉬기·아주 작은 기울기, 감은 눈 조각이 있으면 가끔 깜빡임.
+        // 화면을 다시 그려도 끊기지 않게 시간은 게임 시계를 그대로 쓰고, 다음 깜빡임 시각은 화면 밖에 둔다.
+        static float nextBlinkAt = -1f;
+
+        void Enliven(VisualElement art, Texture2D blink, float floorRatio)
+        {
+            var motion = S.Defs.Balance.Presentation.Motion;   // [조정값] presentation.motion
+            if (motion == null || S.ReduceMotion) return;      // 움직임 줄이기(08 5-4)
+            art.style.transformOrigin = new TransformOrigin(Length.Percent(50), Length.Percent(floorRatio * 100f));
+            VisualElement lids = null;
+            if (blink != null)
+            {
+                lids = Ui.Box("fill", "daughter-art");
+                lids.style.position = Position.Absolute;
+                lids.style.backgroundImage = RetroLook.Of(blink);
+                lids.style.opacity = 0f;
+                lids.pickingMode = PickingMode.Ignore;
+                art.Add(lids);
+            }
+            art.schedule.Execute(() =>
+            {
+                float now = Time.unscaledTime;
+                float breath = motion.BreathSeconds > 0 ? Mathf.Sin(now * 2f * Mathf.PI / (float)motion.BreathSeconds) : 0f;
+                float sway = motion.SwaySeconds > 0 ? Mathf.Sin(now * 2f * Mathf.PI / (float)motion.SwaySeconds) : 0f;
+                float grow = (float)motion.BreathAmount * (0.5f + 0.5f * breath);
+                art.style.scale = new Scale(new Vector2(1f - grow * 0.3f, 1f + grow));
+                art.style.rotate = new Rotate(new Angle((float)motion.SwayDegrees * sway, AngleUnit.Degree));
+                if (lids == null) return;
+                if (nextBlinkAt < 0f || now > nextBlinkAt + (float)motion.BlinkSeconds)
+                    nextBlinkAt = now + Random.Range((float)motion.BlinkMinSeconds, (float)motion.BlinkMaxSeconds);
+                lids.style.opacity = now >= nextBlinkAt ? 1f : 0f;
+            }).Every(33);
+        }
+
         // 메인: 공통 캔버스를 나이대별 배율로 키우고 바닥선을 floorY에 맞춘다(balance.json standing, 화면 전체 기준). 아래로 나간 다리는 잘린다.
         VisualElement DaughterArt(string face = null)
         {
-            var pictures = DaughterTextures(face);
+            var look = screen.Art != null ? AppearanceResolver.Daughter(S.Ctx, face) : null;
+            var pictures = look != null ? screen.Art.Daughter(look) : new System.Collections.Generic.List<Texture2D>();
             var place = CurrentPlace();
             var standing = S.Defs.Balance.Standing;
             if (pictures.Count > 0 && place != null)
@@ -615,6 +650,7 @@ namespace MysteryShop.Presentation.UI
                 var art = Place(Ui.Box(), place.CenterX - width / 2, place.FloorY - standing.CanvasFloor * place.Scale, width, height);
                 art.pickingMode = PickingMode.Ignore;
                 Stack(art, pictures);
+                Enliven(art, screen.Art.Find(look.Blink), standing.CanvasFloor / (float)pictures[0].height);
                 return art;
             }
             return Place(Ui.Box("art-spot").With(

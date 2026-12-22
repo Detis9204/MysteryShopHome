@@ -166,6 +166,8 @@ namespace MysteryShop.State
         public List<FestivalResult> FestivalResults = new List<FestivalResult>();
         // 이번 턴에 활동별로 몇 번 했는지(같은 활동 체감, 규칙 1, 2026-12-09). 실행을 시작할 때 비운다. 예전 세이브에는 없어 빈 사전
         public Dictionary<string, int> RunsThisTurn = new Dictionary<string, int>();
+        // 이번 턴에 손님별로 선물을 몇 개 줬는지(규칙 4, 2026-12-22). 하루를 시작할 때 비운다. 예전 세이브에는 없어 빈 사전
+        public Dictionary<string, int> GiftsThisTurn = new Dictionary<string, int>();
         // 능력치마다 정산 줄로 알린 가장 높은 100 단위(‘처음 넘은’ 판정, 2026-12-09). 예전 세이브에는 없어 빈 사전
         public Dictionary<string, int> StatMilestones = new Dictionary<string, int>();
     }

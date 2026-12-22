@@ -451,6 +451,7 @@ namespace MysteryShop.Common
                 if (!defs.Balance.Presentation.Faces.ContainsKey(key))
                     report.Error("balance/presentation", $"표정 '{key}'가 faces에 없음");
             if (defs.Balance.Presentation.PhotoDecorMax < 0) report.Error("balance/presentation", "photoDecorMax는 0 이상이어야 함");
+            if (defs.Balance.Guest.GiftPerTurn < 0) report.Error("balance/guest", "giftPerTurn는 0 이상이어야 함");
             if (defs.Balance.Presentation.TiredFatigue < 1) report.Error("balance/presentation", "tiredFatigue는 1 이상이어야 함");
             foreach (var slot in defs.Balance.SkipYear.Schedule)
             {

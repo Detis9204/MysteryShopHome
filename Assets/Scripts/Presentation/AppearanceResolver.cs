@@ -14,6 +14,7 @@ namespace MysteryShop.Presentation
         public string Face;
         public List<string> Layers = new List<string>();   // 아래부터: hairback, body, outfit, face, hairfront
         public List<string> Stands = new List<string>();   // 한 장짜리 스탠딩 후보(앞이 먼저)
+        public string Blink;                               // 이 표정 위에 잠깐 얹는 감은 눈 조각 이름(그림이 있을 때만 깜빡임, 2026-12-22)
     }
 
     public static class AppearanceResolver
@@ -36,6 +37,7 @@ namespace MysteryShop.Presentation
             if (outfit != null) look.Layers.Add(outfit.Image);
             look.Layers.Add($"{stage}_face_{look.Face}");
             look.Layers.Add($"{stage}_hairfront");
+            look.Blink = $"{stage}_blink_{look.Face}";
 
             // 한 장짜리: 옷 그림 이름의 outfit을 stand로 바꾼 것 → (평상복) 대신 찾을 계절 → 계절을 뺀 이름
             if (outfit != null) look.Stands.Add(outfit.Image.Replace("_outfit_", "_stand_"));

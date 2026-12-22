@@ -352,6 +352,7 @@ def main(folder):
     for key in ("tired", "bias", "good", "normal", "low"):
         if key not in balance["presentation"]["faces"]: rep.err("balance/presentation", f"표정 '{key}'가 faces에 없음")
     if (balance["presentation"].get("photoDecorMax") or 0) < 0: rep.err("balance/presentation", "photoDecorMax는 0 이상이어야 함")
+    if (balance["guest"].get("giftPerTurn") or 0) < 0: rep.err("balance/guest", "giftPerTurn는 0 이상이어야 함")
     if (balance["presentation"].get("tiredFatigue") or 0) < 1: rep.err("balance/presentation", "tiredFatigue는 1 이상이어야 함")
     for slot in balance["skipYear"]["schedule"]:
         pair = slot.split(":")

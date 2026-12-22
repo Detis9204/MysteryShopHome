@@ -248,7 +248,10 @@ namespace MysteryShop.Presentation.UI
             foreach (var guest in S.Defs.Guests.Where(g => ctx.State.GuestRelations.TryGetValue(g.Id, out int p) && p > 0))
             {
                 string id = guest.Id;
-                var b = Ui.PlainButton($"{guest.Name}{(picked.LikedBy.Contains(id) ? "   ♥ 좋아해요" : "")}", () => { giftGuest = id; Refresh(); });
+                bool can = S.CanGift(id);
+                if (!can && giftGuest == id) giftGuest = null;
+                var b = Ui.PlainButton($"{guest.Name}{(!can ? "   이번 계절엔 이미 줬어요" : picked.LikedBy.Contains(id) ? "   ♥ 좋아해요" : "")}", () => { giftGuest = id; Refresh(); });
+                b.SetEnabled(can);
                 if (giftGuest == id) b.AddToClassList("btn-on");
                 right.Add(Spaced(b));
             }

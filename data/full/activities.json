@@ -547,7 +547,7 @@
     },
     "decrease": [],
     "fatigue": 10,
-    "unlock": "guest:halmeoni>=1",
+    "unlock": "guest:halmeoni>=1 & !flag:ev_halmeoni_5_seen",
     "masteryThresholds": [
       4,
       10
@@ -757,7 +757,7 @@
     },
     "decrease": [],
     "fatigue": 10,
-    "unlock": "guest:question>=1",
+    "unlock": "guest:question>=1 & !flag:ev_question_5_seen",
     "masteryThresholds": [
       4,
       10

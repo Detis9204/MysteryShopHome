@@ -246,6 +246,7 @@
     "idleVisitChance": 30,
     "giftLiked": 3,
     "giftNormal": 1,
+    "giftPerTurn": 1,
     "scenesPerTurn": 2,
     "giftLevel": 3,
     "giftShelf": 5,
@@ -433,7 +434,8 @@
       "normal": "normal",
       "low": "sad"
     },
-    "guestFaces": ["normal", "smile", "joy", "surprise", "sad", "angry"]
+    "guestFaces": ["normal", "smile", "joy", "surprise", "sad", "angry"],
+    "motion": { "breathAmount": 0.006, "breathSeconds": 4.2, "swayDegrees": 0.25, "swaySeconds": 9, "blinkMinSeconds": 2.5, "blinkMaxSeconds": 6, "blinkSeconds": 0.13 }
   },
   "bubble": {
     "cooldown": 8,
