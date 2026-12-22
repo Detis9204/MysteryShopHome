@@ -461,7 +461,9 @@ namespace MysteryShop.Presentation
             bus.Subscribe<GuestVisited>(v =>
                 AddLog(v.Meeting == GuestVisited.Greeting ? $"    {Hangul.Subject(GuestName(v.GuestId))} 인사하러 들렀어요"
                     : v.Meeting == GuestVisited.Outing ? $"    밖에서 {Hangul.With(GuestName(v.GuestId))} 처음 만났어요"
-                    : v.Scene ? $"    손님: {GuestName(v.GuestId)}" : $"    단골 {Hangul.Subject(GuestName(v.GuestId))} 다녀갔어요"));
+                    : v.Scene ? $"    손님: {GuestName(v.GuestId)}"
+                    : v.Meeting == GuestVisited.Shop ? $"    {Hangul.Subject(GuestName(v.GuestId))} 가게에 처음 들렀어요"
+                    : $"    단골 {Hangul.Subject(GuestName(v.GuestId))} 다녀갔어요"));
             bus.Subscribe<RequestReceived>(r =>
             {
                 var request = Defs.Requests.First(q => q.Id == r.RequestId);

@@ -71,6 +71,7 @@ namespace MysteryShop.Rules
         public string Meeting;   // 처음 만남(2026-12-09): Greeting 인사 방문, Outing 외출에서 만남. 가게·단골 방문은 null
         public const string Greeting = "greet";
         public const string Outing = "outing";
+        public const string Shop = "shop";       // 가게 일을 하다 처음 들름(2026-12-22, 04 278)
     }
 
     public class RequestReceived

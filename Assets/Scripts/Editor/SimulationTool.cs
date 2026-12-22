@@ -52,6 +52,42 @@ namespace MysteryShop.EditorTools
                 },
             },
             new SimulationStrategy { Name = "공부 + 공상", Prefs = { "study", "daydream", "relax" } },
+            new SimulationStrategy
+            {
+                Name = "수의사 노리기",
+                Rotation = new List<List<string>>
+                {
+                    new List<string> { "study", "shop", "relax" },
+                    new List<string> { "drawing", "shop", "relax" },
+                    new List<string> { "study", "shop", "relax" },
+                    new List<string> { "exercise", "shop", "relax" },
+                },
+            },
+            new SimulationStrategy { Name = "기자 노리기", Prefs = { "study", "serve", "relax" } },
+            new SimulationStrategy
+            {
+                Name = "민속학 노리기",
+                Rotation = new List<List<string>>
+                {
+                    new List<string> { "study", "shop", "relax" },
+                    new List<string> { "study", "daydream", "relax" },
+                    new List<string> { "daydream", "shop", "relax" },
+                },
+            },
+            // 영감이 있어야 보이는 손님(물음표 → 떠난 뒤 여로)을 저녁마다 돕고, 아침은 공상, 나머지는 접객.
+            new SimulationStrategy { Name = "물음표·여로 노리기", Prefs = { "help_question", "help_yeoro", "serve", "daydream", "relax" } },
+            new SimulationStrategy { Name = "도윤 노리기", Prefs = { "help_woodworker", "craft", "shop", "relax" } },
+            // 늦게 오거나 조건이 있는 손님(물음표·여로·까망이·도윤)을 골라 돕는다. 아직 못 만났으면 뒤의 것으로 넘어간다.
+            new SimulationStrategy
+            {
+                Name = "늦게 오는 손님 위주",
+                Rotation = new List<List<string>>
+                {
+                    new List<string> { "help_question", "daydream", "relax" },
+                    new List<string> { "help_yeoro", "serve", "park", "relax" },
+                    new List<string> { "help_kkamang", "help_woodworker", "park", "serve", "relax" },
+                },
+            },
         };
 
         // 기본 엔딩(언제나 열림)을 뺀 열린 엔딩 중 가장 높은 등급. 열린 엔딩이 기본뿐이면 0
@@ -162,6 +198,31 @@ namespace MysteryShop.EditorTools
                     return turns.Count == 0 ? "—" : $"{turns.Average():0}턴 ({turns.Count})";
                 });
                 sb.AppendLine($"| {guest.Name} | " + string.Join(" | ", cells) + " |");
+            }
+            sb.AppendLine();
+            sb.AppendLine("## 손님을 처음 만난 턴(평균) → 끝났을 때 친밀도 단계(평균)");
+            sb.AppendLine();
+            sb.AppendLine("| 손님 | " + string.Join(" | ", strategies) + " |");
+            sb.AppendLine("| --- |" + string.Concat(strategies.Select(_ => " --- |")));
+            foreach (var guest in defs.Guests)
+            {
+                var cells = strategies.Select(s =>
+                {
+                    var runs = results.Where(r => r.Strategy == s).ToList();
+                    var met = runs.Where(r => r.GuestMetTurn.ContainsKey(guest.Id)).Select(r => r.GuestMetTurn[guest.Id]).ToList();
+                    return met.Count == 0 ? "—" : $"{met.Average():0}턴 → {runs.Average(r => r.GuestLevel[guest.Id]):0.0}";
+                });
+                sb.AppendLine($"| {guest.Name} | " + string.Join(" | ", cells) + " |");
+            }
+            sb.AppendLine();
+            sb.AppendLine("## 전략마다 많이 한 활동(회차 평균 횟수, 위에서 8개)");
+            sb.AppendLine();
+            foreach (var g in results.GroupBy(r => r.Strategy))
+            {
+                var top = defs.Activities
+                    .Select(a => (a.Name, Runs: g.Average(r => r.ActivityRuns.TryGetValue(a.Id, out int n) ? n : 0)))
+                    .Where(x => x.Runs > 0).OrderByDescending(x => x.Runs).Take(8);
+                sb.AppendLine($"- {g.Key}: " + string.Join(", ", top.Select(x => $"{x.Name} {x.Runs:0.#}")));
             }
             return sb.ToString();
         }

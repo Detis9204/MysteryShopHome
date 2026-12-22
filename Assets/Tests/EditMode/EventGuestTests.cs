@@ -22,6 +22,23 @@ namespace MysteryShop.Tests
             ctx.State.World.EventQueue.Add(new ScheduledEvent { EventId = id, QueuedTurn = ctx.State.Calendar.Turn });
 
         [Test]
+        public void 가게에_처음_들른_손님은_친밀도_1단계가_된다()
+        {
+            var ctx = NewContext();
+            var met = new List<GuestVisited>();
+            ctx.Bus.Subscribe<GuestVisited>(v => met.Add(v));
+            for (int i = 0; i < 50; i++) GuestSystem.Visit(ctx, First, "afternoon");
+
+            Assert.IsNotEmpty(met);
+            int first = ctx.Defs.Balance.Guest.IntimacyThresholds[1];
+            foreach (var id in met.Select(v => v.GuestId).Distinct())
+            {
+                Assert.GreaterOrEqual(ctx.State.GuestRelations[id], first);
+                Assert.AreEqual(1, met.Count(v => v.GuestId == id && v.Meeting == GuestVisited.Shop));   // 처음 한 번만 ‘처음 들름’
+            }
+        }
+
+        [Test]
         public void 손님의_마지막_단계_이야기는_이월_기한이_지나도_남는다()
         {
             var ctx = NewContext();
@@ -217,7 +234,8 @@ namespace MysteryShop.Tests
             var open = ctx.State.World.OpenRequests;
             Assert.AreEqual(2, open.Count);                                       // 할머니·친구 1건씩(도깨비는 아직 못 옴)
             Assert.AreEqual(open.Count, open.Select(o => o.GuestId).Distinct().Count());   // 같은 손님은 한 번에 1건
-            Assert.IsFalse(ctx.State.GuestRelations.Any(r => r.Value > 0));     // 맡기기만 하고 바로 해결되지 않음
+            int first = ctx.Defs.Balance.Guest.IntimacyThresholds[1];
+            Assert.IsFalse(ctx.State.GuestRelations.Any(r => r.Value > first));  // 처음 들른 만큼(1단계)만 오르고, 맡긴 의뢰가 바로 해결되지는 않음(04 278)
         }
 
         [Test]

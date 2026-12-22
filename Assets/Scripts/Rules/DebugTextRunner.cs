@@ -157,7 +157,7 @@ namespace MysteryShop.Rules
             ctx.Bus.Subscribe<GuestVisited>(v =>
                 log.AppendLine(v.Meeting == GuestVisited.Greeting ? $"    손님: {ctx.Defs.FindGuest(v.GuestId).Name} (인사하러 들름, 처음 만남)"
                     : v.Meeting == GuestVisited.Outing ? $"    손님: {ctx.Defs.FindGuest(v.GuestId).Name} (외출에서 처음 만남)"
-                    : $"    손님: {ctx.Defs.FindGuest(v.GuestId).Name}{(v.Band == null ? " (정산 후 들름)" : "")}" +
+                    : $"    손님: {ctx.Defs.FindGuest(v.GuestId).Name}{(v.Band == null ? " (정산 후 들름)" : "")}{(v.Meeting == GuestVisited.Shop ? " (가게에 처음 들름)" : "")}" +
                       (v.Scene ? " [응대 장면]" : " [알림: 다녀갔어요]")));
             ctx.Bus.Subscribe<RequestReceived>(r =>
                 log.AppendLine($"    의뢰 접수 {r.RequestId} (의뢰함 {ctx.State.World.OpenRequests.Count}건){(r.Scene ? "" : " — 장면 없이 알림")}"));

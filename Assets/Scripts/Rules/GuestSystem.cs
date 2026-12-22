@@ -57,11 +57,16 @@ namespace MysteryShop.Rules
         {
             var visit = new GuestVisited { GuestId = guest.Id, Band = band, Meeting = meeting };
             ctx.Bus.Publish(visit);
+            RaiseToFirstLevel(ctx, guest);
+            return visit;
+        }
+
+        static void RaiseToFirstLevel(GameContext ctx, GuestDef guest)
+        {
             var thresholds = ctx.Defs.Balance.Guest.IntimacyThresholds;
             ctx.State.GuestRelations.TryGetValue(guest.Id, out int points);
             int need = (thresholds.Count > 1 ? thresholds[1] : 1) - points;
             if (need > 0) new AddIntimacy(guest.Id, need).Apply(ctx);
-            return visit;
         }
 
         // 이번 턴에 이 손님에게 선물을 더 줄 수 있는지(규칙 4). 화면도 같은 판정을 쓴다.
@@ -98,7 +103,9 @@ namespace MysteryShop.Rules
         // 새 의뢰가 들어오는 방문만 응대 장면이고(턴당 최대 개수까지), 나머지는 알림으로 끝난다(규칙 4).
         static GuestVisited Receive(GameContext ctx, IDecisionMaker decider, GuestDef guest, string band)
         {
-            var visit = new GuestVisited { GuestId = guest.Id, Band = band };
+            // 가게에 처음 들른 손님도 인사 방문처럼 친밀도 1단계가 된다(규칙 4, 04 278): 인사 방문 기간 뒤에 오기 시작하는 손님과도 가까워질 수 있게
+            bool first = Unmet(ctx, guest.Id);
+            var visit = new GuestVisited { GuestId = guest.Id, Band = band, Meeting = first ? GuestVisited.Shop : null };
             var world = ctx.State.World;
             var open = world.OpenRequests;
             RequestDef request = null;
@@ -116,6 +123,7 @@ namespace MysteryShop.Rules
                 visit.Scene = true;
             }
             ctx.Bus.Publish(visit);
+            if (first) RaiseToFirstLevel(ctx, guest);
 
             if (request != null)
             {

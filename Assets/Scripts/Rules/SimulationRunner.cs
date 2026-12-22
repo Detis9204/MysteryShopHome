@@ -34,6 +34,8 @@ namespace MysteryShop.Rules
         public Dictionary<string, int> GuestLevel5Turn = new Dictionary<string, int>();
         public int EventsPlayed;
         public Dictionary<string, int> Grades = new Dictionary<string, int>();   // 열린 엔딩마다 지금 고르면 받을 등급(규칙 9-2)
+        public Dictionary<string, int> GuestMetTurn = new Dictionary<string, int>();   // 손님을 처음 만난 턴(2026-12-22)
+        public Dictionary<string, int> ActivityRuns = new Dictionary<string, int>();   // 활동마다 한 횟수(2026-12-22)
         public HashSet<string> GuestsMet = new HashSet<string>();                // 한 번이라도 들른 손님(가게 방문·인사 방문·외출 만남)
     }
 
@@ -47,7 +49,11 @@ namespace MysteryShop.Rules
             ctx.Bus.Subscribe<ParentTalked>(_ => result.Talks++);
             ctx.Bus.Subscribe<ChildCollapsed>(_ => result.Collapses++);
             ctx.Bus.Subscribe<EventPlayed>(_ => result.EventsPlayed++);
-            ctx.Bus.Subscribe<GuestVisited>(v => result.GuestsMet.Add(v.GuestId));
+            ctx.Bus.Subscribe<GuestVisited>(v =>
+            {
+                result.GuestsMet.Add(v.GuestId);
+                if (!result.GuestMetTurn.ContainsKey(v.GuestId)) result.GuestMetTurn[v.GuestId] = ctx.State.Calendar.Turn;
+            });
             ctx.Bus.Subscribe<IntimacyLevelRaised>(e =>
             {
                 if (e.Level >= defs.Balance.Prototype.IntimacyMaxLevel && !result.GuestLevel5Turn.ContainsKey(e.GuestId))
@@ -73,6 +79,7 @@ namespace MysteryShop.Rules
                 foreach (var option in open) result.Grades[option.Id] = option.Grade;
             }
             result.MoneyEnd = ctx.State.Wallet.Money;
+            result.ActivityRuns = new Dictionary<string, int>(ctx.State.Child.ActivityRuns);
             foreach (var stat in defs.Stats.Where(s => s.Group != GameDefinitions.GaugeGroup))
                 result.Stats[stat.Id] = ctx.State.Child.Stats.TryGetValue(stat.Id, out int v) ? v : 0;
             foreach (var guest in defs.Guests)
