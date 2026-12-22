@@ -40,8 +40,18 @@ namespace MysteryShop.EditorTools
             new SimulationStrategy { Name = "몰아 하기: 진열만", Prefs = { "display" } },
             new SimulationStrategy { Name = "몰아 하기: 만들기만", Prefs = { "craft" } },
             new SimulationStrategy { Name = "몰아 하기: 공상만", Prefs = { "daydream" } },
-            new SimulationStrategy { Name = "만들기·그림", Prefs = { "craft", "drawing", "relax" } },
-            new SimulationStrategy { Name = "공부·그림·운동", Prefs = { "study", "drawing", "exercise", "relax" } },
+            // 진로 하나를 노리는 사람처럼(2026-12-22): 배움 하나를 먼저 넣고 남는 칸은 가게 일로 돈을 번다.
+            new SimulationStrategy { Name = "만들기 + 가게 일", Prefs = { "craft", "shop", "relax" } },
+            new SimulationStrategy
+            {
+                Name = "만들기·그림 번갈아 + 가게 일",
+                Rotation = new List<List<string>>
+                {
+                    new List<string> { "craft", "shop", "relax" },
+                    new List<string> { "drawing", "shop", "relax" },
+                },
+            },
+            new SimulationStrategy { Name = "공부 + 공상", Prefs = { "study", "daydream", "relax" } },
         };
 
         // 기본 엔딩(언제나 열림)을 뺀 열린 엔딩 중 가장 높은 등급. 열린 엔딩이 기본뿐이면 0
