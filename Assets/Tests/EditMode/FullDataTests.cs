@@ -40,8 +40,8 @@ namespace MysteryShop.Tests
             var ids = defs.Activities.Select(a => a.Id).ToList();
             CollectionAssert.IsSubsetOf(new[] { "study", "exercise", "drawing", "craft", "manners", "display", "serve", "market_help",
                 "park", "market_stroll", "library", "forest_walk", "rest", "daydream", "bathhouse" }, ids);
-            Assert.AreEqual(5, defs.Activities.Count(a => a.Category == "learn"));
-            Assert.AreEqual(4, defs.Activities.Count(a => a.Category == "outing"));
+            Assert.AreEqual(6, defs.Activities.Count(a => a.Category == "learn"));    // + 작품 만들기(04 279)
+            Assert.AreEqual(5, defs.Activities.Count(a => a.Category == "outing"));   // + 진로 체험 가기(04 279)
             Assert.AreEqual(3, defs.Activities.Count(a => a.Category == "relax"));
             CollectionAssert.AreEquivalent(new[] { "park", "market", "library", "forest" }, defs.Locations.Select(l => l.Id));
             // 일곱 성장 능력치가 모두 어떤 활동의 주 능력치다
@@ -80,7 +80,10 @@ namespace MysteryShop.Tests
             // 활동 16종 + 손님 돕기 9개 + 의뢰 맡기기
             Assert.AreEqual(2, defs.Activities.Count(a => a.Category == "parttime"));
             Assert.AreEqual(9, defs.Activities.Count(a => a.Category == "job"));
-            Assert.AreEqual(26, defs.Activities.Count);
+            Assert.AreEqual(30, defs.Activities.Count);   // + 새 역할 뒤에 열리는 활동 4종(2026-12-23, 04 279)
+            // 새 역할 이벤트를 본 플래그로만 열린다(나이 조건을 따로 적지 않음)
+            var roleFlags = defs.Events.Where(e => e.Kind == "role").Select(e => $"flag:{e.Id}_seen").ToList();
+            Assert.AreEqual(4, defs.Activities.Count(a => roleFlags.Contains(a.Unlock)));
         }
 
         [Test]

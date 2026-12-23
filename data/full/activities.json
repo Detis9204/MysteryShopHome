@@ -205,6 +205,42 @@
     "tend": "dreamer-1"
   },
   {
+    "id": "make_piece",
+    "name": "작품 만들기",
+    "category": "learn",
+    "ap": 2,
+    "bands": [
+      "morning",
+      "afternoon"
+    ],
+    "cost": 10,
+    "wage": 0,
+    "primary": {
+      "stat": "dexterity",
+      "amount": 10
+    },
+    "secondary": {
+      "stat": "sensitivity",
+      "min": 2,
+      "max": 4
+    },
+    "decrease": [],
+    "fatigue": 20,
+    "unlock": "flag:ev_role_festival_seen",
+    "masteryThresholds": [
+      4,
+      10
+    ],
+    "drawsGuest": false,
+    "location": null,
+    "cut": "cut_craft",
+    "effects": "",
+    "targets": null,
+    "card": "card_craft",
+    "summary": "내 작품을 만들어요",
+    "tend": "dreamer+1"
+  },
+  {
     "id": "display",
     "name": "진열",
     "category": "shop",
@@ -274,6 +310,77 @@
     "targets": null,
     "card": "card_serve",
     "summary": "사교가 올라요",
+    "tend": "extrovert+1"
+  },
+  {
+    "id": "appraise_desk",
+    "name": "감정 맡기",
+    "category": "shop",
+    "ap": 2,
+    "bands": [
+      "afternoon",
+      "dusk"
+    ],
+    "cost": 0,
+    "wage": 18,
+    "primary": {
+      "stat": "appraisal",
+      "amount": 10
+    },
+    "secondary": {
+      "stat": "intellect",
+      "min": 2,
+      "max": 4
+    },
+    "decrease": [],
+    "fatigue": 20,
+    "unlock": "flag:ev_role_appraise_seen",
+    "masteryThresholds": [
+      4,
+      10
+    ],
+    "drawsGuest": true,
+    "location": null,
+    "cut": "cut_display",
+    "effects": "",
+    "targets": null,
+    "card": "card_display",
+    "summary": "맡은 물건을 직접 감정해요",
+    "tend": "extrovert-1"
+  },
+  {
+    "id": "shop_day",
+    "name": "가게 하루 맡기",
+    "category": "shop",
+    "ap": 3,
+    "bands": [
+      "afternoon"
+    ],
+    "cost": 0,
+    "wage": 30,
+    "primary": {
+      "stat": "social",
+      "amount": 10
+    },
+    "secondary": {
+      "stat": "appraisal",
+      "min": 3,
+      "max": 5
+    },
+    "decrease": [],
+    "fatigue": 30,
+    "unlock": "flag:ev_role_shopday_seen",
+    "masteryThresholds": [
+      4,
+      10
+    ],
+    "drawsGuest": true,
+    "location": null,
+    "cut": "cut_serve",
+    "effects": "",
+    "targets": null,
+    "card": "card_serve",
+    "summary": "하루 동안 가게를 맡아요",
     "tend": "extrovert+1"
   },
   {
@@ -525,6 +632,42 @@
     "card": "card_forest_walk",
     "summary": "숲 속을 걸어요",
     "tend": "dreamer+1"
+  },
+  {
+    "id": "career_visit",
+    "name": "진로 체험 가기",
+    "category": "outing",
+    "ap": 2,
+    "bands": [
+      "morning",
+      "afternoon"
+    ],
+    "cost": 10,
+    "wage": 0,
+    "primary": {
+      "stat": "intellect",
+      "amount": 6
+    },
+    "secondary": {
+      "stat": "inspiration",
+      "min": 2,
+      "max": 4
+    },
+    "decrease": [],
+    "fatigue": 15,
+    "unlock": "flag:ev_role_career_seen",
+    "masteryThresholds": [
+      4,
+      10
+    ],
+    "drawsGuest": false,
+    "location": null,
+    "cut": "cut_library",
+    "effects": "",
+    "targets": null,
+    "card": "card_library",
+    "summary": "일하는 곳을 구경해요",
+    "tend": "dreamer-1"
   },
   {
     "id": "help_halmeoni",

@@ -173,9 +173,12 @@ def main(folder):
         else:
             for b in a["bands"]:
                 if b not in sched["bands"]: rep.err(w, f"알 수 없는 시간대 '{b}'")
-            child = sched["apByStage"]["child"]
-            if all(b not in child or a["ap"] > child[b] for b in a["bands"]):
-                rep.err(w, f"AP {a['ap']}가 넣을 수 있는 시간대의 유년기 한도보다 큼")
+            fits = lambda limits: any(b in limits and a["ap"] <= limits[b] for b in a["bands"])
+            if not a.get("unlock"):
+                if not fits(sched["apByStage"]["child"]):
+                    rep.err(w, f"AP {a['ap']}가 넣을 수 있는 시간대의 유년기 한도보다 큼")
+            elif not any(fits(l) for l in sched["apByStage"].values()):
+                rep.err(w, f"AP {a['ap']}가 넣을 수 있는 시간대의 어느 연령 한도보다도 큼")
     for g in guests:
         w = f"guests/{g['id']}"
         check_cond(g["visit"], w)

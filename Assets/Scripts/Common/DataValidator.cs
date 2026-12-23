@@ -141,9 +141,14 @@ namespace MysteryShop.Common
             }
             foreach (var band in a.Bands)
                 if (!schedule.Bands.ContainsKey(band)) report.Error(where, $"알 수 없는 시간대 '{band}'");
-            var childLimits = schedule.ApByStage["child"];
-            if (a.Bands.All(b => !childLimits.TryGetValue(b, out int limit) || a.Ap > limit))
-                report.Error(where, $"AP {a.Ap}가 넣을 수 있는 시간대의 유년기 한도보다 큼");
+            // 처음부터 열린 활동은 유년기 한도에, 열림 조건이 있는 활동은 어느 연령 한도든 하나에 들어가면 된다(2026-12-23, 04 279)
+            bool Fits(Dictionary<string, int> limits) => a.Bands.Any(b => limits.TryGetValue(b, out int limit) && a.Ap <= limit);
+            if (string.IsNullOrEmpty(a.Unlock))
+            {
+                if (!Fits(schedule.ApByStage["child"])) report.Error(where, $"AP {a.Ap}가 넣을 수 있는 시간대의 유년기 한도보다 큼");
+            }
+            else if (!schedule.ApByStage.Values.Any(Fits))
+                report.Error(where, $"AP {a.Ap}가 넣을 수 있는 시간대의 어느 연령 한도보다도 큼");
         }
 
         void CheckGuests()
